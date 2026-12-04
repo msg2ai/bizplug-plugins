@@ -301,6 +301,20 @@ const VONAGE: Addon = {
   ],
   link: smsLink,
 };
+// WhatsApp from BizPlug's own number (whatsapp-direct.ts): the tile is the business's opt-in, and BizPlug's
+// registered Meta app does the sending, so there is nothing of the business's to set up or pay.
+const WHATSAPP_DIRECT: Addon = {
+  id: "whatsapp-direct", name: "WhatsApp", group: "requests", status: "included",
+  what: "Every request sent to your WhatsApp as a message from BizPlug's own WhatsApp number. You only enter your number.",
+  needs: ["Your WhatsApp number, with its country code."],
+  value: "Requests reach your WhatsApp the moment they arrive, with no messaging account of yours to set up and nothing for your provider to charge.",
+  steps: [
+    "Under Integrations, open WhatsApp and enter your WhatsApp number, with its country code. Press Save.",
+    "The message arrives as BizPlug's approved WhatsApp template, with your business's name and the request filled in — WhatsApp requires a template for a message to a number that has not written to the sender first.",
+    `Press Send a test WhatsApp to see it arrive. Whether a number can receive it shows there first: one that cannot is named in the error. ${DEST_END}`,
+  ],
+  link: smsLink,
+};
 const NOTION: Addon = {
   id: "notion", name: "Notion", group: "requests", status: "included",
   what: "Every request added as a page in a Notion database.",
@@ -635,7 +649,7 @@ const TICKET_TAILOR: Addon = {
   link: { label: "How Ticket Tailor works with your plug-in", href: "/how-to/plug-in/ticket-tailor" },
 };
 
-export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, dibsy: DIBSY, skipcash: SKIPCASH, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, calendarLimit };
+export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, dibsy: DIBSY, skipcash: SKIPCASH, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
 
 /** The add-ons offered for a plug-in, by what its engine does. */
 export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] {
@@ -649,7 +663,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
   const direct = engine === "stay" && span === "nights" ? [DIRECT_OFFERS, PARTNER_STAYS] : [];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
-  const base = [...ALWAYS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
+  const base = [...ALWAYS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
   return engine === "appt" || engine === "stay" ? [...base, ...CALENDARS] : base;
 }
 
