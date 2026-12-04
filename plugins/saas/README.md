@@ -1,6 +1,6 @@
 # BizPlug SaaS & Software
 
-Version 0.92.0. Book a product demo for saas & software businesses.
+Version 0.93.0. Book a product demo for saas & software businesses.
 
 - Main function: Book a product demo
 - MCP server URL: `https://mcp.bizplug.ai/plugin/saas` (streamable HTTP, no sign-in)
@@ -37,6 +37,7 @@ Version 0.92.0. Book a product demo for saas & software businesses.
 
 ## Changes
 
+- **0.93.0** (4 December 2026): Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.
 - **0.92.0** (4 December 2026): Your own forms come up wherever a request does: the assistant sends the form that fits instead of the general request, and the request screen in your card lists your forms.
 - **0.91.0** (3 December 2026): A show or conference names its contact option Contact the organiser.
 - **0.90.0** (3 December 2026): Restaurants: a Make a reservation button that opens your OpenTable or other booking page, your own form, or BizPlug's reservation form.

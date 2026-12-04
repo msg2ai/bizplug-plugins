@@ -539,6 +539,8 @@ const AI = () => (window.openai ? "ChatGPT" : (mcp && mcp.assistant) || "the ass
 // Views: menu, form (one option's inputs), asked (what went to the chat), and from 0.3.0 the results:
 // catalog, availability, slots, estimate, status, contact, request (details before sending), sent, whatsapp.
 const state = { closed: [], plugin: null, options: [], view: "loading", open: null, data: {}, f: {}, cart: {}, pick: null, business: "", busy: false, error: "", asked: "",
+  // 0.93.0 (formSlots): the request option an assigned form was opened from, for its fallback to the built-in form.
+  rf: null,
   // 0.4.0: the screens to go back through, the item or option that is open, every item seen (for the order summary), the chosen business.
   hist: [], shown: null, going: false, sel: null, items: {}, bizName: "", businesses: [], faq: -1,
   // 0.12.0: every member business seen, by id, for a member's own screen.
@@ -2814,6 +2816,7 @@ function cformView() {
   return '<div class="form">' + top(f.title) + '<div class="hint">' + esc(f.when) + "</div>" +
     '<div class="row">' + field("name", "Your name") + field("email", "Your email", { type: "email" }) + "</div>" + field("phone", "Phone", { type: "tel", optional: true }) +
     fields + errLine() + '<div class="actions">' + primary("Send", "cform") + "</div>" +
+    (state.rf != null && state.options[state.rf] ? '<button class="link" data-gform="1">Or send as a general request</button>' : "") +
     '<div class="note">' + esc(p().businessName || p().title || "The business") + " replies by email. Nothing is booked, held or charged here.</div></div>";
 }
 function cformArgs(f) {
@@ -2989,7 +2992,10 @@ function openOption(i) {
   state.error = ""; state.hint = "";
   if (o.kind === "account") { openAccount(o.key, ""); return; }
   // 0.33.0: one of the business's own forms. Where the card cannot run tools, the chat fills it in.
-  if (o.kind === "customform") { if (!inCard() || !cform(o.key)) { ask(o.example); return; } state.cf = o.key; state.view = "cform"; render(); return; }
+  if (o.kind === "customform") { if (!inCard() || !cform(o.key)) { ask(o.example); return; } state.cf = o.key; state.rf = null; state.view = "cform"; render(); return; }
+  // 0.93.0 (formSlots): the request or enquiry option a form is assigned to opens that form, with the built-in
+  // form kept one link away (the fallback under the form remembers the option in state.rf).
+  if (o.form && cform(o.form)) { state.cf = o.form; state.rf = i; state.view = "cform"; render(); return; }
   // 0.90.0 (reservations.ts): Make a reservation opens the business's booking page, or its own form for it.
   if (o.kind === "reserve") {
     const t = o.reserve || {};
@@ -3182,7 +3188,9 @@ function render() {
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
   on("[data-open]", (b) => openOption(Number(b.dataset.open)));
   // 0.92.0: a form offered on a request screen opens the form screen the menu option opens.
-  on("[data-cform]", (b) => { const f = cform(b.dataset.cform || ""); if (!inCard() || !f) return; state.cf = f.key; state.view = "cform"; render(); });
+  on("[data-cform]", (b) => { const f = cform(b.dataset.cform || ""); if (!inCard() || !f) return; state.cf = f.key; state.rf = null; state.view = "cform"; render(); });
+  // 0.93.0 (formSlots): the fallback from an assigned form back to the built-in request form (state.rf holds the option).
+  on("[data-gform]", () => { if (state.rf != null && state.options[state.rf]) { state.open = state.rf; state.view = "form"; render(); } });
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
   on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; render(); });
   on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });
