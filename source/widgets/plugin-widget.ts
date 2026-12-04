@@ -2058,8 +2058,6 @@ function conciergeHandlers(on, app, guard) {
   on("[data-ccat]", (b) => { const d = state.data.places || {}; state.cpick = ""; run(tool("explore"), clean({ category: b.dataset.ccat, good_for: d.goodFor }), ""); });
   on("[data-cgf]", (b) => { const d = state.data.places || {}; state.cpick = ""; run(tool("explore"), clean({ category: d.category, good_for: d.goodFor === b.dataset.cgf ? "" : b.dataset.cgf }), ""); });
   on("[data-chome]", (b) => run(tool("house"), clean({ home: b.dataset.chome, query: v("hq") }), ""));
-  on("[data-dsec]", (b) => run(tool("dishes"), clean({ section: b.dataset.dsec, query: v("dq") }), ""));
-  on('[data-act="dfind"]', () => run(tool("dishes"), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
   on('[data-act="hfind"]', () => run(tool("house"), clean({ home: (state.data.house || {}).home, query: v("hq") }), ""));
   on('[data-act="cevents"]', () => run(tool("area"), clean({ start: v("cstart"), end: v("cend") }), ""));
   on("[data-cint]", (b) => { const s = (state.f.cints || "").split(",").filter(Boolean), i = s.indexOf(b.dataset.cint); if (i >= 0) s.splice(i, 1); else s.push(b.dataset.cint); state.f.cints = s.join(","); render(); });
@@ -3032,7 +3030,6 @@ function openOption(i) {
     if (o.kind === "explore") { state.cpick = ""; run(o.tool, {}, o.example); return; }
     if (o.kind === "area") { state.ctopic = ""; run(o.tool, {}, o.example); return; }
     if (o.kind === "house") { state.f.hq = ""; run(o.tool, {}, o.example); return; }
-    if (o.kind === "dishes") { state.f.dq = ""; run(o.tool, {}, o.example); return; }
     if (o.kind === "plan") { state.view = "planform"; render(); return; }
     if (o.kind === "match") { state.view = "matchform"; render(); return; }
   }
@@ -3049,6 +3046,9 @@ function openOption(i) {
   if (o.kind === "shortlist" && inCard()) { state.view = "slform"; state.error = ""; render(); return; }
   // 0.62.0: a collection opens unfiltered.
   if (o.kind === "collection") { state.f.cq = ""; run(o.tool, {}, o.example); return; }
+  // 0.88.0: the menu of dishes opens with its list: a hotel's room service menu, a restaurant's menu. It used to sit
+  // under the rental concierge's kinds, so on every other business the button opened its question form instead.
+  if (o.kind === "dishes") { state.f.dq = ""; run(o.tool, {}, o.example); return; }
   // 0.25.0: committees, and news, events and newsletter, each on its own screen.
   if (o.kind === "forms") { state.formSel = ""; state.data.forms = { items: p().forms || [] }; state.view = "forms"; render(); return; }
   if (o.kind === "committees" || o.kind === "news" || o.kind === "social") { state.socNet = ""; run(o.tool, { section: o.kind }, o.example); return; }
@@ -3194,6 +3194,11 @@ function render() {
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
   on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; render(); });
   on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });
+  // 0.88.0: the menu of dishes' section chips and search; the tool is the menu option's own (they used to look in the
+  // rental concierge's tools, which has none, so neither did anything on a restaurant or a hotel).
+  const dishTool = () => ((opt("dishes") || {}).tool);
+  on("[data-dsec]", (b) => run(dishTool(), clean({ section: b.dataset.dsec, query: v("dq") }), ""));
+  on('[data-act="dfind"]', () => run(dishTool(), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
   on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; render(); });
   app.querySelectorAll('[data-act="eflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.efly = ""; render(); } }));
   on("[data-ev]", (b) => { state.ev = b.dataset.ev || ""; if (!state.ev && state.data.events) state.data.events.open = ""; state.view = "events"; render(); });
