@@ -1,6 +1,6 @@
 # BizPlug Pest Control
 
-Version 0.93.0. Estimate treatment and request a visit for pest control businesses.
+Version 0.94.0. Estimate treatment and request a visit for pest control businesses.
 
 - Main function: Estimate treatment and request a visit
 - MCP server URL: `https://mcp.bizplug.ai/plugin/pest-control` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.93.0. Estimate treatment and request a visit for pest control business
 
 ## Changes
 
+- **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.
 - **0.93.0** (4 December 2026): Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.
 - **0.92.0** (4 December 2026): Your own forms come up wherever a request does: the assistant sends the form that fits instead of the general request, and the request screen in your card lists your forms.
 - **0.91.0** (3 December 2026): A show or conference names its contact option Contact the organiser.
