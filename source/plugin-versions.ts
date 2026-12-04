@@ -1610,6 +1610,7 @@ export const PLUGIN_VERSIONS: PluginVersion[] = [
     summary: "Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.",
     notes: [
       "On the Forms tab, each form now has **Used for**: leave it empty and the form keeps its own button, or set it to General requests (on an event with a programme, also Enquiries). Only one form can be used for each.",
+      "On a plug-in that takes appointments or orders, a form can also be used for **A service** or **A category**: enter the service's id or the category's name from your Data tab, and when the customer picks that service, or orders from that category, your card opens the form.",
       "The request option on your card then opens that form directly, with the general request kept as a fallback, and the assistant is told to send every such request with the form — not to match your forms' sentences.",
       "Nothing changes until you set Used for on a form.",
     ],

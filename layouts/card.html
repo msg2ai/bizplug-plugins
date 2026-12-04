@@ -4188,7 +4188,15 @@ function render() {
   on('[data-act="status"]', () => { state.open = state.options.findIndex((x) => x.kind === "status"); state.hint = ""; state.view = "form"; state.error = ""; render(); });
   on("[data-more]", (b) => { state.cart[b.dataset.more] = Math.min((state.cart[b.dataset.more] || 0) + 1, 99); render(); });
   on("[data-less]", (b) => { state.cart[b.dataset.less] = Math.max((state.cart[b.dataset.less] || 0) - 1, 0); render(); });
-  on('[data-act="order"]', () => { state.pick = { type: "order" }; state.view = "request"; state.error = ""; render(); });
+  on('[data-act="order"]', () => {
+    // 0.93.0 (formSlots): a category with a form assigned takes the order through that form, when everything in the
+    // cart comes from that one category; a mixed cart keeps the built-in order.
+    const ids = Object.keys(state.cart).filter((id) => state.cart[id] > 0);
+    const cats = [...new Set(ids.map((id) => (state.items[id] || {}).category).filter(Boolean))];
+    const fk = cats.length === 1 ? (p().customForms || []).find((f) => f.usedFor === "category" && f.usedForId === cats[0]) : null;
+    if (fk && ids.length && inCard() && cform(fk.key)) { state.cf = fk.key; state.rf = null; state.view = "cform"; render(); return; }
+    state.pick = { type: "order" }; state.view = "request"; state.error = ""; render();
+  });
   on("[data-pick-stay]", (b) => {
     // 0.27.0: the request form gets the dates and party chosen on the booking screen.
     if (state.sq && state.sq.start && state.sq.end) { state.f.start = state.sq.start; state.f.end = staySpan() === "single" ? "" : state.sq.end; state.f.guests = String(state.sq.adults + state.sq.children); }
@@ -4218,7 +4226,12 @@ function render() {
     run(r && r.tool, clean({ option: b.dataset.bookRoom, start: q.start, end: q.end, adults: q.adults, children: q.children, rooms: q.rooms, guests: q.adults + q.children }),
       "Book the " + b.dataset.name + " from " + q.start + " to " + q.end + " for " + q.adults + " adults" + (q.children ? " and " + q.children + " children" : "") + (q.rooms > 1 ? ", " + q.rooms + " rooms" : "") + ".");
   });
-  on("[data-service]", (b) => run(lookup && lookup.tool, clean({ service: b.dataset.service, date: v("date") }), "What times are open for " + b.dataset.service + "?"));
+  // 0.93.0 (formSlots): a service with a form assigned opens that form instead of the slots lookup.
+  on("[data-service]", (b) => {
+    const fk = (p().customForms || []).find((f) => f.usedFor === "service" && f.usedForId === b.dataset.service);
+    if (fk && inCard() && cform(fk.key)) { state.cf = fk.key; state.rf = state.open; state.view = "cform"; render(); return; }
+    run(lookup && lookup.tool, clean({ service: b.dataset.service, date: v("date") }), "What times are open for " + b.dataset.service + "?");
+  });
   on('[data-act="slots"]', () => run(lookup && lookup.tool, clean({ service: (state.data.slots && state.data.slots.service && state.data.slots.service.id) || "", date: v("date") }), "What times are open on " + v("date") + "?"));
   on("[data-time]", (b) => {
     const s = state.data.slots || {};
