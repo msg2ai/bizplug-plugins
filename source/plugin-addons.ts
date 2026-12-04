@@ -9,7 +9,7 @@ import { CONVEX_PATH, CONVEX_SECRET_ENV, CONVEX_TABLE } from "@/lib/convex-table
 import { SUPABASE_SQL, SUPABASE_TABLE } from "@/lib/supabase-table";
 
 export type AddonStatus = "included" | "setup" | "custom";
-export type AddonGroup = "requests" | "chat" | "website" | "pms" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
+export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
 
 export type Addon = {
   id: string;
@@ -55,11 +55,13 @@ export const ADDON_STATUS_NOTE: Record<AddonStatus, string> = {
 /** A line under a group's heading, where its tiles are easy to mistake for something else. */
 export const ADDON_GROUP_HINT: Partial<Record<string, string>> = {
   "Where your customers' requests are sent": "When a customer sends a request from your plug-in, a copy goes to every tool you switch on here. These tools receive requests only: they do not bring your own information into the plug-in. That is done on the Data tab.",
+  "Pass requests on with Zapier, Make or n8n": "These three receive each request through the webhook URL you save under Webhook: nothing is connected here twice. They are separate products with their own plans, and some charge for webhooks or for the number of runs.",
   "Property management systems (PMS)": "Your rooms or homes, open nights and prices read from your own booking system, through an integration a partner built for it. Each system that has one is listed in the tile below.",
 };
 
 export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
   requests: "Where your customers' requests are sent",
+  workflow: "Pass requests on with Zapier, Make or n8n",
   chat: "Chat with your customers",
   website: "Booking from your website",
   pms: "Property management systems (PMS)",
@@ -111,6 +113,56 @@ const ALWAYS: Addon[] = [
     link: { label: "Example request (JSON)", href: "/webhooks/example-request.json" },
   },
 ];
+
+// Zapier, Make and n8n (integrations.ts `workflowTools`): the three workflow tools, in their own group. They save
+// nothing themselves: each request is posted to the one webhook URL saved under Webhook, and there the tool picks it
+// up. Separate products with their own plans (integrations.ts `workflowNote`); BizPlug has no listed app inside them.
+const WORKFLOW_SAVE =
+  "Paste that URL under Webhook (in the group above) and press Save. It is stored encrypted and applies to your test and live plug-in at once. Treat it like a password: anyone who has it can post to it.";
+const WORKFLOW_TEST = (tool: string) =>
+  `Press Send a test request under Webhook: it arrives in ${tool} as a real request, so you can map its fields. From then on, every request a customer makes starts it.`;
+const WORKFLOW_NOTE = "It is a separate product with its own plans, and some charge for webhooks or for the number of runs. BizPlug is not affiliated with it.";
+const WORKFLOW_LINK = { label: "How to send requests to a webhook", href: "/how-to/requests/webhook" };
+const ZAPIER: Addon = {
+  id: "zapier", name: "Zapier", group: "workflow", status: "included",
+  what: "Each request starts your Zap, which passes it on to the apps Zapier connects.",
+  needs: ["A Zapier account, and a Zap started with the Webhooks by Zapier trigger, Catch Hook."],
+  value: "Each request moves on to the apps you already use through Zapier, with no code and no custom build.",
+  steps: [
+    "In Zapier, start a Zap with the Webhooks by Zapier trigger, “Catch Hook”, and copy the URL it gives you.",
+    WORKFLOW_SAVE,
+    WORKFLOW_TEST("Zapier"),
+    WORKFLOW_NOTE,
+  ],
+  link: WORKFLOW_LINK,
+};
+const MAKE: Addon = {
+  id: "make", name: "Make", group: "workflow", status: "included",
+  what: "Each request starts your scenario, which maps it into the modules for your other apps.",
+  needs: ["A Make account, and a scenario started with a Custom webhook module."],
+  value: "Each request moves on to the apps you already use through Make, with no code and no custom build.",
+  steps: [
+    "In Make, start a scenario with a “Custom webhook” module and copy its address.",
+    WORKFLOW_SAVE,
+    WORKFLOW_TEST("Make"),
+    WORKFLOW_NOTE,
+  ],
+  link: WORKFLOW_LINK,
+};
+const N8N: Addon = {
+  id: "n8n", name: "n8n", group: "workflow", status: "included",
+  what: "Each request starts a workflow in your n8n: in n8n Cloud, or on your own server.",
+  needs: ["n8n Cloud, or your own n8n server.", "A workflow started with a Webhook node set to POST (use its production URL)."],
+  value: "Each request moves on to the apps you already use through n8n, in the cloud or hosted by you, with no code and no custom build.",
+  steps: [
+    "In n8n, start a workflow with a Webhook node set to POST and copy its production URL.",
+    WORKFLOW_SAVE,
+    WORKFLOW_TEST("n8n"),
+    `Works in n8n Cloud or on your own server, if you host n8n yourself. ${WORKFLOW_NOTE}`,
+  ],
+  link: WORKFLOW_LINK,
+};
+const WORKFLOW_ADDONS = [ZAPIER, MAKE, N8N];
 
 /**
  * How every custom integration goes, from ticking the box to live. The same for all of them, so it lives once;
@@ -663,7 +715,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
   const direct = engine === "stay" && span === "nights" ? [DIRECT_OFFERS, PARTNER_STAYS] : [];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
-  const base = [...ALWAYS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
+  const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
   return engine === "appt" || engine === "stay" ? [...base, ...CALENDARS] : base;
 }
 
