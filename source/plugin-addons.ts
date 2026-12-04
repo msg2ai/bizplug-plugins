@@ -277,27 +277,27 @@ const smsLink = { label: "How to get requests by text message", href: "/how-to/r
 const SMS_END = "Each message is sent from your own account and paid by it at your provider's price.";
 const TWILIO: Addon = {
   id: "twilio", name: "Twilio", group: "requests", status: "included",
-  what: "Every request sent as a text message to your phone, by SMS from a number on your own Twilio account, or by RCS from your approved RCS sender.",
-  needs: ["A Twilio account with a phone number that can send SMS, or an approved RCS sender.", "For US numbers, A2P 10DLC registration or toll-free verification in Twilio."],
-  value: "A new request reaches your phone as a text the moment it arrives, so you can answer the customer quickly, even away from your inbox.",
+  what: "Every request sent as a text message to your phone: by WhatsApp from your approved WhatsApp sender, by RCS from your approved RCS sender, or by SMS from a number on your own Twilio account.",
+  needs: ["A Twilio account with a phone number that can send SMS, or an approved RCS or WhatsApp sender.", "For US numbers, A2P 10DLC registration or toll-free verification in Twilio."],
+  value: "A new request reaches your phone the moment it arrives, so you can answer the customer quickly, even away from your inbox.",
   steps: [
     "In the Twilio Console, copy your Account SID and Auth Token from Account Info on the home page.",
-    "Under Phone Numbers, pick the number that sends the texts (it needs SMS). For RCS, use the Messaging Service that holds your approved RCS sender (its SID starts with MG), or the RCS sender ID.",
-    `Enter them with the mobile numbers that receive the requests (up to three) and press Save. BizPlug checks the Account SID and Auth Token with Twilio and that the number is on your account. ${DEST_END}`,
-    `Press Send a test text and look for it on your phone. With an RCS sender saved, the text goes by RCS, and by SMS when Twilio refuses RCS. ${SMS_END}`,
+    "Under Phone Numbers, pick the number that sends the texts (it needs SMS). For RCS, use the Messaging Service that holds your approved RCS sender (its SID starts with MG), or the RCS sender ID. For WhatsApp, use the number or Messaging Service that Twilio has approved for WhatsApp.",
+    `Enter them with the mobile numbers that receive the requests (up to three) and press Save. BizPlug checks the Account SID and Auth Token with Twilio and that the numbers are on your account. ${DEST_END}`,
+    `Press Send a test text and look for it on your phone. With a WhatsApp sender saved, the text goes by WhatsApp first; when Twilio refuses it, by RCS, and by SMS when RCS is refused too. ${SMS_END}`,
   ],
   link: smsLink,
 };
 const VONAGE: Addon = {
   id: "vonage", name: "Vonage", group: "requests", status: "included",
-  what: "Every request sent as a text message to your phone, by SMS from a number on your own Vonage account, or by RCS from your approved RCS agent.",
-  needs: ["A Vonage API account with a number that can send SMS, or an approved RCS agent.", "For US numbers, 10DLC registration or toll-free verification in Vonage."],
-  value: "A new request reaches your phone as a text the moment it arrives, so you can answer the customer quickly, even away from your inbox.",
+  what: "Every request sent as a text message to your phone: by WhatsApp from your WhatsApp-enabled number, by RCS from your approved RCS agent, or by SMS from a number on your own Vonage account.",
+  needs: ["A Vonage API account with a number that can send SMS, or an approved RCS agent or WhatsApp number.", "For US numbers, 10DLC registration or toll-free verification in Vonage."],
+  value: "A new request reaches your phone the moment it arrives, so you can answer the customer quickly, even away from your inbox.",
   steps: [
     "In the Vonage API Dashboard, copy your API key and API secret from the top of the page.",
-    "Under Numbers, pick the number that sends the texts (it needs SMS). For RCS, copy the ID of your approved RCS agent.",
-    `Enter them with the mobile numbers that receive the requests (up to three) and press Save. BizPlug checks the API key and secret with Vonage and that the number is on your account. ${DEST_END}`,
-    `Press Send a test text and look for it on your phone. With an RCS agent saved, the text goes by RCS, and by SMS when Vonage refuses RCS. ${SMS_END}`,
+    "Under Numbers, pick the number that sends the texts (it needs SMS). For RCS, copy the ID of your approved RCS agent. For WhatsApp, use the number Vonage has enabled for WhatsApp.",
+    `Enter them with the mobile numbers that receive the requests (up to three) and press Save. BizPlug checks the API key and secret with Vonage and that the numbers are on your account. ${DEST_END}`,
+    `Press Send a test text and look for it on your phone. With a WhatsApp number saved, the text goes by WhatsApp first; when Vonage refuses it, by RCS, and by SMS when RCS is refused too. ${SMS_END}`,
   ],
   link: smsLink,
 };
