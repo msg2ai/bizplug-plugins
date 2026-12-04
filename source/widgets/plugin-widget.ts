@@ -1175,6 +1175,12 @@ function menuView() {
     (p().bound || pick ? "" : '<div class="note">This plug-in serves every business in its industry: the assistant will ask which business you mean.</div>') +
     actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
 }
+// 0.92.0 (customFormsFirst): on a request screen, the forms the business built here (plugin.customForms, marked
+// "own" by the server), as alternatives to the built-in form. Each opens the form screen the menu option opens.
+function ownFormChoices() {
+  const own = (p().customForms || []).filter((f) => f.own);
+  return own.length ? '<div class="qlabel">' + tr("Or use one of its own forms") + '</div><div class="qs">' + own.map((f) => chip(esc(f.title), "data-cform", f.key)).join("") + "</div>" : "";
+}
 function formView() {
   const o = state.options[state.open];
   if (!o) return menuView();
@@ -1182,6 +1188,7 @@ function formView() {
   const here = inCard() && f.args;
   return '<div class="form">' + top(o.title) + '<div class="hint">' + esc(state.hint || o.description) + "</div>" + f.html + errLine() +
     '<div class="actions">' + primary(here ? "Show" : o.kind === "request" ? "Continue in chat" : "Ask", "send") + "</div>" +
+    (o.kind === "request" ? ownFormChoices() : "") +
     (here ? quickFor(o) : "") +
     (o.example && !here ? '<div class="qlabel">Or try</div><div><button class="q" data-ask="' + esc(o.example) + '">' + esc(o.example) + "</button></div>" : "") +
     (o.kind === "request" ? '<div class="note">The assistant confirms the details with you before anything is sent. The business confirms every request itself.</div>' : "") + "</div>";
@@ -3174,6 +3181,8 @@ function render() {
   const lookup = opt("lookup"), request = opt("request"), status = opt("status");
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
   on("[data-open]", (b) => openOption(Number(b.dataset.open)));
+  // 0.92.0: a form offered on a request screen opens the form screen the menu option opens.
+  on("[data-cform]", (b) => { const f = cform(b.dataset.cform || ""); if (!inCard() || !f) return; state.cf = f.key; state.view = "cform"; render(); });
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
   on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; render(); });
   on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });

@@ -1,6 +1,6 @@
 # BizPlug Hospitality & Hotels
 
-Version 0.91.0. Room availability, rates and booking requests for hospitality & hotels businesses.
+Version 0.92.0. Room availability, rates and booking requests for hospitality & hotels businesses.
 
 - Main function: Room availability, rates and booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hospitality` (streamable HTTP, no sign-in)
@@ -42,6 +42,7 @@ Version 0.91.0. Room availability, rates and booking requests for hospitality & 
 
 ## Changes
 
+- **0.92.0** (4 December 2026): Your own forms come up wherever a request does: the assistant sends the form that fits instead of the general request, and the request screen in your card lists your forms.
 - **0.91.0** (3 December 2026): A show or conference names its contact option Contact the organiser.
 - **0.90.0** (3 December 2026): Restaurants: a Make a reservation button that opens your OpenTable or other booking page, your own form, or BizPlug's reservation form.
 - **0.89.0** (3 December 2026): Appointments in pictures: med spas, gyms, salons, clinics and every business that takes appointments can show each treatment, class or service with its own photo.
