@@ -1,0 +1,86 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "nexhealth",
+  "kind": "open",
+  "name": "NexHealth appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your NexHealth appointment types, providers and open times in your plug-in; your patients book through NexHealth.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "appt/1",
+  "systems": [
+    "NexHealth"
+  ],
+  "spans": [
+    "slots"
+  ],
+  "capabilities": [
+    "location",
+    "services",
+    "staff",
+    "availability",
+    "quote",
+    "book"
+  ],
+  "base_url": "https://appointments.adapters.bizplug.ai/nexhealth",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/nexhealth/.well-known/jwks.json",
+  "checkout": [
+    "host_confirms",
+    "partner_link"
+  ],
+  "booking_hosts": [
+    "appointments.adapters.bizplug.ai"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "api_key",
+        "label": "NexHealth API key",
+        "type": "secret",
+        "help": "From the NexHealth Developer Portal (API Key page) of the account that has access to your practice.",
+        "required": true
+      },
+      {
+        "key": "subdomain",
+        "label": "NexHealth subdomain",
+        "type": "text",
+        "help": "Your practice's institution subdomain, in lower case, as the Developer Portal shows it.",
+        "required": true
+      },
+      {
+        "key": "location_id",
+        "label": "NexHealth location ID",
+        "type": "text",
+        "help": "The number of the office to book (Developer Portal, or GET /institutions).",
+        "required": true
+      },
+      {
+        "key": "booking_url",
+        "label": "Your online booking page (optional)",
+        "type": "text",
+        "help": "Where new patients book. Without it, only patients your practice already has can book here.",
+        "required": false
+      },
+      {
+        "key": "appointment_types",
+        "label": "Appointment types to offer (optional)",
+        "type": "text",
+        "help": "Their NexHealth ids, separated by commas. Empty offers every type of this location.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/dental/nexhealth",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/dental/nexhealth/README.md",
+  "added": "2026-12-05"
+}
