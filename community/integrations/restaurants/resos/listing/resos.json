@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "resos",
+  "kind": "open",
+  "name": "resOS table reservations (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: open times from your resOS opening hours, and reservations sent to resOS for you to confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "table/1",
+  "systems": ["resOS"],
+  "spans": ["tables"],
+  "capabilities": ["location", "availability", "quote", "reserve"],
+  "base_url": "https://restaurants.adapters.bizplug.ai/resos",
+  "jwks_url": "https://restaurants.adapters.bizplug.ai/resos/.well-known/jwks.json",
+  "checkout": ["host_confirms", "instant"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "resOS API key", "type": "secret", "help": "From resOS: Settings, API integration. Your restaurant needs resOS's REST API add-on on a paid plan.", "required": true },
+      { "key": "time_zone", "label": "Time zone", "type": "text", "help": "Your restaurant's time zone, for example Europe/Copenhagen. resOS's API does not say it.", "required": true },
+      { "key": "confirmation", "label": "How reservations arrive", "type": "select", "options": ["request", "approved"], "help": "request (default): as requests you confirm in resOS. approved: confirmed at once.", "required": false },
+      { "key": "currency", "label": "Currency (optional)", "type": "text", "help": "Your restaurant's currency, for example DKK. Default EUR. No reservation is charged.", "required": false },
+      { "key": "restaurant_name", "label": "Restaurant name (optional)", "type": "text", "help": "Empty: the name resOS gives on your bookings.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes of notice (optional)", "type": "text", "help": "The shortest time from now a table can be asked for. Default 60.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/resos",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/resos/README.md",
+  "added": "2026-12-05"
+}
