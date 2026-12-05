@@ -491,4 +491,9 @@ export function createAdapter(env: Env, deps: Deps = {}) {
 }
 
 /** The adapter as a server runs it, alone or beside others (the kit's server.ts). */
-export const adapter: AdapterModule = { id: "lightspeed-restaurant", create: (env, deps) => createAdapter(env, deps) };
+export const adapter: AdapterModule = {
+  id: "lightspeed-restaurant",
+  // Served with others (server.mts), it is skipped with a log line while these are missing instead of stopping them all.
+  needs: { env: ["LIGHTSPEED_RESTAURANT_CLIENT_ID", "LIGHTSPEED_RESTAURANT_CLIENT_SECRET"], durableStore: true },
+  create: (env, deps) => createAdapter(env, deps),
+};
