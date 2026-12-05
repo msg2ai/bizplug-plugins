@@ -3,7 +3,7 @@
   "id": "loyverse",
   "kind": "open",
   "name": "Loyverse orders (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Loyverse menu in your plug-in, signed pickup quotes, and orders paid in BizPlug's checkout saved as Loyverse receipts.",
+  "summary": "DRAFT, not connectable yet: your Loyverse menu and signed pickup quotes. Orders reach you as requests, not receipts: BizPlug's order checkout is not built yet.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "order/1",
   "systems": ["Loyverse"],

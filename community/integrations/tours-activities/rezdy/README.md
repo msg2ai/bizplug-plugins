@@ -1,10 +1,12 @@
 # Rezdy adapter (DRAFT reference for `activity/1`)
 
-**Status: DRAFT reference, not connectable.** This adapter is for products sold for a **session (a date and a start
+**Status: DRAFT reference, not deployed or listed.** This adapter is for products sold for a **session (a date and a start
 time), per ticket type, with limited seats**: tours, excursions, attraction tickets, classes. It is built on the
 [`activity/1`](../../kit/contracts/activity-1.md) DRAFT contract and the [kit](../../kit/README.md), against
-Rezdy's published API. BizPlug does not call `activity/1` yet, and the listing check does not accept it. Nothing
-here has run against a real Rezdy account: every test runs against a stand-in built from Rezdy's published API
+Rezdy's published API. BizPlug's listing check knows `activity/1`, and a business can connect an `activity/1` integration under Partner
+integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
+keeps using the business's published dates and prices. This adapter is not deployed, and nothing here has run against a real Rezdy
+account: every test runs against a stand-in built from Rezdy's published API
 specification. See [Verify against a real account](#verify-against-a-real-account).
 
 [Rezdy](https://www.rezdy.com) is a booking system for tour and activity operators, based in Australia and used by
@@ -16,8 +18,8 @@ what this adapter was built from.
 | --- | --- | --- | --- |
 | [`listing/rezdy.json`](listing/rezdy.json) | `activity/1` | `<ADAPTER_BASE_URL>/rezdy` | Its Rezdy products, sessions and seats left in the plug-in, signed ticket prices that Rezdy itself quoted, bookings made in Rezdy (confirmed at once, or pending for the operator to confirm), their state and cancelling |
 
-The listing stays in this folder, because BizPlug's listing check does not know `activity/1` yet. Its `base_url`
-(`activities.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+The listing stays in this folder because nothing is deployed: its `base_url` (`activities.adapters.bizplug.ai`) is a
+placeholder. It passes BizPlug's listing check as it is.
 
 ## Try it
 

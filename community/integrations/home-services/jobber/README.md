@@ -1,10 +1,13 @@
 # Jobber adapter (`quote/1`, DRAFT reference)
 
-**Status: DRAFT, not connectable.** This adapter is the reference for BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
+**Status: DRAFT, not deployed or listed.** This adapter is the reference for BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
 contract: a home-service business (cleaning, windows, lawn care, plumbing, HVAC, pest control...) connects its
 [Jobber](https://getjobber.com) account; BizPlug's `quote` engine then shows the business's own services and prices,
 gives the customer a signed estimate for the job they describe, and sends their request to Jobber for the business
-to price and confirm. BizPlug does not call `quote/1` yet, and the adapter has **not been run against a real Jobber
+to price and confirm. BizPlug's listing check knows `quote/1`, and a business can
+connect a `quote/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in
+does not read it yet when answering customers: it keeps using the business's published price list. This adapter is not
+deployed or listed, and it has **not been run against a real Jobber
 account**: everything below marked *to verify* must be checked with a Jobber developer account before a listing is
 published. BizPlug is not affiliated with Jobber.
 
@@ -85,7 +88,7 @@ and add-ons), **Estimate** (the total, "from" and "plus tax" as they apply, and 
 
 ## Connecting (for a business, once listed)
 
-1. In the BizPlug portal, open the plug-in, **Integrations**, the Jobber integration, **Connect**.
+1. In the BizPlug portal, open the plug-in, **Integrations**, **Partner integrations**, the Jobber listing, **Connect**.
 2. The adapter's page asks for the currency of your Jobber prices, your time zone and, optionally, the postal codes
    you serve (`787*` for every code that starts with 787). Estimates for other postal codes answer "outside the
    service area".
@@ -166,8 +169,8 @@ As every adapter in this folder ([kit/README.md](../../kit/README.md)): `ADAPTER
 | `JOBBER_API_VERSION` | no | Default `2025-04-16` |
 | `JOBBER_API_BASE` | no | Default `https://api.getjobber.com/api` (https only, or http on localhost for a stand-in) |
 
-To run it in the shared server ([server.mts](../../server.mts)) and its Dockerfile, the lines to add are listed in
-the pull request that adds this adapter; it can also run alone (`npm start`).
+The shared server ([server.mts](../../server.mts)) and its Dockerfile serve it with the other adapters; it can also run
+alone (`npm start`).
 
 ## Not built
 

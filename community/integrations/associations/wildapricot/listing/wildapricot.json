@@ -15,7 +15,7 @@
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "api_key", "label": "Wild Apricot API key", "type": "secret", "help": "Settings > Integrations > Authorized applications: a server application's API key.", "required": true },
+      { "key": "api_key", "label": "Wild Apricot API key", "type": "secret", "help": "The API key of a server application an admin authorized in Wild Apricot (under Authorized applications in its settings; the exact menu is not yet checked in a real account).", "required": true },
       { "key": "directory_group", "label": "Directory member group (optional)", "type": "text", "help": "The member group whose members agreed to be listed. Empty: no directory.", "required": false },
       { "key": "category_field", "label": "Category field (optional)", "type": "text", "help": "A Public contact field such as Industry, shown and searchable in the directory.", "required": false },
       { "key": "description_field", "label": "Description field (optional)", "type": "text", "help": "A Public contact field describing the member business.", "required": false },

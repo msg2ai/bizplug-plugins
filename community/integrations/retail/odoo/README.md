@@ -2,8 +2,10 @@
 
 **Status: DRAFT reference, not connectable.** An adapter for businesses that sell from [Odoo](https://www.odoo.com)'s
 Sales app (shops, florists, delis, grocers, furniture and electronics stores) by the
-[`order/1`](../../kit/contracts/order-1.md) DRAFT contract, on the [kit](../../kit/README.md). BizPlug does not call
-`order/1` yet, and nothing here has run against a real Odoo database: every test runs against a stand-in built from
+[`order/1`](../../kit/contracts/order-1.md) DRAFT contract, on the [kit](../../kit/README.md).
+BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
+integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
+adapter is not deployed or listed, and nothing here has run against a real Odoo database: every test runs against a stand-in built from
 Odoo's documented External API. See [Verify against a real account](#verify-against-a-real-account).
 
 | Listing | Contract | Answers at | What a business gets |
@@ -11,7 +13,7 @@ Odoo's documented External API. See [Verify against a real account](#verify-agai
 | [`odoo.json`](listing/odoo.json) | `order/1` | `<ADAPTER_BASE_URL>/odoo` | Its saleable Odoo products (variants with their attributes, prices, internal categories) in the plug-in, quotes taxed as Odoo taxes them and signed, and pickup orders that reach Odoo as quotations the business confirms |
 
 The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing stays in
-this folder until the adapter is deployed and BizPlug takes `order/1` listings.
+this folder until the adapter is deployed.
 
 **Why `retail/`.** Odoo serves many of the order engine's industries at once; like Shopify and WooCommerce it sits under
 the broadest of them. A restaurant on Odoo's Point of Sale is not served here (see [Not built](#not-built)).

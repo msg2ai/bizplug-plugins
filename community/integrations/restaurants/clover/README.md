@@ -2,9 +2,10 @@
 
 **Status: DRAFT reference, not connectable.** This adapter serves a restaurant's or café's
 [Clover](https://www.clover.com) menu to its BizPlug plug-in, prices a customer's basket with a signed quote and
-sends the order to Clover, by BizPlug's [`order/1`](../../kit/contracts/order-1.md) DRAFT contract. BizPlug does not
-call `order/1` yet, the listing check does not accept it, and nothing here has run against a real Clover merchant:
-every test runs against a stand-in built from Clover's published API reference. See
+sends the order to Clover, by BizPlug's [`order/1`](../../kit/contracts/order-1.md) DRAFT contract. BizPlug's listing
+check accepts `order/1`, and a business can connect an `order/1` integration under Partner integrations in the BizPlug portal
+(plug-in 0.100.0), and the plug-in then uses it when answering customers. But this adapter is not deployed or listed, and nothing here has run
+against a real Clover merchant: every test runs against a stand-in built from Clover's published API reference. See
 [Verify against a real account](#verify-against-a-real-account).
 
 Clover (by Fiserv) is a point-of-sale system used by restaurants, cafés, bars and shops. Its REST API is documented
@@ -142,8 +143,8 @@ A Clover developer account and sandbox test merchant are self-serve (https://san
 7. That `GET /orders?filter=title=<title>` matches an exact title with spaces and `#`.
 8. That `DELETE /orders/{id}` on an unpaid order is allowed with the token's permissions (the merchant property
    `deleteOrders` may govern it), and what `paymentState` an order paid in part shows.
-9. How a merchant finds its merchant ID in the current Dashboard (the listing's help says the web address or
-   Account & Setup).
+9. How a merchant finds its merchant ID in the current Dashboard (the listing's help only suggests the web address
+   or Account & Setup).
 10. Rate limits (none read; a 429 answers `upstream_unavailable` here).
 
 ## Not built

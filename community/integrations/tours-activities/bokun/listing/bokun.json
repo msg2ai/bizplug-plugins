@@ -16,7 +16,7 @@
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "octo_token", "label": "Bókun OCTO token", "type": "secret", "help": "In Bókun: Settings, Connectivity, API keys: a key with the OCTO token on. Add a slash and your vendor id (token/12345) to offer more than 100 products.", "required": true },
+      { "key": "octo_token", "label": "Bókun OCTO token", "type": "secret", "help": "In Bókun: Settings, Connectivity (or Connections), API keys: a key with the OCTO token on. Add a slash and your vendor id (token/12345) to offer more than 100 products.", "required": true },
       { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where customers book and pay on your own site. May use {product}, {option}, {date}, {time}, {tickets}. Empty: bookings are made in Bókun from the chat.", "required": false }
     ]
   },

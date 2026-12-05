@@ -2,8 +2,11 @@
 
 **Status: DRAFT reference, not connectable.** These are the first restaurant adapters, built to prove the
 [`order/1`](../../kit/contracts/order-1.md) and [`table/1`](../../kit/contracts/table-1.md) DRAFT contracts and the
-[kit](../../kit/README.md) against a real restaurant management system's documented API. BizPlug does not call
-either contract yet, the listing check does not accept them, and nothing here has run against a real Tilby shop:
+[kit](../../kit/README.md) against a real restaurant management system's documented API. BizPlug's listing check
+accepts both. A business can connect `order/1` under Partner integrations in the BizPlug portal (plug-in 0.100.0), and
+the plug-in then uses it when answering customers; `table/1` cannot be connected in the portal (a restaurant connects
+`order/1` there), so no plug-in calls the table adapter. Neither is deployed or listed, and nothing here has run
+against a real Tilby shop:
 every test runs against a stand-in built from Tilby's published OpenAPI. See [To verify](#to-verify-in-a-tilby-sandbox).
 
 [Tilby](https://www.tilby.com) (by Zucchetti) is an Italian cloud POS used by restaurants, bars and shops. Its API is

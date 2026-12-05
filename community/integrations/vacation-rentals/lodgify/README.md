@@ -229,7 +229,8 @@ again, the set the adapter has is used until it is 72 hours old; after that sign
 read.
 
 **With the other adapters, in one process.** `node server.mts` in `community/integrations` runs Guesty, Hospitable
-and Lodgify together: one port, one pair of keys, one store. Each answers under its id, so `ADAPTER_BASE_URL` is the
+and Lodgify together with the other adapters it imports (Cal.com, Jobber, Booqable, Bokun, Wild Apricot,
+Tilby, Shopify, WooCommerce): one port, one pair of keys, one store. Each answers under its id, so `ADAPTER_BASE_URL` is the
 address above them (`https://stays.adapters.bizplug.ai`, for `.../lodgify`). `ADAPTERS=lodgify` runs this one alone
 at the same address. The [`Dockerfile`](../../Dockerfile) there builds that server as a container image, with nothing
 installed in it but Node.

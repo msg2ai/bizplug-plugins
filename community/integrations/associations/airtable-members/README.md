@@ -1,7 +1,8 @@
 # Airtable adapter (DRAFT reference for `track/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`track/1`](../../kit/contracts/track-1.md) yet,
-the listing check does not accept it, and nothing here has run against a real Airtable base: every test runs against
+**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`track/1`](../../kit/contracts/track-1.md), and a business can connect a `track/1` integration under Partner
+integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
+keeps using what the organization published. This adapter is not deployed, and nothing here has run against a real Airtable base: every test runs against
 a stand-in built from Airtable's published Web API documentation. See [Verify against a real
 account](#verify-against-a-real-account).
 
@@ -27,8 +28,8 @@ universal fallback PLATFORMS.md asks for (row "Airtable + Google Sheets", and "C
 | --- | --- | --- | --- |
 | [`listing/airtable-members.json`](listing/airtable-members.json) | `track/1` | `<ADAPTER_BASE_URL>/airtable-members` | Its opted-in members in the plug-in's directory, membership look-ups, applications and enquiries added to its own base |
 
-Its id is `airtable-members`, not `airtable`: that id is BizPlug's own Airtable tile. The listing stays in this folder: the listing check does not know `track/1` yet. Its `base_url` is a placeholder:
-nothing is deployed.
+Its id is `airtable-members`, not `airtable`: that id is BizPlug's own Airtable tile. The listing stays in this folder because nothing is deployed: its `base_url` is a
+placeholder. It passes the listing check as it is.
 
 ## Try it
 

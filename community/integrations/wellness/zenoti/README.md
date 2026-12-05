@@ -1,8 +1,10 @@
 # Zenoti adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`appt/1`](../../kit/contracts/appt-1.md) yet, the
-listing check does not accept it, and nothing here has run against a real Zenoti account: every test runs against a
-stand-in built from Zenoti's published API reference. See [What is verified](#what-is-verified-and-what-is-not).
+**Status: DRAFT reference, not deployed or listed, so not connectable yet.** BizPlug's listing check accepts
+[`appt/1`](../../kit/contracts/appt-1.md), and from plug-in 0.100.0 a business can connect an `appt/1` integration
+under Partner integrations and the plug-in uses it when answering customers; but this adapter is not deployed or
+listed, and nothing here has run against a real Zenoti account: every test runs against a stand-in built from Zenoti's
+published API reference. See [What is verified](#what-is-verified-and-what-is-not).
 
 [Zenoti](https://www.zenoti.com) is the management system of spas, salons, med spas and fitness and wellness studios
 (chains above all): its centers have services, therapists (providers), an appointment book, guests and invoices. Its
@@ -12,9 +14,9 @@ API is documented at https://docs.zenoti.com/ (index: https://docs.zenoti.com/ll
 | --- | --- | --- | --- |
 | [`listing/zenoti.json`](listing/zenoti.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/zenoti` | One center's online-catalog services and therapists, the real open times from Zenoti's slots, appointments made and confirmed in Zenoti on an invoice; state, moving and cancelling |
 
-**The folder.** This adapter sits in `community/integrations/wellness/` with other spa, salon and fitness
-systems. The listing waits in [`listing/`](listing/) until BizPlug's listing check knows `appt/1`, as
-the Cal.com reference's does. Its base URL (`appointments.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+**The folder.** This adapter sits in `community/integrations/wellness/` with other spa, salon and fitness systems. The
+listing waits in [`listing/`](listing/) because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`)
+is a placeholder. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 

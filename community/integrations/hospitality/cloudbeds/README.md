@@ -119,7 +119,7 @@ an administrator). Self-service API access may depend on the property's Cloudbed
    redirect address may be `https://localhost`), then **Create** in the API Key column of that row. Choose the
    scopes `read:hotel`, `read:room` and `read:rate`, and log in again to approve them. The key starts with `cbat_`
    and is shown once.
-2. In the BizPlug portal, under Integrations: **Cloudbeds API key** (required); **Cloudbeds property ID** only when
+2. In the BizPlug portal, under Partner integrations: **Cloudbeds API key** (required); **Cloudbeds property ID** only when
    the key opens several properties (an organization-wide key), and the connect answer then lists them;
    **Your booking page** (optional); **Cloudbeds room type IDs** (optional, at most 50).
 3. Press **Connect**. The adapter checks the key, the property, the currency and the room types with Cloudbeds before

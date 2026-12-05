@@ -1,10 +1,11 @@
 # Boulevard adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`appt/1`](../../kit/contracts/appt-1.md) yet,
-the listing check does not accept it, and nothing here has run against a real Boulevard business: Boulevard's API is
-open only to businesses on its Enterprise tier and to developers it onboards, and this adapter was built from
-Boulevard's **public** developer documentation alone, with a stand-in for its API. See
-[What is verified](#what-is-verified-and-what-is-not).
+**Status: DRAFT reference, not deployed or listed, so not connectable yet.** BizPlug's listing check accepts
+[`appt/1`](../../kit/contracts/appt-1.md), and from plug-in 0.100.0 a business can connect an `appt/1` integration
+under Partner integrations and the plug-in uses it when answering customers; but this adapter is not deployed or
+listed, and nothing here has run against a real Boulevard business: Boulevard's API is open only to businesses on its
+Enterprise tier and to developers it onboards, and this adapter was built from Boulevard's **public** developer
+documentation alone, with a stand-in for its API. See [What is verified](#what-is-verified-and-what-is-not).
 
 [Boulevard](https://www.joinblvd.com) is salon and spa software: med spas, day spas, hair and nail salons, barbers,
 aesthetics and wellness clinics in the United States and Canada book their services, staff and rooms in it. Its
@@ -14,10 +15,10 @@ APIs are GraphQL, documented at https://developers.joinblvd.com (version `2026-0
 | --- | --- | --- | --- |
 | [`listing/boulevard.json`](listing/boulevard.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/boulevard` | Its Boulevard services and staff, the real open times (with a chosen person or anyone), appointments booked in Boulevard, state, moving and cancelling; services that need a card or a booking question are sent to its own booking page |
 
-**The industry folder.** This adapter sits in `community/integrations/wellness/`, beside the other wellness and
-beauty systems (Mindbody, Zenoti, Vagaro). The listing waits in `listing/` for the reason the Cal.com one does
-([../../appointments/calcom/README.md](../../appointments/calcom/README.md)): the listing check does not know
-`appt/1` yet. The base URL in it (`appointments.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+**The industry folder.** This adapter sits in `community/integrations/wellness/`, beside the other wellness and beauty
+systems (Mindbody, Zenoti, Vagaro). The listing waits in `listing/` because nothing is deployed: its base URL
+(`appointments.adapters.bizplug.ai`) is a placeholder. It passes BizPlug's listing check
+(`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 
