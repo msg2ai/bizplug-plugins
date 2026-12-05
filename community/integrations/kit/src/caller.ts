@@ -34,6 +34,8 @@ export type CallerOptions = {
   key: KeyObject;
   kid?: string;
   issuer?: string;
+  /** The contract the calls are made under, sent as `BizPlug-Contract` (default stay/1). */
+  contract?: string;
   /** Where the requests go: an adapter's handler in this process. Without it, the network. */
   handle?: Handler;
   now?: () => number;
@@ -85,7 +87,7 @@ export function createCaller(o: CallerOptions) {
     return { status: res.status, headers: res.headers, json, text };
   }
 
-  /** One stay/1 call, with the headers BizPlug sends. */
+  /** One call, with the headers BizPlug sends. */
   function call(method: "GET" | "POST" | "DELETE", path: string, options: CallOptions = {}): Promise<Answer> {
     const text = options.body === undefined ? "" : JSON.stringify(options.body);
     const sig = options.signature === undefined ? signature(method, path, text) : options.signature;
@@ -93,7 +95,7 @@ export function createCaller(o: CallerOptions) {
       method,
       path,
       {
-        "bizplug-contract": "stay/1",
+        "bizplug-contract": o.contract ?? "stay/1",
         "user-agent": "BizPlug/1.0 (+https://www.bizplug.ai)",
         ...(text ? { "content-type": "application/json; charset=utf-8" } : {}),
         ...(sig ? { "bizplug-signature": sig } : {}),

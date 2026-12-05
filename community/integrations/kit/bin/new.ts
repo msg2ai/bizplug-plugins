@@ -158,7 +158,8 @@ console.log(`Made ${shown}: ${manifest.what} for ${name}, ${made.length} files. 
   cd ${shown}
   npm run demo     the whole adapter on your machine, BizPlug's part played against it: no account, no install
   npm test         what it promises BizPlug, checked against the stand-in
-  npm run dev      then, in another terminal: node ${address(dest, join(kitDir, "bin", "conform.ts"))} http://127.0.0.1:8787 --contract ${contract} --dev
+  npm run demo -- --keep    then, in another terminal, check it as BizPlug will:
+                   node ${address(dest, join(kitDir, "bin", "conform.ts"))} <its address> --contract ${contract} --dev --token <its token> --write
 
 Then make these files yours, in this order (${address(process.cwd(), join(kitDir, "GUIDE.md"))} walks through each):
 

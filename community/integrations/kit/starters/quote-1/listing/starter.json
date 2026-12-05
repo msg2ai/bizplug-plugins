@@ -1,0 +1,26 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "starter",
+  "kind": "open",
+  "name": "Starter Jobs (open-source adapter)",
+  "summary": "Your Starter Jobs services and prices in your plug-in, signed estimates, and job requests sent to Starter Jobs for you to confirm.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "quote/1",
+  "systems": ["Starter Jobs"],
+  "spans": ["jobs"],
+  "capabilities": ["location", "services", "estimate", "request"],
+  "base_url": "https://starter.your-host.example",
+  "jwks_url": "https://starter.your-host.example/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Starter Jobs API key", "type": "secret", "help": "The API key of your Starter Jobs account.", "required": true }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/starter",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/starter/README.md",
+  "added": "2026-12-04"
+}

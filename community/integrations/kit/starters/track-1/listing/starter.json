@@ -1,0 +1,26 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "starter",
+  "kind": "open",
+  "name": "Starter Members (open-source adapter, DRAFT contract)",
+  "summary": "DRAFT, not connectable yet: your Starter Members directory (public fields only), membership look-ups, and requests you review in Starter Members.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "track/1",
+  "systems": ["Starter Members"],
+  "spans": ["records"],
+  "capabilities": ["directory", "lookup", "submit"],
+  "base_url": "https://starter.your-host.example",
+  "jwks_url": "https://starter.your-host.example/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Starter Members API key", "type": "secret", "help": "The API key of your Starter Members account.", "required": true }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/starter",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/starter/README.md",
+  "added": "2026-12-04"
+}

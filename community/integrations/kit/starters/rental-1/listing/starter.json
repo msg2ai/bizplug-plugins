@@ -1,0 +1,26 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "starter",
+  "kind": "open",
+  "name": "Starter Rentals (open-source adapter)",
+  "summary": "DRAFT, not connectable yet: your Starter Rentals items with live availability, exact prices and bookings sent to Starter Rentals.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "rental/1",
+  "systems": ["Starter Rentals"],
+  "spans": ["hours", "days"],
+  "capabilities": ["locations", "resources", "availability", "quote", "book"],
+  "base_url": "https://starter.your-host.example",
+  "jwks_url": "https://starter.your-host.example/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Starter Rentals API key", "type": "secret", "help": "The API key of your Starter Rentals account.", "required": true }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/starter",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/starter/README.md",
+  "added": "2026-12-04"
+}
