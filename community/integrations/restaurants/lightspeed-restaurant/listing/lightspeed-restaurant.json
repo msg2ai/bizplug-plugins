@@ -1,0 +1,21 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "lightspeed-restaurant",
+  "kind": "open",
+  "name": "Lightspeed Restaurant orders (DRAFT reference adapter)",
+  "summary": "DRAFT, built from public docs (API access by approval): your Lightspeed K-Series menu in your plug-in, signed takeaway quotes, and pickup orders to your POS.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Lightspeed Restaurant"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://restaurants.adapters.bizplug.ai/lightspeed-restaurant",
+  "jwks_url": "https://restaurants.adapters.bizplug.ai/lightspeed-restaurant/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": { "kind": "redirect", "url": "https://restaurants.adapters.bizplug.ai/lightspeed-restaurant/connect" },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/lightspeed-restaurant",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/lightspeed-restaurant/README.md",
+  "added": "2026-12-05"
+}
