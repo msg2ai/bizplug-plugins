@@ -15,7 +15,9 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 **Appointments (DRAFT).** [`appt/1`](contracts/appt-1.md) is drafted for BizPlug's appointment engine (dental, beauty, fitness, legal, tutoring, demos and the rest): location and hours, services (duration, price or none, online or not), optional staff, open times for a service over 1 to 14 days in any time zone, a signed offer for one time, an appointment (`instant`, `host_confirms` or `partner_link`), its state, cancel and reschedule. `createApptApp` serves it; `zone.ts` gives every adapter the same local-time arithmetic across clock changes. The reference adapter is [Cal.com](../appointments/calcom/).
 
-**Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
+**Tickets, rentals and records (DRAFT).** [`activity/1`](contracts/activity-1.md) sells a product for a date, often at a start time, per ticket category with limited places (tours, attractions, shows; `createActivityApp`, reference [Bókun](../tours-activities/bokun/)). [`rental/1`](contracts/rental-1.md) rents something for a range of time, by the hour, day or week (`createRentalApp`, reference [Booqable](../rentals/booqable/)). [`track/1`](contracts/track-1.md) serves an organization's own records: a directory, a verified look-up, a request and its state, with no price and no offer (`createTrackApp`, reference [Wild Apricot](../associations/wildapricot/)).
+
+**Building an adapter for another booking system?** `node bin/new.ts <id> --contract <contract>` makes one that already passes its tests (in the contract's industry folder; `--industry` picks another), `node bin/conform.ts <base_url> --contract <contract>` checks a running one as BizPlug would, and the [implementation guide](GUIDE.md#build-an-adapter-in-an-afternoon) walks through making it yours. Every contract, what it is for and its reference adapter: [contracts/README.md](contracts/README.md).
 
 ## Try it
 
@@ -59,7 +61,7 @@ npm run demo                               # the new adapter, with BizPlug's par
 npm test                                   # its 19 tests
 ```
 
-The command copies the [starter](starter/) under your booking system's name: a complete adapter with its tests, a demo, a draft listing and a README. It answers from a stand-in until you give it the real API, so you start from something that passes. It installs nothing and fetches nothing. The [implementation guide](GUIDE.md) takes it from there: the three files to make yours, what the contract asks of each call, BizPlug's conformance test, deploying and listing.
+The command copies a [starter](starters/) under your booking system's name (`--contract` picks the contract, `stay/1` by default): a complete adapter with its tests, a demo, a draft listing and a README. It answers from a stand-in until you give it the real API, so you start from something that passes. It installs nothing and fetches nothing. The [implementation guide](GUIDE.md) takes it from there: the three files to make yours, what the contract asks of each call, BizPlug's conformance test, deploying and listing.
 
 The shape of every adapter, in short. [`example/adapter.ts`](example/adapter.ts) is a whole one in a single file, for reading; this kit's own tests run against it.
 
@@ -186,7 +188,7 @@ npm run keys        # prints ADAPTER_SIGNING_KEY and CONNECTION_SECRET_KEY; put 
 | `CONNECTION_SECRET_KEY_PREVIOUS` | | Older secret keys that still open what they sealed, separated by commas. |
 | `PORT`, `HOST` | | Default port 8787. |
 | `LISTING_ID` | | When your listing's id is not the adapter's own (`hospitable-self-hosted`). |
-| `ADAPTERS` | | With several adapters in one process: the ones to run, separated by commas. |
+| `ADAPTERS` | | With several adapters in one process: the ones to run, separated by commas. Without it every adapter runs, except one that needs settings of its own that are missing (Jobber: `JOBBER_CLIENT_ID`, `JOBBER_CLIENT_SECRET`, a durable `STORE_URL`): that one is skipped with a log line, never stopping the others. Named here, a missing setting stops the start. |
 | `REQUIRE_SIGNED_READS` | | `off` lets the read calls in with the token alone. |
 | `STORE_PREFIX`, `STORE_DB` | | See [The store](#the-store). |
 
