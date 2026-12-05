@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "mindbody",
+  "kind": "open",
+  "name": "Mindbody appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Mindbody appointment services, staff and real open times in your plug-in, with appointments made in Mindbody.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Mindbody"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://appointments.adapters.bizplug.ai/mindbody",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/mindbody/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "site_id", "label": "Mindbody site id", "type": "text", "help": "The number Mindbody shows for your business (your site id). The site owner first approves this integration for the site, with the Mindbody activation link the adapter's operator sends.", "required": true },
+      { "key": "username", "label": "Staff username", "type": "text", "help": "A Mindbody staff login of your site that may book appointments. A login of its own for BizPlug is best.", "required": true },
+      { "key": "password", "label": "Staff password", "type": "secret", "help": "The password of that staff login.", "required": true },
+      { "key": "location_id", "label": "Location id (when you have several)", "type": "text", "help": "The Mindbody id of the location customers book at. Empty: your only location.", "required": false },
+      { "key": "session_types", "label": "Session types to offer (optional)", "type": "text", "help": "Their ids, separated by commas. Empty offers every appointment session type that is bookable online.", "required": false },
+      { "key": "confirmation", "label": "How appointments are made (optional)", "type": "text", "help": "instant (default): booked at once. request: added as appointment requests you accept in Mindbody.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: your Mindbody site's time zone.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/wellness/mindbody",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/wellness/mindbody/README.md",
+  "added": "2026-12-05"
+}
