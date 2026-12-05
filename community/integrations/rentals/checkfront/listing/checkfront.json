@@ -1,0 +1,89 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "checkfront",
+  "kind": "open",
+  "name": "Checkfront rentals (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Checkfront items rented by the day or the hour, live availability, Checkfront's own prices and bookings made in Checkfront for you to confirm.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "rental/1",
+  "systems": [
+    "Checkfront"
+  ],
+  "spans": [
+    "hours",
+    "days"
+  ],
+  "capabilities": [
+    "locations",
+    "resources",
+    "availability",
+    "quote",
+    "book"
+  ],
+  "base_url": "https://rentals.adapters.bizplug.ai/checkfront",
+  "jwks_url": "https://rentals.adapters.bizplug.ai/checkfront/.well-known/jwks.json",
+  "checkout": [
+    "host_confirms"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "host",
+        "label": "Checkfront address",
+        "type": "text",
+        "help": "Your Checkfront address, such as yourcompany.checkfront.com (or only yourcompany).",
+        "required": true
+      },
+      {
+        "key": "api_key",
+        "label": "Checkfront API key",
+        "type": "secret",
+        "help": "In Checkfront: Manage > Developer > New Application, then open the application: its API key.",
+        "required": true
+      },
+      {
+        "key": "api_secret",
+        "label": "Checkfront API secret",
+        "type": "secret",
+        "help": "The same application's API secret.",
+        "required": true
+      },
+      {
+        "key": "resource_type",
+        "label": "What you rent out (optional)",
+        "type": "text",
+        "help": "equipment (default), vehicle, desk, office, meeting_room, day_pass, venue, court or other.",
+        "required": false
+      },
+      {
+        "key": "quantity_param",
+        "label": "Quantity parameter (optional)",
+        "type": "text",
+        "help": "The id of the booking parameter that counts how many are rented (Manage > Settings > Configure). Default qty.",
+        "required": false
+      },
+      {
+        "key": "lead_minutes",
+        "label": "Minutes of notice (optional)",
+        "type": "text",
+        "help": "The shortest time from now a rental can start. Default 60.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/rentals/checkfront",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/rentals/checkfront/README.md",
+  "added": "2026-12-05"
+}
