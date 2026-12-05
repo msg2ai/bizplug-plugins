@@ -12,7 +12,6 @@
   "base_url": "https://appointments.adapters.bizplug.ai/mindbody",
   "jwks_url": "https://appointments.adapters.bizplug.ai/mindbody/.well-known/jwks.json",
   "checkout": ["instant", "host_confirms"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [
