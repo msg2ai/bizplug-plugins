@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [appointments/calcom/](appointments/calcom/README.md), [home-services/jobber/](home-services/jobber/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [rentals/booqable/](rentals/booqable/README.md), [associations/wildapricot/](associations/wildapricot/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -44,17 +44,34 @@ The [implementation guide](kit/GUIDE.md) goes through it step by step, to a depl
 
 ## Connecting an adapter: onboarding for a business
 
-The first steps are the same for every adapter:
+Each adapter speaks one contract, and a plug-in connects only the contracts made for it:
 
-1. In the BizPlug portal, add a plug-in that is booked by the night (vacation rentals, hotels) and publish it to test. Partner integrations work from plug-in version 0.77.0.
-2. Open the plug-in under **My plug-ins**, open **Integrations**, and under **Property management systems (PMS)** open **Partner integrations**.
-3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plug-in server stores that token and cannot open it. Where you sign in at the booking system instead (Hospitable), the adapter keeps the access it was given there, sealed, until you disconnect, and no longer than 100 days after it was last renewed.
-4. Press **Check the connection**. Then choose how guests book, where the integration offers more than one way.
-5. Ask the plug-in on test for a stay, and check the homes, the open nights and the price against your booking system before you request production.
+| Contract | For | In the BizPlug portal |
+| --- | --- | --- |
+| `stay/1` | plug-ins booked by the night (vacation rentals, hotels) | From plug-in version 0.77.0, under **Property management systems (PMS)** |
+| `order/1` | plug-ins that take orders (restaurants, cafés, shops) | From plug-in version 0.99.0, under **Ordering and shop systems (POS, e-commerce)** |
+| `table/1` | restaurants that take table reservations | No plug-in connects it yet (DRAFT contract) |
+| `appt/1` | plug-ins booked by the appointment (salons, clinics, studios, consultants) | From plug-in version 0.100.0, under **Scheduling systems** |
+| `quote/1` | home and field services that send estimates | From plug-in version 0.100.0, under **Job and quoting systems (field service)** (connected and checked; the plug-in does not read from it yet) |
+| `activity/1` | tours, activities and tickets on a date or at a time | From plug-in version 0.100.0, under **Tour, ticket and activity booking systems** (connected and checked; the plug-in does not read from it yet) |
+| `rental/1` | equipment and other rentals by the hour or the day | From plug-in version 0.100.0, under **Rental and booking systems** (connected and checked; the plug-in does not read from it yet) |
+| `track/1` | associations and other plug-ins that look up members or records and take applications | From plug-in version 0.100.0, under **Membership and records systems** (connected and checked; the plug-in does not read from it yet) |
 
-An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed and has been run against a real account. Until then these steps say what connecting will ask for. BizPlug is not affiliated with any of these systems.
+Where a plug-in connects the contract, the first steps are the same for every adapter:
 
-### Guesty
+1. In the BizPlug portal, add a plug-in of the kind the contract is for and publish it to test.
+2. Open the plug-in under **My plug-ins**, open **Integrations**, and under the heading named above open **Partner integrations**.
+3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plug-in server stores that token and cannot open it. Where you sign in at your own system instead (Hospitable, Jobber, Lightspeed Restaurant), the adapter keeps the access it was given there, sealed, until you disconnect (Hospitable's no longer than 100 days after it was last renewed).
+4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
+5. Ask the plug-in on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
+
+An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed and has been run against a real account. Until then these steps say what connecting will ask for. An adapter marked **in a pull request** is not merged into this repository yet: its code and README are in that pull request. BizPlug is not affiliated with any of these systems.
+
+### Stays: `stay/1`
+
+For plug-ins booked by the night (vacation rentals, hotels). Connected under **Property management systems (PMS)**. On test, ask for a stay, and check the homes, the open nights and the price.
+
+#### Guesty
 
 Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/guesty/](vacation-rentals/guesty/README.md).
 
@@ -83,7 +100,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 - Prices in some currencies are left out (the adapter's README lists them): a listing priced in one of them shows no open night, and no total is quoted for it.
 - The adapter has not been run against a live Guesty account yet.
 
-### Hospitable
+#### Hospitable
 
 Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md).
 
@@ -110,7 +127,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 - A connection whose tokens were not renewed for 90 days must be connected again.
 - Prices in some currencies are left out (the adapter's README lists them): a property priced in one of them shows no open night, and no total is quoted for it.
 
-### Lodgify
+#### Lodgify
 
 Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md).
 
@@ -135,3 +152,1118 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 **Good to know**
 
 - The adapter has not been run against a live Lodgify account yet: no listing is published until it has.
+
+#### Smoobu
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#56](https://github.com/msg2ai/bizplug-plugins/pull/56), not merged yet (`vacation-rentals/smoobu/` there).
+
+**You need**
+
+- A Smoobu account with API access. Smoobu's documentation asks integrators to contact Smoobu before they use the API, and does not say whether every plan includes it.
+- Apartments with a maximum occupancy and a currency, all offered ones in one currency.
+
+**In Smoobu**
+
+1. In Smoobu, open Settings > Advanced > API Keys and copy your API key.
+2. Press **Generate Secret** next to it and copy the secret. Smoobu shows it only once, and the key alone is not enough: Smoobu accepts only signed calls since 2026-10-31.
+
+**In the BizPlug portal**
+
+1. **Smoobu API key** and **Smoobu API secret** (required).
+2. **Your booking page** (optional): where guests book and pay on your own site. It may use `{apartment_id}`, `{check_in}`, `{check_out}`, `{adults}`, `{children}` and `{guests}`.
+3. **Smoobu apartment IDs** (optional): only these apartments, separated by commas. Empty offers your apartments (the first 50).
+4. Press **Connect**. The adapter checks the key and secret and reads the apartments with Smoobu; it refuses a key Smoobu does not accept, an apartment that cannot be offered, apartments in two currencies, or an account with nothing to offer.
+
+**How guests book:** On your booking page when you gave one; a request is always offered, and it lands in Smoobu as a booking marked as not paid, which you keep to accept or cancel to decline. Nothing is paid in the chat.
+
+**Good to know**
+
+- A request blocks the nights in Smoobu at once (and on the channels Smoobu syncs), as a real booking, until you cancel it.
+- The quoted total is Smoobu's own price for the stay; Smoobu's documentation does not say whether it includes cleaning fees, extra-guest charges or taxes.
+- No check-in times, rules, photos or descriptions are shown. At most 50 apartments, one currency per connection.
+- The adapter has not been run against a live Smoobu account yet; it is built from Smoobu's published API documentation.
+
+#### Beds24
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#61](https://github.com/msg2ai/bizplug-plugins/pull/61), not merged yet (`vacation-rentals/beds24/` there).
+
+**You need**
+
+- A Beds24 account whose rooms have daily prices set (Beds24 answers nothing for a room without a price).
+- Rooms priced in one currency, or the room IDs of the ones that are.
+
+**In Beds24**
+
+1. In Beds24, open Settings > Marketplace > API and make an invite code.
+2. Give it the scopes `read:properties` and `read:inventory` (required), and `read:bookings` and `write:bookings` for booking requests. Without `write:bookings` guests can only book on your own page. Tick "Allow linked properties" if the rooms are in linked properties.
+3. Copy the code. It works once, within 24 hours.
+
+**In the BizPlug portal**
+
+1. **Beds24 invite code** (required).
+2. **Your booking page** (optional): where guests book and pay on your own site. It may use `{room_id}`, `{property_id}`, `{check_in}`, `{check_out}`, `{adults}`, `{children}` and `{guests}`.
+3. **Beds24 room IDs** (optional): only these room types, separated by commas, at most 50. Empty offers every room type (the first 50).
+4. Press **Connect**. The adapter exchanges the code and checks the rooms with Beds24 before it answers.
+
+**How guests book:** On your booking page when you gave one; with `write:bookings`, also as a Beds24 booking with the status Request, which you confirm or cancel in Beds24. Nothing is held or paid before that.
+
+**Good to know**
+
+- A connection that is not used for 30 days ends at Beds24; connect again with a new invite code then.
+- A room type with several units is one unit, booked one room at a time.
+- The quoted total is Beds24's own offer price for the stay; Beds24's documentation does not say whether it includes cleaning fees or taxes.
+- The adapter has not been run against a live Beds24 account yet (Beds24 has no sandbox): no listing is published until it has.
+
+#### Hostaway
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#63](https://github.com/msg2ai/bizplug-plugins/pull/63), not merged yet (`vacation-rentals/hostaway/` there).
+
+**You need**
+
+- A Hostaway account with API access. Whether any Hostaway plan lacks it has not been checked.
+- Active listings with a name and a guest capacity, priced in one currency.
+- Your own booking page, on https: it is required, because guests book there.
+
+**In Hostaway**
+
+1. In Hostaway, find your account ID and make an API key. The adapter's README names the place as Settings > Hostaway API; this path has not been checked against a live account.
+
+**In the BizPlug portal**
+
+1. **Hostaway account ID** and **Hostaway API key** (required).
+2. **Your booking page** (required): where guests book and pay on your own site. It may use `{unit}` (the Hostaway listing ID), `{check_in}`, `{check_out}`, `{adults}`, `{children}` and `{guests}`.
+3. **Hostaway listing IDs** (optional): only these listings, separated by commas, at most 50. Empty offers your active listings (the first 50).
+4. Press **Connect**. The adapter checks the account ID and key and lists the listings with Hostaway before it answers.
+
+**How guests book:** On your booking page only, through a link that works for 24 hours after the quote. The adapter offers no request to the host and no BizPlug checkout.
+
+**Good to know**
+
+- The quoted total is Hostaway's own price for the stay. Hostaway's documentation counts a damage deposit inside it in its example; whatever Hostaway counts there is quoted. That your booking page shows the same total is yours to make sure of.
+- Disconnecting does not end Hostaway's access token; it ends by itself, or when you make a new API key in Hostaway.
+- The adapter has not been run against a live Hostaway account yet: no listing is published until it has.
+
+#### Cloudbeds
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#64](https://github.com/msg2ai/bizplug-plugins/pull/64), not merged yet (`hospitality/cloudbeds/` there).
+
+**You need**
+
+- A Cloudbeds property and a user with the "API and Integration" permission (Cloudbeds recommends an administrator). Self-service API access may depend on the property's Cloudbeds plan.
+- Your own booking page, or the property's Cloudbeds booking engine: a property with neither cannot connect.
+
+**In Cloudbeds**
+
+1. In Cloudbeds, open Account > Apps & Marketplace > API Credentials and press **+ New Credentials** (any name and category; the redirect address may be `https://localhost`).
+2. Press **Create** in the API Key column of that row, choose the scopes `read:hotel`, `read:room` and `read:rate`, and log in again to approve them.
+3. Copy the key. It starts with `cbat_` and is shown once.
+
+**In the BizPlug portal**
+
+1. **Cloudbeds API key** (required).
+2. **Cloudbeds property ID** (optional): needed only when your key opens several properties; the connect answer then lists them.
+3. **Your booking page** (optional): where guests book and pay on your own site. It may use `{room_type_id}`, `{check_in}`, `{check_out}`, `{adults}`, `{children}` and `{guests}`. Empty uses your Cloudbeds booking engine.
+4. **Cloudbeds room type IDs** (optional): only these room types, separated by commas. Empty offers every room type of the property (the first 50).
+5. Press **Connect**. The adapter checks the key, the property, the currency and the room types with Cloudbeds before it answers.
+
+**How guests book:** On your booking page with the stay filled in when you gave one; otherwise on your Cloudbeds booking engine, where the guest picks the dates again. No reservation is made in Cloudbeds by the adapter.
+
+**Good to know**
+
+- Only the base rate is read and quoted: no other rate plans and no promo codes. The quoted total is Cloudbeds' own, with its fees and taxes.
+- Cloudbeds ends a key that is not used for 30 days. A deleted or regenerated key, or one whose user is no longer active, means connecting again with a new key.
+- The adapter has not been run against a live Cloudbeds account yet: no listing is published until it has.
+
+### Orders: `order/1`
+
+For plug-ins that take orders (restaurants, cafés, shops). Connected under **Ordering and shop systems (POS, e-commerce)**. On test, ask for the menu or a product and a basket, and check the items, the options and the total.
+
+#### Tilby
+
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/tilby/](restaurants/tilby/README.md).
+
+**You need**
+
+- A Tilby shop with its menu on sale: items with a price, and a department with a VAT rate (an item without them is shown but not quoted).
+- A static API token for your shop. Tilby issues it per integration; it is not self-serve, and the integration must first be certified by Tilby.
+
+**In Tilby**
+
+1. Get the static token for your shop from Tilby for this integration. The adapter's README does not name a place in Tilby where you make it, and this has not been checked against a live account.
+2. Choose which of Tilby's ten price lists online orders use.
+
+**In the BizPlug portal**
+
+1. **Tilby API token** (required).
+2. **Price list for online orders** (optional): 1 to 10, default 1.
+3. **Pickup hours (optional)**: for example `mon-fri 12:00-14:30 19:00-23:00; sat-sun 19:00-23:30`. Tilby's API has no opening hours, so empty means any time, and you confirm each order.
+4. **Minutes to prepare an order (optional)**: default 20. **Time zone (optional)**: default `Europe/Rome`.
+5. Press **Connect**. The adapter checks the token with Tilby, which also names the shop.
+
+**How customers order:** The customer orders for pickup from your Tilby menu at a signed price; the order reaches Tilby as an open take-away sale that you confirm, and it is paid at the till.
+
+**Good to know**
+
+- Pickup only: no delivery, and no payment in BizPlug.
+- Whether an order shows on the till and in the kitchen, and whether it prints, has not been checked yet.
+- The adapter has not been run against a live Tilby shop yet: every test runs against a stand-in built from Tilby's published API, and it is not connectable yet.
+
+#### Foodics
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#67](https://github.com/msg2ai/bizplug-plugins/pull/67), not merged yet (`restaurants/foodics/` there).
+
+**You need**
+
+- A Foodics branch that receives online (API) orders (Foodics console: Branches, the branch).
+- An access token for a Foodics app. Foodics has no self-serve API keys: an app is created by Foodics, and you authorize it in your Foodics console.
+
+**In Foodics**
+
+1. Authorize the app in your Foodics console. Whoever runs the app's sign-in gives you, or BizPlug, the access token. The token does not expire; you can revoke it in your console.
+2. Note the reference (such as `B01`) of the branch that takes the orders, if more than one branch receives online orders.
+
+**In the BizPlug portal**
+
+1. **Foodics access token** (required).
+2. **Branch reference (optional)**: empty uses your only branch that receives online orders; with several, name one.
+3. **Menu group ID (optional)**: only the products of this menu group, such as an online menu. Empty: every active product.
+4. **Pickup hours (optional)**: for example `mon-thu 12:00-23:00; fri 13:00-23:30; sat-sun 12:00-23:00`. Empty: any time, and you accept each order. **Minutes to prepare an order (optional)**: default 20. **Time zone (optional)**: empty uses the offset in your Foodics settings.
+5. Press **Connect**. The adapter checks the token, your settings, the branch and that the menu has an active product.
+
+**How customers order:** The customer orders for pickup at a total Foodics itself computes, with your VAT and rounding; the order reaches the branch's cashier as a pending order you accept or decline, paid at pickup.
+
+**Good to know**
+
+- Pickup only; no combos, discounts, coupons or loyalty. Products with a modifier that has free options are shown but not quoted.
+- One branch per connection, and at most 500 products.
+- The adapter has not been run against a live Foodics account yet: every test runs against a stand-in built from Foodics' published API, and it is not connectable yet.
+
+#### Loyverse
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#70](https://github.com/msg2ai/bizplug-plugins/pull/70), not merged yet (`restaurants/loyverse/` there).
+
+**You need**
+
+- A Loyverse account. Whether access tokens need a paid add-on on some plans is not confirmed: check your Back Office.
+- Fixed prices for what you sell online, with taxes included in the price. Items with variable prices, sold by weight, or with an added tax are shown but not quoted.
+
+**In Loyverse**
+
+1. Make a personal access token in the Back Office: **Integrations, Access tokens, Add access token**. It gives full access to your account.
+2. Add a payment type for BizPlug orders: **Settings, Payment types**, of type Other, named `BizPlug` (or another name you give at connect), available in the store.
+
+**In the BizPlug portal**
+
+1. **Loyverse access token** (required).
+2. **Time zone** (required): for example `Europe/Lisbon`. Loyverse's API does not give it.
+3. **Store ID (if you have several stores)** (optional): connect without it to see each store's name and ID.
+4. **Payment type for BizPlug orders** (optional): default `BizPlug`. **Pickup hours (optional)**: empty means any time. **Minutes to prepare an order (optional)**: default 20.
+5. Press **Connect**. The adapter checks the token, the store and the payment type, and reads the menu once.
+
+**How customers order:** The customer orders for pickup and pays the signed total in BizPlug's checkout; the paid order is then saved in Loyverse as a sales receipt with source BizPlug.
+
+**Good to know**
+
+- Loyverse's API cannot hold an unpaid order, so there is no order for you to confirm: only paid orders reach Loyverse. BizPlug's checkout is not built yet, so until it is nothing is paid or written.
+- Whether a receipt made this way reaches the kitchen printer, the Kitchen Display app or the POS is not documented and not checked: watch your receipts.
+- A held order reserves nothing in Loyverse. At most 1,000 items are read.
+- The adapter has not been run against a live Loyverse account yet: every test runs against a stand-in built from Loyverse's published API, and it is not connectable yet.
+
+#### Clover
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#71](https://github.com/msg2ai/bizplug-plugins/pull/71), not merged yet (`restaurants/clover/` there).
+
+**You need**
+
+- A Clover merchant account in North America, Europe or Latin America (or a developer sandbox test merchant).
+- Items on your menu with a fixed price, and an order type for pickup orders (**Setup, Order Types**): Clover needs one to create an order.
+
+**In Clover**
+
+1. Make an API token in the Clover Dashboard: **Account & Setup, API Tokens, Create new token**, with read access to Merchant, Inventory and Orders and write access to Orders.
+2. Find your 13-character merchant ID in the Dashboard (its web address after `/m/`, or under Account & Setup). This place has not been checked against a live account.
+
+**In the BizPlug portal**
+
+1. **Clover merchant ID** and **Clover API token** (required).
+2. **Clover region** (optional): `na` (United States and Canada, default), `eu`, `la`, or `sandbox`.
+3. **Order type for these orders (optional)**: the name of a Clover order type, such as Take Out. Empty: your take-out or pickup type, else your default one.
+4. **Pickup hours (optional)**: for example `mon-fri 07:00-15:00; sat 08:00-14:00`. Empty: any time, and you confirm each order. **Minutes to prepare an order (optional)**: default 20.
+5. Press **Connect**. The adapter checks the token with Clover and refuses a currency without two decimals, a merchant with no time zone, no usable order type, or no item.
+
+**How customers order:** The customer orders for pickup at a total Clover itself computes, with its tax; the order appears open and unpaid on your Clover devices and is paid at the till.
+
+**Good to know**
+
+- A basket Clover discounts or adds a service charge to is not quoted. No images, descriptions or allergens: Clover's inventory API has none.
+- Whether the order prints to a kitchen printer, and whether it works for European and Latin American merchants, has not been checked.
+- The adapter has not been run against a live Clover merchant yet: every test runs against a stand-in built from Clover's published API, and it is not connectable yet.
+
+#### Lightspeed Restaurant
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#78](https://github.com/msg2ai/bizplug-plugins/pull/78), not merged yet (`restaurants/lightspeed-restaurant/` there).
+
+**You need**
+
+- A Lightspeed Restaurant K-Series account with online ordering set up for the location: the Order and Pay (Online Ordering) API enabled, a POS device that accepts online orders, and a takeaway order profile.
+- A menu whose items have SKUs and prices that include tax.
+- A login that can approve the access the adapter asks for (`orders-api`, `financial-api`, `offline_access`).
+
+**In Lightspeed Restaurant**
+
+1. Nothing beforehand: you sign in at Lightspeed when you connect. Lightspeed gives API access by approval, so the adapter's operator needs an API client issued by Lightspeed first, which is one reason it is not listed yet.
+
+**In the BizPlug portal**
+
+1. Press **Connect**, sign in at Lightspeed and approve the access. There is nothing to type in the portal.
+2. On the adapter's own settings page, choose the location's **menu** online orders show and the **takeaway order profile** orders are placed under (its prices are the menu's).
+3. Optionally give **pickup hours** (for example `mon-fri 12:00-14:30 19:00-23:00; sat-sun 19:00-23:30`; empty: any time) and the **minutes to prepare** an order (default 20).
+4. The adapter then sets up a notification endpoint at Lightspeed for the connection and sends you back to BizPlug.
+
+**How customers order:** The customer orders for pickup from your Lightspeed menu at a signed price; the order reaches your POS as an unpaid To Go order, and it is paid at pickup.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
+- Pickup only: no delivery, combos, table orders, discounts or tips, and no payment in BizPlug. At most 10 locations and 500 items per menu.
+- No price is quoted while the location is not ready for online orders, or where tax is added at the till (North American menus, usually).
+- An order cannot be withdrawn through the plug-in: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
+
+#### Shopify
+
+Not listed yet: it cannot be connected in the portal. Code and details: [retail/shopify/](retail/shopify/README.md).
+
+**You need**
+
+- A Shopify store with at least one active product.
+- An app made in Shopify's Dev Dashboard by the store's own organization and installed on the store, or a custom app made in the store admin before 2026.
+
+**In Shopify**
+
+1. In the Dev Dashboard (dev.shopify.com), create an app with the Admin API access scopes `read_products`, `read_inventory`, `write_draft_orders` and `read_orders`, release a version, and install it on your store.
+2. Copy the app's client ID and client secret (Settings). With a custom app made in the store admin before 2026, copy its Admin API access token (`shpat_...`) instead.
+
+**In the BizPlug portal**
+
+1. **Shopify store address** (required): your `your-store.myshopify.com` address.
+2. **App client ID** and **App client secret** (optional): the Dev Dashboard app's credentials. Or **Admin API access token (older apps)** (optional) instead, for a custom app made before 2026.
+3. **Pickup hours (optional)**, in your shop's time zone, for example `mon-fri 09:00-18:00; sat 10:00-16:00`. Empty: any time, and you confirm each order. **Minutes to prepare an order (optional)**: default 60.
+4. **Hours to hold the items (optional)**: how long a draft order holds its items in stock while you confirm it. Default 24; 0 does not hold them.
+5. Press **Connect**. The adapter checks the credentials, the app's scopes, the shop and that it has an active product.
+
+**How customers order:** The customer orders for pickup at a quoted total that Shopify itself priced and taxed; the order reaches Shopify as a draft order, which you confirm by completing it (Mark as paid, or Payment due later) and you take payment in store.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Shopify store. Its README lists what is still to verify in a development store.
+- Pickup only: no shipping or local delivery, no discount codes or automatic discounts, gift cards or subscriptions.
+- Quotes are in the shop's currency only. Stock is the total over all locations, and the pickup address is the shop's address.
+- Products with more than 25 variants are not shown in full in the menu, but can still be ordered.
+
+#### WooCommerce
+
+Not listed yet: it cannot be connected in the portal. Code and details: [retail/woocommerce/](retail/woocommerce/README.md).
+
+**You need**
+
+- A WooCommerce shop at a public `https` address, with at least one published product.
+- A WordPress user who manages the shop, to make a REST API key.
+
+**In WooCommerce**
+
+1. In WordPress, go to **WooCommerce > Settings > Advanced > REST API > Add key**, choose that user and permission **Read/Write**.
+2. Copy the consumer key (`ck_...`) and consumer secret (`cs_...`). WooCommerce shows them once.
+
+**In the BizPlug portal**
+
+1. **Store address** (required): your shop's https address, for example `https://shop.example`.
+2. **REST API consumer key** and **REST API consumer secret** (required).
+3. **New orders arrive as** (optional): `on-hold` (default: stock is reduced and you confirm the order) or `pending` (pending payment, stock not reduced).
+4. **Pickup hours (optional)**, for example `mon-fri 09:00-18:00; sat 10:00-16:00` (empty: any time, and you confirm each order), **Minutes to prepare an order (optional)** (default 60) and **Time zone (optional)** (default: your WordPress time zone).
+5. Press **Connect**. The adapter reads your store's currency, address and tax settings, and needs a published product.
+
+**How customers order:** The customer orders for pickup at a signed total with your VAT or sales tax; the order reaches WooCommerce on hold (or pending, if you chose that), you confirm it there and take payment in store.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real store. Its README lists what is still to verify on a test store.
+- The adapter works out the tax itself from your tax settings; an order whose WooCommerce total differs from the signed total is deleted and refused. Compound tax rates are not priced.
+- Pickup only: no shipping or local delivery, coupons, product add-ons, bundles, grouped products or variations with an "any" attribute.
+- A store that redirects (for example from `http` to `https`, or to `www.`) is refused.
+
+#### BigCommerce
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#65](https://github.com/msg2ai/bizplug-plugins/pull/65), not merged yet (`retail/bigcommerce/` there).
+
+**You need**
+
+- A BigCommerce store (any plan; a trial store works for trying it).
+- Prices entered with tax (Settings > Tax). A store whose prices exclude tax can connect and show its catalog, but gets no signed quote.
+- An active physical inventory location with a postal code: the pickup address.
+- Products that are visible and physical.
+
+**In BigCommerce**
+
+1. In the control panel, go to **Settings > Store-level API accounts > Create API account**, type **V2/V3 API token**.
+2. Give it the scopes **Products: read-only**, **Orders: modify**, **Information & settings: read-only** and **Store inventory: read-only**, and save.
+3. Copy the access token and the API path (`https://api.bigcommerce.com/stores/<store hash>/v3/`). BigCommerce shows them once.
+
+**In the BizPlug portal**
+
+1. **Store hash** (required): from the API path; the whole path is read too.
+2. **Access token** (required).
+3. **Pickup location ID (optional)**: empty uses your first active physical location.
+4. **Pickup hours (optional)**, for example `mon-fri 09:00-18:00; sat 10:00-16:00` (empty: the location's operating hours in BigCommerce, or any time if it has none), and **Minutes to prepare an order (optional)** (default 60).
+5. Press **Connect**. The adapter reads your store, the pickup location, that it may read orders, and needs a visible physical product. A missing scope is shown to you; a missing order write scope only shows at the first order.
+
+**How customers order:** The customer orders for pickup at a signed total; the order reaches BigCommerce as Awaiting Payment, you handle it as any other order and take payment at pickup.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real BigCommerce store. Its README lists what is still to verify against a real account.
+- Orders made this way send no order email (BigCommerce documents this). An order whose BigCommerce total differs from the signed total, for example from a price list or customer group price, is archived at once and refused.
+- Pickup only: no shipping or delivery, coupons, promotions, bulk pricing, gift wrapping or digital products. A product with a required text, date, file, checkbox or product-list option cannot be ordered.
+- Quotes are in the store's default currency. The menu shows up to 100 products without a search, 50 with one. A location's special opening hours (holidays) are not read.
+
+#### Odoo
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#66](https://github.com/msg2ai/bizplug-plugins/pull/66), not merged yet (`retail/odoo/` there).
+
+**You need**
+
+- Odoo 17, 18 or 19 (or later) with the Sales app, on Odoo Online, odoo.sh or your own server.
+- Access to Odoo's external API. On odoo.com that is only on the Custom plan; self-hosted and odoo.sh databases have it.
+- A user the adapter acts as, with Sales rights. Orders appear as made by this user; a dedicated user ("BizPlug") makes them easy to find.
+- Products marked *Can be sold*, with their sales price and customer taxes set, in that user's company.
+
+**In Odoo**
+
+1. Signed in as that user: avatar > **My Preferences** (or My Profile) > **Account Security** > **New API Key**.
+2. Give it a name and a duration, and copy the key. Odoo shows it once.
+
+**In the BizPlug portal**
+
+1. **Odoo address** (required): the https address you open Odoo at, for example `https://mycompany.odoo.com`.
+2. **Odoo API key** (required).
+3. **Database name (Odoo 17 and 18, or several databases)** and **User login (Odoo 17 and 18)** (optional): needed on Odoo 17 and 18, the database name also when your server hosts several databases.
+4. **Pickup hours (optional)**, in the user's time zone, for example `mon-fri 09:00-18:00; sat 10:00-16:00` (empty: any time, and you confirm each order), and **Minutes to prepare an order (optional)** (default 60).
+5. Press **Connect**. The adapter signs in, reads the user's company and currency, and checks that it has a product to sell.
+
+**How customers order:** The customer orders for pickup at a signed total taxed as Odoo taxes it; the order reaches Odoo as a quotation under Sales > Quotations, you confirm it there and take payment at pickup.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Odoo database. Its README lists what is still to verify against a real account.
+- API keys last at most three months: make a new one and connect again before it runs out.
+- Only simple percentage taxes are priced; a fixed, group or code tax, or a basket mixing included and added taxes, gets no quote. A quotation whose Odoo total differs from the signed total is deleted and refused.
+- Pickup only: no delivery or shipping, pricelists, discounts, optional products, product images or stock counts. Odoo Point of Sale and Odoo 16 or earlier are not served.
+
+### Table reservations: `table/1`
+
+For restaurants that take table reservations. No plug-in connects this contract yet: these adapters are references for it. On test, ask for a table, and check the open times.
+
+#### Tilby (tables)
+
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/tilby/](restaurants/tilby/README.md).
+
+**You need**
+
+- Booking shifts set in Tilby: the open times come from them, every 30 minutes within each shift.
+- A static API token for your shop. Tilby issues it per integration; it is not self-serve, and the integration must first be certified by Tilby.
+
+**In Tilby**
+
+1. Get the static token for your shop from Tilby for this integration. The adapter's README does not name a place in Tilby where you make it, and this has not been checked against a live account.
+2. Optionally set an online seats limit on your shifts. Without one, every time is offered and you confirm each reservation by hand.
+
+**In the BizPlug portal**
+
+1. **Tilby API token** (required).
+2. **Minutes of notice (optional)**: the shortest time from now a table can be asked for. Default 60.
+3. **Time zone (optional)**: default `Europe/Rome`. Tilby's shift times are local and its API names no zone.
+4. Press **Connect**. The adapter checks the token with Tilby.
+
+**How guests reserve:** The guest picks an open time and party size; the reservation reaches Tilby as a provisional booking that you confirm.
+
+**Good to know**
+
+- A reservation is 90 minutes unless the shift sets its own length.
+- Whether an online seats limit of 0 means no limit (as the adapter reads it) or no online bookings has not been checked.
+- The adapter has not been run against a live Tilby shop yet: every test runs against a stand-in built from Tilby's published API, and it is not connectable yet.
+
+#### resOS
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#68](https://github.com/msg2ai/bizplug-plugins/pull/68), not merged yet (`restaurants/resos/` there).
+
+**You need**
+
+- A resOS account with the REST API add-on active on a paid plan. Without it, Connect says so.
+- Opening hours set in resOS. A restaurant without any cannot connect.
+- Seating areas marked bookable online, if you want guests to choose an area or party sizes checked against your tables.
+
+**In resOS**
+
+1. Copy your API key from resOS under **Settings, API integration**.
+
+**In the BizPlug portal**
+
+1. **resOS API key** (required).
+2. **Time zone** (required): your restaurant's zone, for example `Europe/Copenhagen`. resOS's API does not say it.
+3. **How reservations arrive** (optional): `request` (default), as requests you confirm in resOS, or `approved`, confirmed at once.
+4. **Currency (optional)**: default EUR; no reservation is charged. **Restaurant name (optional)**: empty uses the name resOS gives on your bookings. **Minutes of notice (optional)**: default 60.
+5. Press **Connect**. The adapter checks the key with resOS and reads your opening hours.
+
+**How guests reserve:** The guest picks an open time and party size; the reservation reaches resOS as a request you confirm, or confirmed at once if you chose `approved`.
+
+**Good to know**
+
+- Open times are worked out from your opening hours, limits and bookings; resOS checks its tables again when the booking is made and may refuse it.
+- No deposit, card guarantee or prepayment, no custom fields, and no waitlist bookings.
+- resOS allows 60 calls a minute, shared by every restaurant one deployment serves.
+- The adapter has not been run against a live resOS restaurant yet: every test runs against a stand-in built from resOS's published API, and it is not connectable yet.
+
+### Appointments: `appt/1`
+
+For plug-ins booked by the appointment (salons, clinics, studios, consultants). Connected under **Scheduling systems**. On test, ask for an appointment, and check the services, the open slots and the price.
+
+#### Cal.com
+
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/calcom/](appointments/calcom/README.md).
+
+**You need**
+
+- A Cal.com account that can create an API key.
+- Event types in Cal.com, with your hours and calendars set: Cal.com decides the open times.
+
+**In Cal.com**
+
+1. In Cal.com, go to Settings, Security, API keys and create a key. A live key starts with `cal_live_`, a test-mode key with `cal_`.
+
+**In the BizPlug portal**
+
+1. **Cal.com API key** (required).
+2. **Event types to offer (optional)**: their ids or slugs, separated by commas. Empty offers every event type that is not hidden.
+3. **Time zone (optional)**: default is the time zone of your Cal.com profile.
+4. Press **Connect**. The adapter checks the key with Cal.com and reads your event types before it answers.
+
+**How customers book:** In Cal.com, at once or as a request you confirm, as the event type's confirmation setting says; a paid event type, or one with a required question of your own, is booked (and paid) on your Cal.com page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Seated and recurring event types are shown but not booked through the plug-in, and a host cannot be chosen for team or round-robin event types. An event type that is not paid shows no price.
+- Cal.com allows 120 API requests a minute per key; each open-times lookup is one request.
+- The adapter has not been run against a live Cal.com account yet: it is tested against a stand-in built from Cal.com's API reference.
+
+#### Acuity Scheduling
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#57](https://github.com/msg2ai/bizplug-plugins/pull/57), not merged yet (`appointments/acuity/` there).
+
+**You need**
+
+- An Acuity Scheduling account with API access. Which plans include it is not documented and has not been checked.
+- Appointment types on calendars (people or rooms).
+
+**In Acuity Scheduling**
+
+1. In Acuity Scheduling, open Integrations, API and scroll to API Credentials.
+2. Copy your user ID (a number) and your API key.
+
+**In the BizPlug portal**
+
+1. **Acuity user ID** and **Acuity API key** (required).
+2. **Appointment types to offer (optional)**: their ids, separated by commas; a private type is offered too when you name it. Empty offers every appointment type that is not private.
+3. **Priced appointment types (optional)**: `page` (default) sends a priced type to your Acuity scheduling page; `visit` books it here, and the customer pays at the visit.
+4. Press **Connect**. The adapter checks the user ID and key with Acuity and reads your appointment types before it answers.
+
+**How customers book:** In Acuity at once; a priced type (unless you chose `visit`) or a type with a required intake question is booked on your Acuity scheduling page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Acuity has no step where you confirm a booking, and the customer's note is not passed on: only an admin may set notes.
+- Classes and series are shown but not booked through the plug-in; add-ons, coupons and packages are not used.
+- The adapter has not been run against a live Acuity account yet. Whether Acuity accepts an unpaid booking of a priced type through its API (the `visit` option) is still to verify.
+
+#### Calendly
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#62](https://github.com/msg2ai/bizplug-plugins/pull/62), not merged yet (`appointments/calendly/` there).
+
+**You need**
+
+- A Calendly user with at least one active one-on-one event type that does not require payment.
+- A plan whose API can make bookings. Calendly's API reference does not say whether the Free plan can; this has not been checked.
+
+**In Calendly**
+
+1. In Calendly, open the Profile menu, Developer, Personal access tokens (or the Integrations page when Developer is not shown) and create a token.
+2. Copy it: Calendly shows it once.
+
+**In the BizPlug portal**
+
+1. **Calendly personal access token** (required).
+2. **Event types to offer (optional)**: their slugs (the end of the booking link) or uuids, separated by commas; a secret one is offered too when you name it. Empty offers every active event type that is not secret and does not require payment.
+3. **Time zone (optional)**: default is the time zone of your Calendly user.
+4. Press **Connect**. The adapter checks the token with Calendly and reads your event types before it answers.
+
+**How customers book:** In Calendly at once; an event type with a required question only the customer can answer, or a location only the customer can fill in, is booked on its own Calendly page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published. Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
+- Paid event types are not offered (Calendly's API cannot book them), no prices are shown, and only an event type's default length can be booked. Group events are shown, not booked.
+- A booking cannot be moved through the plug-in: the customer moves it on Calendly's own reschedule page.
+- Calendly allows 50 API requests a minute per user on the Free plan and 500 on paid plans.
+- The adapter has not been run against a live Calendly account yet: it is tested against a stand-in built from Calendly's API reference.
+
+#### SimplyBook.me
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#54](https://github.com/msg2ai/bizplug-plugins/pull/54), not merged yet (`appointments/simplybook/` there).
+
+**You need**
+
+- A SimplyBook.me company with the API Custom Feature turned on. Which plans include it has not been confirmed.
+- For customers to cancel through the plug-in: an API User Key of one of your users.
+
+**In SimplyBook.me**
+
+1. In the SimplyBook.me admin, turn on Custom Features (Plugins), API.
+2. On that feature's settings page, copy the API key and the API secret key.
+3. Optional: under Settings, API User Keys, create a key for a user (it starts with `api_user_key_`). A user's password is never asked for.
+
+**In the BizPlug portal**
+
+1. **Company login** (required): `yourcompany` in `yourcompany.simplybook.me`.
+2. **API key** and **API secret key** (required). The secret key lets the adapter read a booking's state and move it.
+3. **User login (optional)** and **API User Key (optional)**: give both to let customers cancel through the plug-in. Without them, customers cancel by contacting you.
+4. **Time zone (optional)**: default is your SimplyBook.me company's time zone.
+5. Press **Connect**. The adapter checks the credentials with SimplyBook.me and reads your company, services and Custom Features. The secret key cannot be checked then: a wrong one shows at the first state read, which asks you to connect again.
+
+**How customers book:** In SimplyBook.me at once, or as a booking you approve when Approve booking is on; a priced service with Accept payments on, or a service with a required additional field, is booked on your SimplyBook.me booking site.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Classes, group bookings, recurring series and products are not offered. One location per connection, and a moved booking keeps its performer.
+- The customer's note is not passed to SimplyBook.me: its booking call has no free-text field.
+- The adapter has not been run against a live SimplyBook.me account yet: it is tested against a stand-in built from SimplyBook.me's API documentation.
+
+#### Zoho Bookings
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#69](https://github.com/msg2ai/bizplug-plugins/pull/69), not merged yet (`appointments/zoho-bookings/` there).
+
+**You need**
+
+- A Zoho Bookings account with at least one one-to-one appointment service that has staff assigned.
+- Access to the Zoho API console of your data centre, to make a Self Client.
+- Enough API calls a day: Zoho allows 250 on Free, 1,000 on Basic and 3,000 on Premium and Zoho One, and open times cost one call per day and staff member.
+
+**In Zoho Bookings**
+
+1. In the Zoho API console of your data centre (`api-console.zoho.<your domain>`; the address outside the US has not been checked), create a **Self Client** and copy its Client ID and Client Secret.
+2. Under **Generate Code**, enter the scope `zohobookings.data.CREATE`, pick a duration and copy the grant code. It is used once, within the minutes you chose.
+
+**In the BizPlug portal**
+
+1. **Zoho data centre** (required): where your Zoho account lives, from the address you sign in at (zoho.com is `us`, zoho.eu `eu`, zoho.in `in`, zoho.sa `sa`, zohocloud.ca `ca`...).
+2. **Self Client: Client ID** and **Self Client: Client Secret** (required).
+3. **Grant code**, or **Refresh token (instead of a grant code)** if you already have one with scope `zohobookings.data.CREATE`. Both are optional in the form, but one of them is needed.
+4. **Workspace id (optional)**: needed only when your Zoho Bookings has several workspaces.
+5. **Services to offer (optional)**: their ids, separated by commas. Empty offers every service of the workspace.
+6. **Time zone (optional)**: used only when Zoho does not say the time zone of its open times.
+7. Press **Connect**. The adapter exchanges the grant code with Zoho for a refresh token and reads your workspaces, services and one day's open times before it answers.
+
+**How customers book:** In Zoho Bookings at once, with the staff member the customer chose or the one who is free at that time.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- When the day's API calls run out, the adapter gives no open times until Zoho's day resets, and the plug-in falls back to your published hours.
+- Classes, resources and collective bookings are shown but not booked. One workspace per connection. Custom booking fields are not sent and prepaid services are not detected (both to verify).
+- The adapter has not been run against a live Zoho account yet: it is tested against a stand-in built from Zoho's API reference.
+
+#### Mindbody
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#72](https://github.com/msg2ai/bizplug-plugins/pull/72), not merged yet (`wellness/mindbody/` there).
+
+**You need**
+
+- A Mindbody site with appointment session types bookable online, and staff who give them.
+- A staff login of that site that may book appointments. A login of its own for BizPlug is best: it shows who booked, and it can be switched off on its own.
+- Mindbody's approval: Mindbody must approve the adapter's developer account for live access, and the site owner then activates the integration. Until both have happened, Mindbody refuses calls for your site.
+
+**In Mindbody**
+
+1. Activate the integration for your site with the Mindbody activation link the adapter's operator sends you.
+2. Create (or choose) a staff login that may book appointments.
+3. Note your site id and, when you have several locations, the id of the location customers book at.
+
+**In the BizPlug portal**
+
+1. **Mindbody site id** (required).
+2. **Staff username** and **Staff password** (required): the staff login above.
+3. **Location id (when you have several)** (optional): empty uses your only location. One location per connection.
+4. **Session types to offer (optional)**: their ids, separated by commas. Empty offers every appointment session type that is bookable online.
+5. **How appointments are made (optional)**: `instant` (default) books at once; `request` adds appointment requests you accept in Mindbody.
+6. **Time zone (optional)**: default is your Mindbody site's time zone.
+7. Press **Connect**. The adapter signs in with the staff login, reads your site and its locations and checks your choices before it answers.
+
+**How customers book:** In Mindbody, at once or as a request you accept there, as you chose; the customer is matched to an existing client by email or added as a new one.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Appointments only: classes, enrollments and courses are not covered. No price is shown and no pass is applied: you settle payment as usual.
+- A site that requires more client fields than name, email and phone may refuse new clients (to verify); existing clients book as usual.
+- The adapter has not been run against a live Mindbody site yet: it is tested against a stand-in built from Mindbody's Public API v6.
+
+#### HubSpot
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#74](https://github.com/msg2ai/bizplug-plugins/pull/74), not merged yet (`appointments/hubspot-meetings/` there).
+
+**You need**
+
+- A HubSpot account (any edition, Free included) with scheduling pages (meeting links) whose open times come from a connected Google or Office 365 calendar.
+- A super admin, or a user with the Developer tools permission, to make a service key.
+
+**In HubSpot**
+
+1. In HubSpot, go to **Development > Keys > Service keys > Create service key**.
+2. Give it the scopes `scheduler.meetings.meeting-link.read`, `crm.objects.contacts.read` and `crm.objects.contacts.write`.
+3. Copy the key: it starts with `pat-`. An existing private app's access token works too.
+
+**In the BizPlug portal**
+
+1. **HubSpot service key** (required).
+2. **Scheduling pages to offer (optional)**: their ids or slugs, separated by commas. Empty offers every scheduling page of the account (the first 25).
+3. **Time zone (optional)**: default is the time zone of your HubSpot account.
+4. Press **Connect**. The adapter checks the key with HubSpot and reads your scheduling pages and their booking information before it answers.
+
+**How customers book:** In HubSpot at once (a calendar event, a contact and a CRM meeting), or as a request you confirm when the page is offline; a page with a payment link, a required question of your own or a required consent checkbox is booked on the HubSpot page itself.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- A meeting cannot be cancelled or moved through the plug-in: HubSpot's API does neither, so the customer contacts you. No prices are shown, and group or round-robin members cannot be chosen.
+- The customer's note and guests are not passed to HubSpot.
+- The adapter has not been run against a live HubSpot account yet: it is tested against a stand-in built from HubSpot's API reference. Among other things, the units of the booking's start time and length are to verify.
+
+#### Zenoti
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#77](https://github.com/msg2ai/bizplug-plugins/pull/77), not merged yet (`wellness/zenoti/` there).
+
+**You need**
+
+- A Zenoti organization with API access (whether every plan includes it is not stated in Zenoti's docs), and an administrator with the **Manage API Keys** and **Manage Apps** permissions.
+- Services enabled for the online catalog, and therapists enabled for it with schedules: only what the online catalog offers is offered.
+- One center per connection: a chain connects each center separately.
+
+**In Zenoti**
+
+1. In Zenoti, at organization level, go to **Configuration > Integrations > Apps** and add a backend app.
+2. Give it read and write access to centers, guests and appointments, then press **Generate API Key** and copy the key. A key is valid for one year and must then be renewed in Zenoti.
+
+**In the BizPlug portal**
+
+1. **Zenoti API key** (required).
+2. **Center (id or code)** (optional): the center customers book in. Needed when your organization has more than one center.
+3. **Time zone (optional)**: such as `Europe/Amsterdam`. Default: read from the center's time zone in Zenoti; a zone the adapter cannot map must be given here.
+4. Press **Connect**. The adapter checks the key by listing your centers; the center must have at least one service customers can book online.
+
+**How customers book:** In Zenoti at once, as a confirmed appointment on an open invoice the center collects at the visit; the customer can also move or cancel it through the plug-in.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- A cancellation inside the center's cancellation-fee window is refused, so no fee is charged through the chat. A price is shown only when it includes tax.
+- One customer and one service per appointment: no group bookings, add-ons, packages, classes or memberships, and no payment in the chat.
+- Zenoti allows 60 API calls a minute for the whole organization, and open times cost two calls per day shown.
+- The adapter has not been run against a live Zenoti account yet: it is tested against a stand-in built from Zenoti's API reference. Among other things, the appointment status numbers are to verify.
+
+#### Boulevard
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#79](https://github.com/msg2ai/bizplug-plugins/pull/79), not merged yet (`wellness/boulevard/` there).
+
+**You need**
+
+- Boulevard's Enterprise tier: Boulevard limits custom apps to it, and provisions a developer account and a sandbox business on request.
+- A Boulevard app registered and installed on your business. Apps are private to the business that registers them, so each business (or the agency that runs its Boulevard) registers its own.
+- Online booking turned on for the location, and online rescheduling for appointments to be moved.
+
+**In Boulevard**
+
+1. In Boulevard's Developer Portal, open Manage Apps, Create new app, and register a machine-to-machine app (`token_distribution: offline`) with the scopes listed in the adapter's README.
+2. Install it from Manage Business, Apps & Integrations, Custom Apps, and approve the consent screen.
+3. Copy the app's OAuth client ID and client secret (Manage Apps, OAuth Credentials) and your business ID, as the Developer Portal shows them.
+
+**In the BizPlug portal**
+
+1. **Boulevard business ID**, **App client ID** and **App client secret** (required).
+2. **Location ID (optional)**: needed only when the business has several locations; one connection per location.
+3. **Currency (optional)**: `USD` or `CAD`, the currency of your Boulevard prices. Empty: prices are not shown.
+4. **Your booking page (optional)**: your own online booking page, for services that need a card or answers at booking. Default: Boulevard's custom booking URL.
+5. Press **Connect**. The adapter gets a token from Boulevard, reads your business and its locations, picks the location and reads the menu before it answers.
+
+**How customers book:** In Boulevard at once, and Boulevard emails its own confirmation; a service that needs a card or has a required booking question is booked on your booking page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Add-ons, options, group bookings, classes, packages and memberships are not offered. A moved appointment keeps the same person.
+- Cancelling through the plug-in is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
+- The adapter has not been run against a live Boulevard business yet: it is built from Boulevard's public developer documentation and tested against a stand-in.
+
+#### NexHealth
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#73](https://github.com/msg2ai/bizplug-plugins/pull/73), not merged yet (`dental/nexhealth/` there).
+
+**You need**
+
+- A NexHealth API key that reaches your practice. NexHealth issues keys to a developer account, and your practice is onboarded to it with a sync of your health record system; whoever holds that account (your practice, its IT provider, or the adapter's operator) gives the key. Production calls spend that account's NexHealth API credits.
+- Appointment types marked bookable online in NexHealth, and providers with working hours that take them.
+- NexHealth writing appointments into your practice's system for the location. Without it, only your booking page is offered.
+
+**In NexHealth**
+
+1. In the NexHealth Developer Portal, open the API Key page and copy the key (there is one sandbox key and one production key per organization).
+2. Note your practice's institution subdomain and the ID of the office (NexHealth location) to book, as the Developer Portal shows them.
+
+**In the BizPlug portal**
+
+1. **NexHealth API key** (required).
+2. **NexHealth subdomain** (required): your practice's institution subdomain, in lower case.
+3. **NexHealth location ID** (required): the office to book. One location per connection; a group connects each office.
+4. **Your online booking page (optional)**: where new patients book (`https` only). Without it, only patients your practice already has can book here.
+5. **Appointment types to offer (optional)**: their NexHealth ids, separated by commas. Empty offers every type of this location.
+6. Press **Connect**. The adapter signs in to NexHealth and reads the location, its appointment types and providers; it refuses a location that is inactive, has no known time zone, cannot be written to and has no booking page, or offers nothing bookable online.
+
+**How customers book:** A patient your practice already has (one record with the same email and name) requests a time through NexHealth, which writes it into your system for your office to confirm; a new patient books on your online booking page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- No prices are shown (NexHealth states none), and appointments cannot be moved through the plug-in.
+- A cancellation is written back to every system except OrthoTrac and PracticeWorks; on those two it stays in NexHealth and your office does not see it. A booking NexHealth fails to write into your system stays a request until your office acts.
+- The adapter has not been run against a live NexHealth account yet: it is tested against a stand-in built from NexHealth's API reference.
+
+#### Open Dental
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#75](https://github.com/msg2ai/bizplug-plugins/pull/75), not merged yet (`dental/opendental/` there).
+
+**You need**
+
+- Open Dental with the API enabled and the eConnector running.
+- A customer key for this adapter: the adapter's developer generates one for your practice in Open Dental's API Developer Portal and gives it to you.
+- Appointment types with a time pattern, and provider schedules in Open Dental. Without appointment types there is nothing to offer.
+
+**In Open Dental**
+
+1. In Open Dental, open Setup > Advanced Setup > API, add the customer key you were given, accept the licence agreement there and check **Enabled**.
+2. Allow time for the key to work: Open Dental says it can take up to 15 minutes.
+
+**In the BizPlug portal**
+
+1. **Open Dental customer key** (required).
+2. **Your practice's time zone** (required): such as `America/Chicago`. Open Dental's times carry no time zone.
+3. **How appointments are made (optional)**: `request` (default) puts them on your schedule for you to confirm; `instant` counts them as confirmed at once.
+4. **Confirmed status (optional)**: the appointment confirmation status you set when you confirm, such as `Appointment Confirmed`. Customers then see a request as confirmed.
+5. **Appointment types to offer (optional)**: their numbers (AppointmentTypeNum), separated by commas. Empty offers every visible type with a time pattern.
+6. **Providers to offer (optional)**: their numbers (ProvNum), separated by commas. Empty offers every active provider.
+7. Press **Connect**. The adapter checks the key with Open Dental and reads your appointment types (and the providers or confirmation statuses you name) before it answers.
+
+**How customers book:** On your Open Dental schedule, as a request you confirm there (the default) or confirmed at once with `instant`; a customer Open Dental does not know by name and email is added as a new patient.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- No prices are shown, and practices with several clinics are not supported. Insurance, birth date and other intake questions are not asked: you ask them when you confirm.
+- Open Dental allows one API request a second per customer key; each open-times lookup is one request, and each appointment three or four.
+- The adapter has not been run against a live Open Dental database yet: it is tested against a stand-in built from Open Dental's API documentation.
+
+#### Dentally
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#76](https://github.com/msg2ai/bizplug-plugins/pull/76), not merged yet (`dental/dentally/` there).
+
+**You need**
+
+- Dentally API access, which is not self-service: either your practice subscribes to this integration through Dentally (when the adapter's operator is a Dentally partner), or Dentally issues your practice its own client id and secret under its Practice Integration Program.
+- Active appointment reasons in Dentally, and practitioners with free time in the diary.
+
+**In Dentally**
+
+1. With a subscription through Dentally: Dentally's Partnerships team provisions it, and you then need only your practice id.
+2. With the Practice Integration Program: get a client id and secret from Dentally with the scopes `site:read`, `practitioner:read`, `practitioner:availability:read`, `appointment:read`, `appointment:write` and `patient:read`.
+3. Note your practice id: the UUID Dentally gave as `X-Practice-Id` with your API access.
+4. Decide how long each appointment reason booked online takes: Dentally's appointment reasons have no length.
+
+**In the BizPlug portal**
+
+1. **Dentally practice id** (required).
+2. **Dentally client id (Practice Integration Program only)** and **Dentally client secret (Practice Integration Program only)** (optional): only when Dentally issued credentials to your practice itself. Leave them empty when your practice subscribed through Dentally.
+3. **Appointment reasons booked online, with their length** (required): names or ids with minutes, separated by commas, such as `Examination=20, Scale and polish=30` (5 to 120 minutes each, at most 20). Reasons not named are not offered.
+4. **Practitioners (optional)**: names or ids, separated by commas. Empty offers every active practitioner (of the site, when you name one).
+5. **Site (optional)**: the site's name or id, when your practice has several. Its address and opening hours are then shown.
+6. **Your online booking page (optional)**: where patients new to your practice book. Without it, only patients Dentally already knows by email can request a time here.
+7. Press **Connect**. The adapter gets a token from Dentally, reads your practice, appointment reasons, sites and practitioners, and refuses what it cannot match.
+
+**How customers book:** A patient Dentally already knows by email requests a time, which lands in your Dentally diary as `Pending` for you to confirm; a patient new to your practice books on your online booking page.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- No prices are shown: Dentally prices treatments through fees, not appointment reasons. Rooms, several sites per connection and treatment-plan appointments are not used, and a moved appointment keeps its practitioner.
+- The adapter has not been run against a live Dentally practice yet: it is tested against a stand-in built from Dentally's NexGen API description. How Dentally's free times are cut into starts, and that a `Pending` appointment holds its time, are still to verify.
+
+### Estimates and job requests: `quote/1`
+
+For home and field services that send estimates. Connected under **Job and quoting systems (field service)**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for an estimate, and check the services and the price.
+
+#### Jobber
+
+Not listed yet: it cannot be connected in the portal. Code and details: [home-services/jobber/](home-services/jobber/README.md).
+
+**You need**
+
+- A Jobber account you can sign in to as an admin.
+- Your services in Jobber under **Settings > Products & Services**, visible and priced. Products (materials) and hidden items are left out.
+
+**In Jobber**
+
+1. Nothing to copy: you sign in to Jobber when you connect and approve the app's access there.
+2. Optionally follow the adapter's naming conventions in your price list: a description starting "From" or "Starting at" for a starting price, a name ending "per <unit>" for a per-unit price, and an item named "Add-on: <name>" for an add-on. A price of 0 makes the estimate answer "needs a visit".
+
+**In the BizPlug portal**
+
+1. Open the plug-in, **Integrations**, the Jobber integration, and press **Connect**. There are no fields to fill in the portal.
+2. On the adapter's own page, choose the currency of your Jobber prices (USD, CAD, GBP, AUD, NZD, EUR or ZAR), your time zone and, optionally, the postal codes you serve (`787*` for every code that starts with 787). Estimates for other postal codes answer "outside the service area".
+3. Sign in to Jobber as an admin and approve the app's access, then check that your services appear.
+
+**How customers ask:** The customer gets an estimate worked out from your Jobber prices (never binding) and sends a request, which appears in Jobber under **Requests** for you to price and confirm; nothing is paid in the chat.
+
+**Good to know**
+
+- Jobber's API documents no account currency, so you choose it when you connect (to verify).
+- A wished visit time is sent with the request for you to confirm; no open assessment times are offered. Only postal codes, not a radius, set the service area.
+- Connecting accounts other than the developer's own needs the app to be published in Jobber's App Marketplace, which Jobber reviews.
+- The adapter is a DRAFT and has not been run against a real Jobber account yet.
+
+#### ServiceM8
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#55](https://github.com/msg2ai/bizplug-plugins/pull/55), not merged yet (`home-services/servicem8/` there).
+
+**You need**
+
+- A ServiceM8 account (no ServiceM8 developer account is needed for API keys).
+- Your services in the **Price List**, each with a price. Stock items and inactive items are left out.
+
+**In ServiceM8**
+
+1. In ServiceM8, go to **Settings > API Keys**, make a key and copy it.
+2. Optionally follow the adapter's naming conventions in your price list: a description starting "From" or "Starting at" for a starting price, a name ending "per <unit>" for a per-unit price, and a material named "Add-on: <name>" for an add-on. A price of 0 or an empty price makes the estimate answer "needs a visit".
+
+**In the BizPlug portal**
+
+1. **ServiceM8 API key** (required).
+2. **Postal codes you serve** (optional): separated by commas; a beginning may end in `*` (`2000*`, `SW1*`). Empty: estimates for any address.
+3. Press **Connect**. The adapter checks the key with ServiceM8 and refuses the connection, with the reason, when the key is not accepted, the account's currency cannot be passed on exactly, it has no valid time zone, or the price list has no service.
+
+**How customers ask:** The customer gets an estimate worked out from your price list (never binding) and sends a request, which becomes a new ServiceM8 job in the **Quote** stage for you to price, quote and confirm; nothing is paid in the chat.
+
+**Good to know**
+
+- Estimates state no tax amount. A wished visit time is written into the job for you to confirm; no schedule entry is made.
+- ServiceM8 allows 180 requests a minute and 20,000 a day per account; one request from a customer makes about 6 to 10 calls. Whether creating jobs by API has a cost on your account is not verified.
+- The adapter is a DRAFT, written from ServiceM8's API reference, and has not been run against a real ServiceM8 account yet.
+
+### Tours and activities: `activity/1`
+
+For tours, activities and tickets on a date or at a time. Connected under **Tour, ticket and activity booking systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for an activity on a date, and check the times and the price.
+
+#### Bókun
+
+Not listed yet: it cannot be connected in the portal. Code and details: [tours-activities/bokun/](tours-activities/bokun/README.md).
+
+**You need**
+
+- A Bókun account that can make API keys (whether a trial account can is not confirmed).
+- Experiences with start times and pricing categories, priced in one currency (products in another currency are left out).
+
+**In Bókun**
+
+1. In Bókun, go to Settings, Connectivity, API keys, create a key and turn the OCTO token on.
+2. Copy the OCTO token. To offer more than 100 products, add a slash and your vendor id (`token/12345`).
+
+**In the BizPlug portal**
+
+1. **Bókun OCTO token** (required).
+2. **Your booking page (optional)**: where customers book and pay on your own site. It may use `{product}`, `{option}`, `{date}`, `{time}` and `{tickets}`. Empty: bookings are made in Bókun from the chat.
+3. Press **Connect**. The adapter checks the token with Bókun before it answers.
+
+**How customers book:** On your booking page when you gave one; otherwise the booking is made in Bókun from the chat, confirmed at once for a product with instant confirmation or left for you to confirm, and nothing is paid in the chat.
+
+**Good to know**
+
+- Extras, pickups, promo codes and per-traveller questions are not sent; whether Bókun needs pickups or traveller answers to confirm some experiences is to verify.
+- A booking can be cancelled from the chat only while Bókun's free-cancellation cut-off has not passed.
+- The adapter is a DRAFT and has not been run against a real Bókun account yet.
+
+#### Rezdy
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#58](https://github.com/msg2ai/bizplug-plugins/pull/58), not merged yet (`tours-activities/rezdy/` there).
+
+**You need**
+
+- A Rezdy supplier account on a plan that includes API access.
+- Products set up for sessions (booking mode "inventory"), priced per quantity, with no tax or fee added on top of the price.
+
+**In Rezdy**
+
+1. In Rezdy, go to Integrations, then Rezdy API, and request a key. Rezdy says a key can take up to 48 hours to be issued.
+
+**In the BizPlug portal**
+
+1. **Rezdy API key** (required).
+2. **Your booking page (optional)**: where customers book and pay on your own site; product, date, time and tickets are added to it. Empty: bookings are made in Rezdy from the chat.
+3. Press **Connect**. The adapter reads your products from Rezdy before it answers.
+
+**How customers book:** On your booking page when you gave one; otherwise the booking is made in Rezdy from the chat, confirmed at once or pending for you to confirm (following each product's confirm mode), with no payment sent: you take payment yourself.
+
+**Good to know**
+
+- Left out: gift cards and open-dated or enquiry products, products with a tax or fee not included in the price, group (total) price options, extras, pickups, promo codes and vouchers.
+- A booking cannot be cancelled from the chat once the session has started or inside the product's cancellation policy: the customer contacts you.
+- The adapter is a DRAFT and has not been run against a real Rezdy account yet.
+
+### Rentals: `rental/1`
+
+For equipment and other rentals by the hour or the day. Connected under **Rental and booking systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for a rental, and check what is available and the price.
+
+#### Booqable
+
+Not listed yet: it cannot be connected in the portal. Code and details: [rentals/booqable/](rentals/booqable/README.md).
+
+**You need**
+
+- A Booqable account whose plan reaches the API (Booqable's pricing page lists API access on Grow and Scale; whether a trial does is to verify).
+- Rental products shown in your store, and at least one location with pickup enabled.
+
+**In Booqable**
+
+1. In Booqable, open your user's settings (`https://<your address>.booqable.com/employees/current`).
+2. Name a new authentication method BizPlug, create it and copy the access token.
+
+**In the BizPlug portal**
+
+1. **Booqable address** (required): the first part of your Booqable address, before `.booqable.com`.
+2. **Booqable access token** (required).
+3. **What you rent out (optional)**: `equipment` (default), `vehicle`, `desk`, `office`, `meeting_room`, `day_pass`, `venue`, `court` or `other`. A product tagged with one of these in Booqable is that type.
+4. **How bookings are confirmed (optional)**: `request` (default), a draft order you reserve in Booqable; `instant`, reserved at once when free; or `both`. **Minutes of notice (optional)**: the shortest time from now a rental can start, default 60.
+5. Press **Connect**. The adapter checks the token with Booqable before it answers.
+
+**How customers book:** The customer's booking is sent to Booqable as a draft order you reserve, or reserved at once when you chose `instant` and the products are free; nothing is paid in the chat.
+
+**Good to know**
+
+- A draft order holds no stock in Booqable, so two customers may ask for the same time and you reserve one of them.
+- Bundles, variations, delivery, coupons and deposits taken through the chat are not built.
+- Booqable calls its API still in Beta. The adapter is a DRAFT and has not been run against a real Booqable account yet.
+
+#### Checkfront
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#60](https://github.com/msg2ai/bizplug-plugins/pull/60), not merged yet (`rentals/checkfront/` there).
+
+**You need**
+
+- A Checkfront account with an active subscription (Checkfront requires one for the API).
+- Enabled items rented by the day or by the hour.
+- A booking form where staff need fill in nothing beyond name, email, phone and note.
+
+**In Checkfront**
+
+1. In Checkfront, go to **Manage > Developer > New Application**.
+2. Open the new application and copy its API key and API secret.
+
+**In the BizPlug portal**
+
+1. **Checkfront address** (required): such as `yourcompany.checkfront.com`, or only `yourcompany`.
+2. **Checkfront API key** and **Checkfront API secret** (required).
+3. **What you rent out (optional)**: `equipment` (default), `vehicle`, `desk`, `office`, `meeting_room`, `day_pass`, `venue`, `court` or `other`.
+4. **Quantity parameter (optional)**: the id of the booking parameter that counts how many are rented (Manage > Settings > Configure), default `qty`. **Minutes of notice (optional)**: the shortest time from now a rental can start, default 60.
+5. Press **Connect**. The adapter refuses an account whose currency or time zone it cannot use, that has no day or hour item, or whose booking form makes staff fill in other fields (it names them).
+
+**How customers book:** The customer's booking is made in Checkfront with the status your account gives new bookings, for you to confirm there; nothing is paid in the chat.
+
+**Good to know**
+
+- Day and hour items only, at one location; no extras, packages, discounts, deposits or one-way rentals. Day items are rented in 24-hour periods and hour items in whole hours.
+- The adapter uses Checkfront's API 3.0, which is in maintenance mode; API 4 is not covered.
+- The adapter is a DRAFT and has not been run against a real Checkfront account yet.
+
+### Members and look-ups: `track/1`
+
+For associations and other plug-ins that look up members or records and take applications. Connected under **Membership and records systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, look up a member or a record, and check what it shows.
+
+#### Wild Apricot
+
+Not listed yet: it cannot be connected in the portal. Code and details: [associations/wildapricot/](associations/wildapricot/README.md).
+
+**You need**
+
+- A Wild Apricot account you are an admin of.
+- For a directory: a member group of the members who agreed to be listed, and the contact fields you want shown set to **Public**.
+- For requests: an admin-only text field to write them to (by default the account's `Notes` field).
+
+**In Wild Apricot**
+
+1. In Wild Apricot, go to **Settings > Integrations > Authorized applications** and add an application of the server kind.
+2. Copy its API key.
+
+**In the BizPlug portal**
+
+1. **Wild Apricot API key** (required).
+2. **Directory member group (optional)**: the member group whose members agreed to be listed. Empty: no directory.
+3. **Category field (optional)**, **Description field (optional)** and **Website field (optional)**: Public contact fields shown in the directory; the category is also searchable.
+4. **Admin notes field (optional)**: an admin-only text field requests are written to. Default: Notes. Without one, no requests are taken.
+5. Press **Connect**. The adapter checks that the key opens exactly one account and checks every setting against the account's fields and member groups; a category, description or website field that is not Public is refused.
+
+**How requests arrive:** A membership application or enquiry is added to the contact in Wild Apricot (an application as a pending membership) for you to review and approve there; no dues are taken in the chat, and you invoice on approval.
+
+**Good to know**
+
+- A member look-up needs the member ID and the email on record, and answers only the membership's state, level and renewal date.
+- Upcoming public events are shown; event registration is not built.
+- The adapter is a DRAFT and has not been run against a real Wild Apricot account yet: among other things, whether a Notes field exists by default and is writable through the API, and whether the contact id is what members know as their member ID, are to verify.
+
+#### Airtable
+
+Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#59](https://github.com/msg2ai/bizplug-plugins/pull/59), not merged yet (`associations/airtable-members/` there).
+
+**You need**
+
+- An Airtable account (any plan) and a base laid out as the adapter's README describes: a Members table, and optionally Levels and Requests tables.
+- Editor access to that base, at least: creating records needs the Base editor role.
+- For a directory: a `List in directory` checkbox and a `Company` field in Members. Without them there is no directory.
+
+**In Airtable**
+
+1. At airtable.com/create/tokens, make a personal access token with the scopes `data.records:read`, `data.records:write` and `schema.bases:read`, and access to this base only.
+2. Copy the base id: the part of the base's address after `airtable.com/`, starting with `app`.
+3. Add `Received` and `Withdrawn` as options of the Requests table's Status select yourself, to be sure they exist.
+
+**In the BizPlug portal**
+
+1. **Airtable personal access token** (required) and **Base id** (required).
+2. **Your table and field names (optional)**: only where yours differ from the README's convention, one `key = Name` a line, such as `members_table = People` or `number = Membership ID`.
+3. **Organization name (optional)**: default is the base's name. **Website (optional)**: your organization's https site.
+4. **Currency of your dues (optional)**: three letters, such as QAR, EUR or USD. Without it, dues are not shown.
+5. Press **Connect**. The adapter checks that the token sees the base, reads its tables and fields, and refuses a field named in your field names that is not in the base, or a missing Members table.
+
+**How requests arrive:** A membership application or enquiry becomes a new row in your Requests table for you to review; you change its Status as you work, and the member can ask where it stands or withdraw it.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- The directory shows at most 500 opted-in members with an active status. A member look-up needs the member number and the email on record, and answers only status, level and renewal date.
+- Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
+- No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.
+- The adapter is a DRAFT and has not been run against a real Airtable base yet: every test runs against a stand-in built from Airtable's Web API documentation. Whether a missing select option is added for an editor's token is to verify.
