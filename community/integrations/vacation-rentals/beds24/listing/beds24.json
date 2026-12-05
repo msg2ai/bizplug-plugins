@@ -1,0 +1,29 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "beds24",
+  "kind": "open",
+  "name": "Beds24 (open-source adapter)",
+  "summary": "Your Beds24 rooms, open nights and rates in your plug-in, priced by Beds24. Guests book on your site or send a booking request you confirm in Beds24.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Beds24"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote", "book"],
+  "base_url": "https://stays.adapters.bizplug.ai/beds24",
+  "jwks_url": "https://stays.adapters.bizplug.ai/beds24/.well-known/jwks.json",
+  "checkout": ["partner_link", "host_confirms"],
+  "booking_hosts": ["stays.adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "invite_code", "label": "Beds24 invite code", "type": "secret", "help": "Made in Beds24 under Settings > Marketplace > API, with read:properties, read:inventory, read:bookings and write:bookings. It works once, within 24 hours.", "required": true },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where guests book and pay on your own site. May use {room_id}, {property_id}, {check_in}, {check_out}, {adults}, {children}, {guests}.", "required": false },
+      { "key": "room_ids", "label": "Beds24 room IDs (optional)", "type": "text", "help": "Only these room types, separated by commas, at most 50. Empty offers every room type (the first 50). All of them must be priced in one currency.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/beds24",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/beds24/README.md",
+  "added": "2026-12-05"
+}
