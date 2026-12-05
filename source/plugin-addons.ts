@@ -4,13 +4,13 @@
 // when the standard plan really does it. Custom integrations follow src/lib/integrations.ts: separate work,
 // quoted before anything is built.
 import type { Engine, Span } from "@/lib/industry-functions";
-import { contractFor } from "@/lib/partner-contracts";
+import { contractsFor } from "@/lib/partner-contracts";
 import { CUSTOMER_LINKS, type CustomerLinkKey } from "@/lib/customer-links";
 import { CONVEX_PATH, CONVEX_SECRET_ENV, CONVEX_TABLE } from "@/lib/convex-table";
 import { SUPABASE_SQL, SUPABASE_TABLE } from "@/lib/supabase-table";
 
 export type AddonStatus = "included" | "setup" | "custom";
-export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "scheduling" | "jobs" | "activities" | "rentals" | "records" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
+export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "tables" | "scheduling" | "jobs" | "activities" | "rentals" | "records" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
 
 export type Addon = {
   id: string;
@@ -67,6 +67,7 @@ export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
   website: "Booking from your website",
   pms: "Property management systems (PMS)",
   pos: "Ordering and shop systems (POS, e-commerce)",
+  tables: "Table reservation systems",
   scheduling: "Scheduling systems",
   jobs: "Job and quoting systems (field service)",
   activities: "Tour, ticket and activity booking systems",
@@ -703,18 +704,30 @@ const PARTNER_RECORDS: Addon = {
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
 };
 
-/** The Partner integrations tile of a plug-in, by its engine and span: one contract per industry (partner-contracts.ts). */
-function partnerAddon(engine: Engine, span?: Span): Addon[] {
-  switch (contractFor(engine, span)) {
-    case "stay/1": return [PARTNER_STAYS];
-    case "order/1": return [PARTNER_ORDERS];
-    case "appt/1": return [PARTNER_APPOINTMENTS];
-    case "quote/1": return [PARTNER_QUOTES];
-    case "activity/1": return [PARTNER_ACTIVITIES];
-    case "rental/1": return [PARTNER_RENTALS];
-    case "track/1": return [PARTNER_RECORDS];
-    default: return [];
-  }
+// 0.102.0 (table-provider.ts): a second tile for an industry that takes table reservations (restaurants), beside its
+// ordering system's: the restaurant's own reservation system by the table/1 contract, connected on its own.
+const PARTNER_TABLES: Addon = {
+  id: "partner-tables", name: "Partner integrations", group: "tables", status: "included",
+  what: "Your real open times for a table straight from your own reservation system (for example resOS), through an integration a partner built for it. When a guest asks for a table, the day, time and party size are checked against them; your system signs the time, and the reservation is sent there.",
+  needs: ["A partner integration listed for your reservation system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug. It is separate from the integration for your ordering system: you can connect either, or both."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account, your location and the areas or tables it gives.",
+    "Choose how reservations arrive, among the ways the integration offers: as a request you confirm in your reservation system, or booked at once there. Nothing is charged in the chat.",
+    VERSION_STEP("0.102.0"),
+    "To stop, press Disconnect: reservation requests are sent to you by email again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+
+const PARTNER_TILE: Record<string, Addon> = { "stay/1": PARTNER_STAYS, "order/1": PARTNER_ORDERS, "appt/1": PARTNER_APPOINTMENTS, "quote/1": PARTNER_QUOTES, "activity/1": PARTNER_ACTIVITIES, "rental/1": PARTNER_RENTALS, "track/1": PARTNER_RECORDS, "table/1": PARTNER_TABLES };
+
+/**
+ * The Partner integrations tiles of a plug-in, by its engine and span: the one contract its engine sells by, and from
+ * 0.102.0 a second for table reservations where the industry takes them (partner-contracts.ts `contractsFor`).
+ */
+function partnerAddon(engine: Engine, span?: Span, reservations?: boolean): Addon[] {
+  return contractsFor(engine, span, { reservations }).map((c) => PARTNER_TILE[c]).filter(Boolean);
 }
 
 // Ticket Tailor (plug-in 0.54.0, ticket-tailor.ts): events plug-ins only, under Event-specific tools (shown only there).
@@ -814,7 +827,7 @@ const TICKET_TAILOR: Addon = {
 export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, dibsy: DIBSY, skipcash: SKIPCASH, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
 
 /** The add-ons offered for a plug-in, by what its engine does. */
-export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] {
+export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservations?: boolean): Addon[] {
   // Slack, the WhatsApp button and the msg2ai assistant's number and join code are set up by the client alone. Ordering and booking on WhatsApp (msg2ai) already
   // runs for pickup orders and room nights; for other plug-in types it needs building.
   const concierge = engine === "order" || (engine === "stay" && span === "nights") ? WHATSAPP_READY : MSG2AI_ASSISTANT;
@@ -822,7 +835,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
   const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, DIBSY, SKIPCASH] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
-  const direct = [...(engine === "stay" && span === "nights" ? [DIRECT_OFFERS] : []), ...partnerAddon(engine, span)];
+  const direct = [...(engine === "stay" && span === "nights" ? [DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
   const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
@@ -832,7 +845,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
 /** The id of every add-on tile, on any plug-in: a partner listing may not take one (integration-listings.ts). */
 export function allAddonIds(): string[] {
   const engines: Engine[] = ["order", "stay", "appt", "quote", "track"];
-  return [...new Set(engines.flatMap((e) => [...addonsFor(e, "nights", true), ...addonsFor(e, "days", true), ...addonsFor(e, "single", true)]).map((a) => a.id))];
+  return [...new Set(engines.flatMap((e) => [...addonsFor(e, "nights", true, true), ...addonsFor(e, "days", true, true), ...addonsFor(e, "single", true, true)]).map((a) => a.id))];
 }
 
 export const addonGroups = (list: Addon[]) => (Object.keys(ADDON_GROUP_LABEL) as AddonGroup[]).map((g) => ({ group: g, label: ADDON_GROUP_LABEL[g], addons: list.filter((a) => a.group === g) })).filter((g) => g.addons.length);

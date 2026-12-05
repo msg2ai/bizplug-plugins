@@ -50,7 +50,7 @@ Each adapter speaks one contract, and a plug-in connects only the contracts made
 | --- | --- | --- |
 | `stay/1` | plug-ins booked by the night (vacation rentals, hotels) | From plug-in version 0.77.0, under **Property management systems (PMS)** |
 | `order/1` | plug-ins that take orders (restaurants, cafés, shops) | From plug-in version 0.99.0, under **Ordering and shop systems (POS, e-commerce)** |
-| `table/1` | restaurants that take table reservations | No plug-in connects it yet (DRAFT contract) |
+| `table/1` | restaurants that take table reservations (beside their ordering system) | From plug-in version 0.102.0, under **Table reservation systems** |
 | `appt/1` | plug-ins booked by the appointment (salons, clinics, studios, consultants) | From plug-in version 0.100.0, under **Scheduling systems** |
 | `quote/1` | home and field services that send estimates | From plug-in version 0.101.0, under **Job and quoting systems (field service)** |
 | `activity/1` | tours, activities and tickets on a date or at a time | From plug-in version 0.101.0, under **Tour, ticket and activity booking systems** |
@@ -560,7 +560,7 @@ Listed: it can be connected in the portal. Code and details: [retail/odoo/](reta
 
 ### Table reservations: `table/1`
 
-For restaurants that take table reservations. No plug-in connects this contract yet: these adapters are references for it. On test, ask for a table, and check the open times.
+For restaurants that take table reservations (beside their ordering system). Connected under **Table reservation systems**. On test, ask for a table, and check the open times.
 
 #### Tilby (tables)
 

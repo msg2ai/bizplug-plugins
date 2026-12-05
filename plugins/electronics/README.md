@@ -1,6 +1,6 @@
 # BizPlug Electronics & Gadgets
 
-Version 0.101.0. Check stock and reserve a gadget for electronics & gadgets businesses.
+Version 0.102.0. Check stock and reserve a gadget for electronics & gadgets businesses.
 
 - Main function: Check stock and reserve a gadget
 - MCP server URL: `https://mcp.bizplug.ai/plugin/electronics` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.101.0. Check stock and reserve a gadget for electronics & gadgets busi
 
 ## Changes
 
+- **0.102.0** (8 December 2026): Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.
 - **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.
 - **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.
 - **0.99.0** (6 December 2026): Partner integrations for menus and shops: an order plug-in reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.
