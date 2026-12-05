@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "woocommerce",
+  "kind": "open",
+  "name": "WooCommerce orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your WooCommerce products, variations, stock and prices in your plug-in, signed quotes with your tax, and pickup orders you confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["WooCommerce"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://retail.adapters.bizplug.ai/woocommerce",
+  "jwks_url": "https://retail.adapters.bizplug.ai/woocommerce/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "store_url", "label": "Store address", "type": "url", "help": "Your shop's https address, for example https://shop.example.", "required": true },
+      { "key": "consumer_key", "label": "REST API consumer key", "type": "secret", "help": "WooCommerce > Settings > Advanced > REST API > Add key, with Read/Write permission (ck_...).", "required": true },
+      { "key": "consumer_secret", "label": "REST API consumer secret", "type": "secret", "help": "The same key's consumer secret (cs_...).", "required": true },
+      { "key": "order_status", "label": "New orders arrive as", "type": "select", "options": ["on-hold", "pending"], "help": "on-hold (default): stock is reduced and you confirm the order. pending: pending payment, stock not reduced.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: any time, and you confirm each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 60.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: your WordPress time zone (Settings > General).", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/retail/woocommerce",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/retail/woocommerce/README.md",
+  "added": "2026-12-04"
+}
