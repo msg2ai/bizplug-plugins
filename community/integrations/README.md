@@ -18,10 +18,8 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
-
-**Where BizPlug runs them.** BizPlug hosts every adapter here in one Vercel project, `bizplug-adapters`, built from the [Dockerfile](Dockerfile) with [server.mts](server.mts) and `ADAPTER_BASE_URL=https://adapters.bizplug.ai`, so each answers at `https://adapters.bizplug.ai/<id>`. Its store is MongoDB (`STORE_URL` and `STORE_DB`), so the image is built with the MongoDB driver (`mongodb@6`). 34 adapters run there. Four are deployed but not started, because BizPlug's own settings with their system are missing: Jobber (`JOBBER_CLIENT_ID`, `JOBBER_CLIENT_SECRET`), Lightspeed Restaurant (`LIGHTSPEED_RESTAURANT_CLIENT_ID`, `LIGHTSPEED_RESTAURANT_CLIENT_SECRET`), Mindbody (`MINDBODY_API_KEY`) and Open Dental (`OPENDENTAL_DEVELOPER_KEY`). Hospitable runs, but its sign-in waits for Hospitable's approval and `HOSPITABLE_CLIENT_ID` and `HOSPITABLE_CLIENT_SECRET`. None has been tested against a real account of its booking system yet, so none is listed.
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
 
@@ -67,7 +65,7 @@ Where a plug-in connects the contract, the first steps are the same for every ad
 4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
 5. Ask the plug-in on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
 
-An adapter that is **not listed yet** cannot be picked in the portal. Every adapter below is deployed by BizPlug at `https://adapters.bizplug.ai/<id>` (four are not started yet: see **Where BizPlug runs them** above), and its listing file is added here once the adapter has been run against a real account. Until then these steps say what connecting will ask for. BizPlug is not affiliated with any of these systems.
+An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed. Until then these steps say what connecting will ask for. A listed adapter's README says what has not yet been checked against a live account of its system; step 5 is where you check it. BizPlug is not affiliated with any of these systems.
 
 ### Stays: `stay/1`
 
@@ -75,7 +73,7 @@ For plug-ins booked by the night (vacation rentals, hotels). Connected under **P
 
 #### Guesty
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/guesty/](vacation-rentals/guesty/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/guesty/](vacation-rentals/guesty/README.md).
 
 **You need**
 
@@ -131,7 +129,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Lodgify
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md).
 
 **You need**
 
@@ -157,7 +155,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Smoobu
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md).
 
 **You need**
 
@@ -187,7 +185,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Beds24
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/beds24/](vacation-rentals/beds24/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/beds24/](vacation-rentals/beds24/README.md).
 
 **You need**
 
@@ -218,7 +216,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Hostaway
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md).
 
 **You need**
 
@@ -247,7 +245,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Cloudbeds
 
-Not listed yet: it cannot be connected in the portal. Code and details: [hospitality/cloudbeds/](hospitality/cloudbeds/README.md).
+Listed: it can be connected in the portal. Code and details: [hospitality/cloudbeds/](hospitality/cloudbeds/README.md).
 
 **You need**
 
@@ -282,7 +280,7 @@ For plug-ins that take orders (restaurants, cafés, shops). Connected under **Or
 
 #### Tilby
 
-Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/tilby/](restaurants/tilby/README.md).
+Listed: it can be connected in the portal. Code and details: [restaurants/tilby/](restaurants/tilby/README.md).
 
 **You need**
 
@@ -308,7 +306,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 - Pickup only: no delivery, and no payment in BizPlug.
 - Whether an order shows on the till and in the kitchen, and whether it prints, has not been checked yet.
-- The adapter has not been run against a live Tilby shop yet: every test runs against a stand-in built from Tilby's published API, and it is not connectable yet.
+- The adapter has not been run against a live Tilby shop yet: every test runs against a stand-in built from Tilby's published API.
 
 #### Foodics
 
@@ -342,7 +340,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 #### Loyverse
 
-Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/loyverse/](restaurants/loyverse/README.md).
+Listed: it can be connected in the portal. Code and details: [restaurants/loyverse/](restaurants/loyverse/README.md).
 
 **You need**
 
@@ -369,11 +367,11 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 - Loyverse's API cannot hold an unpaid order, so there is no order for you to confirm: only paid orders reach Loyverse. BizPlug's checkout is not built yet, so until it is nothing is paid or written.
 - Whether a receipt made this way reaches the kitchen printer, the Kitchen Display app or the POS is not documented and not checked: watch your receipts.
 - A held order reserves nothing in Loyverse. At most 1,000 items are read.
-- The adapter has not been run against a live Loyverse account yet: every test runs against a stand-in built from Loyverse's published API, and it is not connectable yet.
+- The adapter has not been run against a live Loyverse account yet: every test runs against a stand-in built from Loyverse's published API.
 
 #### Clover
 
-Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/clover/](restaurants/clover/README.md).
+Listed: it can be connected in the portal. Code and details: [restaurants/clover/](restaurants/clover/README.md).
 
 **You need**
 
@@ -399,7 +397,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 - A basket Clover discounts or adds a service charge to is not quoted. No images, descriptions or allergens: Clover's inventory API has none.
 - Whether the order prints to a kitchen printer, and whether it works for European and Latin American merchants, has not been checked.
-- The adapter has not been run against a live Clover merchant yet: every test runs against a stand-in built from Clover's published API, and it is not connectable yet.
+- The adapter has not been run against a live Clover merchant yet: every test runs against a stand-in built from Clover's published API.
 
 #### Lightspeed Restaurant
 
@@ -426,14 +424,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but not started until BizPlug has its Lightspeed API client, and it has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
 - Pickup only: no delivery, combos, table orders, discounts or tips, and no payment in BizPlug. At most 10 locations and 500 items per menu.
 - No price is quoted while the location is not ready for online orders, or where tax is added at the till (North American menus, usually).
 - An order cannot be withdrawn through the plug-in: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
 
 #### Shopify
 
-Not listed yet: it cannot be connected in the portal. Code and details: [retail/shopify/](retail/shopify/README.md).
+Listed: it can be connected in the portal. Code and details: [retail/shopify/](retail/shopify/README.md).
 
 **You need**
 
@@ -457,14 +455,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real Shopify store. Its README lists what is still to verify in a development store.
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Shopify store. Its README lists what is still to verify in a development store.
 - Pickup only: no shipping or local delivery, no discount codes or automatic discounts, gift cards or subscriptions.
 - Quotes are in the shop's currency only. Stock is the total over all locations, and the pickup address is the shop's address.
 - Products with more than 25 variants are not shown in full in the menu, but can still be ordered.
 
 #### WooCommerce
 
-Not listed yet: it cannot be connected in the portal. Code and details: [retail/woocommerce/](retail/woocommerce/README.md).
+Listed: it can be connected in the portal. Code and details: [retail/woocommerce/](retail/woocommerce/README.md).
 
 **You need**
 
@@ -488,14 +486,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real store. Its README lists what is still to verify on a test store.
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real store. Its README lists what is still to verify on a test store.
 - The adapter works out the tax itself from your tax settings; an order whose WooCommerce total differs from the signed total is deleted and refused. Compound tax rates are not priced.
 - Pickup only: no shipping or local delivery, coupons, product add-ons, bundles, grouped products or variations with an "any" attribute.
 - A store that redirects (for example from `http` to `https`, or to `www.`) is refused.
 
 #### BigCommerce
 
-Not listed yet: it cannot be connected in the portal. Code and details: [retail/bigcommerce/](retail/bigcommerce/README.md).
+Listed: it can be connected in the portal. Code and details: [retail/bigcommerce/](retail/bigcommerce/README.md).
 
 **You need**
 
@@ -522,14 +520,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real BigCommerce store. Its README lists what is still to verify against a real account.
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real BigCommerce store. Its README lists what is still to verify against a real account.
 - Orders made this way send no order email (BigCommerce documents this). An order whose BigCommerce total differs from the signed total, for example from a price list or customer group price, is archived at once and refused.
 - Pickup only: no shipping or delivery, coupons, promotions, bulk pricing, gift wrapping or digital products. A product with a required text, date, file, checkbox or product-list option cannot be ordered.
 - Quotes are in the store's default currency. The menu shows up to 100 products without a search, 50 with one. A location's special opening hours (holidays) are not read.
 
 #### Odoo
 
-Not listed yet: it cannot be connected in the portal. Code and details: [retail/odoo/](retail/odoo/README.md).
+Listed: it can be connected in the portal. Code and details: [retail/odoo/](retail/odoo/README.md).
 
 **You need**
 
@@ -555,7 +553,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real Odoo database. Its README lists what is still to verify against a real account.
+- Not listed yet: nothing is deployed, and the adapter has not been run against a real Odoo database. Its README lists what is still to verify against a real account.
 - API keys last at most three months: make a new one and connect again before it runs out.
 - Only simple percentage taxes are priced; a fixed, group or code tax, or a basket mixing included and added taxes, gets no quote. A quotation whose Odoo total differs from the signed total is deleted and refused.
 - Pickup only: no delivery or shipping, pricelists, discounts, optional products, product images or stock counts. Odoo Point of Sale and Odoo 16 or earlier are not served.
@@ -630,7 +628,7 @@ For plug-ins booked by the appointment (salons, clinics, studios, consultants). 
 
 #### Cal.com
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/calcom/](appointments/calcom/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/calcom/](appointments/calcom/README.md).
 
 **You need**
 
@@ -652,14 +650,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Seated and recurring event types are shown but not booked through the plug-in, and a host cannot be chosen for team or round-robin event types. An event type that is not paid shows no price.
 - Cal.com allows 120 API requests a minute per key; each open-times lookup is one request.
 - The adapter has not been run against a live Cal.com account yet: it is tested against a stand-in built from Cal.com's API reference.
 
 #### Acuity Scheduling
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/acuity/](appointments/acuity/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/acuity/](appointments/acuity/README.md).
 
 **You need**
 
@@ -682,14 +680,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Acuity has no step where you confirm a booking, and the customer's note is not passed on: only an admin may set notes.
 - Classes and series are shown but not booked through the plug-in; add-ons, coupons and packages are not used.
 - The adapter has not been run against a live Acuity account yet. Whether Acuity accepts an unpaid booking of a priced type through its API (the `visit` option) is still to verify.
 
 #### Calendly
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/calendly/](appointments/calendly/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/calendly/](appointments/calendly/README.md).
 
 **You need**
 
@@ -712,7 +710,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published. Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published. Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
 - Paid event types are not offered (Calendly's API cannot book them), no prices are shown, and only an event type's default length can be booked. Group events are shown, not booked.
 - A booking cannot be moved through the plug-in: the customer moves it on Calendly's own reschedule page.
 - Calendly allows 50 API requests a minute per user on the Free plan and 500 on paid plans.
@@ -720,7 +718,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 #### SimplyBook.me
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/simplybook/](appointments/simplybook/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/simplybook/](appointments/simplybook/README.md).
 
 **You need**
 
@@ -745,14 +743,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Classes, group bookings, recurring series and products are not offered. One location per connection, and a moved booking keeps its performer.
 - The customer's note is not passed to SimplyBook.me: its booking call has no free-text field.
 - The adapter has not been run against a live SimplyBook.me account yet: it is tested against a stand-in built from SimplyBook.me's API documentation.
 
 #### Zoho Bookings
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/zoho-bookings/](appointments/zoho-bookings/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/zoho-bookings/](appointments/zoho-bookings/README.md).
 
 **You need**
 
@@ -779,7 +777,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - When the day's API calls run out, the adapter gives no open times until Zoho's day resets, and the plug-in falls back to your published hours.
 - Classes, resources and collective bookings are shown but not booked. One workspace per connection. Custom booking fields are not sent and prepaid services are not detected (both to verify).
 - The adapter has not been run against a live Zoho account yet: it is tested against a stand-in built from Zoho's API reference.
@@ -814,14 +812,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but not started until BizPlug has its Mindbody API key, and has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Appointments only: classes, enrollments and courses are not covered. No price is shown and no pass is applied: you settle payment as usual.
 - A site that requires more client fields than name, email and phone may refuse new clients (to verify); existing clients book as usual.
 - The adapter has not been run against a live Mindbody site yet: it is tested against a stand-in built from Mindbody's Public API v6.
 
 #### HubSpot
 
-Not listed yet: it cannot be connected in the portal. Code and details: [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md).
+Listed: it can be connected in the portal. Code and details: [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md).
 
 **You need**
 
@@ -845,14 +843,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - A meeting cannot be cancelled or moved through the plug-in: HubSpot's API does neither, so the customer contacts you. No prices are shown, and group or round-robin members cannot be chosen.
 - The customer's note and guests are not passed to HubSpot.
 - The adapter has not been run against a live HubSpot account yet: it is tested against a stand-in built from HubSpot's API reference. Among other things, the units of the booking's start time and length are to verify.
 
 #### Zenoti
 
-Not listed yet: it cannot be connected in the portal. Code and details: [wellness/zenoti/](wellness/zenoti/README.md).
+Listed: it can be connected in the portal. Code and details: [wellness/zenoti/](wellness/zenoti/README.md).
 
 **You need**
 
@@ -876,7 +874,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - A cancellation inside the center's cancellation-fee window is refused, so no fee is charged through the chat. A price is shown only when it includes tax.
 - One customer and one service per appointment: no group bookings, add-ons, packages, classes or memberships, and no payment in the chat.
 - Zenoti allows 60 API calls a minute for the whole organization, and open times cost two calls per day shown.
@@ -884,7 +882,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 #### Boulevard
 
-Not listed yet: it cannot be connected in the portal. Code and details: [wellness/boulevard/](wellness/boulevard/README.md).
+Listed: it can be connected in the portal. Code and details: [wellness/boulevard/](wellness/boulevard/README.md).
 
 **You need**
 
@@ -910,41 +908,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Add-ons, options, group bookings, classes, packages and memberships are not offered. A moved appointment keeps the same person.
 - Cancelling through the plug-in is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
 - The adapter has not been run against a live Boulevard business yet: it is built from Boulevard's public developer documentation and tested against a stand-in.
 
-#### Vagaro
-
-Not listed yet: it cannot be connected in the portal. Code and details: [wellness/vagaro/](wellness/vagaro/README.md).
-
-**You need**
-
-- API access turned on for your Vagaro account: Vagaro enables it on request (its Enterprise Sales Team), and it is not on by default.
-- The client ID and client secret of your Vagaro account (Settings, Developers, APIs & Webhooks).
-
-**In the BizPlug portal**
-
-1. **Vagaro region** (required): the subdomain of your Vagaro login address, such as `us04`.
-2. **Client ID** and **Client secret** (required).
-3. **Time zone** (required): your location's time zone, such as `America/New_York`. Vagaro's API does not state it.
-4. **Business ID (optional)**: needed only when your credentials open several locations; one connection per location.
-5. **Your booking page (optional)**: where customers book. Default: your Vagaro listing page.
-6. Press **Connect**. The adapter gets a token from Vagaro, reads your location and its services before it answers.
-
-**How customers book:** The plug-in shows your Vagaro services, staff and real open times; the customer books the time they chose on your own Vagaro page. Vagaro's API cannot make appointments, so nothing is booked, moved or cancelled through the chat.
-
-**Good to know**
-
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
-- Your opening hours are not read: Vagaro's API has none to read.
-- A price is shown only when Vagaro shows it online, it is not a "from" price, and every provider charges the same; with a chosen person, that person's price.
-- The adapter has not been run against a live Vagaro account yet: it is built from Vagaro's public API documentation and tested against a stand-in.
-
 #### NexHealth
 
-Not listed yet: it cannot be connected in the portal. Code and details: [dental/nexhealth/](dental/nexhealth/README.md).
+Listed: it can be connected in the portal. Code and details: [dental/nexhealth/](dental/nexhealth/README.md).
 
 **You need**
 
@@ -970,7 +941,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown (NexHealth states none), and appointments cannot be moved through the plug-in.
 - A cancellation is written back to every system except OrthoTrac and PracticeWorks; on those two it stays in NexHealth and your office does not see it. A booking NexHealth fails to write into your system stays a request until your office acts.
 - The adapter has not been run against a live NexHealth account yet: it is tested against a stand-in built from NexHealth's API reference.
@@ -1004,14 +975,14 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but not started until BizPlug has its Open Dental developer key, and has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown, and practices with several clinics are not supported. Insurance, birth date and other intake questions are not asked: you ask them when you confirm.
 - Open Dental allows one API request a second per customer key; each open-times lookup is one request, and each appointment three or four.
 - The adapter has not been run against a live Open Dental database yet: it is tested against a stand-in built from Open Dental's API documentation.
 
 #### Dentally
 
-Not listed yet: it cannot be connected in the portal. Code and details: [dental/dentally/](dental/dentally/README.md).
+Listed: it can be connected in the portal. Code and details: [dental/dentally/](dental/dentally/README.md).
 
 **You need**
 
@@ -1039,7 +1010,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown: Dentally prices treatments through fees, not appointment reasons. Rooms, several sites per connection and treatment-plan appointments are not used, and a moved appointment keeps its practitioner.
 - The adapter has not been run against a live Dentally practice yet: it is tested against a stand-in built from Dentally's NexGen API description. How Dentally's free times are cut into starts, and that a `Pending` appointment holds its time, are still to verify.
 
@@ -1078,7 +1049,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [home-se
 
 #### ServiceM8
 
-Not listed yet: it cannot be connected in the portal. Code and details: [home-services/servicem8/](home-services/servicem8/README.md).
+Listed: it can be connected in the portal. Code and details: [home-services/servicem8/](home-services/servicem8/README.md).
 
 **You need**
 
@@ -1110,7 +1081,7 @@ For tours, activities and tickets on a date or at a time. Connected under **Tour
 
 #### Bókun
 
-Not listed yet: it cannot be connected in the portal. Code and details: [tours-activities/bokun/](tours-activities/bokun/README.md).
+Listed: it can be connected in the portal. Code and details: [tours-activities/bokun/](tours-activities/bokun/README.md).
 
 **You need**
 
@@ -1138,7 +1109,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [tours-a
 
 #### Rezdy
 
-Not listed yet: it cannot be connected in the portal. Code and details: [tours-activities/rezdy/](tours-activities/rezdy/README.md).
+Listed: it can be connected in the portal. Code and details: [tours-activities/rezdy/](tours-activities/rezdy/README.md).
 
 **You need**
 
@@ -1169,7 +1140,7 @@ For equipment and other rentals by the hour or the day. Connected under **Rental
 
 #### Booqable
 
-Not listed yet: it cannot be connected in the portal. Code and details: [rentals/booqable/](rentals/booqable/README.md).
+Listed: it can be connected in the portal. Code and details: [rentals/booqable/](rentals/booqable/README.md).
 
 **You need**
 
@@ -1199,7 +1170,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [rentals
 
 #### Checkfront
 
-Not listed yet: it cannot be connected in the portal. Code and details: [rentals/checkfront/](rentals/checkfront/README.md).
+Listed: it can be connected in the portal. Code and details: [rentals/checkfront/](rentals/checkfront/README.md).
 
 **You need**
 
@@ -1234,7 +1205,7 @@ For associations and other plug-ins that look up members or records and take app
 
 #### Wild Apricot
 
-Not listed yet: it cannot be connected in the portal. Code and details: [associations/wildapricot/](associations/wildapricot/README.md).
+Listed: it can be connected in the portal. Code and details: [associations/wildapricot/](associations/wildapricot/README.md).
 
 **You need**
 
@@ -1265,7 +1236,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [associa
 
 #### Airtable
 
-Not listed yet: it cannot be connected in the portal. Code and details: [associations/airtable-members/](associations/airtable-members/README.md).
+Listed: it can be connected in the portal. Code and details: [associations/airtable-members/](associations/airtable-members/README.md).
 
 **You need**
 
@@ -1291,7 +1262,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [associa
 
 **Good to know**
 
-- Not listed yet: the adapter is deployed but has not been run against a real account, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
 - The directory shows at most 500 opted-in members with an active status. A member look-up needs the member number and the email on record, and answers only status, level and renewal date.
 - Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
 - No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.
