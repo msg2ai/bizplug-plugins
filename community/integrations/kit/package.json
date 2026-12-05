@@ -13,7 +13,9 @@
     "keys": "node bin/keys.ts",
     "example": "node example/server.ts --dev",
     "play": "node bin/play.ts",
-    "new": "node bin/new.ts"
+    "new": "node bin/new.ts",
+    "conform": "node bin/conform.ts",
+    "conform:references": "node bin/conform-references.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
