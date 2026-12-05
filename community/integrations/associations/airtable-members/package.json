@@ -1,0 +1,23 @@
+{
+  "name": "bizplug-airtable-members",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: an association's, chamber's or directory's members, levels and applications kept in its own Airtable base, served to BizPlug plug-ins by the track/1 DRAFT contract: a member directory (opted-in members, directory fields only), membership look-ups with a verifier, applications and enquiries.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

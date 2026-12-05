@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "airtable-members",
+  "kind": "open",
+  "name": "Airtable members and requests (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: opted-in members in a directory (directory fields only), membership look-ups, and applications or enquiries in your Airtable base.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "track/1",
+  "systems": ["Airtable"],
+  "spans": ["records"],
+  "capabilities": ["directory", "lookup", "submit"],
+  "base_url": "https://associations.adapters.bizplug.ai/airtable-members",
+  "jwks_url": "https://associations.adapters.bizplug.ai/airtable-members/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "token", "label": "Airtable personal access token", "type": "secret", "help": "airtable.com/create/tokens: scopes data.records:read, data.records:write and schema.bases:read, access to this base only.", "required": true },
+      { "key": "base_id", "label": "Base id", "type": "text", "help": "Starts with app: the part of the base's address after airtable.com/.", "required": true },
+      { "key": "field_names", "label": "Your table and field names (optional)", "type": "text", "help": "Only where yours differ from the README: one 'key = Name' a line, such as 'members_table = People' or 'number = Membership ID'.", "required": false },
+      { "key": "organization_name", "label": "Organization name (optional)", "type": "text", "help": "Default: the base's name.", "required": false },
+      { "key": "website", "label": "Website (optional)", "type": "url", "help": "Your organization's https site.", "required": false },
+      { "key": "currency", "label": "Currency of your dues (optional)", "type": "text", "help": "Three letters, such as QAR, EUR or USD. Without it, dues are not shown.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/associations/airtable-members",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/associations/airtable-members/README.md",
+  "added": "2026-12-05"
+}
