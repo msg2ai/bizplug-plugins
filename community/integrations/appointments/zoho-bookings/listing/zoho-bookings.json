@@ -3,7 +3,7 @@
   "id": "zoho-bookings",
   "kind": "open",
   "name": "Zoho Bookings appointments (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Zoho Bookings services, staff and real open times in your plug-in, with appointments made in Zoho Bookings, in your own Zoho data centre.",
+  "summary": "DRAFT, not connectable yet: your Zoho Bookings services, staff and open times in your plug-in, with appointments made in Zoho Bookings in your own data centre.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "appt/1",
   "systems": ["Zoho Bookings"],
@@ -12,12 +12,11 @@
   "base_url": "https://appointments.adapters.bizplug.ai/zoho-bookings",
   "jwks_url": "https://appointments.adapters.bizplug.ai/zoho-bookings/.well-known/jwks.json",
   "checkout": ["instant"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [
       { "key": "data_centre", "label": "Zoho data centre", "type": "select", "options": ["us", "eu", "in", "au", "jp", "ca", "sa", "uk", "cn"], "help": "Where your Zoho account lives: the end of the address you sign in at (zoho.com is us, zoho.eu eu, zoho.in in, zoho.sa sa, zohocloud.ca ca...).", "required": true },
-      { "key": "client_id", "label": "Self Client: Client ID", "type": "text", "help": "In the Zoho API console of your data centre (api-console.zoho.<your domain>): Self Client, Client Secret tab.", "required": true },
+      { "key": "client_id", "label": "Self Client: Client ID", "type": "text", "help": "In the Zoho API console of your data centre (api-console.zoho.com, .eu, .in and so on): Self Client, Client Secret tab.", "required": true },
       { "key": "client_secret", "label": "Self Client: Client Secret", "type": "secret", "help": "From the same Client Secret tab.", "required": true },
       { "key": "grant_code", "label": "Grant code", "type": "secret", "help": "Self Client > Generate Code, scope zohobookings.data.CREATE. It lasts the few minutes you choose and is used once. Or give a refresh token instead.", "required": false },
       { "key": "refresh_token", "label": "Refresh token (instead of a grant code)", "type": "secret", "help": "If you already exchanged a grant code for a refresh token with scope zohobookings.data.CREATE.", "required": false },
