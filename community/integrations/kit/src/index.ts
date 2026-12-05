@@ -8,6 +8,7 @@
  *   createStayApp    stay/1's routes, limits and error format around the adapter's own functions
  *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
  *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
+ *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
  *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
@@ -30,6 +31,7 @@ export { readCustomer, readNote, type Customer } from "./customer.ts";
 export { canonical, contractOffers, type OfferKind, type SignedContractOffer } from "./offers.ts";
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
+export { DAYS, hhmm, isOpen, local, parseHours, toUtc, validZone, weekday, type Day, type Hours } from "./hours.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";

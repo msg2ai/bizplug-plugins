@@ -2,7 +2,7 @@
 
 This guide takes you from nothing to a [`stay/1`](../../../integrations/stay-1.md) adapter for a booking system (a PMS) that BizPlug does not reach yet. One command makes an adapter that already works. You then make three files yours, and run the checks that stand in for BizPlug.
 
-**Restaurants (DRAFT):** two more contracts are drafted beside `stay/1`, not yet called by BizPlug: [`order/1`](contracts/order-1.md) (a menu, a signed price for a basket, an order) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request). The kit serves them with `createOrderApp` and `createTableApp` in place of `createStayApp`; everything else in this guide (the connection, the signature, offers, the store, the stand-in, deploying) is the same. The reference is [../restaurants/tilby/](../restaurants/tilby/). `bin/new.ts` still makes a `stay/1` adapter.
+**Restaurants (DRAFT):** two more contracts are drafted beside `stay/1`, not yet called by BizPlug: [`order/1`](contracts/order-1.md) (a menu, a signed price for a basket, an order) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request). The kit serves them with `createOrderApp` and `createTableApp` in place of `createStayApp`; everything else in this guide (the connection, the signature, offers, the store, the stand-in, deploying) is the same. The references are [../restaurants/tilby/](../restaurants/tilby/) (a restaurant POS), and [../retail/shopify/](../retail/shopify/) and [../retail/woocommerce/](../retail/woocommerce/) (shops: products with sizes and colours, stock, a searched catalog, tax worked out by the shop system or from its rates). `parseHours` and `isOpen` (src/hours.ts) read the pickup hours a business types. `bin/new.ts` still makes a `stay/1` adapter.
 
 You need no access to BizPlug to build and test it: no account, no key and no test plug-in. You need no database, and no host before you deploy in step 9. Everything BizPlug does to an adapter is played on your own machine, with real signatures.
 
@@ -378,6 +378,8 @@ An open listing needs public source under an open-source licence, and it may liv
 | [../vacation-rentals/guesty/](../vacation-rentals/guesty/) | A client id and secret, an access token kept sealed in the store and shared by an account's connections, holds and requests made from the booking system's own quote. |
 | [../vacation-rentals/hospitable/](../vacation-rentals/hospitable/) | A sign-in (OAuth) with renewed tokens, the booking system's own quotes and booking links, no reservation by API. |
 | [../restaurants/tilby/](../restaurants/tilby/) | DRAFT `order/1` and `table/1`: a static token, a menu priced locally, one offer one order (`placeOnce`), two listings served from one folder. |
+| [../retail/shopify/](../retail/shopify/) | DRAFT `order/1` for shops: a self-serve app's client credentials exchanged for a 24-hour token kept sealed in the store, a catalog searched upstream, a quote priced by the system itself (`draftOrderCalculate`), a draft order checked against the signed total. |
+| [../retail/woocommerce/](../retail/woocommerce/) | DRAFT `order/1` for shops at a merchant's own address: an address checked to be public, a key sent as Basic auth or query string, tax worked out exactly from the store's rates, an order made pending and checked against the signed total before it counts. |
 
 ## Security checklist
 
