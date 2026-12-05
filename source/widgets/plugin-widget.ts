@@ -1986,6 +1986,7 @@ function dishesView() {
 // course by course from the restaurant's own dishes and prices: each dish with its photo, how many, the price and the
 // line total, then the total and the amount per person. Send with my reservation opens the reservation form with the
 // plan in its special requests; Change asks the assistant for another dish. Nothing is ordered or reserved here.
+const MEAL_ASK = "Help me plan a meal at {business}: ask me how many we are, any diets or foods to avoid, and our budget per person, then suggest a menu course by course from the published menu.";
 function mealFormView() {
   const o = opt("mealplan");
   return '<div class="form">' + top(o ? o.title : "Plan a meal") + '<div class="hint">' + esc((o && o.description) || "") + "</div>" +
@@ -3090,6 +3091,9 @@ function openOption(i) {
   // under the rental concierge's kinds, so on every other business the button opened its question form instead.
   if (o.kind === "dishes") { state.f.dq = ""; run(o.tool, {}, o.example); return; }
   // 0.97.0: Plan a meal opens its short form; without a card that runs tools, the chat plans it.
+  // 0.98.0 (mealPlanChat): Plan a meal hands the request to the chat, in the card's language; the assistant asks
+  // what is missing and plans from the published menu.
+  if (o.kind === "mealplan" && o.chat) { ask(tr(MEAL_ASK).split("{business}").join(p().businessName || p().title || "")); return; }
   if (o.kind === "mealplan") { if (!inCard()) { ask(o.example); return; } state.error = ""; state.view = "mealform"; render(); return; }
   // 0.25.0: committees, and news, events and newsletter, each on its own screen.
   if (o.kind === "forms") { state.formSel = ""; state.data.forms = { items: p().forms || [] }; state.view = "forms"; render(); return; }

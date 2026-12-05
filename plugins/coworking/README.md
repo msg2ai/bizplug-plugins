@@ -1,6 +1,6 @@
 # BizPlug Coworking & Offices
 
-Version 0.97.0. Desk and office availability and rates for coworking & offices businesses.
+Version 0.98.0. Desk and office availability and rates for coworking & offices businesses.
 
 - Main function: Desk and office availability and rates
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coworking` (streamable HTTP, no sign-in)
@@ -41,6 +41,7 @@ Version 0.97.0. Desk and office availability and rates for coworking & offices b
 
 ## Changes
 
+- **0.98.0** (5 December 2026): Plan a meal moves to the chat: the option asks ChatGPT or Claude, which plans the meal course by course from the restaurant's published menu and prices.
 - **0.97.0** (5 December 2026): Plan a meal: a restaurant's guests say how many they are, their budget and what to avoid, and get a menu course by course from the restaurant's own dishes and prices.
 - **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
 - **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
