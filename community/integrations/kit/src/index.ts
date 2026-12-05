@@ -49,4 +49,3 @@ export { listener, main, missingNeeds, mount, run, type AdapterModule, type Runn
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
 export { createCaller, payloadOf, type Answer, type CallOptions, type Caller, type CallerOptions } from "./caller.ts";
-export { DIRECTORY_MAX_PAGE, DIRECTORY_PAGE, LOOKUPS_PER_CONNECTION, LOOKUPS_PER_REFERENCE, LOOKUP_WINDOW_MS, NOT_FOUND, REFERENCE, REQUEST_ID, REQUEST_STATES, TRACK_ID, TRACK_METHODS, VERIFIERS, createTrackApp, lookupLimits, readDirectoryQuery, readLookup, readTrackRequest, requestKey, sameText, type DirectoryQuery, type Lookup, type RequestState, type TrackAdapter, type TrackRequest, type Verifier } from "./track.ts";
