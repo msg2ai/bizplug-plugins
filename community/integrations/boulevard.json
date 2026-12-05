@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "boulevard",
+  "kind": "open",
+  "name": "Boulevard appointments",
+  "summary": "Your Boulevard services, staff and real open times in your plug-in, with appointments booked in Boulevard.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Boulevard"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://adapters.bizplug.ai/boulevard",
+  "jwks_url": "https://adapters.bizplug.ai/boulevard/.well-known/jwks.json",
+  "checkout": ["instant", "partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "business_id", "label": "Boulevard business ID", "type": "text", "help": "Your business's UUID in Boulevard, as shown in the Developer Portal.", "required": true },
+      { "key": "client_id", "label": "App client ID", "type": "text", "help": "The OAuth client ID of the Boulevard app installed on your business (Developer Portal: Manage Apps, OAuth Credentials).", "required": true },
+      { "key": "client_secret", "label": "App client secret", "type": "secret", "help": "That app's OAuth client secret, as the Developer Portal shows it.", "required": true },
+      { "key": "location_id", "label": "Location ID (optional)", "type": "text", "help": "Needed only when the business has several locations: one connection per location.", "required": false },
+      { "key": "currency", "label": "Currency (optional)", "type": "text", "help": "USD or CAD: the currency of your Boulevard prices. Empty: prices are not shown.", "required": false },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "text", "help": "Your own online booking page, for services that need a card or answers at booking. Default: Boulevard's custom booking URL.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/wellness/boulevard",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/wellness/boulevard/README.md",
+  "added": "2026-12-05"
+}

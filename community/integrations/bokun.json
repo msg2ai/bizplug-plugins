@@ -1,0 +1,28 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "bokun",
+  "kind": "open",
+  "name": "Bókun tours and tickets",
+  "summary": "Your Bókun experiences, start times and places left in your plug-in, signed ticket prices, and bookings made in Bókun.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "activity/1",
+  "systems": ["Bókun"],
+  "spans": ["dates", "times"],
+  "capabilities": ["location", "products", "availability", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/bokun",
+  "jwks_url": "https://adapters.bizplug.ai/bokun/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "octo_token", "label": "Bókun OCTO token", "type": "secret", "help": "In Bókun: Settings, Connectivity (or Connections), API keys: a key with the OCTO token on. Add a slash and your vendor id (token/12345) to offer more than 100 products.", "required": true },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where customers book and pay on your own site. May use {product}, {option}, {date}, {time}, {tickets}. Empty: bookings are made in Bókun from the chat.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/tours-activities/bokun",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/tours-activities/bokun/README.md",
+  "added": "2026-12-04"
+}

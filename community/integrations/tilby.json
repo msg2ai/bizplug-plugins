@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "tilby",
+  "kind": "open",
+  "name": "Tilby orders",
+  "summary": "Your Tilby menu, prices and photos in your plug-in, signed takeaway quotes, and pickup orders sent to Tilby for you to confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Tilby"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://adapters.bizplug.ai/tilby",
+  "jwks_url": "https://adapters.bizplug.ai/tilby/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_token", "label": "Tilby API token", "type": "secret", "help": "The static token for your shop, from Tilby for this integration.", "required": true },
+      { "key": "price_list", "label": "Price list for online orders", "type": "select", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "help": "Which of Tilby's ten price lists takeaway orders use. Default 1.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 12:00-14:30 19:00-23:00; sat-sun 19:00-23:30. Empty: any time, and you confirm each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be ready. Default 20.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default Europe/Rome.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/tilby",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/tilby/README.md",
+  "countries": ["IT"],
+  "added": "2026-12-04"
+}

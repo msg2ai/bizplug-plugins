@@ -1,0 +1,28 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "rezdy",
+  "kind": "open",
+  "name": "Rezdy tours and tickets",
+  "summary": "Your Rezdy products, sessions and seats left in your plug-in, signed ticket prices, and bookings made in Rezdy.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "activity/1",
+  "systems": ["Rezdy"],
+  "spans": ["times"],
+  "capabilities": ["location", "products", "availability", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/rezdy",
+  "jwks_url": "https://adapters.bizplug.ai/rezdy/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Rezdy API key", "type": "secret", "help": "In Rezdy: Integrations, Rezdy API: request a key (Rezdy may take up to 48 hours to issue it).", "required": true },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where customers book and pay on your own site; product, date, time and tickets are added to it. Empty: bookings are made in Rezdy from the chat.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/tours-activities/rezdy",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/tours-activities/rezdy/README.md",
+  "added": "2026-12-05"
+}
