@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "loyverse",
+  "kind": "open",
+  "name": "Loyverse orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Loyverse menu in your plug-in, signed pickup quotes, and orders paid in BizPlug's checkout saved as Loyverse receipts.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Loyverse"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://restaurants.adapters.bizplug.ai/loyverse",
+  "jwks_url": "https://restaurants.adapters.bizplug.ai/loyverse/.well-known/jwks.json",
+  "checkout": ["bizplug_checkout"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "access_token", "label": "Loyverse access token", "type": "secret", "help": "A personal access token from Loyverse's Back Office: Integrations, Access tokens, Add access token.", "required": true },
+      { "key": "time_zone", "label": "Time zone", "type": "text", "help": "Your restaurant's time zone, for example Europe/Lisbon. Loyverse's API does not give it.", "required": true },
+      { "key": "store_id", "label": "Store ID (if you have several stores)", "type": "text", "help": "Only when your account has more than one store: the ID of the store that takes these orders. Connect without it to see the list.", "required": false },
+      { "key": "payment_type", "label": "Payment type for BizPlug orders", "type": "text", "help": "The name of a payment type (type Other) you made for this store in the Back Office, under Settings, Payment types. Paid BizPlug orders are recorded with it. Default: BizPlug.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 08:00-18:00; sat 09:00-13:00. Empty: any time.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be ready. Default 20.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/loyverse",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/loyverse/README.md",
+  "added": "2026-12-05"
+}
