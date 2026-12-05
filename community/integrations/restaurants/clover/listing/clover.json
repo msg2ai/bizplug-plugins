@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "clover",
+  "kind": "open",
+  "name": "Clover orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Clover menu in your plug-in, signed pickup quotes with Clover's tax, and orders open on your Clover devices to prepare.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Clover"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://restaurants.adapters.bizplug.ai/clover",
+  "jwks_url": "https://restaurants.adapters.bizplug.ai/clover/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "merchant_id", "label": "Clover merchant ID", "type": "text", "help": "The 13-character ID of your Clover business, shown in the Clover Dashboard (its web address after /m/, or under Account & Setup).", "required": true },
+      { "key": "api_token", "label": "Clover API token", "type": "secret", "help": "Make one in the Clover Dashboard: Account & Setup, API Tokens, Create new token, with read access to Merchant, Inventory and Orders and write access to Orders.", "required": true },
+      { "key": "region", "label": "Clover region", "type": "select", "options": ["na", "eu", "la", "sandbox"], "help": "na: United States and Canada; eu: Europe; la: Latin America; sandbox: a Clover developer test merchant. Default na.", "required": false },
+      { "key": "order_type", "label": "Order type for these orders (optional)", "type": "text", "help": "The name of a Clover order type, such as Take Out. Empty: your take-out or pickup type, else your default one.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 07:00-15:00; sat 08:00-14:00. Empty: any time, and you confirm each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 20.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/clover",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/clover/README.md",
+  "countries": ["US", "CA", "GB", "IE", "AT", "DE", "NL"],
+  "added": "2026-12-05"
+}
