@@ -31,6 +31,7 @@ export { canonical, contractOffers, type OfferKind, type SignedContractOffer } f
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
+export { MAX_EXTRAS, MAX_RENTAL_AHEAD_DAYS, MAX_RENTAL_DAYS, MAX_RENTAL_QUANTITY, MAX_WINDOW_DAYS, RATE_UNITS, RENTAL_METHODS, RENTAL_SPANS, RESOURCE_ID, UNIT_MS, billableUnits, cheapestRate, createRentalApp, freeWindows, localDateTime, overlaps, readRange, readRentalAvailability, readRentalMethod, readRentalRequest, rentalOffers, rentalRequest, unknownRental, validTimeZone, zonedTime, type AvailabilityQuery, type Range, type Rate, type RateUnit, type RentalAdapter, type RentalMethod, type RentalRequest, type SignedRentalOffer } from "./rental.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
