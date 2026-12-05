@@ -12,10 +12,11 @@ export type IntegrationListingRules = {
   /** Which repository the file is in: `open` takes only open-source, free listings, `paid` only partner-billed ones. */
   repo: "open" | "paid";
   /**
-   * Contracts BizPlug serves, and the spans and capabilities each allows. `places` is the capability that makes the
+   * Contracts BizPlug serves, and the spans and capabilities each allows. `checkout` lists the checkout methods the
+   * contract defines (default: partner_link, bizplug_checkout, host_confirms). `places` is the capability that makes the
    * booking, order or reservation, which bizplug_checkout and host_confirms need.
    */
-  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string }>;
+  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string; checkout?: string[] }>;
   /** Ids already taken: listings in either repository, and BizPlug's own integration tiles (`ADDONS` ids in plugin-addons.ts). */
   takenIds: string[];
 };
@@ -24,9 +25,16 @@ export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
   "stay/1": { spans: ["nights"], capabilities: ["units", "calendar", "quote", "book"], required: ["units", "calendar", "quote"], places: "book" },
   // DRAFT restaurant contracts: a listing can be checked and merged, but no plug-in connects one yet (integration-listings.ts).
   "order/1": { spans: ["orders"], capabilities: ["location", "menu", "quote", "order"], required: ["menu", "quote"], places: "order" },
-  "table/1": { spans: ["tables"], capabilities: ["location", "availability", "quote", "reserve"], required: ["availability", "quote"], places: "reserve" },
+  "table/1": { spans: ["tables"], capabilities: ["location", "availability", "quote", "reserve"], required: ["availability", "quote"], places: "reserve", checkout: ["partner_link", "host_confirms", "instant"] },
+  // DRAFT contracts from the public repository's kit (December 2026): appointments, quotes, dated activities, rentals, look-ups.
+  "appt/1": { spans: ["slots"], capabilities: ["location", "services", "staff", "availability", "quote", "book", "reschedule"], required: ["services", "availability", "quote"], places: "book", checkout: ["partner_link", "host_confirms", "instant"] },
+  "quote/1": { spans: ["jobs"], capabilities: ["location", "services", "estimate", "request"], required: ["services", "estimate"], places: "request", checkout: ["host_confirms"] },
+  "activity/1": { spans: ["dates", "times"], capabilities: ["location", "products", "availability", "quote", "book"], required: ["products", "availability", "quote"], places: "book", checkout: ["partner_link", "host_confirms", "instant"] },
+  "rental/1": { spans: ["hours", "days"], capabilities: ["locations", "resources", "availability", "quote", "book"], required: ["resources", "availability", "quote"], places: "book", checkout: ["partner_link", "host_confirms", "instant"] },
+  "track/1": { spans: ["records"], capabilities: ["directory", "events", "lookup", "submit"], required: ["lookup", "submit"], places: "submit", checkout: ["host_confirms"] },
 };
 
+/** The checkout methods of a contract that names none (stay/1, order/1). `instant` is only for contracts that list it. */
 const CHECKOUT = ["partner_link", "bizplug_checkout", "host_confirms"];
 const FIELD_TYPES = ["text", "url", "select", "secret"];
 const KEYS = ["schema", "id", "kind", "name", "summary", "partner", "contract", "systems", "spans", "capabilities", "base_url", "jwks_url", "checkout", "booking_hosts", "connect", "pricing", "source", "license", "docs_url", "logo", "countries", "added"];
@@ -133,9 +141,11 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
   else if (base && jwks.host !== base.host) bad("jwks_url", "must be on the same host as base_url");
 
   // Checkout.
-  const checkout = list("checkout", l.checkout, CHECKOUT, 1, CHECKOUT.length);
+  const methods = contract?.checkout ?? CHECKOUT;
+  const checkout = list("checkout", l.checkout, methods, 1, methods.length);
   const places = contract?.places ?? "book";
   if ((checkout.includes("bizplug_checkout") || checkout.includes("host_confirms")) && !caps.includes(places)) bad("checkout", `bizplug_checkout and host_confirms need the "${places}" capability`);
+  if (checkout.includes("instant") && !caps.includes(places)) bad("checkout", `instant needs the "${places}" capability`);
   if (checkout.includes("partner_link")) {
     const hosts = list("booking_hosts", l.booking_hosts, null, 1, 5);
     for (const h of hosts) if (!HOST.test(h)) bad("booking_hosts", `"${h}" is not a host name`);
