@@ -1,6 +1,6 @@
 # BizPlug Florists & Flower Delivery
 
-Version 0.99.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
+Version 0.100.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
 
 - Main function: Bouquets for pickup or delivery
 - MCP server URL: `https://mcp.bizplug.ai/plugin/florists` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.99.0. Bouquets for pickup or delivery for florists & flower delivery b
 
 ## Changes
 
+- **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.
 - **0.99.0** (6 December 2026): Partner integrations for menus and shops: an order plug-in reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.
 - **0.98.0** (5 December 2026): Plan a meal moves to the chat: the option asks ChatGPT or Claude, which plans the meal course by course from the restaurant's published menu and prices.
 - **0.97.0** (5 December 2026): Plan a meal: a restaurant's guests say how many they are, their budget and what to avoid, and get a menu course by course from the restaurant's own dishes and prices.

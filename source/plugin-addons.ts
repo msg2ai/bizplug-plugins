@@ -4,12 +4,13 @@
 // when the standard plan really does it. Custom integrations follow src/lib/integrations.ts: separate work,
 // quoted before anything is built.
 import type { Engine, Span } from "@/lib/industry-functions";
+import { contractFor } from "@/lib/partner-contracts";
 import { CUSTOMER_LINKS, type CustomerLinkKey } from "@/lib/customer-links";
 import { CONVEX_PATH, CONVEX_SECRET_ENV, CONVEX_TABLE } from "@/lib/convex-table";
 import { SUPABASE_SQL, SUPABASE_TABLE } from "@/lib/supabase-table";
 
 export type AddonStatus = "included" | "setup" | "custom";
-export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
+export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "scheduling" | "jobs" | "activities" | "rentals" | "records" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
 
 export type Addon = {
   id: string;
@@ -66,6 +67,11 @@ export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
   website: "Booking from your website",
   pms: "Property management systems (PMS)",
   pos: "Ordering and shop systems (POS, e-commerce)",
+  scheduling: "Scheduling systems",
+  jobs: "Job and quoting systems (field service)",
+  activities: "Tour, ticket and activity booking systems",
+  rentals: "Rental and booking systems",
+  records: "Membership and records systems",
   ticketing: "Event-specific tools",
   forms: "Forms",
   payments: "Payment pages",
@@ -625,6 +631,51 @@ const PARTNER_ORDERS: Addon = {
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
 };
 
+// Partner integrations for the other contracts (partner-contracts.ts, docs/partner-integrations.md): the same panel as
+// PARTNER_STAYS, listing the integrations of the one contract the plug-in's industry connects. appt/1 is used by the
+// plug-in from 0.100.0 (appt-provider.ts); quote/1, activity/1, rental/1 and track/1 can be connected and checked, and
+// the plug-in does not read from them yet, which their tiles say.
+const CONNECT_STEP = "Pick the integration for your system and press Connect. Depending on the partner, you sign in on its own page or fill in the fields it asks for here; either way, what you enter goes to the partner, and BizPlug keeps only the connection token the partner answers.";
+const NOT_YET = (published: string) => `Your plug-in does not read from this integration yet: it keeps using ${published}. You can connect it and check the connection now.`;
+const PARTNER_APPOINTMENTS: Addon = {
+  id: "partner-appointments", name: "Partner integrations", group: "scheduling", status: "included",
+  what: "Your services and real open times straight from your own scheduling system (for example Cal.com), through an integration a partner built for it. Before an appointment is made, your system signs the exact time, and the appointment is made in your system.",
+  needs: ["A partner integration listed for your scheduling system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account and the services it gives.",
+    "Choose how customers book, among the ways the integration offers: booked at once in your scheduling system, as a request you confirm there, or on the booking link the integration gives.",
+    "It applies to your test and live plug-in at once, from plug-in version 0.100.0. If your plug-in runs an older version, press Upgrade on its Overview tab.",
+    "To stop, press Disconnect: your plug-in uses your published services and opening hours again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+const notYetAddon = (id: string, group: AddonGroup, what: string, system: string, published: string, check: string): Addon => ({
+  id, name: "Partner integrations", group, status: "included",
+  what: `${what} Your plug-in does not read from it yet.`,
+  needs: [`A partner integration listed for your ${system}. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug.`],
+  steps: [CONNECT_STEP, `Press Check the connection: it shows what your system calls the account and ${check}.`, NOT_YET(published), `To stop, press Disconnect.`],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+});
+const PARTNER_QUOTES = notYetAddon("partner-quotes", "jobs", "Connect your own job or quoting system (for example Jobber) through an integration a partner built for it: your services and how each is priced, signed estimates, and requests sent to your system for you to price and confirm.", "job or quoting system", "your published price list", "the services it gives");
+const PARTNER_ACTIVITIES = notYetAddon("partner-activities", "activities", "Connect your own tour, ticket or activity booking system (for example Bókun) through an integration a partner built for it: your products, open dates and start times, ticket prices and places left.", "booking system", "your published dates and prices", "the products it gives");
+const PARTNER_RENTALS = notYetAddon("partner-rentals", "rentals", "Connect your own rental or booking system (for example Booqable) through an integration a partner built for it: what you rent out, live availability and exact prices for the days asked.", "rental or booking system", "your published rates", "what it rents out");
+const PARTNER_RECORDS = notYetAddon("partner-records", "records", "Connect your own membership or records system (for example Wild Apricot) through an integration a partner built for it: look-ups of a member's or customer's record, and requests sent to your system.", "membership or records system", "your published information", "what can be looked up and asked for");
+
+/** The Partner integrations tile of a plug-in, by its engine and span: one contract per industry (partner-contracts.ts). */
+function partnerAddon(engine: Engine, span?: Span): Addon[] {
+  switch (contractFor(engine, span)) {
+    case "stay/1": return [PARTNER_STAYS];
+    case "order/1": return [PARTNER_ORDERS];
+    case "appt/1": return [PARTNER_APPOINTMENTS];
+    case "quote/1": return [PARTNER_QUOTES];
+    case "activity/1": return [PARTNER_ACTIVITIES];
+    case "rental/1": return [PARTNER_RENTALS];
+    case "track/1": return [PARTNER_RECORDS];
+    default: return [];
+  }
+}
+
 // Ticket Tailor (plug-in 0.54.0, ticket-tailor.ts): events plug-ins only, under Event-specific tools (shown only there).
 // Humanitix (plug-in 0.56.0, humanitix.ts): events plug-ins only, under Event-specific tools.
 // 0.58.0 (registration-self-service.ts): attendees open and correct their own registration from the card.
@@ -730,7 +781,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
   const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, DIBSY, SKIPCASH] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
-  const direct = engine === "stay" && span === "nights" ? [DIRECT_OFFERS, PARTNER_STAYS] : engine === "order" ? [PARTNER_ORDERS] : [];
+  const direct = [...(engine === "stay" && span === "nights" ? [DIRECT_OFFERS] : []), ...partnerAddon(engine, span)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
   const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
