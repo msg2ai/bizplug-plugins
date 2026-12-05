@@ -1,0 +1,28 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "servicem8",
+  "kind": "open",
+  "name": "ServiceM8 estimates and requests (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your ServiceM8 price list in your plug-in, signed estimates, and job requests sent to ServiceM8 as quotes you price and confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "quote/1",
+  "systems": ["ServiceM8"],
+  "spans": ["jobs"],
+  "capabilities": ["location", "services", "estimate", "request"],
+  "base_url": "https://jobs.adapters.bizplug.ai/servicem8",
+  "jwks_url": "https://jobs.adapters.bizplug.ai/servicem8/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "ServiceM8 API key", "type": "secret", "help": "In ServiceM8: Settings > API Keys. Make a key and paste it here.", "required": true },
+      { "key": "postal_codes", "label": "Postal codes you serve", "type": "text", "help": "Optional, separated by commas; a beginning may end in * (2000*, SW1*). Empty: estimates for any address.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/home-services/servicem8",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/home-services/servicem8/README.md",
+  "countries": ["AU", "NZ", "GB", "US"],
+  "added": "2026-12-05"
+}
