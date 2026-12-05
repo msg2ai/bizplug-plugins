@@ -1,6 +1,6 @@
 # Free partner integrations
 
-One listing file per integration, `<id>.json`, added by pull request. An open-source adapter's code may sit next to it, in `<id>/` (its listing's `source` then points there); it is checked for secret files. How to build and list one: [integrations/README.md](../../integrations/README.md).
+One listing file per integration, `<id>.json`, added by pull request: listings stay in this folder, whatever the industry. An open-source adapter's code may sit in its industry's folder, `<industry>/<id>/` (such as `vacation-rentals/lodgify/`; its listing's `source` then points there); it is checked for secret files. The [kit/](kit/README.md) is shared by every industry. How to build and list one: [integrations/README.md](../../integrations/README.md).
 
 ## For developers: an adapter on your machine in one command
 
@@ -8,7 +8,7 @@ To run one on your machine you need no database, no account and no install. With
 
 ```bash
 git clone https://github.com/msg2ai/bizplug-plugins
-cd bizplug-plugins/community/integrations/lodgify
+cd bizplug-plugins/community/integrations/vacation-rentals/lodgify
 npm run demo
 ```
 
@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [guesty/](guesty/README.md), [hospitable/](hospitable/README.md), [lodgify/](lodgify/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -32,11 +32,11 @@ A pull request that changes an adapter here runs that adapter's own tests; one t
 ```bash
 cd bizplug-plugins/community/integrations
 node kit/bin/new.ts acme --name "Acme PMS"
-cd acme
+cd vacation-rentals/acme
 npm run demo
 ```
 
-The second line makes `acme/`: a complete `stay/1` adapter with its tests, a demo, a draft listing and a README, copied from the kit's starter under your booking system's name. It installs nothing and fetches nothing. The new adapter passes its tests at once, because it answers from a stand-in until you give it the booking system's real API. Three files are then yours to write: the calls to that API, a stand-in for it, and what differs in how a business connects and books.
+The second line makes `vacation-rentals/acme/` (`--industry <industry>` puts it in another industry's folder, such as `restaurants/`): a complete `stay/1` adapter with its tests, a demo, a draft listing and a README, copied from the kit's starter under your booking system's name. It installs nothing and fetches nothing. The new adapter passes its tests at once, because it answers from a stand-in until you give it the booking system's real API. Three files are then yours to write: the calls to that API, a stand-in for it, and what differs in how a business connects and books.
 
 The [implementation guide](kit/GUIDE.md) goes through it step by step, to a deployed adapter and its listing. You need no access to BizPlug to build and test one: BizPlug's part is played on your machine, and its conformance test is public.
 
@@ -56,7 +56,7 @@ An adapter that is **not listed yet** cannot be picked in the portal: its listin
 
 ### Guesty
 
-Not listed yet: it cannot be connected in the portal. Code and details: [guesty/](guesty/README.md).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/guesty/](vacation-rentals/guesty/README.md).
 
 **You need**
 
@@ -85,7 +85,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [guesty/
 
 ### Hospitable
 
-Not listed yet: it cannot be connected in the portal. Code and details: [hospitable/](hospitable/README.md).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md).
 
 **You need**
 
@@ -112,7 +112,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [hospita
 
 ### Lodgify
 
-Not listed yet: it cannot be connected in the portal. Code and details: [lodgify/](lodgify/README.md).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md).
 
 **You need**
 
