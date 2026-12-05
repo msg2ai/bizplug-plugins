@@ -3,28 +3,87 @@
   "id": "opendental",
   "kind": "open",
   "name": "Open Dental appointments (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Open Dental appointment types, providers and real open times in your plug-in, with appointments made on your Open Dental schedule.",
-  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "summary": "DRAFT, not connectable yet: your Open Dental appointment types, providers and open times in your plug-in, with appointments made in Open Dental.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
   "contract": "appt/1",
-  "systems": ["Open Dental"],
-  "spans": ["slots"],
-  "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
+  "systems": [
+    "Open Dental"
+  ],
+  "spans": [
+    "slots"
+  ],
+  "capabilities": [
+    "location",
+    "services",
+    "staff",
+    "availability",
+    "quote",
+    "book",
+    "reschedule"
+  ],
   "base_url": "https://appointments.adapters.bizplug.ai/opendental",
   "jwks_url": "https://appointments.adapters.bizplug.ai/opendental/.well-known/jwks.json",
-  "checkout": ["instant", "host_confirms"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "checkout": [
+    "instant",
+    "host_confirms"
+  ],
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "customer_key", "label": "Open Dental customer key", "type": "secret", "help": "The API customer key the adapter's developer generated for your practice. Enable it in Open Dental under Setup > Advanced Setup > API.", "required": true },
-      { "key": "time_zone", "label": "Your practice's time zone", "type": "text", "help": "Such as America/Chicago: Open Dental's times carry no time zone.", "required": true },
-      { "key": "booking", "label": "How appointments are made (optional)", "type": "text", "help": "request (default): on your schedule for you to confirm. instant: confirmed at once.", "required": false },
-      { "key": "confirmed_status", "label": "Confirmed status (optional)", "type": "text", "help": "The appointment confirmation status you set when you confirm, such as Appointment Confirmed. Customers then see a request as confirmed.", "required": false },
-      { "key": "appointment_types", "label": "Appointment types to offer (optional)", "type": "text", "help": "Their numbers (AppointmentTypeNum), separated by commas. Empty offers every visible type with a time pattern.", "required": false },
-      { "key": "providers", "label": "Providers to offer (optional)", "type": "text", "help": "Their numbers (ProvNum), separated by commas. Empty offers every active provider.", "required": false }
+      {
+        "key": "customer_key",
+        "label": "Open Dental customer key",
+        "type": "secret",
+        "help": "The API customer key the adapter's developer generated for your practice. Enable it in Open Dental under Setup > Advanced Setup > API.",
+        "required": true
+      },
+      {
+        "key": "time_zone",
+        "label": "Your practice's time zone",
+        "type": "text",
+        "help": "Such as America/Chicago: Open Dental's times carry no time zone.",
+        "required": true
+      },
+      {
+        "key": "booking",
+        "label": "How appointments are made (optional)",
+        "type": "text",
+        "help": "request (default): on your schedule for you to confirm. instant: confirmed at once.",
+        "required": false
+      },
+      {
+        "key": "confirmed_status",
+        "label": "Confirmed status (optional)",
+        "type": "text",
+        "help": "The appointment confirmation status you set when you confirm, such as Appointment Confirmed. Customers then see a request as confirmed.",
+        "required": false
+      },
+      {
+        "key": "appointment_types",
+        "label": "Appointment types to offer (optional)",
+        "type": "text",
+        "help": "Their numbers (AppointmentTypeNum), separated by commas. Empty offers every visible type with a time pattern.",
+        "required": false
+      },
+      {
+        "key": "providers",
+        "label": "Providers to offer (optional)",
+        "type": "text",
+        "help": "Their numbers (ProvNum), separated by commas. Empty offers every active provider.",
+        "required": false
+      }
     ]
   },
-  "pricing": { "model": "free" },
+  "pricing": {
+    "model": "free"
+  },
   "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/dental/opendental",
   "license": "MIT",
   "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/dental/opendental/README.md",
