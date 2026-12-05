@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "wildapricot",
+  "kind": "open",
+  "name": "Wild Apricot members (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Wild Apricot directory (public fields only), membership look-ups, and applications you review in Wild Apricot.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "track/1",
+  "systems": ["Wild Apricot"],
+  "spans": ["records"],
+  "capabilities": ["directory", "events", "lookup", "submit"],
+  "base_url": "https://associations.adapters.bizplug.ai/wildapricot",
+  "jwks_url": "https://associations.adapters.bizplug.ai/wildapricot/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Wild Apricot API key", "type": "secret", "help": "Settings > Integrations > Authorized applications: a server application's API key.", "required": true },
+      { "key": "directory_group", "label": "Directory member group (optional)", "type": "text", "help": "The member group whose members agreed to be listed. Empty: no directory.", "required": false },
+      { "key": "category_field", "label": "Category field (optional)", "type": "text", "help": "A Public contact field such as Industry, shown and searchable in the directory.", "required": false },
+      { "key": "description_field", "label": "Description field (optional)", "type": "text", "help": "A Public contact field describing the member business.", "required": false },
+      { "key": "website_field", "label": "Website field (optional)", "type": "text", "help": "A Public contact field with the member's website.", "required": false },
+      { "key": "notes_field", "label": "Admin notes field (optional)", "type": "text", "help": "An admin-only text field requests are written to. Default: Notes. Without one, no requests are taken.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/associations/wildapricot",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/associations/wildapricot/README.md",
+  "added": "2026-12-05"
+}
