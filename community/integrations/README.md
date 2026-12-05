@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [appointments/calcom/](appointments/calcom/README.md), [home-services/jobber/](home-services/jobber/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [rentals/booqable/](rentals/booqable/README.md), [associations/wildapricot/](associations/wildapricot/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -65,7 +65,7 @@ Where a plug-in connects the contract, the first steps are the same for every ad
 4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
 5. Ask the plug-in on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
 
-An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed and has been run against a real account. Until then these steps say what connecting will ask for. An adapter marked **in a pull request** is not merged into this repository yet: its code and README are in that pull request. BizPlug is not affiliated with any of these systems.
+An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed and has been run against a real account. Until then these steps say what connecting will ask for. BizPlug is not affiliated with any of these systems.
 
 ### Stays: `stay/1`
 
@@ -155,7 +155,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 #### Smoobu
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#56](https://github.com/msg2ai/bizplug-plugins/pull/56), not merged yet (`vacation-rentals/smoobu/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md).
 
 **You need**
 
@@ -185,7 +185,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Beds24
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#61](https://github.com/msg2ai/bizplug-plugins/pull/61), not merged yet (`vacation-rentals/beds24/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/beds24/](vacation-rentals/beds24/README.md).
 
 **You need**
 
@@ -216,7 +216,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Hostaway
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#63](https://github.com/msg2ai/bizplug-plugins/pull/63), not merged yet (`vacation-rentals/hostaway/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md).
 
 **You need**
 
@@ -245,7 +245,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Cloudbeds
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#64](https://github.com/msg2ai/bizplug-plugins/pull/64), not merged yet (`hospitality/cloudbeds/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [hospitality/cloudbeds/](hospitality/cloudbeds/README.md).
 
 **You need**
 
@@ -310,7 +310,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 #### Foodics
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#67](https://github.com/msg2ai/bizplug-plugins/pull/67), not merged yet (`restaurants/foodics/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/foodics/](restaurants/foodics/README.md).
 
 **You need**
 
@@ -340,7 +340,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Loyverse
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#70](https://github.com/msg2ai/bizplug-plugins/pull/70), not merged yet (`restaurants/loyverse/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/loyverse/](restaurants/loyverse/README.md).
 
 **You need**
 
@@ -371,7 +371,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Clover
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#71](https://github.com/msg2ai/bizplug-plugins/pull/71), not merged yet (`restaurants/clover/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/clover/](restaurants/clover/README.md).
 
 **You need**
 
@@ -401,7 +401,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Lightspeed Restaurant
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#78](https://github.com/msg2ai/bizplug-plugins/pull/78), not merged yet (`restaurants/lightspeed-restaurant/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md).
 
 **You need**
 
@@ -493,7 +493,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 #### BigCommerce
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#65](https://github.com/msg2ai/bizplug-plugins/pull/65), not merged yet (`retail/bigcommerce/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [retail/bigcommerce/](retail/bigcommerce/README.md).
 
 **You need**
 
@@ -527,7 +527,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Odoo
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#66](https://github.com/msg2ai/bizplug-plugins/pull/66), not merged yet (`retail/odoo/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [retail/odoo/](retail/odoo/README.md).
 
 **You need**
 
@@ -593,7 +593,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 #### resOS
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#68](https://github.com/msg2ai/bizplug-plugins/pull/68), not merged yet (`restaurants/resos/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/resos/](restaurants/resos/README.md).
 
 **You need**
 
@@ -657,7 +657,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 #### Acuity Scheduling
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#57](https://github.com/msg2ai/bizplug-plugins/pull/57), not merged yet (`appointments/acuity/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/acuity/](appointments/acuity/README.md).
 
 **You need**
 
@@ -687,7 +687,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Calendly
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#62](https://github.com/msg2ai/bizplug-plugins/pull/62), not merged yet (`appointments/calendly/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/calendly/](appointments/calendly/README.md).
 
 **You need**
 
@@ -718,7 +718,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### SimplyBook.me
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#54](https://github.com/msg2ai/bizplug-plugins/pull/54), not merged yet (`appointments/simplybook/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/simplybook/](appointments/simplybook/README.md).
 
 **You need**
 
@@ -750,7 +750,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Zoho Bookings
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#69](https://github.com/msg2ai/bizplug-plugins/pull/69), not merged yet (`appointments/zoho-bookings/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/zoho-bookings/](appointments/zoho-bookings/README.md).
 
 **You need**
 
@@ -784,7 +784,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Mindbody
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#72](https://github.com/msg2ai/bizplug-plugins/pull/72), not merged yet (`wellness/mindbody/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [wellness/mindbody/](wellness/mindbody/README.md).
 
 **You need**
 
@@ -819,7 +819,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### HubSpot
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#74](https://github.com/msg2ai/bizplug-plugins/pull/74), not merged yet (`appointments/hubspot-meetings/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md).
 
 **You need**
 
@@ -850,7 +850,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Zenoti
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#77](https://github.com/msg2ai/bizplug-plugins/pull/77), not merged yet (`wellness/zenoti/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [wellness/zenoti/](wellness/zenoti/README.md).
 
 **You need**
 
@@ -882,7 +882,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Boulevard
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#79](https://github.com/msg2ai/bizplug-plugins/pull/79), not merged yet (`wellness/boulevard/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [wellness/boulevard/](wellness/boulevard/README.md).
 
 **You need**
 
@@ -915,7 +915,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### NexHealth
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#73](https://github.com/msg2ai/bizplug-plugins/pull/73), not merged yet (`dental/nexhealth/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [dental/nexhealth/](dental/nexhealth/README.md).
 
 **You need**
 
@@ -948,7 +948,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Open Dental
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#75](https://github.com/msg2ai/bizplug-plugins/pull/75), not merged yet (`dental/opendental/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [dental/opendental/](dental/opendental/README.md).
 
 **You need**
 
@@ -982,7 +982,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: in pull 
 
 #### Dentally
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#76](https://github.com/msg2ai/bizplug-plugins/pull/76), not merged yet (`dental/dentally/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [dental/dentally/](dental/dentally/README.md).
 
 **You need**
 
@@ -1049,7 +1049,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [home-se
 
 #### ServiceM8
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#55](https://github.com/msg2ai/bizplug-plugins/pull/55), not merged yet (`home-services/servicem8/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [home-services/servicem8/](home-services/servicem8/README.md).
 
 **You need**
 
@@ -1109,7 +1109,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [tours-a
 
 #### Rezdy
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#58](https://github.com/msg2ai/bizplug-plugins/pull/58), not merged yet (`tours-activities/rezdy/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [tours-activities/rezdy/](tours-activities/rezdy/README.md).
 
 **You need**
 
@@ -1170,7 +1170,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [rentals
 
 #### Checkfront
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#60](https://github.com/msg2ai/bizplug-plugins/pull/60), not merged yet (`rentals/checkfront/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [rentals/checkfront/](rentals/checkfront/README.md).
 
 **You need**
 
@@ -1236,7 +1236,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [associa
 
 #### Airtable
 
-Not listed yet: it cannot be connected in the portal. Code and details: in pull request [#59](https://github.com/msg2ai/bizplug-plugins/pull/59), not merged yet (`associations/airtable-members/` there).
+Not listed yet: it cannot be connected in the portal. Code and details: [associations/airtable-members/](associations/airtable-members/README.md).
 
 **You need**
 
