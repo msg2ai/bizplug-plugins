@@ -55,7 +55,7 @@ export const ADDON_STATUS_NOTE: Record<AddonStatus, string> = {
 /** A line under a group's heading, where its tiles are easy to mistake for something else. */
 export const ADDON_GROUP_HINT: Partial<Record<string, string>> = {
   "Where your customers' requests are sent": "When a customer sends a request from your plug-in, a copy goes to every tool you switch on here. These tools receive requests only: they do not bring your own information into the plug-in. That is done on the Data tab.",
-  "Pass requests on with Zapier, Make or n8n": "These three receive each request through the webhook URL you save under Webhook: nothing is connected here twice. They are separate products with their own plans, and some charge for webhooks or for the number of runs.",
+  "Pass requests on with Zapier, Make or n8n": "Each of these three carries the same Webhook URL box: make the webhook in the tool you use, paste its URL there, and it is saved once for all three. They are separate products with their own plans, and some charge for webhooks or for the number of runs.",
   "Property management systems (PMS)": "Your rooms or homes, open nights and prices read from your own booking system, through an integration a partner built for it. Each system that has one is listed in the tile below.",
 };
 
@@ -114,13 +114,14 @@ const ALWAYS: Addon[] = [
   },
 ];
 
-// Zapier, Make and n8n (integrations.ts `workflowTools`): the three workflow tools, in their own group. They save
-// nothing themselves: each request is posted to the one webhook URL saved under Webhook, and there the tool picks it
-// up. Separate products with their own plans (integrations.ts `workflowNote`); BizPlug has no listed app inside them.
+// Zapier, Make and n8n (integrations.ts `workflowTools`): the three workflow tools, in their own group. Each carries
+// the same Webhook URL box, so the setup is right in the tile: it is the one URL the Webhook tile saves, and pasting
+// a new one in any of them replaces it everywhere. Separate products with their own plans (integrations.ts
+// `workflowNote`); BizPlug has no listed app inside them.
 const WORKFLOW_SAVE =
-  "Paste that URL under Webhook (in the group above) and press Save. It is stored encrypted and applies to your test and live plug-in at once. Treat it like a password: anyone who has it can post to it.";
+  "Paste that URL into the Webhook URL box below and press Save. It is stored encrypted and applies to your test and live plug-in at once. Treat it like a password: anyone who has it can post to it. The same URL serves the other two tiles and Webhook: it is saved once, and pasting a new one in any of them replaces it.";
 const WORKFLOW_TEST = (tool: string) =>
-  `Press Send a test request under Webhook: it arrives in ${tool} as a real request, so you can map its fields. From then on, every request a customer makes starts it.`;
+  `Press Send a test request below: it arrives in ${tool} as a real request, so you can map its fields. From then on, every request a customer makes starts it.`;
 const WORKFLOW_NOTE = "It is a separate product with its own plans, and some charge for webhooks or for the number of runs. BizPlug is not affiliated with it.";
 const WORKFLOW_LINK = { label: "How to send requests to a webhook", href: "/how-to/requests/webhook" };
 const ZAPIER: Addon = {
