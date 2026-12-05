@@ -406,4 +406,8 @@ export function createMindbody(env: Env, deps: Deps = {}) {
 }
 
 /** The appt/1 adapter as a server runs it. */
-export const mindbody: AdapterModule = { id: "mindbody", create: (env, deps) => createMindbody(env, deps) };
+export const mindbody: AdapterModule = {
+  id: "mindbody",
+  // Served with others (server.mts), it is skipped with a log line while this is missing instead of stopping them all.
+  needs: { env: ["MINDBODY_API_KEY"] },
+  create: (env, deps) => createMindbody(env, deps) };
