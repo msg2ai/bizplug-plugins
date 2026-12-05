@@ -3,7 +3,7 @@
   "id": "odoo",
   "kind": "open",
   "name": "Odoo orders (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Odoo products, variants and prices in your plug-in, signed quotes with your taxes, and pickup orders that reach Odoo as quotations you confirm.",
+  "summary": "DRAFT, not connectable yet: your Odoo products, variants and prices in your plug-in, signed quotes with taxes, and pickup orders as Odoo quotations you confirm.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "order/1",
   "systems": ["Odoo"],
