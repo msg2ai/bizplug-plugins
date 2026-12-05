@@ -9,7 +9,7 @@ import { CONVEX_PATH, CONVEX_SECRET_ENV, CONVEX_TABLE } from "@/lib/convex-table
 import { SUPABASE_SQL, SUPABASE_TABLE } from "@/lib/supabase-table";
 
 export type AddonStatus = "included" | "setup" | "custom";
-export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
+export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
 
 export type Addon = {
   id: string;
@@ -65,6 +65,7 @@ export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
   chat: "Chat with your customers",
   website: "Booking from your website",
   pms: "Property management systems (PMS)",
+  pos: "Ordering and shop systems (POS, e-commerce)",
   ticketing: "Event-specific tools",
   forms: "Forms",
   payments: "Payment pages",
@@ -608,6 +609,22 @@ const PARTNER_STAYS: Addon = {
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
 };
 
+// Partner integrations for orders (plug-in 0.99.0, order-provider.ts): plug-ins that take orders (the order engine).
+// The same panel as PARTNER_STAYS, listing order/1 integrations (integration-listings.ts, span "orders").
+const PARTNER_ORDERS: Addon = {
+  id: "partner-orders", name: "Partner integrations", group: "pos", status: "included",
+  what: "Your menu or products, prices, options and sizes straight from your own ordering system (a POS, or your online shop), through an integration a partner built for it. Before an order is sent, your system signs the exact total, and the order arrives in your system for you to confirm.",
+  needs: ["A partner integration listed for your system (for example a restaurant POS such as Tilby, or Shopify or WooCommerce). Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    "Pick the integration for your system and press Connect. Depending on the partner, you sign in on its own page or fill in the fields it asks for here; either way, what you enter goes to the partner, and BizPlug keeps only the connection token the partner answers.",
+    "Press Check the connection: it shows what your system calls the account, the location and the items it gives.",
+    "Orders are sent to your system as orders you confirm. You take payment yourself; nothing is charged in the chat.",
+    "It applies to your test and live plug-in at once, from plug-in version 0.99.0. If your plug-in runs an older version, press Upgrade on its Overview tab.",
+    "To stop, press Disconnect: your plug-in uses your published menu or products again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+
 // Ticket Tailor (plug-in 0.54.0, ticket-tailor.ts): events plug-ins only, under Event-specific tools (shown only there).
 // Humanitix (plug-in 0.56.0, humanitix.ts): events plug-ins only, under Event-specific tools.
 // 0.58.0 (registration-self-service.ts): attendees open and correct their own registration from the card.
@@ -713,7 +730,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean): Addon[] 
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
   const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, DIBSY, SKIPCASH] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
-  const direct = engine === "stay" && span === "nights" ? [DIRECT_OFFERS, PARTNER_STAYS] : [];
+  const direct = engine === "stay" && span === "nights" ? [DIRECT_OFFERS, PARTNER_STAYS] : engine === "order" ? [PARTNER_ORDERS] : [];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
   const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
