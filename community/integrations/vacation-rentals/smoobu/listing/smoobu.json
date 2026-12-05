@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "smoobu",
+  "kind": "open",
+  "name": "Smoobu (open-source adapter)",
+  "summary": "Your Smoobu apartments, open nights and rates in your plug-in, priced by Smoobu. Guests book on your site or send a request that lands in Smoobu as an unpaid booking.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Smoobu"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote", "book"],
+  "base_url": "https://stays.adapters.bizplug.ai/smoobu",
+  "jwks_url": "https://stays.adapters.bizplug.ai/smoobu/.well-known/jwks.json",
+  "checkout": ["partner_link", "host_confirms"],
+  "booking_hosts": ["stays.adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Smoobu API key", "type": "secret", "help": "In Smoobu: Settings > Advanced > API Keys.", "required": true },
+      { "key": "api_secret", "label": "Smoobu API secret", "type": "secret", "help": "The secret of that key (Generate Secret next to it). Smoobu shows it only once.", "required": true },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where guests book and pay on your own site. May use {apartment_id}, {check_in}, {check_out}, {adults}, {children}, {guests}. Empty: guests send a booking request that appears in Smoobu as an unpaid booking.", "required": false },
+      { "key": "apartment_ids", "label": "Smoobu apartment IDs (optional)", "type": "text", "help": "Only these apartments, separated by commas. Empty offers your apartments (the first 50). All of them must be priced in one currency.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/smoobu",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/smoobu/README.md",
+  "added": "2026-12-05"
+}
