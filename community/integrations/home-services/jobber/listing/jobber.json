@@ -1,0 +1,22 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "jobber",
+  "kind": "open",
+  "name": "Jobber estimates and requests (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Jobber services and prices in your plug-in, signed estimates, and job requests sent to Jobber for you to confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "quote/1",
+  "systems": ["Jobber"],
+  "spans": ["jobs"],
+  "capabilities": ["location", "services", "estimate", "request"],
+  "base_url": "https://jobs.adapters.bizplug.ai/jobber",
+  "jwks_url": "https://jobs.adapters.bizplug.ai/jobber/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": { "kind": "redirect", "url": "https://jobs.adapters.bizplug.ai/jobber/connect" },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/home-services/jobber",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/home-services/jobber/README.md",
+  "countries": ["US", "CA", "GB", "AU", "NZ"],
+  "added": "2026-12-04"
+}

@@ -11,6 +11,8 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 **Restaurants (DRAFT).** Two contracts are drafted beside `stay/1` and served by this kit, though BizPlug does not call them yet: [`order/1`](contracts/order-1.md) (location, menu, a signed price for a basket, an order, its state, cancel) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request, its state, cancel), each with its OpenAPI file in [contracts/](contracts/). `createOrderApp` and `createTableApp` take the place of `createStayApp`; `contractOffers` signs their offers and `placeOnce` makes one offer place one order. The reference adapter is [Tilby](../restaurants/tilby/).
 
+**Priced jobs (DRAFT).** [`quote/1`](contracts/quote-1.md) is drafted for businesses that price jobs (cleaning, plumbing, HVAC, landscaping, moving, solar, catering...): location and service area, services and how each is priced (fixed, from, per unit, on request, add-ons), a signed estimate for a described job or "needs a visit", a request the business prices and confirms, its state, withdraw. `createQuoteApp` serves it, `priceEstimate` works out an estimate from a catalog, `quoteOffers` signs it (all in `src/quote.ts`). The reference adapter is [Jobber](../home-services/jobber/).
+
 **Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
 
 ## Try it
