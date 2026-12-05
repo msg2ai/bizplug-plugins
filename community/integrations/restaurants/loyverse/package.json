@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-loyverse",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: a restaurant's Loyverse menu, signed pickup quotes, and orders paid in BizPlug's checkout recorded in Loyverse as paid sales receipts, by the order/1 DRAFT contract.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
