@@ -4,7 +4,7 @@
  * `npm run demo` run on this. Make it answer as your booking system's documentation says, mistakes included.
  */
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { DAY_MS, MemoryKv, createCaller, dayNumber, isoDay, isoSeconds, type Env, type FetchLike, type Kv } from "../../src/index.ts";
+import { DAY_MS, MemoryKv, createCaller, dayNumber, isoDay, isoSeconds, type Env, type FetchLike, type Kv } from "../../../src/index.ts";
 import { createAdapter } from "../src/app.ts";
 
 export const NOW = Date.parse("2027-03-01T12:00:00Z");

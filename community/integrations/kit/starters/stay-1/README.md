@@ -3,11 +3,11 @@
 > **Not connected to Starter PMS yet.** This folder was made with the adapter kit's `new` command. It is a complete
 > `stay/1` adapter that passes its tests, but it still talks to the kit's imaginary booking system. It serves
 > Starter PMS once `src/pms.ts` calls Starter PMS's real API. The steps are in the kit's
-> [implementation guide](../GUIDE.md). Take this note out when that is done.
+> [implementation guide](../../GUIDE.md). Take this note out when that is done.
 
 An open-source adapter that serves a business's Starter PMS rooms, open nights and prices to its BizPlug plug-in,
 by BizPlug's [`stay/1` contract](https://github.com/msg2ai/bizplug-plugins/blob/main/integrations/stay-1.md). It
-is built on the [adapter kit](../README.md): no database, no dependencies, nothing to build.
+is built on the [adapter kit](../../README.md): no database, no dependencies, nothing to build.
 
 ## Try it
 
@@ -66,7 +66,7 @@ Fill this in as you write `src/pms.ts`: for each call, which page of Starter PMS
 
 ## Deploy
 
-Three variables, as for every adapter built on the kit ([the kit's README](../README.md), Deploy):
+Three variables, as for every adapter built on the kit ([the kit's README](../../README.md), Deploy):
 `ADAPTER_BASE_URL`, `ADAPTER_SIGNING_KEY` and `CONNECTION_SECRET_KEY` (`npm run keys` prints new ones). This
 adapter adds one, for testing against another address than Starter PMS's own: `STARTER_API_BASE`.
 

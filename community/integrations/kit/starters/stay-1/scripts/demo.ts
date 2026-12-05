@@ -4,7 +4,7 @@
 //   npm run demo                                                  plays and exits
 //   npm run demo -- --keep                                        then keeps serving on 127.0.0.1
 //   npm run demo -- booking_url=https://casa-azul.example/book    with a booking page: a booking link is offered too
-import { demo } from "../../src/index.ts";
+import { demo } from "../../../src/index.ts";
 import { adapter } from "../src/app.ts";
 import { KEY, fakePms } from "../test/helpers.ts";
 

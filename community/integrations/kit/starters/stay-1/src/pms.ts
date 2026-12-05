@@ -17,7 +17,7 @@
  *   POST   /v1/reservations/{id}/confirm           { id, status: "confirmed" }                             409: hold over
  *   DELETE /v1/reservations/{id}                   { id, status: "cancelled" }                             409: confirmed
  */
-import { AdapterError, type FetchLike } from "../../src/index.ts";
+import { AdapterError, type FetchLike } from "../../../src/index.ts";
 
 /**
  * BizPlug waits 8 seconds for a read call and 20 for a booking, and the kit answers 503 a little before that. Give

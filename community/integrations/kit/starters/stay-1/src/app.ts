@@ -28,7 +28,7 @@ import {
   type Env,
   type FetchLike,
   type Kv,
-} from "../../src/index.ts";
+} from "../../../src/index.ts";
 import { loadConfig } from "./config.ts";
 import { PmsClient, RateLimited, Refused, type Account, type Reservation, type Room } from "./pms.ts";
 

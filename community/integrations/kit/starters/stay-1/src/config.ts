@@ -1,5 +1,5 @@
 /** What this adapter reads from its environment beyond what every adapter reads (the kit's README: Deploy). */
-import { loadKitConfig, serviceUrl, type Env, type KitConfig } from "../../src/index.ts";
+import { loadKitConfig, serviceUrl, type Env, type KitConfig } from "../../../src/index.ts";
 
 export type Config = KitConfig & {
   /** Starter PMS's API, without a closing slash. */

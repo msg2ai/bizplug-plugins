@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { payloadOf, verifyJws, type Jwk } from "../../src/index.ts";
+import { payloadOf, verifyJws, type Jwk } from "../../../src/index.ts";
 import { BASE, KEY, STAY, STAY_TOTAL, fakePms, makeApp, secrets } from "./helpers.ts";
 
 type App = ReturnType<typeof makeApp>;

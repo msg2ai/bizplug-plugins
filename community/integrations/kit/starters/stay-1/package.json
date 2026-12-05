@@ -10,8 +10,8 @@
     "dev": "node src/server.ts --dev",
     "start": "node src/server.ts",
     "demo": "node scripts/demo.ts",
-    "play": "node ../bin/play.ts",
-    "keys": "node ../bin/keys.ts",
+    "play": "node ../../bin/play.ts",
+    "keys": "node ../../bin/keys.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

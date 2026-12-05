@@ -1,12 +1,14 @@
-// A new adapter in one command: a copy of the kit's starter (starter/), named for your booking system. What you get
-// is a complete stay/1 adapter that already passes its tests and the demo against a stand-in; you then replace the
-// stand-in's API with your booking system's (GUIDE.md).
+// A new adapter in one command: a copy of one of the kit's starters (starters/<contract>/), named for your booking
+// system. What you get is a complete adapter for that contract that already passes its tests and the demo against a
+// stand-in; you then replace the stand-in's API with your system's (GUIDE.md: Build an adapter in an afternoon).
 //
-//   node kit/bin/new.ts <id> [--industry <industry>] [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]
+//   node kit/bin/new.ts <id> [--contract <contract>] [--industry <industry>] [--name "<System>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]
 //
 //   <id>        the listing's id and the folder's name: 3 to 40 lower-case letters, digits and single hyphens
-//   --industry  the industry folder it goes in, next to the kit: vacation-rentals (the default; stay/1 is for plug-ins
-//               booked by the night), restaurants, ... Lower-case letters, digits and single hyphens
+//   --contract  stay/1 (the default), order/1, table/1, appt/1, quote/1, activity/1, rental/1 or track/1
+//               (contracts/README.md says which fits which business)
+//   --industry  the industry folder it goes in, next to the kit (default: the starter's own, such as vacation-rentals
+//               for stay/1 or appointments for appt/1). Lower-case letters, digits and single hyphens
 //   --name      the booking system's name as people write it (default: from the id)
 //   --prefix    what this adapter's connection tokens start with, 2 to 8 letters and digits (default: from the id)
 //   --author    who holds the copyright, for the MIT licence file
@@ -18,10 +20,20 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const kitDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const starter = join(kitDir, "starter");
+const startersDir = join(kitDir, "starters");
+/** Every starter: starters/<name>-<version>/ with a starter.json saying its contract, its stand-in's name and industry. */
+type Manifest = { contract: string; system: string; industry: string; what: string; files: Record<string, string> };
+const STARTERS = new Map<string, { dir: string; manifest: Manifest }>(
+  readdirSync(startersDir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && existsSync(join(startersDir, e.name, "starter.json")))
+    .map((e) => {
+      const manifest = JSON.parse(readFileSync(join(startersDir, e.name, "starter.json"), "utf8")) as Manifest;
+      return [manifest.contract, { dir: join(startersDir, e.name), manifest }];
+    }),
+);
 
 function stop(message: string): never {
-  console.error(`${message}\n\nUsage: node ${relative(process.cwd(), join(kitDir, "bin", "new.ts")) || "new.ts"} <id> [--industry <industry>] [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]`);
+  console.error(`${message}\n\nUsage: node ${relative(process.cwd(), join(kitDir, "bin", "new.ts")) || "new.ts"} <id> [--contract <contract>] [--industry <industry>] [--name "<System>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]`);
   process.exit(1);
 }
 
@@ -30,7 +42,7 @@ const flags: Record<string, string> = {};
 const rest: string[] = [];
 for (let i = 0; i < argv.length; i++) {
   if (!argv[i].startsWith("--")) rest.push(argv[i]);
-  else if (!["industry", "name", "prefix", "author", "dir"].includes(argv[i].slice(2))) stop(`Not understood: ${argv[i]}`);
+  else if (!["contract", "industry", "name", "prefix", "author", "dir"].includes(argv[i].slice(2))) stop(`Not understood: ${argv[i]}`);
   else if (argv[i + 1] === undefined) stop(`${argv[i]} needs a value.`);
   else flags[argv[i].slice(2)] = argv[++i];
 }
@@ -40,8 +52,13 @@ const id = rest[0];
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || id.length < 3 || id.length > 40) stop(`"${id}" cannot be an id: 3 to 40 lower-case letters, digits and single hyphens.`);
 if (["starter", "kit", "example", "integrations"].includes(id)) stop(`"${id}" is taken by the kit itself.`);
 
+const contract = flags.contract ?? "stay/1";
+const chosen = STARTERS.get(contract);
+if (!chosen) stop(`"${contract}" is not a contract with a starter: ${[...STARTERS.keys()].sort().join(", ")}.`);
+const { dir: starter, manifest } = chosen;
+
 /** The industry folder the adapter goes in, beside the kit: community/integrations/<industry>/<id>. */
-const industry = flags.industry ?? "vacation-rentals";
+const industry = flags.industry ?? manifest.industry;
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(industry) || industry.length < 3 || industry.length > 40) stop(`"${industry}" cannot be an industry: 3 to 40 lower-case letters, digits and single hyphens, such as vacation-rentals.`);
 if (["starter", "kit", "example", "integrations"].includes(industry)) stop(`"${industry}" is taken by the kit itself.`);
 
@@ -73,14 +90,14 @@ const today = new Date().toISOString().slice(0, 10);
 
 /** What the starter calls itself, and what this adapter is called instead. Longest first; each place is changed once. */
 const NAMES: [string, string][] = [
-  ['"../../src/index.ts"', `"${kitFromSub}/src/index.ts"`],
-  ["node ../bin/", `node ${kitFromRoot}/bin/`],
-  ["](../GUIDE.md)", `](${kitFromRoot}/GUIDE.md)`],
-  ["](../README.md)", `](${kitFromRoot}/README.md)`],
+  // A starter sits two folders below the kit (starters/<contract>/), its code three.
+  ['"../../../src/index.ts"', `"${kitFromSub}/src/index.ts"`],
+  ["node ../../bin/", `node ${kitFromRoot}/bin/`],
+  ["](../../", `](${kitFromRoot}/`],
   // Where the draft listing says the code is: <industry>/<id> in the public repository.
   ["community/integrations/starter", `community/integrations/${industry}/${id}`],
   ['"added": "2026-12-04"', `"added": "${today}"`],
-  ["Starter PMS", name],
+  [manifest.system, name],
   ["STARTER_", `${upper}_`],
   ['tokenPrefix: "str"', `tokenPrefix: "${prefix}"`],
   ["str_", `${prefix}_`],
@@ -95,6 +112,8 @@ function copy(from: string, to: string) {
   mkdirSync(to, { recursive: true });
   for (const entry of readdirSync(from, { withFileTypes: true })) {
     if (SKIP.has(entry.name) || /\.db(-shm|-wal)?$/.test(entry.name)) continue;
+    // The starter's own description is for new.ts, not part of the adapter.
+    if (from === starter && entry.name === "starter.json") continue;
     const target = join(to, renamed(entry.name));
     if (entry.isDirectory()) copy(join(from, entry.name), target);
     else if (entry.isFile()) {
@@ -133,16 +152,16 @@ SOFTWARE.
 made.push("LICENSE");
 
 const shown = relative(process.cwd(), dest) || ".";
-console.log(`Made ${shown}: a stay/1 adapter for ${name}, ${made.length} files. It answers from a stand-in until you give it ${name}'s API.
+const width = Math.max(...Object.keys(manifest.files).map((f) => f.length)) + 2;
+console.log(`Made ${shown}: ${manifest.what} for ${name}, ${made.length} files. It answers from a stand-in until you give it ${name}'s API.
 
   cd ${shown}
   npm run demo     the whole adapter on your machine, BizPlug's part played against it: no account, no install
   npm test         what it promises BizPlug, checked against the stand-in
+  npm run dev      then, in another terminal: node ${address(dest, join(kitDir, "bin", "conform.ts"))} http://127.0.0.1:8787 --contract ${contract} --dev
 
-Then make three files yours, in this order (${address(process.cwd(), join(kitDir, "GUIDE.md"))} walks through each):
+Then make these files yours, in this order (${address(process.cwd(), join(kitDir, "GUIDE.md"))} walks through each):
 
-  src/pms.ts         the calls to ${name}'s API
-  test/helpers.ts    the stand-in that answers as ${name}'s documentation says
-  src/app.ts         only where ${name} differs: how a business connects, what it can book
+${Object.entries(manifest.files).map(([f, what]) => `  ${f.padEnd(width)} ${what.replaceAll("{name}", name)}`).join("\n")}
 
 Connection tokens start with "${prefix}_". A setting of this adapter's own is ${upper}_API_BASE.`);
