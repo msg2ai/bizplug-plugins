@@ -3,7 +3,7 @@
   "id": "clover",
   "kind": "open",
   "name": "Clover orders (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Clover menu, prices and modifiers in your plug-in, signed pickup quotes with the tax Clover computes, and orders that appear open on your Clover devices for you to prepare and charge.",
+  "summary": "DRAFT, not connectable yet: your Clover menu in your plug-in, signed pickup quotes with Clover's tax, and orders open on your Clover devices to prepare.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "order/1",
   "systems": ["Clover"],
