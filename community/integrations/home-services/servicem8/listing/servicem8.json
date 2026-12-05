@@ -3,7 +3,7 @@
   "id": "servicem8",
   "kind": "open",
   "name": "ServiceM8 estimates and requests (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your ServiceM8 price list in your plug-in, signed estimates, and job requests sent to ServiceM8 as quotes for you to price and confirm.",
+  "summary": "DRAFT, not connectable yet: your ServiceM8 price list in your plug-in, signed estimates, and job requests sent to ServiceM8 as quotes you price and confirm.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "quote/1",
   "systems": ["ServiceM8"],
