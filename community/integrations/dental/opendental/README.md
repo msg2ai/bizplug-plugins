@@ -1,8 +1,8 @@
 # Open Dental adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
+**Status: DRAFT reference, deployed but not started or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
 and a business can connect an `appt/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
-which the plug-in then uses when answering customers. This adapter is not deployed, and nothing here has run against a real
+which the plug-in then uses when answering customers. This adapter is deployed but not started or listed, and nothing here has run against a real
 Open Dental database: every test runs
 against a stand-in built from Open Dental's published API documentation. See
 [What is verified](#what-is-verified-and-what-is-not).
@@ -17,8 +17,10 @@ practice's eConnector) or on the practice's own network. This adapter uses Remot
 | --- | --- | --- | --- |
 | [`listing/opendental.json`](listing/opendental.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/opendental` | Its appointment types as services, its providers as staff, real open times from its schedule, appointments made on its Open Dental schedule (for the practice to confirm, or confirmed at once), state, moving and cancelling |
 
-The listing waits in `listing/` because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a
-placeholder. It passes the listing check as it is.
+BizPlug has deployed this adapter at `https://adapters.bizplug.ai/opendental`, but it is not started until BizPlug has
+its own Open Dental developer key (`OPENDENTAL_DEVELOPER_KEY`). The listing still waits in `listing/` until the adapter
+has been tested on a real Open Dental database; a separate pull request then publishes it as
+`community/integrations/opendental.json`. It passes the listing check as it is.
 
 ## Try it
 

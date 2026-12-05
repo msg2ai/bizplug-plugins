@@ -1,11 +1,11 @@
 # Tilby adapters (DRAFT reference for `order/1` and `table/1`)
 
-**Status: DRAFT reference, not connectable.** These are the first restaurant adapters, built to prove the
+**Status: DRAFT reference; the order adapter is deployed and listed, the table adapter deployed but not listed; neither tested on a real account.** These are the first restaurant adapters, built to prove the
 [`order/1`](../../kit/contracts/order-1.md) and [`table/1`](../../kit/contracts/table-1.md) DRAFT contracts and the
 [kit](../../kit/README.md) against a real restaurant management system's documented API. BizPlug's listing check
 accepts both. A business can connect `order/1` under Partner integrations in the BizPlug portal (plug-in 0.100.0), and
 the plug-in then uses it when answering customers; `table/1` cannot be connected in the portal (a restaurant connects
-`order/1` there), so no plug-in calls the table adapter. Neither is deployed or listed, and nothing here has run
+`order/1` there), so no plug-in calls the table adapter. Both are deployed but neither is listed, and nothing here has run
 against a real Tilby shop:
 every test runs against a stand-in built from Tilby's published OpenAPI. See [To verify](#to-verify-in-a-tilby-sandbox).
 
@@ -17,7 +17,8 @@ documented at https://developer.tilby.com (index: https://developer.tilby.com/ll
 | [`tilby.json`](listing/tilby.json) | `order/1` | `<ADAPTER_BASE_URL>/tilby` | Its Tilby menu (items, prices, photos, allergens, options) in the plug-in, signed takeaway quotes, and pickup orders sent to Tilby as open take-away sales it confirms |
 | [`tilby-tables.json`](listing/tilby-tables.json) | `table/1` | `<ADAPTER_BASE_URL>/tilby-tables` | Open times derived from its Tilby booking shifts, and reservation requests sent to Tilby as provisional bookings it confirms |
 
-The base URLs in the listings (`restaurants.adapters.bizplug.ai`) are placeholders: nothing is deployed. The two listings stay in this folder (`listing/`), not as `community/integrations/<id>.json`, so BizPlug does not offer them to businesses until the adapter is deployed at a real address; move them up then.
+BizPlug runs both adapters, at `https://adapters.bizplug.ai/tilby` (orders) and
+`https://adapters.bizplug.ai/tilby-tables` (tables). The order listing is published as `community/integrations/tilby.json` (from the draft in `listing/`), so a restaurant can connect it; it has not yet been tested on a real Tilby shop, so connect it on a test plug-in first. The table listing (`listing/tilby-tables.json`) waits until the portal connects `table/1`.
 
 ## Try it
 

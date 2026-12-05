@@ -213,6 +213,10 @@ Nothing here has been run against a real Smoobu account. In particular, from the
 - At most 50 apartments, one currency per connection. A connection reads each apartment once per five minutes, well
   within Smoobu's 700 calls a minute.
 
+## Publishing
+
+BizPlug runs this adapter at `https://adapters.bizplug.ai/smoobu`. Its listing is published as `community/integrations/smoobu.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
+
 ## Licence
 
 MIT. See `LICENSE`.

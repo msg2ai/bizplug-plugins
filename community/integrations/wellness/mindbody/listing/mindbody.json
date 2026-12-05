@@ -9,8 +9,8 @@
   "systems": ["Mindbody"],
   "spans": ["slots"],
   "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
-  "base_url": "https://appointments.adapters.bizplug.ai/mindbody",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/mindbody/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/mindbody",
+  "jwks_url": "https://adapters.bizplug.ai/mindbody/.well-known/jwks.json",
   "checkout": ["instant", "host_confirms"],
   "connect": {
     "kind": "fields",

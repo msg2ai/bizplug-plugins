@@ -9,8 +9,8 @@
   "systems": ["Shopify"],
   "spans": ["orders"],
   "capabilities": ["location", "menu", "quote", "order"],
-  "base_url": "https://retail.adapters.bizplug.ai/shopify",
-  "jwks_url": "https://retail.adapters.bizplug.ai/shopify/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/shopify",
+  "jwks_url": "https://adapters.bizplug.ai/shopify/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

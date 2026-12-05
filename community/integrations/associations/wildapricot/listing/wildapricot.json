@@ -9,8 +9,8 @@
   "systems": ["Wild Apricot"],
   "spans": ["records"],
   "capabilities": ["directory", "events", "lookup", "submit"],
-  "base_url": "https://associations.adapters.bizplug.ai/wildapricot",
-  "jwks_url": "https://associations.adapters.bizplug.ai/wildapricot/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/wildapricot",
+  "jwks_url": "https://adapters.bizplug.ai/wildapricot/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

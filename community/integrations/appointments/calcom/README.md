@@ -1,10 +1,10 @@
 # Cal.com adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed, so not connectable yet.** This is the first appointment adapter,
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** This is the first appointment adapter,
 built to prove the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the [kit](../../kit/README.md) against
 a real scheduling system's documented API. BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a
 business can connect an `appt/1` integration under Partner integrations and the plug-in uses it when answering
-customers; but this adapter is not deployed or listed, and nothing here has run against a real Cal.com account: every
+customers; but this adapter is deployed and listed, but nothing here has run against a real Cal.com account: every
 test runs against a stand-in built from Cal.com's published API v2 reference. See [What is
 verified](#what-is-verified-and-what-is-not).
 
@@ -25,8 +25,8 @@ BizPlug's one appointment engine does. Future `appt/1` adapters go beside this o
 **Why the listing is in `listing/` and not `community/integrations/calcom.json`.** The listing check
 (`integrations/integration-listing-check.ts`, a copy of BizPlug's) knows `appt/1` (spans `slots`; capabilities
 `location`, `services`, `staff`, `availability`, `quote`, `book`, `reschedule`; `places: "book"`; `instant` among the
-checkout values), and this listing passes it as it is. It waits here because nothing is deployed: the base URL in it
-(`appointments.adapters.bizplug.ai`) is a placeholder.
+checkout values), and this listing passes it as it is. BizPlug runs this adapter at
+`https://adapters.bizplug.ai/calcom`. Its listing is published as `community/integrations/calcom.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 ## Try it
 

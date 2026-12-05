@@ -1,15 +1,16 @@
 # ServiceM8 adapter (`quote/1`, DRAFT reference)
 
-**Status: DRAFT, not deployed or listed.** This adapter serves BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
+**Status: DRAFT, deployed and listed.** This adapter serves BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
 contract for a home-service business (plumbing, electrical, HVAC, cleaning, pest control...) that runs on
 [ServiceM8](https://www.servicem8.com). BizPlug's `quote` engine then shows the business's own price list, gives the
 customer a signed estimate for the job they describe, and sends their request to ServiceM8 as a new job in the
 **Quote** stage, for the business to price, send its own quote and confirm. BizPlug's listing check knows `quote/1`, and a business can
 connect a `quote/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in
-does not read it yet when answering customers: it keeps using the business's published price list. This adapter is not
-deployed or listed, and it has **not been run against a real ServiceM8 account**: it was written from ServiceM8's published API
-reference, and everything under [Not verified](#not-verified) must be checked before a listing is published.
-BizPlug is not affiliated with ServiceM8.
+does not read it yet when answering customers: it keeps using the business's published price list. This adapter is deployed
+and listed, but it has **not been run against a real ServiceM8 account**: it was written from ServiceM8's published API
+reference, and everything under [Not verified](#not-verified) should be checked on a test plug-in.
+BizPlug runs it at `https://adapters.bizplug.ai/servicem8`; its listing is published as `community/integrations/servicem8.json` (from the draft in `listing/`), so a business can connect it, but it has not yet been tested on a real ServiceM8 account, so connect it on a test plug-in first. BizPlug
+is not affiliated with ServiceM8.
 
 ServiceM8 is sold in Australia, New Zealand, the United Kingdom and the United States.
 

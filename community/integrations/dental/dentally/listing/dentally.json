@@ -28,14 +28,14 @@
     "book",
     "reschedule"
   ],
-  "base_url": "https://appointments.adapters.bizplug.ai/dentally",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/dentally/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/dentally",
+  "jwks_url": "https://adapters.bizplug.ai/dentally/.well-known/jwks.json",
   "checkout": [
     "host_confirms",
     "partner_link"
   ],
   "booking_hosts": [
-    "appointments.adapters.bizplug.ai"
+    "adapters.bizplug.ai"
   ],
   "connect": {
     "kind": "fields",

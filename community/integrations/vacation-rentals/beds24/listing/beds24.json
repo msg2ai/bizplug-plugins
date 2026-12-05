@@ -9,10 +9,10 @@
   "systems": ["Beds24"],
   "spans": ["nights"],
   "capabilities": ["units", "calendar", "quote", "book"],
-  "base_url": "https://stays.adapters.bizplug.ai/beds24",
-  "jwks_url": "https://stays.adapters.bizplug.ai/beds24/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/beds24",
+  "jwks_url": "https://adapters.bizplug.ai/beds24/.well-known/jwks.json",
   "checkout": ["partner_link", "host_confirms"],
-  "booking_hosts": ["stays.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

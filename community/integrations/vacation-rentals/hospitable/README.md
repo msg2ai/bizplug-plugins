@@ -197,7 +197,7 @@ earlier version are not used. Connection tokens made by an earlier version do no
 
 The key set is served at `<base_url>/.well-known/jwks.json` (the listing's `jwks_url`). `src/server.ts` runs
 `createHospitable` in `src/app.ts`, a fetch-style `Request → Response` handler, on `node:http`. The adapter answers
-only plain paths under the path of `ADAPTER_BASE_URL` (`https://stays.adapters.bizplug.ai/hospitable/...`); any
+only plain paths under the path of `ADAPTER_BASE_URL` (`https://adapters.bizplug.ai/hospitable/...`); any
 other path answers 404. `<base_url>/connect` answers 404 until both vendor credentials are set.
 
 **The store.** With Personal Access Tokens this adapter needs none: a connection is in its token, a quote in its
@@ -222,7 +222,7 @@ read.
 **With the other adapters, in one process.** `node server.mts` in `community/integrations` runs Guesty, Hospitable
 and Lodgify together with the other adapters it imports (Cal.com, Jobber, Booqable, Bokun, Wild Apricot,
 Tilby, Shopify, WooCommerce): one port, one pair of keys, one store. Each answers under its id, so `ADAPTER_BASE_URL` is the
-address above them (`https://stays.adapters.bizplug.ai`, for `.../hospitable`). `ADAPTERS=hospitable` runs this one
+address above them (`https://adapters.bizplug.ai`, for `.../hospitable`). `ADAPTERS=hospitable` runs this one
 alone at the same address. The [`Dockerfile`](../../Dockerfile) there builds that server as a container image, with
 nothing installed in it but Node.
 
@@ -369,11 +369,14 @@ the payment fails is acceptable to hosts (it may trigger the host's booking and 
 
 This code is meant for the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins),
 in `community/integrations/vacation-rentals/hospitable/` (its industry's folder); its listing goes in `community/integrations/hospitable.json`.
-The listing (`listing/hospitable.json` here) is added by its own pull request once the adapter is deployed and
-Hospitable has approved the vendor application: its `base_url`, `jwks_url`, `booking_hosts` and `connect.url` name
-the deployed host (`https://stays.adapters.bizplug.ai/hospitable`, so the redirect URL to give Hospitable is
-`https://stays.adapters.bizplug.ai/hospitable/oauth/callback`), and a merged listing is offered to businesses within
-minutes. `listing/self-hosted/hospitable-self-hosted.json` is an example for a host who runs the adapter for their
+BizPlug runs the adapter at `https://adapters.bizplug.ai/hospitable`, the address the listing's `base_url`, `jwks_url`, `booking_hosts` and
+`connect.url` name. Hospitable sign-in there waits for Hospitable to approve the vendor application: BizPlug then sets
+`HOSPITABLE_CLIENT_ID` and `HOSPITABLE_CLIENT_SECRET`. Its redirect URL is
+`https://adapters.bizplug.ai/hospitable/oauth/callback`; the one given to Hospitable with the application was on
+`stays.adapters.bizplug.ai` and must be updated with Hospitable. The listing (`listing/hospitable.json` here) still
+waits until Hospitable has approved the application and the adapter has been tested with a real Hospitable account;
+a separate pull request then publishes it as `community/integrations/hospitable.json`, and a merged listing is offered
+to businesses within minutes. `listing/self-hosted/hospitable-self-hosted.json` is an example for a host who runs the adapter for their
 own account.
 
 ## Licence

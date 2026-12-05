@@ -1,9 +1,9 @@
 # Checkfront adapter (DRAFT reference for `rental/1`)
 
-**Status: DRAFT reference, not deployed or listed.** A [`rental/1`](../../kit/contracts/rental-1.md) adapter for
+**Status: DRAFT reference, deployed and listed.** A [`rental/1`](../../kit/contracts/rental-1.md) adapter for
 [Checkfront](https://www.checkfront.com), built on the [kit](../../kit/README.md). BizPlug's listing check knows `rental/1`, and a business can connect a `rental/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
-keeps using the business's published rates. This adapter is not deployed, and nothing here has run against a real Checkfront account: every test runs
+keeps using the business's published rates. This adapter is deployed and listed, but nothing here has run against a real Checkfront account: every test runs
 against a stand-in built from Checkfront's published API 3.0 reference (https://api.checkfront.com). See
 [Verify against a real account](#verify-against-a-real-account).
 
@@ -15,8 +15,7 @@ shape and are not served here.
 | --- | --- | --- | --- |
 | [`listing/checkfront.json`](listing/checkfront.json) | `rental/1` | `<ADAPTER_BASE_URL>/checkfront` | Its Checkfront items rented by the day or the hour, availability for the customer's times, Checkfront's own total (taxes shown) signed, and bookings made in Checkfront for the business to confirm, their state and cancelling |
 
-The listing stays in this folder because nothing is deployed: its `base_url` (`rentals.adapters.bizplug.ai`) is a
-placeholder. It passes the listing check as it is.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/checkfront`. Its listing is published as `community/integrations/checkfront.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes the listing check as it is.
 
 ## Try it
 

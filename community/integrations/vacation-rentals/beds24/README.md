@@ -205,8 +205,9 @@ real account before a business relies on the adapter:
 
 ## Publishing
 
-The listing file is `listing/beds24.json`. It is added to `community/integrations/` only once the adapter is
-deployed and has been run against a real Beds24 account. BizPlug is not affiliated with Beds24.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/beds24`. Its listing is published as `community/integrations/beds24.json` (from the draft in
+`listing/`), so a business can connect it; it has not yet been run against a real Beds24 account, so connect it on a
+test plug-in first. BizPlug is not affiliated with Beds24.
 
 ## Licence
 

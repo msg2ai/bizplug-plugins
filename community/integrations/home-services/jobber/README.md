@@ -1,15 +1,18 @@
 # Jobber adapter (`quote/1`, DRAFT reference)
 
-**Status: DRAFT, not deployed or listed.** This adapter is the reference for BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
+**Status: DRAFT, deployed but not started or listed.** This adapter is the reference for BizPlug's DRAFT [`quote/1`](../../kit/contracts/quote-1.md)
 contract: a home-service business (cleaning, windows, lawn care, plumbing, HVAC, pest control...) connects its
 [Jobber](https://getjobber.com) account; BizPlug's `quote` engine then shows the business's own services and prices,
 gives the customer a signed estimate for the job they describe, and sends their request to Jobber for the business
 to price and confirm. BizPlug's listing check knows `quote/1`, and a business can
 connect a `quote/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in
-does not read it yet when answering customers: it keeps using the business's published price list. This adapter is not
-deployed or listed, and it has **not been run against a real Jobber
+does not read it yet when answering customers: it keeps using the business's published price list. This adapter is deployed
+but not started or listed, and it has **not been run against a real Jobber
 account**: everything below marked *to verify* must be checked with a Jobber developer account before a listing is
-published. BizPlug is not affiliated with Jobber.
+published. BizPlug has deployed it at `https://adapters.bizplug.ai/jobber`, but it is not started until BizPlug has its own Jobber app
+(`JOBBER_CLIENT_ID` and `JOBBER_CLIENT_SECRET`). The listing still waits in `listing/` until the adapter has been
+tested on a real Jobber account; a separate pull request then publishes it as `community/integrations/jobber.json`.
+BizPlug is not affiliated with Jobber.
 
 Industry folder: `home-services/` (BizPlug's `home-services` industry; the same adapter serves its `cleaning`,
 `landscaping`, `pest-control`, `plumbing`, `electricians` and `hvac` plug-ins, which all run the `quote` engine).

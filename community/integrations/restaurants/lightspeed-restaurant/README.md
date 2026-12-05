@@ -7,7 +7,7 @@ the guides at https://api-portal.lsk.lightspeed.app, read in December 2026). It 
 account: every test and the demo run against a stand-in built from those docs. BizPlug's listing check accepts
 the [`order/1`](../../kit/contracts/order-1.md) DRAFT contract, a business can connect an `order/1` integration under
 Partner integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers;
-this adapter is not deployed or listed. See
+this adapter is deployed but not started or listed. See
 [Verify against a real account](#verify-against-a-real-account).
 
 [Lightspeed Restaurant](https://www.lightspeedhq.com/pos/restaurant/) (K-Series) is a cloud POS for restaurants,
@@ -17,8 +17,11 @@ cafés and bars. BizPlug is not affiliated with Lightspeed.
 | --- | --- | --- | --- |
 | [`lightspeed-restaurant.json`](listing/lightspeed-restaurant.json) | `order/1` | `<ADAPTER_BASE_URL>` (or `/lightspeed-restaurant` beside others) | Its Lightspeed menu (items, prices, photos, allergens, modifiers) in the plug-in, signed takeaway quotes, and pickup orders sent to its POS as unpaid To Go orders |
 
-The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed and approved by Lightspeed.
+BizPlug has deployed this adapter at `https://adapters.bizplug.ai/lightspeed-restaurant`, but it is not started until
+BizPlug has its own Lightspeed API client (`LIGHTSPEED_RESTAURANT_CLIENT_ID` and `LIGHTSPEED_RESTAURANT_CLIENT_SECRET`).
+The listing still waits in this folder (`listing/`) until the adapter has been tested on a real Lightspeed account; a
+separate pull request then publishes it as `community/integrations/lightspeed-restaurant.json`. Lightspeed must also
+approve the adapter first.
 
 ## Try it
 

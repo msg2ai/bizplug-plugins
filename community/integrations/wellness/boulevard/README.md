@@ -1,9 +1,8 @@
 # Boulevard adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed, so not connectable yet.** BizPlug's listing check accepts
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** BizPlug's listing check accepts
 [`appt/1`](../../kit/contracts/appt-1.md), and from plug-in 0.100.0 a business can connect an `appt/1` integration
-under Partner integrations and the plug-in uses it when answering customers; but this adapter is not deployed or
-listed, and nothing here has run against a real Boulevard business: Boulevard's API is open only to businesses on its
+under Partner integrations and the plug-in uses it when answering customers; but this adapter is deployed and listed, but nothing here has run against a real Boulevard business: Boulevard's API is open only to businesses on its
 Enterprise tier and to developers it onboards, and this adapter was built from Boulevard's **public** developer
 documentation alone, with a stand-in for its API. See [What is verified](#what-is-verified-and-what-is-not).
 
@@ -16,8 +15,7 @@ APIs are GraphQL, documented at https://developers.joinblvd.com (version `2026-0
 | [`listing/boulevard.json`](listing/boulevard.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/boulevard` | Its Boulevard services and staff, the real open times (with a chosen person or anyone), appointments booked in Boulevard, state, moving and cancelling; services that need a card or a booking question are sent to its own booking page |
 
 **The industry folder.** This adapter sits in `community/integrations/wellness/`, beside the other wellness and beauty
-systems (Mindbody, Zenoti, Vagaro). The listing waits in `listing/` because nothing is deployed: its base URL
-(`appointments.adapters.bizplug.ai`) is a placeholder. It passes BizPlug's listing check
+systems (Mindbody, Zenoti, Vagaro). BizPlug runs this adapter at `https://adapters.bizplug.ai/boulevard`. Its listing is published as `community/integrations/boulevard.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check
 (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it

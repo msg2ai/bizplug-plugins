@@ -1,11 +1,11 @@
 # Rezdy adapter (DRAFT reference for `activity/1`)
 
-**Status: DRAFT reference, not deployed or listed.** This adapter is for products sold for a **session (a date and a start
+**Status: DRAFT reference, deployed and listed.** This adapter is for products sold for a **session (a date and a start
 time), per ticket type, with limited seats**: tours, excursions, attraction tickets, classes. It is built on the
 [`activity/1`](../../kit/contracts/activity-1.md) DRAFT contract and the [kit](../../kit/README.md), against
 Rezdy's published API. BizPlug's listing check knows `activity/1`, and a business can connect an `activity/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
-keeps using the business's published dates and prices. This adapter is not deployed, and nothing here has run against a real Rezdy
+keeps using the business's published dates and prices. This adapter is deployed and listed, but nothing here has run against a real Rezdy
 account: every test runs against a stand-in built from Rezdy's published API
 specification. See [Verify against a real account](#verify-against-a-real-account).
 
@@ -18,8 +18,7 @@ what this adapter was built from.
 | --- | --- | --- | --- |
 | [`listing/rezdy.json`](listing/rezdy.json) | `activity/1` | `<ADAPTER_BASE_URL>/rezdy` | Its Rezdy products, sessions and seats left in the plug-in, signed ticket prices that Rezdy itself quoted, bookings made in Rezdy (confirmed at once, or pending for the operator to confirm), their state and cancelling |
 
-The listing stays in this folder because nothing is deployed: its `base_url` (`activities.adapters.bizplug.ai`) is a
-placeholder. It passes BizPlug's listing check as it is.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/rezdy`. Its listing is published as `community/integrations/rezdy.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check as it is.
 
 ## Try it
 

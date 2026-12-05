@@ -210,7 +210,7 @@ earlier version are not used. Connection tokens made by an earlier version do no
 The key set is served at `<base_url>/.well-known/jwks.json` (the listing's `jwks_url`). Rotate the signing key by
 deploying a new one: offers live 10 minutes, so there is little to wait for. `src/server.ts` runs `createGuesty` in
 `src/app.ts`, a fetch-style `Request → Response` handler, on `node:http`. The adapter answers only plain paths under
-the path of `ADAPTER_BASE_URL` (`https://stays.adapters.bizplug.ai/guesty/...`); any other path answers 404.
+the path of `ADAPTER_BASE_URL` (`https://adapters.bizplug.ai/guesty/...`); any other path answers 404.
 
 **The store.** A connection is in its token, a quote in its offer, a hold or a request in its id: none of them is
 stored. What is: Guesty's access token per client id (see Guesty's limits), which quote already became a booking
@@ -232,7 +232,7 @@ read.
 **With the other adapters, in one process.** `node server.mts` in `community/integrations` runs Guesty, Hospitable
 and Lodgify together with the other adapters it imports (Cal.com, Jobber, Booqable, Bokun, Wild Apricot,
 Tilby, Shopify, WooCommerce): one port, one pair of keys, one store. Each answers under its id, so `ADAPTER_BASE_URL` is the
-address above them (`https://stays.adapters.bizplug.ai`, for `.../guesty`). `ADAPTERS=guesty` runs this one alone
+address above them (`https://adapters.bizplug.ai`, for `.../guesty`). `ADAPTERS=guesty` runs this one alone
 at the same address. The [`Dockerfile`](../../Dockerfile) there builds that server as a container image, with nothing
 installed in it but Node.
 
@@ -312,10 +312,8 @@ it:
 ## Publishing
 
 This code lives in the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
-`community/integrations/vacation-rentals/guesty/` (its industry's folder); its listing goes in `community/integrations/guesty.json`. The listing
-(`listing/guesty.json` here) is added by its own pull request once the adapter is deployed and has been tested with
-a real Guesty account: its `base_url`, `jwks_url` and `booking_hosts` name the deployed host, and a merged listing
-is offered to businesses within minutes.
+`community/integrations/vacation-rentals/guesty/` (its industry's folder); its listing goes in `community/integrations/guesty.json`. BizPlug runs
+the adapter at `https://adapters.bizplug.ai/guesty`, the address the listing's `base_url`, `jwks_url` and `booking_hosts` name. Its listing is published as `community/integrations/guesty.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real Guesty account, so connect it on a test plug-in first.
 
 ## Licence
 

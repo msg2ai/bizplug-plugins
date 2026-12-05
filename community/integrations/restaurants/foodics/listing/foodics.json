@@ -9,8 +9,8 @@
   "systems": ["Foodics"],
   "spans": ["orders"],
   "capabilities": ["location", "menu", "quote", "order"],
-  "base_url": "https://restaurants.adapters.bizplug.ai/foodics",
-  "jwks_url": "https://restaurants.adapters.bizplug.ai/foodics/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/foodics",
+  "jwks_url": "https://adapters.bizplug.ai/foodics/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

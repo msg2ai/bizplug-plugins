@@ -1,10 +1,10 @@
 # Clover adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, not connectable.** This adapter serves a restaurant's or café's
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** This adapter serves a restaurant's or café's
 [Clover](https://www.clover.com) menu to its BizPlug plug-in, prices a customer's basket with a signed quote and
 sends the order to Clover, by BizPlug's [`order/1`](../../kit/contracts/order-1.md) DRAFT contract. BizPlug's listing
 check accepts `order/1`, and a business can connect an `order/1` integration under Partner integrations in the BizPlug portal
-(plug-in 0.100.0), and the plug-in then uses it when answering customers. But this adapter is not deployed or listed, and nothing here has run
+(plug-in 0.100.0), and the plug-in then uses it when answering customers. But this adapter is deployed and listed, but nothing here has run
 against a real Clover merchant: every test runs against a stand-in built from Clover's published API reference. See
 [Verify against a real account](#verify-against-a-real-account).
 
@@ -15,8 +15,7 @@ at https://docs.clover.com/dev/reference (index: https://docs.clover.com/dev/llm
 | --- | --- | --- | --- |
 | [`clover.json`](listing/clover.json) | `order/1` | `<ADAPTER_BASE_URL>/clover` | Its Clover menu (items, prices, modifiers, tax rates) in the plug-in, signed pickup quotes with the tax Clover computes, and orders that appear open and unpaid on its Clover devices |
 
-The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed and has run against a real merchant.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/clover`. Its listing is published as `community/integrations/clover.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 ## Try it
 

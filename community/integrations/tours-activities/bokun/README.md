@@ -1,11 +1,11 @@
 # Bókun adapter (DRAFT reference for `activity/1`)
 
-**Status: DRAFT reference, not deployed or listed.** This is the first adapter for products sold for a **date and a start
+**Status: DRAFT reference, deployed and listed.** This is the first adapter for products sold for a **date and a start
 time, per ticket type, with limited places** (tours, excursions, museum and attraction tickets, shows), built to
 prove the [`activity/1`](../../kit/contracts/activity-1.md) DRAFT contract and the [kit](../../kit/README.md) against
 a real booking system's documented API. BizPlug's listing check knows `activity/1`, and a business can connect an `activity/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
-keeps using the business's published dates and prices. This adapter is not deployed, and nothing here has run against a real Bókun account: every test runs against a stand-in built from the
+keeps using the business's published dates and prices. This adapter is deployed and listed, but nothing here has run against a real Bókun account: every test runs against a stand-in built from the
 published OCTO specification and Bókun's OCTO guide. See [To verify](#to-verify-with-a-test-account).
 
 [Bókun](https://www.bokun.io) (Tripadvisor) is a booking system for tour operators and attractions. The adapter talks
@@ -23,9 +23,8 @@ same booking systems.
 | --- | --- | --- | --- |
 | [`listing/bokun.json`](listing/bokun.json) | `activity/1` | `<ADAPTER_BASE_URL>/bokun` | Its Bókun experiences, start times and places left in the plug-in, signed ticket prices, bookings made in Bókun (confirmed at once, or for the operator to confirm), its state and cancelling |
 
-The listing stays in this folder because nothing is deployed: its `base_url` (`activities.adapters.bizplug.ai`) is a
-placeholder. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`), which knows `activity/1`
-and its `instant` checkout, as it is.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/bokun`. Its listing is published as `community/integrations/bokun.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`),
+which knows `activity/1` and its `instant` checkout, as it is.
 
 ## Why Bókun, and why OCTO
 
