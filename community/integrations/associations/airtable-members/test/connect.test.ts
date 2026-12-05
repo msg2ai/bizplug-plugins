@@ -31,9 +31,9 @@ test("connect: refused for a wrong token, a malformed or foreign base, a missing
   await no({ base_id: "app123" }, /base_id/);
   await no({ base_id: "appNotGivenToTok1" }, /cannot open that base/);
   await no({ base_id: OTHER_BASE }, /No table is called "Members"/);
-  await no({ members_table: "People" }, /No table is called "People"/);
+  await no({ field_names: "members_table = People" }, /No table is called "People"/);
   await no({ field_names: "number = Membership no" }, /no field is called "Membership no"/);
-  await no({ field_names: "colour = Red" }, /not "key = Field name"/);
+  await no({ field_names: "colour = Red" }, /not "key = Name"/);
   await no({ website: "http://harbourchamber.example" }, /https/);
   await no({ currency: "riyal" }, /three-letter/);
   assert.equal((await app.bizplug.call("POST", "/v1/connect", { body: { fields: FIELDS }, signature: false })).status, 401);
@@ -50,7 +50,7 @@ test("convention: defaults, overrides by key, the directory only with a checkbox
   assert.equal(m.fields.public_email, "Public email");
   assert.equal(m.fields.request_level, "Level");
   // Overriding: the directory name taken from another field; case does not matter.
-  assert.equal(resolve(tables, names, readOverrides("company = about\n")).fields.company, "About");
+  assert.equal(resolve(tables, names, readOverrides("company = about\n").fields).fields.company, "About");
   // An opt-in that is not a checkbox is refused; without one there is no directory at all.
   assert.throws(() => resolve(tables, names, { listed: "Company" }), /checkbox/);
   const noOptIn = tables.map((t) => (t.name === "Members" ? { ...t, fields: t.fields.filter((x) => x.name !== "List in directory") } : t));
@@ -64,7 +64,8 @@ test("convention: defaults, overrides by key, the directory only with a checkbox
   // A field that holds record ids cannot be the level's name.
   const linked = tables.map((t) => (t.name === "Members" ? { ...t, fields: t.fields.map((x) => (x.name === "Level" ? { ...x, type: "multipleRecordLinks" } : x)) } : t));
   assert.throws(() => resolve(linked, names, {}), /record ids/);
-  assert.deepEqual(readOverrides("number = No.; email=E-mail"), { number: "No.", email: "E-mail" });
+  assert.deepEqual(readOverrides("number = No.; email=E-mail"), { tables: {}, fields: { number: "No.", email: "E-mail" } });
+  assert.deepEqual(readOverrides("members_table = People\nlevels_table = None; requests_table=Enquiries"), { tables: { members: "People", levels: "None", requests: "Enquiries" }, fields: {} });
 });
 
 test("formula literals: refused, never escaped, when a value could break out of the string", () => {

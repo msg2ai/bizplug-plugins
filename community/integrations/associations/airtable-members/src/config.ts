@@ -7,7 +7,7 @@ export type Config = KitConfig & {
 };
 
 export function loadConfig(env: Env = process.env): Config {
-  const kit = loadKitConfig(env, { id: "airtable", tokenPrefix: "air" });
+  const kit = loadKitConfig(env, { id: "airtable-members", tokenPrefix: "air" });
   // Every organization's personal access token is sent here: https only, or http on this machine for a stand-in.
   return { ...kit, api: serviceUrl(env.AIRTABLE_API_BASE?.trim() || "https://api.airtable.com", "AIRTABLE_API_BASE", kit.local).replace(/\/+$/, "") };
 }

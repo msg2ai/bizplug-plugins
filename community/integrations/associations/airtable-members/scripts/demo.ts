@@ -29,7 +29,7 @@ const freePort = () =>
 const running = await run([airtable], { argv: ["--dev"], port: Number(process.env.PORT) || (await freePort()), fetch: fakeAirtable().fetch, quiet: true });
 const root = `http://127.0.0.1:${running.port}`;
 const base = running.apps[0].cfg.baseUrl.toString().replace(/\/$/, "");
-const b = createCaller({ baseUrl: base, listing: "airtable", key: loadPrivateKey(devKeys().BIZPLUG_DEV_SIGNING_KEY), kid: "bizplug-dev" });
+const b = createCaller({ baseUrl: base, listing: "airtable-members", key: loadPrivateKey(devKeys().BIZPLUG_DEV_SIGNING_KEY), kid: "bizplug-dev" });
 console.log(`Airtable adapter (track/1, DRAFT) on ${base}, with a stand-in for Airtable's Web API. Nothing here calls the real one.\n`);
 
 let failed = 0;

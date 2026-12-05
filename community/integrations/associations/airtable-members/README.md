@@ -25,9 +25,9 @@ universal fallback PLATFORMS.md asks for (row "Airtable + Google Sheets", and "C
 
 | Listing (draft) | Contract | Answers at | What an organization gets |
 | --- | --- | --- | --- |
-| [`listing/airtable.json`](listing/airtable.json) | `track/1` | `<ADAPTER_BASE_URL>/airtable` | Its opted-in members in the plug-in's directory, membership look-ups, applications and enquiries added to its own base |
+| [`listing/airtable-members.json`](listing/airtable-members.json) | `track/1` | `<ADAPTER_BASE_URL>/airtable-members` | Its opted-in members in the plug-in's directory, membership look-ups, applications and enquiries added to its own base |
 
-The listing stays in this folder: the listing check does not know `track/1` yet. Its `base_url` is a placeholder:
+Its id is `airtable-members`, not `airtable`: that id is BizPlug's own Airtable tile. The listing stays in this folder: the listing check does not know `track/1` yet. Its `base_url` is a placeholder:
 nothing is deployed.
 
 ## Try it
@@ -35,7 +35,7 @@ nothing is deployed.
 Node 22.18 or later, no install, no account, nothing leaves your machine:
 
 ```bash
-cd community/integrations/associations/airtable
+cd community/integrations/associations/airtable-members
 npm run demo        # the adapter on 127.0.0.1 with a stand-in for Airtable, BizPlug played against it over HTTP
 npm test            # the adapter's tests, no network
 npm run dev         # the adapter against the real Airtable, on your machine (needs a token and a base)
@@ -54,10 +54,7 @@ npm run dev         # the adapter against the real Airtable, on your machine (ne
 | --- | --- | --- |
 | `token` | required | The personal access token. Sent only to Airtable, as `Authorization: Bearer`; kept only inside the sealed connection token. |
 | `base_id` | required | The base's id, `app` and 14 letters and digits (in the base's address: `airtable.com/appXXXXXXXXXXXXXX/...`). |
-| `members_table` | optional | The members table's name or id. Default `Members`. |
-| `levels_table` | optional | The levels table. Default `Levels`. Absent from the base: no levels, so no membership applications (enquiries still). |
-| `requests_table` | optional | The requests table. Default `Requests`. Absent: no requests are taken (`409`). |
-| `field_names` | optional | Your own field names where they differ from the convention: `key = Field name`, one a line (or `;` between them). |
+| `field_names` | optional | Your own table and field names where they differ from the convention: `key = Name`, one a line (or `;` between them). The tables are `members_table` (name or id, default `Members`), `levels_table` (default `Levels`; not in the base: no levels, so no membership applications, enquiries still) and `requests_table` (default `Requests`; not in the base: no requests are taken, `409`); the fields are the keys below. |
 | `organization_name` | optional | Default: the base's name. |
 | `website` | optional | The organization's https site, for `/v1/organization`. |
 | `currency` | optional | The three-letter currency of the Dues column. Without it no dues are shown: Airtable's currency field has only a symbol, which the adapter does not guess from. |
@@ -65,7 +62,8 @@ npm run dev         # the adapter against the real Airtable, on your machine (ne
 At connect the adapter calls `GET /v0/meta/bases` (the token must see the base) and `GET
 /v0/meta/bases/{baseId}/tables` (the schema), finds every table and field of the convention (names compared without
 regard to case), and seals the token, the table ids and the field names it found. Nothing is stored. A field named in
-`field_names` that is not in the base is an error; a default field that is not there is simply not used.
+`field_names` that is not in the base is an error (a members table that is not there too); a default field, or a levels or
+requests table, that is not there is simply not used.
 
 ## The base: the field-mapping convention
 
@@ -117,9 +115,10 @@ The request's state is read from its `Status`: empty or `Received`/`New` is `rec
 `closed`. Writes use `typecast: true`, so a select option that is missing is made by Airtable (whether a token may
 create one is to verify: add `Received` and `Withdrawn` to the select yourself to be sure).
 
-**Example `field_names`** for a base whose fields are called otherwise:
+**Example `field_names`** for a base whose tables and fields are called otherwise:
 
 ```
+members_table = People
 number = Membership ID
 email = Billing email
 listed = Show on website
@@ -127,7 +126,7 @@ company = Business name
 request_message = Details
 ```
 
-Keys: `number`, `email`, `status`, `level`, `renewal_due`, `listed`, `company`, `category`, `about`, `website`,
+Keys: the tables `members_table`, `levels_table`, `requests_table`; the fields `number`, `email`, `status`, `level`, `renewal_due`, `listed`, `company`, `category`, `about`, `website`,
 `public_email`, `public_phone`, `level_name`, `level_description`, `level_dues`, `level_period`, `level_open`,
 `request_id`, `request_kind`, `request_status`, `request_level`, `request_name`, `request_email`, `request_phone`,
 `request_topic`, `request_message`, `request_reference`.
@@ -230,4 +229,4 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `AIRTABLE_API_BASE` | default `https://api.airtable.com` | Airtable's Web API. Every organization's token is sent here: https only. |
 
-`node src/server.ts` runs it; in the folder's shared server it would answer under `<ADAPTER_BASE_URL>/airtable`.
+`node src/server.ts` runs it; in the folder's shared server it would answer under `<ADAPTER_BASE_URL>/airtable-members`.

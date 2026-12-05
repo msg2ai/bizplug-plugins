@@ -1,5 +1,5 @@
 {
-  "name": "bizplug-airtable",
+  "name": "bizplug-airtable-members",
   "version": "0.1.0",
   "description": "DRAFT reference adapter: an association's, chamber's or directory's members, levels and applications kept in its own Airtable base, served to BizPlug plug-ins by the track/1 DRAFT contract: a member directory (opted-in members, directory fields only), membership look-ups with a verifier, applications and enquiries.",
   "license": "MIT",

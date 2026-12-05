@@ -1,7 +1,7 @@
 /**
  * The field-mapping convention: which Airtable tables and fields hold what track/1 answers (README: The base). An
- * organization names its tables at connect and may rename any field with `field_names` (`key = Field name`, one a
- * line); everything else has a default. Every name is checked against the base's own schema at connect, and only
+ * organization may rename any table or field with `field_names` (`key = Name`, one a line, such as
+ * `members_table = People` or `number = Membership ID`); everything else has a default. Every name is checked against the base's own schema at connect, and only
  * what is found is ever read or written. Pure functions: nothing here calls Airtable.
  */
 import { bad } from "../../../kit/src/index.ts";
@@ -43,7 +43,7 @@ export const FIELDS = {
   request_reference: { table: "requests", name: "Reference" },
 } as const;
 export type FieldKey = keyof typeof FIELDS;
-type TableKey = "members" | "levels" | "requests";
+export type TableKey = "members" | "levels" | "requests";
 
 export const TABLES: Record<TableKey, string> = { members: "Members", levels: "Levels", requests: "Requests" };
 
@@ -60,10 +60,17 @@ export type Mapping = {
   fields: Partial<Record<FieldKey, string>>;
 };
 
-/** `field_names`: `key = Field name` per line (or `;` between them). Unknown keys are refused, so a typo is seen. */
-export function readOverrides(text: string): Partial<Record<FieldKey, string>> {
+/** The keys that name a table in `field_names` rather than a field. */
+const TABLE_KEYS: Record<string, TableKey> = { members_table: "members", levels_table: "levels", requests_table: "requests" };
+
+/**
+ * `field_names`: `key = Name` per line (or `;` between them), a table (`members_table`, `levels_table`,
+ * `requests_table`) or a field of the convention. Unknown keys are refused, so a typo is seen.
+ */
+export function readOverrides(text: string): { tables: Partial<Record<TableKey, string>>; fields: Partial<Record<FieldKey, string>> } {
   const out: Partial<Record<FieldKey, string>> = {};
-  if (!text) return out;
+  const tables: Partial<Record<TableKey, string>> = {};
+  if (!text) return { tables, fields: out };
   if (text.length > 4000) throw bad("field_names is too long.");
   for (const raw of text.split(/[\n;]/)) {
     const line = raw.trim();
@@ -71,11 +78,12 @@ export function readOverrides(text: string): Partial<Record<FieldKey, string>> {
     const at = line.indexOf("=");
     const key = (at > 0 ? line.slice(0, at) : "").trim().toLowerCase();
     const name = at > 0 ? line.slice(at + 1).trim() : "";
-    if (!(key in FIELDS)) throw bad(`field_names: "${cap(line, 60)}" is not "key = Field name" with a key from the README (such as number, email, status, company).`);
-    if (!name || name.length > 100) throw bad(`field_names: give a field name for ${key}.`);
-    out[key as FieldKey] = name;
+    if (!(key in FIELDS) && !(key in TABLE_KEYS)) throw bad(`field_names: "${cap(line, 60)}" is not "key = Name" with a key from the README (such as members_table, number, email, status, company).`);
+    if (!name || name.length > 100) throw bad(`field_names: give a name for ${key}.`);
+    if (key in TABLE_KEYS) tables[TABLE_KEYS[key]] = name;
+    else out[key as FieldKey] = name;
   }
-  return out;
+  return { tables, fields: out };
 }
 
 const findTable = (tables: AtTable[], want: string) => tables.find((t) => t.id === want) ?? tables.find((t) => t.name.trim().toLowerCase() === want.trim().toLowerCase());
@@ -89,7 +97,7 @@ const findField = (t: AtTable, want: string) => t.fields.find((f) => f.name.trim
  */
 export function resolve(tables: AtTable[], names: { members: string; levels: string; requests: string }, overrides: Partial<Record<FieldKey, string>>): Mapping {
   const members = findTable(tables, names.members);
-  if (!members) throw bad(`No table is called "${cap(names.members, 60)}" in this base. Name the members table, or call it Members.`);
+  if (!members) throw bad(`No table is called "${cap(names.members, 60)}" in this base. Name the members table in field_names (members_table = ...), or call it Members.`);
   const levels = findTable(tables, names.levels);
   const requests = findTable(tables, names.requests);
   const byKey: Record<TableKey, AtTable | undefined> = { members, levels, requests };

@@ -121,7 +121,7 @@ export function createAirtable(env: Env, deps: Deps = {}) {
     if (website && !publicHttps(website, 300)) throw bad("website must be an https address.");
     const currency = text(f, "currency").toUpperCase();
     if (currency && !/^[A-Z]{3}$/.test(currency)) throw bad("currency must be a three-letter code such as QAR, EUR or USD.");
-    const overrides = readOverrides(text(f, "field_names"));
+    const names = readOverrides(text(f, "field_names"));
     const c = clientFor(token);
     let baseName: string | null;
     let tables;
@@ -134,7 +134,7 @@ export function createAirtable(env: Env, deps: Deps = {}) {
       if (e instanceof AtError) throw bad(`Airtable did not let this token read the base's schema (${e.status}): give it the schema.bases:read, data.records:read and data.records:write scopes and this base.`);
       throw e;
     }
-    const map = resolve(tables, { members: text(f, "members_table") || TABLES.members, levels: text(f, "levels_table") || TABLES.levels, requests: text(f, "requests_table") || TABLES.requests }, overrides);
+    const map = resolve(tables, { ...TABLES, ...names.tables }, names.fields);
     const name = plain(text(f, "organization_name"), 80) || plain(baseName, 80) || "Airtable base";
     const conn: Connected = { id: kit.tokens.newId(), token, baseId, name, ...(website ? { website: publicHttps(website, 300)!.toString() } : {}), ...(currency ? { currency } : {}), map };
     return json(200, { connection_token: kit.tokens.issue(conn), label: labelOf(conn) });
@@ -324,4 +324,4 @@ export function createAirtable(env: Env, deps: Deps = {}) {
 }
 
 /** The adapter as a server runs it, alone or beside others. */
-export const airtable: AdapterModule = { id: "airtable", create: (env, deps) => createAirtable(env, deps) };
+export const airtable: AdapterModule = { id: "airtable-members", create: (env, deps) => createAirtable(env, deps) };

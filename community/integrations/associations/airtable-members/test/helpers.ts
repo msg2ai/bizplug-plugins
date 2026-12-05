@@ -286,7 +286,7 @@ export function makeApp(opts: { env?: Env; store?: Kv; airtable?: ReturnType<typ
   const time = opts.time ?? clock();
   const airtable = opts.airtable ?? fakeAirtable();
   const store = opts.store ?? new MemoryKv(time.now);
-  const trusted = createCaller({ baseUrl: BASE, listing: "airtable", key: bizplugKey, kid: "bizplug-test" });
+  const trusted = createCaller({ baseUrl: BASE, listing: "airtable-members", key: bizplugKey, kid: "bizplug-test" });
   const env: Env = {
     ADAPTER_BASE_URL: BASE,
     ADAPTER_SIGNING_KEY: generateKeyPairSync("ed25519").privateKey.export({ format: "der", type: "pkcs8" }).toString("base64"),
