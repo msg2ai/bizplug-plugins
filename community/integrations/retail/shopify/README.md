@@ -9,9 +9,9 @@ API. See [To verify](#to-verify-in-a-development-store).
 
 | Listing | Contract | Answers at | What a shop gets |
 | --- | --- | --- | --- |
-| [`shopify.json`](../../shopify.json) | `order/1` | `<ADAPTER_BASE_URL>/shopify` | Its Shopify products (variants by size and colour, prices, stock, photos, collections) in the plug-in, quotes priced and taxed by Shopify itself and signed, and pickup orders sent to Shopify as draft orders it confirms |
+| [`shopify.json`](listing/shopify.json) | `order/1` | `<ADAPTER_BASE_URL>/shopify` | Its Shopify products (variants by size and colour, prices, stock, photos, collections) in the plug-in, quotes priced and taxed by Shopify itself and signed, and pickup orders sent to Shopify as draft orders it confirms |
 
-The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing stays in this folder (`listing/`), not as `community/integrations/<id>.json`, until the adapter is deployed and BizPlug takes `order/1` listings.
 
 **Why `retail/`.** Adapters sit in their industry's folder. Shopify and WooCommerce serve many of the order engine's
 industries at once (a fashion shop, a florist and an electronics store run the same Shopify), so they sit under the

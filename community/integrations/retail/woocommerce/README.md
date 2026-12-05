@@ -9,9 +9,9 @@ real store: every test runs against a stand-in built from the WooCommerce REST A
 
 | Listing | Contract | Answers at | What a shop gets |
 | --- | --- | --- | --- |
-| [`woocommerce.json`](../../woocommerce.json) | `order/1` | `<ADAPTER_BASE_URL>/woocommerce` | Its WooCommerce products (variations by size and colour, prices, stock, photos, categories) in the plug-in, quotes with its own VAT or sales tax, signed, and pickup orders sent to WooCommerce for it to confirm |
+| [`woocommerce.json`](listing/woocommerce.json) | `order/1` | `<ADAPTER_BASE_URL>/woocommerce` | Its WooCommerce products (variations by size and colour, prices, stock, photos, categories) in the plug-in, quotes with its own VAT or sales tax, signed, and pickup orders sent to WooCommerce for it to confirm |
 
-The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed. Why `retail/`: see
+The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing stays in this folder (`listing/`), not as `community/integrations/<id>.json`, until the adapter is deployed and BizPlug takes `order/1` listings. Why `retail/`: see
 the [Shopify adapter](../shopify/README.md) (one platform serves many order industries; restaurants stay in
 `restaurants/`).
 
