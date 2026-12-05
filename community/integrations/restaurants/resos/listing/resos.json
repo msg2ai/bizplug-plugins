@@ -3,7 +3,7 @@
   "id": "resos",
   "kind": "open",
   "name": "resOS table reservations (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: open times from your resOS opening hours and bookings, and reservations sent to resOS for you to confirm (or confirmed at once, if you choose).",
+  "summary": "DRAFT, not connectable yet: open times from your resOS opening hours, and reservations sent to resOS for you to confirm.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "table/1",
   "systems": ["resOS"],
