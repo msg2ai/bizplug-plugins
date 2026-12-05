@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "simplybook",
+  "kind": "open",
+  "name": "SimplyBook.me appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your SimplyBook.me services, staff and real open times in your plug-in, with bookings made in SimplyBook.me.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["SimplyBook.me"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://appointments.adapters.bizplug.ai/simplybook",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/simplybook/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "company_login", "label": "Company login", "type": "text", "help": "The first part of your SimplyBook.me address: yourcompany in yourcompany.simplybook.me.", "required": true },
+      { "key": "api_key", "label": "API key", "type": "secret", "help": "In SimplyBook.me: Custom Features (Plugins) > API > Settings. Turn the API feature on first.", "required": true },
+      { "key": "secret_key", "label": "API secret key", "type": "secret", "help": "On the same API settings page, next to the API key. It lets the adapter read a booking's state and move it.", "required": true },
+      { "key": "user_login", "label": "User login (optional)", "type": "text", "help": "A SimplyBook.me user's login. Give it with an API User Key to let customers cancel through BizPlug.", "required": false },
+      { "key": "user_api_key", "label": "API User Key (optional)", "type": "secret", "help": "Settings > API User Keys; it starts with api_user_key_. Without it, customers cancel by contacting you.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: your SimplyBook.me company's time zone.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/appointments/simplybook",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/appointments/simplybook/README.md",
+  "added": "2026-12-05"
+}
