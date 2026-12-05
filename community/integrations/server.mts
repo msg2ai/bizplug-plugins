@@ -6,7 +6,7 @@
  *   stay/1      /guesty, /hospitable, /lodgify, /smoobu, /beds24, /hostaway, /cloudbeds
  *   order/1     /tilby, /shopify, /woocommerce, /foodics, /loyverse, /clover, /lightspeed-restaurant, /bigcommerce, /odoo
  *   table/1     /tilby-tables, /resos
- *   appt/1      /calcom, /simplybook, /acuity, /calendly, /zoho-bookings, /hubspot-meetings, /mindbody, /zenoti, /boulevard, /nexhealth, /opendental, /dentally
+ *   appt/1      /calcom, /simplybook, /acuity, /calendly, /zoho-bookings, /hubspot-meetings, /mindbody, /zenoti, /boulevard, /vagaro, /nexhealth, /opendental, /dentally
  *   quote/1     /jobber, /servicem8
  *   activity/1  /bokun, /rezdy
  *   rental/1    /booqable, /checkfront
@@ -57,6 +57,7 @@ import { hubspotMeetings } from "./appointments/hubspot-meetings/src/app.ts";
 import { mindbody } from "./wellness/mindbody/src/app.ts";
 import { zenoti } from "./wellness/zenoti/src/app.ts";
 import { boulevard } from "./wellness/boulevard/src/app.ts";
+import { vagaro } from "./wellness/vagaro/src/app.ts";
 import { nexhealth } from "./dental/nexhealth/src/app.ts";
 import { opendental } from "./dental/opendental/src/app.ts";
 import { dentally } from "./dental/dentally/src/app.ts";
@@ -93,6 +94,7 @@ await main([
   mindbody,
   zenoti,
   boulevard,
+  vagaro,
   nexhealth,
   opendental,
   dentally,
