@@ -26,6 +26,8 @@ COPY vacation-rentals/hospitable/package.json vacation-rentals/hospitable/
 COPY vacation-rentals/hospitable/src vacation-rentals/hospitable/src
 COPY vacation-rentals/lodgify/package.json vacation-rentals/lodgify/
 COPY vacation-rentals/lodgify/src vacation-rentals/lodgify/src
+COPY restaurants/tilby/package.json restaurants/tilby/
+COPY restaurants/tilby/src restaurants/tilby/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80
