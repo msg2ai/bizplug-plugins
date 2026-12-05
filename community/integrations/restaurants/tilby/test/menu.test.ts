@@ -13,7 +13,7 @@ test("menu: items on sale with their price list's price in minor units, photos, 
   const m = r.json;
   assert.deepEqual([m.currency, m.minor_unit, m.prices_include_tax], ["EUR", true, true]);
   assert.deepEqual(m.categories, [{ id: "1", name: "Pizze", image_url: "https://mediastore.tilby.example/cat/pizze.jpg" }, { id: "2", name: "Bevande" }]);
-  assert.deepEqual(m.items.map((i: { id: string }) => i.id), ["101", "102", "103", "202", "201", "206"], "by category, then Tilby's own order; deleted, not on sale and hidden-category items left out");
+  assert.deepEqual(m.items.map((i: { id: string }) => i.id), ["101", "102", "103", "104", "202", "201", "206"], "by category, then Tilby's own order; deleted, not on sale and hidden-category items left out");
   const marg = m.items[0];
   assert.deepEqual(marg, {
     id: "101",
@@ -33,7 +33,10 @@ test("menu: items on sale with their price list's price in minor units, photos, 
   const byId = (id: string) => m.items.find((i: { id: string }) => i.id === id);
   assert.equal(byId("102").option_groups.find((g: { id: string }) => g.id === "61").min, 1, "a required variation is a required choice");
   assert.equal(byId("102").option_groups.find((g: { id: string }) => g.id === "62").options[0].price, 475, "50 % of 9.50 is exactly 4.75");
-  assert.equal(byId("103").option_groups.find((g: { id: string }) => g.id === "63").options[0].price, null, "15 % of 10.33 is not a whole cent: no price, never a rounded one");
+  assert.equal(byId("103").option_groups.find((g: { id: string }) => g.id === "63"), undefined, "15 % of 10.33 is not a whole cent: the value is left out, never a rounded price (and its group with it)");
+  assert.equal(byId("103").available, true, "an optional choice lost: the item is still ordered without it");
+  assert.deepEqual([byId("104").available, byId("104").option_groups.some((g: { id: string }) => g.id === "64"), "unpriced" in byId("104")], [false, false, false], "a required choice with no exact price left: not orderable, and nothing internal shown");
+  for (const i of m.items) for (const g of i.option_groups) for (const o of g.options) assert.ok(Number.isInteger(o.price), `${i.id} ${o.id}: an option's price is always an exact integer`);
   assert.equal(byId("202").price, null, "sold by weight: no exact price");
   assert.equal(byId("206").price, null, "3.333 is not an amount in cents");
   assert.deepEqual(byId("201").image_urls, ["https://mediastore.tilby.example/acqua.jpg"]);
@@ -88,7 +91,9 @@ test("quote: what cannot be ordered as asked says why, line by line, and signs n
     [[{ item: "102", options: ["61.611", "61.612"], quantity: 1 }], "too_many_options"],
     [[{ item: "101", options: ["61.611"], quantity: 1 }], "unknown_option"],
     [[{ item: "101", variant: "101.2", quantity: 1 }], "unknown_option"],
-    [[{ item: "103", options: ["63.631"], quantity: 1 }], "no_price"],
+    [[{ item: "103", options: ["63.631"], quantity: 1 }], "unknown_option"],
+    [[{ item: "104", quantity: 1 }], "no_price"],
+    [[{ item: "104", options: ["64.641"], quantity: 1 }], "no_price"],
     [[{ item: "202", quantity: 1 }], "no_price"],
     [[{ item: "206", quantity: 1 }], "no_price"],
   ];

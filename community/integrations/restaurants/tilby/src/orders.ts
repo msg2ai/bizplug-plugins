@@ -141,7 +141,7 @@ export function createTilbyOrders(env: Env, deps: Deps = {}) {
         final_price: euros(l.unit_price, cfg.currency),
         final_net_price: net(l.unit_price, vat),
         price_changes: [],
-        variations: l.chosen.map((o) => ({ variation_id: o.variationId, variation_value_id: o.valueId, name: l.menuItem.option_groups.find((g) => g.options.includes(o))?.name, value: o.name, price_difference: euros(o.price as number, cfg.currency) })),
+        variations: l.chosen.map((o) => ({ variation_id: o.variationId, variation_value_id: o.valueId, name: l.menuItem.option_groups.find((g) => g.options.includes(o))?.name, value: o.name, price_difference: euros(o.price, cfg.currency) })),
         ...(notes[i] ? { notes: notes[i] } : {}),
         ...seller,
       };

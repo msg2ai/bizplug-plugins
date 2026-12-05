@@ -9,12 +9,12 @@ test("connect: the static token is checked with Tilby and sealed into the connec
   const r = await a.bizplug.call("POST", "/v1/connect", { body: { fields: { api_token: ` ${TOKEN} `, price_list: "2", pickup_hours: "mon-fri 12:00-15:00" } } });
   assert.equal(r.status, 200, r.text);
   assert.match(r.json.connection_token, /^tlb_/);
-  assert.equal(r.json.label, "Tilby: Pizzeria da Mario (6 items, price list 2)");
+  assert.equal(r.json.label, "Tilby: Pizzeria da Mario (7 items, price list 2)");
   const conn = a.kit.tokens.open(r.json.connection_token)!;
   assert.deepEqual({ ...conn, id: "x" }, { id: "x", token: TOKEN, shopId: 1330, shopName: "Pizzeria da Mario", sellerId: 38, sellerName: "Mario Rossi", priceList: 2, timeZone: "Europe/Rome", hours: "mon-fri 12:00-15:00", leadMinutes: 20 });
   assert.deepEqual(a.tilby.calls.map((c) => `${c.method} ${c.path}`).slice(0, 1), ["GET /sessions/me"]);
   assert.equal((a.store as unknown as { size: number }).size, 1, "only the used signature is remembered");
-  assert.equal((await a.bizplug.call("GET", "/v1/status", { token: r.json.connection_token })).json.label, "Tilby: Pizzeria da Mario (6 items)");
+  assert.equal((await a.bizplug.call("GET", "/v1/status", { token: r.json.connection_token })).json.label, "Tilby: Pizzeria da Mario (7 items)");
 });
 
 test("connect: what is not a usable connection is refused with the reason", async () => {
