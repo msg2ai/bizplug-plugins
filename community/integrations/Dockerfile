@@ -80,6 +80,8 @@ COPY wellness/zenoti/package.json wellness/zenoti/
 COPY wellness/zenoti/src wellness/zenoti/src
 COPY wellness/boulevard/package.json wellness/boulevard/
 COPY wellness/boulevard/src wellness/boulevard/src
+COPY wellness/vagaro/package.json wellness/vagaro/
+COPY wellness/vagaro/src wellness/vagaro/src
 COPY dental/nexhealth/package.json dental/nexhealth/
 COPY dental/nexhealth/src dental/nexhealth/src
 COPY dental/opendental/package.json dental/opendental/

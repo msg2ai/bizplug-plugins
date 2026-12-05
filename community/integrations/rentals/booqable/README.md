@@ -1,10 +1,10 @@
 # Booqable adapter (DRAFT reference for `rental/1`)
 
-**Status: DRAFT reference, deployed but not listed.** This is the first time-range rental adapter, built to prove the
+**Status: DRAFT reference, deployed and listed.** This is the first time-range rental adapter, built to prove the
 [`rental/1`](../../kit/contracts/rental-1.md) DRAFT contract and the [kit](../../kit/README.md)'s rental helpers
 (`kit/src/rental.ts`) against a real rental system's documented API. BizPlug's listing check knows `rental/1`, and a business can connect a `rental/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
-keeps using the business's published rates. This adapter is deployed but not listed, and nothing here has run against a real Booqable account: every test runs against a
+keeps using the business's published rates. This adapter is deployed and listed, but nothing here has run against a real Booqable account: every test runs against a
 stand-in built from Booqable's published API docs. See [To verify](#to-verify-in-a-booqable-trial).
 
 [Booqable](https://booqable.com) is rental management software used by equipment, bike, camera, party, AV and
@@ -15,9 +15,7 @@ https://developers.booqable.com (index: https://developers.booqable.com/llms.txt
 | --- | --- | --- | --- |
 | [`listing/booqable.json`](listing/booqable.json) | `rental/1` | `<ADAPTER_BASE_URL>/booqable` | Its Booqable rental products in the plug-in, live availability for the customer's start and end times, Booqable's own price signed, and bookings sent to Booqable as draft orders it reserves (or reserved at once) |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/booqable`. The listing still waits in this folder until the
-adapter has been tested on a real Booqable account; a separate pull request then publishes it as
-`community/integrations/booqable.json`. It passes the listing check as it is (see
+BizPlug runs this adapter at `https://adapters.bizplug.ai/booqable`. Its listing is published as `community/integrations/booqable.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes the listing check as it is (see
 [BizPlug's side](#bizplugs-side)).
 
 ### Why Booqable

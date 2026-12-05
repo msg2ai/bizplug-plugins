@@ -223,9 +223,7 @@ the documented fields. Not confirmed by the documentation:
 
 ## Publishing
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/cloudbeds`. The listing, [`listing/cloudbeds.json`](listing/cloudbeds.json), still
-waits here until the adapter has been run against a real Cloudbeds property; a separate pull request then publishes it
-as `community/integrations/cloudbeds.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/cloudbeds`. Its listing is published as `community/integrations/cloudbeds.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 ## Licence
 

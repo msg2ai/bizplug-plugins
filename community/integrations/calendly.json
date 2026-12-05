@@ -1,0 +1,29 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "calendly",
+  "kind": "open",
+  "name": "Calendly appointments",
+  "summary": "Your Calendly event types and real open times in your plug-in, with appointments made in Calendly.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Calendly"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "availability", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/calendly",
+  "jwks_url": "https://adapters.bizplug.ai/calendly/.well-known/jwks.json",
+  "checkout": ["instant", "partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "access_token", "label": "Calendly personal access token", "type": "secret", "help": "In Calendly: Profile menu > Developer > Personal access tokens (or the Integrations page). Calendly shows it once.", "required": true },
+      { "key": "event_types", "label": "Event types to offer (optional)", "type": "text", "help": "Their slugs (the end of the booking link) or uuids, separated by commas. Empty offers every active event type that is not secret and does not require payment.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: the time zone of your Calendly user.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/appointments/calendly",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/appointments/calendly/README.md",
+  "added": "2026-12-05"
+}

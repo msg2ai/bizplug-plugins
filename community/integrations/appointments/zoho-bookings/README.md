@@ -1,10 +1,9 @@
 # Zoho Bookings adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, deployed but not listed, so not connectable yet.** An appointment adapter for the
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** An appointment adapter for the
 [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract, built on the [kit](../../kit/README.md) against Zoho
 Bookings' published API v1. BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a business can connect
-an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this adapter,
-though deployed, is not listed, and nothing here has run against a real Zoho account: every test runs against a stand-in
+an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this adapter is deployed and listed, but nothing here has run against a real Zoho account: every test runs against a stand-in
 built from Zoho's reference pages. See [What is verified](#what-is-verified-and-what-is-not).
 
 [Zoho Bookings](https://www.zoho.com/bookings/) is Zoho's appointment scheduling app: a business sets up workspaces,
@@ -18,9 +17,7 @@ at https://www.zoho.com/bookings/help/api/v1/.
 | --- | --- | --- | --- |
 | [`listing/zoho-bookings.json`](listing/zoho-bookings.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/zoho-bookings` | Its Zoho Bookings appointment services and staff, the real open times in the plug-in, appointments made in Zoho Bookings at once, with or without a chosen staff member; state, moving and cancelling |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/zoho-bookings`. The listing still waits in `listing/` until
-the adapter has been tested on a real Zoho Bookings account; a separate pull request then publishes it as
-`community/integrations/zoho-bookings.json`. It passes BizPlug's listing check
+BizPlug runs this adapter at `https://adapters.bizplug.ai/zoho-bookings`. Its listing is published as `community/integrations/zoho-bookings.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check
 (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it

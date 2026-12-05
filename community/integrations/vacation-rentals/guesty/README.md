@@ -313,9 +313,7 @@ it:
 
 This code lives in the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
 `community/integrations/vacation-rentals/guesty/` (its industry's folder); its listing goes in `community/integrations/guesty.json`. BizPlug runs
-the adapter at `https://adapters.bizplug.ai/guesty`, the address the listing's `base_url`, `jwks_url` and `booking_hosts` name. The listing
-(`listing/guesty.json` here) still waits until the adapter has been tested with a real Guesty account; a separate pull
-request then publishes it, and a merged listing is offered to businesses within minutes.
+the adapter at `https://adapters.bizplug.ai/guesty`, the address the listing's `base_url`, `jwks_url` and `booking_hosts` name. Its listing is published as `community/integrations/guesty.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real Guesty account, so connect it on a test plug-in first.
 
 ## Licence
 

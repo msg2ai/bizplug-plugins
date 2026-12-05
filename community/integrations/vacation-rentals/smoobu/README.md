@@ -215,9 +215,7 @@ Nothing here has been run against a real Smoobu account. In particular, from the
 
 ## Publishing
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/smoobu`. The listing (`listing/smoobu.json`) still waits here until the adapter
-has been tested with a real Smoobu account; a separate pull request then publishes it as
-`community/integrations/smoobu.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/smoobu`. Its listing is published as `community/integrations/smoobu.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 ## Licence
 

@@ -1,20 +1,18 @@
 # Odoo adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, not connectable.** An adapter for businesses that sell from [Odoo](https://www.odoo.com)'s
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** An adapter for businesses that sell from [Odoo](https://www.odoo.com)'s
 Sales app (shops, florists, delis, grocers, furniture and electronics stores) by the
 [`order/1`](../../kit/contracts/order-1.md) DRAFT contract, on the [kit](../../kit/README.md).
 BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
-adapter, though deployed, is not listed, and nothing here has run against a real Odoo database: every test runs against a stand-in built from
+adapter is deployed and listed, but nothing here has run against a real Odoo database: every test runs against a stand-in built from
 Odoo's documented External API. See [Verify against a real account](#verify-against-a-real-account).
 
 | Listing | Contract | Answers at | What a business gets |
 | --- | --- | --- | --- |
 | [`odoo.json`](listing/odoo.json) | `order/1` | `<ADAPTER_BASE_URL>/odoo` | Its saleable Odoo products (variants with their attributes, prices, internal categories) in the plug-in, quotes taxed as Odoo taxes them and signed, and pickup orders that reach Odoo as quotations the business confirms |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/odoo`. The listing still waits in this folder (`listing/`)
-until the adapter has been tested on a real Odoo database; a separate pull request then publishes it as
-`community/integrations/odoo.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/odoo`. Its listing is published as `community/integrations/odoo.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 **Why `retail/`.** Odoo serves many of the order engine's industries at once; like Shopify and WooCommerce it sits under
 the broadest of them. A restaurant on Odoo's Point of Sale is not served here (see [Not built](#not-built)).

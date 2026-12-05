@@ -1,10 +1,10 @@
 # Calendly adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, deployed but not listed, so not connectable yet.** An appointment adapter for
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** An appointment adapter for
 [Calendly](https://calendly.com), built on the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the
 [kit](../../kit/README.md), next to the [Cal.com](../calcom/README.md) reference. BizPlug's listing check accepts
 `appt/1`, and from plug-in 0.100.0 a business can connect an `appt/1` integration under Partner integrations and the
-plug-in uses it when answering customers; but this adapter, though deployed, is not listed, and nothing here has run against
+plug-in uses it when answering customers; but this adapter is deployed and listed, but nothing here has run against
 a real Calendly account: every test runs against a stand-in built from Calendly's published API v2 reference. See
 [What is verified](#what-is-verified-and-what-is-not).
 
@@ -17,9 +17,7 @@ https://developer.calendly.com/openapi/calendly-api.yaml).
 | --- | --- | --- | --- |
 | [`listing/calendly.json`](listing/calendly.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/calendly` | Its Calendly event types as services, the real open times in the plug-in, appointments made in Calendly through its Scheduling API, event types with questions only the customer can answer on its own Calendly page; state and cancelling |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/calendly`. The listing still waits in `listing/` until the
-adapter has been tested on a real Calendly account; a separate pull request then publishes it as
-`community/integrations/calendly.json`. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`)
+BizPlug runs this adapter at `https://adapters.bizplug.ai/calendly`. Its listing is published as `community/integrations/calendly.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`)
 as it is.
 
 ## Try it

@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "cloudbeds",
+  "kind": "open",
+  "name": "Cloudbeds (open-source adapter)",
+  "summary": "Your Cloudbeds room types, open nights, rates and total with taxes and fees in your plug-in. Guests book on your Cloudbeds booking engine or your own site.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Cloudbeds"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote"],
+  "base_url": "https://adapters.bizplug.ai/cloudbeds",
+  "jwks_url": "https://adapters.bizplug.ai/cloudbeds/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Cloudbeds API key", "type": "secret", "help": "Starts with cbat_. In Cloudbeds: Apps & Marketplace > API Credentials > New Credentials, then Create in the API Key column, with the scopes read:hotel, read:room and read:rate.", "required": true },
+      { "key": "property_id", "label": "Cloudbeds property ID (optional)", "type": "text", "help": "Only when your key opens several properties: the one to offer.", "required": false },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where guests book and pay on your own site. May use {room_type_id}, {check_in}, {check_out}, {adults}, {children}, {guests}. Empty: your Cloudbeds booking engine.", "required": false },
+      { "key": "room_type_ids", "label": "Cloudbeds room type IDs (optional)", "type": "text", "help": "Only these room types, separated by commas. Empty offers every room type of the property (the first 50).", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/hospitality/cloudbeds",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/hospitality/cloudbeds/README.md",
+  "added": "2026-12-05"
+}

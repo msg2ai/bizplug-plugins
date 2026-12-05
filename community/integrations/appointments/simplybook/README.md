@@ -1,8 +1,8 @@
 # SimplyBook.me adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, deployed but not listed, so not connectable yet.** BizPlug's listing check accepts
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** BizPlug's listing check accepts
 [`appt/1`](../../kit/contracts/appt-1.md), and from plug-in 0.100.0 a business can connect an `appt/1` integration
-under Partner integrations and the plug-in uses it when answering customers; but this adapter, though deployed, is not listed, and nothing here has run against a real SimplyBook.me account: every test and the demo run against a stand-in
+under Partner integrations and the plug-in uses it when answering customers; but this adapter is deployed and listed, but nothing here has run against a real SimplyBook.me account: every test and the demo run against a stand-in
 built from SimplyBook.me's published API documentation. See [What is verified](#what-is-verified-and-what-is-not).
 
 [SimplyBook.me](https://simplybook.me) is online booking software for service businesses (salons, clinics, fitness,
@@ -15,9 +15,7 @@ https://help.simplybook.me/index.php/Company_public_service_methods.
 | --- | --- | --- | --- |
 | [`listing/simplybook.json`](listing/simplybook.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/simplybook` | Its SimplyBook.me services and performers, the real open times in the plug-in, bookings made in SimplyBook.me (at once, or for the business to approve), paid services on its own booking site; state, moving, and cancelling when the business allows it |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/simplybook`. The listing still waits in `listing/` (not at the
-top of `community/integrations/`) until the adapter has been tested on a real SimplyBook.me account; a separate pull
-request then publishes it as `community/integrations/simplybook.json`. It passes BizPlug's listing check
+BizPlug runs this adapter at `https://adapters.bizplug.ai/simplybook`. Its listing is published as `community/integrations/simplybook.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check
 (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it

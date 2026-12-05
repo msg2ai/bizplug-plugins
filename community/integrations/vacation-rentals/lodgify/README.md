@@ -347,9 +347,7 @@ it:
 ## Publishing
 
 This code is meant for the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
-`community/integrations/vacation-rentals/lodgify/`. BizPlug runs it at `https://adapters.bizplug.ai/lodgify`. The listing (`listing/lodgify.json` here)
-still waits until the adapter has been tested with a real Lodgify account; a separate pull request then publishes it
-as `community/integrations/lodgify.json`. `listing/self-hosted/lodgify-self-hosted.json` is an example for a host who runs the adapter
+`community/integrations/vacation-rentals/lodgify/`. BizPlug runs it at `https://adapters.bizplug.ai/lodgify`. Its listing is published as `community/integrations/lodgify.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. `listing/self-hosted/lodgify-self-hosted.json` is an example for a host who runs the adapter
 for their own account.
 
 ## Licence

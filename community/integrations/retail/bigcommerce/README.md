@@ -1,21 +1,19 @@
 # BigCommerce adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, not connectable.** A shop adapter on the [kit](../../kit/README.md) for the
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** A shop adapter on the [kit](../../kit/README.md) for the
 [`order/1`](../../kit/contracts/order-1.md) DRAFT contract, beside [Shopify](../shopify/) and
 [WooCommerce](../woocommerce/). BigCommerce (https://www.bigcommerce.com) is a hosted e-commerce platform used by shops
 of every size, worldwide.
 BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
-adapter, though deployed, is not listed, and nothing here has run against a real BigCommerce store: every test runs against a stand-in built from BigCommerce's documented REST Management API. See
+adapter is deployed and listed, but nothing here has run against a real BigCommerce store: every test runs against a stand-in built from BigCommerce's documented REST Management API. See
 [Verify against a real account](#verify-against-a-real-account).
 
 | Listing | Contract | Answers at | What a shop gets |
 | --- | --- | --- | --- |
 | [`bigcommerce.json`](listing/bigcommerce.json) | `order/1` | `<ADAPTER_BASE_URL>/bigcommerce` | Its BigCommerce products (variants by size and colour, choice modifiers, prices, stock, photos, categories) in the plug-in, signed quotes, and pickup orders sent to BigCommerce as orders awaiting payment, which the shop handles as any other |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/bigcommerce`. The listing still waits in this folder
-(`listing/`) until the adapter has been tested on a real BigCommerce store; a separate pull request then publishes it as
-`community/integrations/bigcommerce.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/bigcommerce`. Its listing is published as `community/integrations/bigcommerce.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 ## Try it
 

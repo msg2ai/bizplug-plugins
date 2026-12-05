@@ -1,8 +1,8 @@
 # Airtable adapter (DRAFT reference for `track/1`)
 
-**Status: DRAFT reference, deployed but not listed.** BizPlug's listing check knows [`track/1`](../../kit/contracts/track-1.md), and a business can connect a `track/1` integration under Partner
+**Status: DRAFT reference, deployed and listed.** BizPlug's listing check knows [`track/1`](../../kit/contracts/track-1.md), and a business can connect a `track/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
-keeps using what the organization published. This adapter is deployed but not listed, and nothing here has run against a real Airtable base: every test runs against
+keeps using what the organization published. This adapter is deployed and listed, but nothing here has run against a real Airtable base: every test runs against
 a stand-in built from Airtable's published Web API documentation. See [Verify against a real
 account](#verify-against-a-real-account).
 
@@ -29,8 +29,7 @@ universal fallback PLATFORMS.md asks for (row "Airtable + Google Sheets", and "C
 | [`listing/airtable-members.json`](listing/airtable-members.json) | `track/1` | `<ADAPTER_BASE_URL>/airtable-members` | Its opted-in members in the plug-in's directory, membership look-ups, applications and enquiries added to its own base |
 
 Its id is `airtable-members`, not `airtable`: that id is BizPlug's own Airtable tile. BizPlug runs this adapter at
-`https://adapters.bizplug.ai/airtable-members`. The listing still waits in this folder until the adapter has been tested
-on a real Airtable base; a separate pull request then publishes it as `community/integrations/airtable-members.json`. It
+`https://adapters.bizplug.ai/airtable-members`. Its listing is published as `community/integrations/airtable-members.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It
 passes the listing check as it is.
 
 ## Try it

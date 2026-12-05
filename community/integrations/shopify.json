@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "shopify",
+  "kind": "open",
+  "name": "Shopify orders",
+  "summary": "Your Shopify products, sizes, stock and prices in your plug-in, signed quotes with your tax, and pickup orders you confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Shopify"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://adapters.bizplug.ai/shopify",
+  "jwks_url": "https://adapters.bizplug.ai/shopify/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "shop_domain", "label": "Shopify store address", "type": "text", "help": "Your store's myshopify.com address, for example your-store.myshopify.com.", "required": true },
+      { "key": "client_id", "label": "App client ID", "type": "text", "help": "Needed, with the client secret, unless you give an Admin API access token: from the app you created for your store in Shopify's Dev Dashboard (Settings).", "required": false },
+      { "key": "client_secret", "label": "App client secret", "type": "secret", "help": "Needed with the client ID: the same app's client secret.", "required": false },
+      { "key": "admin_token", "label": "Admin API access token (older apps)", "type": "secret", "help": "Needed only instead of the client ID and secret: the Admin API access token of a custom app made in your store admin before 2026 (shpat_...).", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: any time, and you confirm each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 60.", "required": false },
+      { "key": "reserve_hours", "label": "Hours to hold the items (optional)", "type": "text", "help": "How long a draft order holds its items in stock while you confirm it. Default 24; 0 does not hold them.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/retail/shopify",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/retail/shopify/README.md",
+  "added": "2026-12-04"
+}

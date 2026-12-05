@@ -1,11 +1,11 @@
 # Shopify adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, not connectable.** One of the first two shop adapters, built to show that the
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** One of the first two shop adapters, built to show that the
 [`order/1`](../../kit/contracts/order-1.md) DRAFT contract is not shaped by restaurants alone, and to give BizPlug's
 shop industries (retail, fashion, electronics, furniture, beauty e-commerce, florists, grocery, convenience stores,
 subscription boxes) a reference on the [kit](../../kit/README.md). BizPlug's listing check accepts `order/1`, a
 business can connect an `order/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0), and
-the plug-in then uses it when answering customers. But this adapter, though deployed, is not listed, and nothing here has
+the plug-in then uses it when answering customers. But this adapter is deployed and listed, but nothing here has
 run against a real Shopify store: every test runs against a stand-in built from Shopify's documented GraphQL Admin
 API. See [To verify](#to-verify-in-a-development-store).
 
@@ -13,9 +13,7 @@ API. See [To verify](#to-verify-in-a-development-store).
 | --- | --- | --- | --- |
 | [`shopify.json`](listing/shopify.json) | `order/1` | `<ADAPTER_BASE_URL>/shopify` | Its Shopify products (variants by size and colour, prices, stock, photos, collections) in the plug-in, quotes priced and taxed by Shopify itself and signed, and pickup orders sent to Shopify as draft orders it confirms |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/shopify`. The listing still waits in this folder (`listing/`)
-until the adapter has been tested on a real Shopify store; a separate pull request then publishes it as
-`community/integrations/shopify.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/shopify`. Its listing is published as `community/integrations/shopify.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
 
 **Why `retail/`.** Adapters sit in their industry's folder. Shopify and WooCommerce serve many of the order engine's
 industries at once (a fashion shop, a florist and an electronics store run the same Shopify), so they sit under the

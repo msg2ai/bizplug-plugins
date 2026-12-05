@@ -1,6 +1,6 @@
 # Tilby adapters (DRAFT reference for `order/1` and `table/1`)
 
-**Status: DRAFT reference, not connectable.** These are the first restaurant adapters, built to prove the
+**Status: DRAFT reference; the order adapter is deployed and listed, the table adapter deployed but not listed; neither tested on a real account.** These are the first restaurant adapters, built to prove the
 [`order/1`](../../kit/contracts/order-1.md) and [`table/1`](../../kit/contracts/table-1.md) DRAFT contracts and the
 [kit](../../kit/README.md) against a real restaurant management system's documented API. BizPlug's listing check
 accepts both. A business can connect `order/1` under Partner integrations in the BizPlug portal (plug-in 0.100.0), and
@@ -18,9 +18,7 @@ documented at https://developer.tilby.com (index: https://developer.tilby.com/ll
 | [`tilby-tables.json`](listing/tilby-tables.json) | `table/1` | `<ADAPTER_BASE_URL>/tilby-tables` | Open times derived from its Tilby booking shifts, and reservation requests sent to Tilby as provisional bookings it confirms |
 
 BizPlug runs both adapters, at `https://adapters.bizplug.ai/tilby` (orders) and
-`https://adapters.bizplug.ai/tilby-tables` (tables). The two listings still wait in this folder (`listing/`) until the
-adapters have been tested on a real Tilby shop, so BizPlug does not offer them to businesses yet; a separate pull
-request then publishes them as `community/integrations/tilby.json` and `community/integrations/tilby-tables.json`.
+`https://adapters.bizplug.ai/tilby-tables` (tables). The order listing is published as `community/integrations/tilby.json` (from the draft in `listing/`), so a restaurant can connect it; it has not yet been tested on a real Tilby shop, so connect it on a test plug-in first. The table listing (`listing/tilby-tables.json`) waits until the portal connects `table/1`.
 
 ## Try it
 

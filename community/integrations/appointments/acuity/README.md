@@ -1,10 +1,9 @@
 # Acuity Scheduling adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, deployed but not listed, so not connectable yet.** This adapter is built against the
+**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** This adapter is built against the
 [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the [kit](../../kit/README.md), from Acuity Scheduling's
 published API v1 reference. BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a business can connect
-an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this adapter,
-though deployed, is not listed, and nothing here has run against a real Acuity account: every test runs against a stand-in
+an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this adapter is deployed and listed, but nothing here has run against a real Acuity account: every test runs against a stand-in
 built from the reference pages. See [What is verified](#what-is-verified-and-what-is-not).
 
 [Acuity Scheduling](https://acuityscheduling.com) (a Squarespace company) is online scheduling software: a business
@@ -17,9 +16,7 @@ Its API is documented at https://developers.acuityscheduling.com (index: https:/
 | --- | --- | --- | --- |
 | [`listing/acuity.json`](listing/acuity.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/acuity` | Its appointment types as services and its calendars as staff, the real open times in the plug-in, appointments made in Acuity at once, priced types and types with required intake questions on its own scheduling page; state, moving and cancelling |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/acuity`. The listing still waits in `listing/` until the
-adapter has been tested on a real Acuity account; a separate pull request then publishes it as
-`community/integrations/acuity.json`. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as
+BizPlug runs this adapter at `https://adapters.bizplug.ai/acuity`. Its listing is published as `community/integrations/acuity.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as
 it is.
 
 ## Try it

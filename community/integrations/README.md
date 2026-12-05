@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **Where BizPlug runs them.** BizPlug hosts every adapter here in one Vercel project, `bizplug-adapters`, built from the [Dockerfile](Dockerfile) with [server.mts](server.mts) and `ADAPTER_BASE_URL=https://adapters.bizplug.ai`, so each answers at `https://adapters.bizplug.ai/<id>`. Its store is MongoDB (`STORE_URL` and `STORE_DB`), so the image is built with the MongoDB driver (`mongodb@6`). 34 adapters run there. Four are deployed but not started, because BizPlug's own settings with their system are missing: Jobber (`JOBBER_CLIENT_ID`, `JOBBER_CLIENT_SECRET`), Lightspeed Restaurant (`LIGHTSPEED_RESTAURANT_CLIENT_ID`, `LIGHTSPEED_RESTAURANT_CLIENT_SECRET`), Mindbody (`MINDBODY_API_KEY`) and Open Dental (`OPENDENTAL_DEVELOPER_KEY`). Hospitable runs, but its sign-in waits for Hospitable's approval and `HOSPITABLE_CLIENT_ID` and `HOSPITABLE_CLIENT_SECRET`. None has been tested against a real account of its booking system yet, so none is listed.
@@ -914,6 +914,33 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 - Add-ons, options, group bookings, classes, packages and memberships are not offered. A moved appointment keeps the same person.
 - Cancelling through the plug-in is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
 - The adapter has not been run against a live Boulevard business yet: it is built from Boulevard's public developer documentation and tested against a stand-in.
+
+#### Vagaro
+
+Not listed yet: it cannot be connected in the portal. Code and details: [wellness/vagaro/](wellness/vagaro/README.md).
+
+**You need**
+
+- API access turned on for your Vagaro account: Vagaro enables it on request (its Enterprise Sales Team), and it is not on by default.
+- The client ID and client secret of your Vagaro account (Settings, Developers, APIs & Webhooks).
+
+**In the BizPlug portal**
+
+1. **Vagaro region** (required): the subdomain of your Vagaro login address, such as `us04`.
+2. **Client ID** and **Client secret** (required).
+3. **Time zone** (required): your location's time zone, such as `America/New_York`. Vagaro's API does not state it.
+4. **Business ID (optional)**: needed only when your credentials open several locations; one connection per location.
+5. **Your booking page (optional)**: where customers book. Default: your Vagaro listing page.
+6. Press **Connect**. The adapter gets a token from Vagaro, reads your location and its services before it answers.
+
+**How customers book:** The plug-in shows your Vagaro services, staff and real open times; the customer books the time they chose on your own Vagaro page. Vagaro's API cannot make appointments, so nothing is booked, moved or cancelled through the chat.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Your opening hours are not read: Vagaro's API has none to read.
+- A price is shown only when Vagaro shows it online, it is not a "from" price, and every provider charges the same; with a chosen person, that person's price.
+- The adapter has not been run against a live Vagaro account yet: it is built from Vagaro's public API documentation and tested against a stand-in.
 
 #### NexHealth
 
