@@ -1,0 +1,1467 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BizPlug quote/1 (DRAFT)",
+    "version": "0.1.0-draft",
+    "description": "DRAFT, not served by BizPlug yet. The text is community/integrations/kit/contracts/quote-1.md, which wins where they disagree."
+  },
+  "servers": [
+    {
+      "url": "{base_url}",
+      "variables": {
+        "base_url": {
+          "default": "https://adapter.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "connection": [],
+      "signature": []
+    }
+  ],
+  "paths": {
+    "/v1/connect": {
+      "post": {
+        "summary": "Connect a business with the listing's fields (stay/1 §10)",
+        "security": [
+          {
+            "signature": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Disconnect: the token never works again",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/connect/token": {
+      "post": {
+        "summary": "Exchange a redirect connection's one-time code (stay/1 §10)",
+        "security": [
+          {
+            "signature": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "The Test button and billing state",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/location": {
+      "get": {
+        "summary": "The business, its currency, time zone and service area",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Location"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/services": {
+      "get": {
+        "summary": "The services and how each is priced",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Services"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/estimate": {
+      "post": {
+        "summary": "A signed estimate for one described job, or needs a visit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Estimate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/request": {
+      "post": {
+        "summary": "Send the job to the business from a signed estimate (host_confirms)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/request/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "The request's state",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Withdraw a request the business has not taken on yet",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "const": "cancelled"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "connection": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The connection token the adapter issued (stay/1 §2.1)"
+      },
+      "signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "BizPlug-Signature",
+        "description": "Compact JWS by BizPlug (stay/1 §2.2), required on every call"
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "An error (stay/1 §3)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_request",
+                  "unauthorized",
+                  "payment_required",
+                  "not_found",
+                  "unavailable",
+                  "upstream_unavailable"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
+      },
+      "ConnectRequest": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "ConnectTokenRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "state"
+        ]
+      },
+      "ConnectAnswer": {
+        "type": "object",
+        "properties": {
+          "connection_token": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_token",
+          "label"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "ok",
+          "label"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "services": {
+            "type": "integer"
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "active",
+                  "trial",
+                  "past_due",
+                  "inactive"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "required": [
+          "line1",
+          "city",
+          "postal_code"
+        ],
+        "properties": {
+          "line1": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "line2": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "postal_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{1,10}$"
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        }
+      },
+      "ServiceArea": {
+        "type": "object",
+        "properties": {
+          "postal_codes": {
+            "type": "array",
+            "maxItems": 2000,
+            "items": {
+              "type": "string",
+              "maxLength": 12,
+              "description": "A postal code, or its beginning ending in *"
+            }
+          },
+          "radius_km": {
+            "type": "number",
+            "minimum": 0
+          },
+          "center": {
+            "type": "object",
+            "required": [
+              "lat",
+              "lng"
+            ],
+            "properties": {
+              "lat": {
+                "type": "number"
+              },
+              "lng": {
+                "type": "number"
+              }
+            }
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          }
+        }
+      },
+      "Location": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "currency",
+          "timezone",
+          "methods"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "website": {
+            "type": "string",
+            "format": "uri"
+          },
+          "service_area": {
+            "$ref": "#/components/schemas/ServiceArea"
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "host_confirms"
+              ]
+            }
+          },
+          "visits": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Price": {
+        "type": "object",
+        "required": [
+          "model",
+          "amount"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "from",
+              "per_unit",
+              "on_request"
+            ]
+          },
+          "amount": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "description": "Minor units of the currency (stay/1 §1.1)"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null only for on_request"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "min_quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_quantity": {
+            "type": "integer",
+            "maximum": 100000
+          }
+        }
+      },
+      "AddOn": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "price": {
+            "type": "object",
+            "required": [
+              "model",
+              "amount"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "per_unit"
+                ]
+              },
+              "amount": {
+                "type": "integer",
+                "description": "Minor units of the currency (stay/1 §1.1)"
+              }
+            }
+          }
+        }
+      },
+      "Question": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "number",
+              "text",
+              "choice",
+              "boolean"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Service": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "category_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+            }
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "add_ons": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/AddOn"
+            }
+          },
+          "questions": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visit_required": {
+            "type": "boolean"
+          },
+          "taxable": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "image_urls": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      },
+      "Services": {
+        "type": "object",
+        "required": [
+          "currency",
+          "minor_unit",
+          "services"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "minor_unit": {
+            "const": true
+          },
+          "prices_include_tax": {
+            "type": "boolean"
+          },
+          "categories": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              }
+            }
+          },
+          "services": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        }
+      },
+      "JobLine": {
+        "type": "object",
+        "required": [
+          "service"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 1
+          },
+          "add_ons": {
+            "type": "array",
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+            }
+          }
+        }
+      },
+      "Estimate": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/JobLine"
+            }
+          },
+          "answers": {
+            "type": "object",
+            "maxProperties": 30,
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "postal_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{1,10}$"
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "preferred_dates": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        }
+      },
+      "EstimateLine": {
+        "type": "object",
+        "required": [
+          "service",
+          "name",
+          "model",
+          "quantity",
+          "unit_price",
+          "add_ons",
+          "total"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "from",
+              "per_unit"
+            ]
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "integer",
+            "description": "Minor units of the currency (stay/1 §1.1)"
+          },
+          "add_ons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "price"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer",
+                  "description": "Minor units of the currency (stay/1 §1.1)"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "description": "Minor units of the currency (stay/1 §1.1)"
+          },
+          "from": {
+            "type": "boolean"
+          },
+          "taxable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "QuoteOffer": {
+        "type": "object",
+        "required": [
+          "kind",
+          "protocol_version",
+          "contract",
+          "canonical_domain",
+          "node_id",
+          "offer_id",
+          "generated_at",
+          "valid_until",
+          "request",
+          "availability",
+          "estimate",
+          "ordering"
+        ],
+        "properties": {
+          "kind": {
+            "const": "quote_offer"
+          },
+          "protocol_version": {
+            "const": "0.1"
+          },
+          "contract": {
+            "const": "quote/1"
+          },
+          "canonical_domain": {
+            "type": "string"
+          },
+          "node_id": {
+            "type": "string"
+          },
+          "offer_id": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+          },
+          "valid_until": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+          },
+          "request": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "availability": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              }
+            }
+          },
+          "estimate": {
+            "type": "object",
+            "required": [
+              "state",
+              "binding"
+            ],
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "estimate",
+                  "needs_visit"
+                ]
+              },
+              "binding": {
+                "const": false
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "services": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+                }
+              }
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EstimateLine"
+            }
+          },
+          "price": {
+            "type": "object",
+            "required": [
+              "currency",
+              "minor_unit",
+              "exact",
+              "basis",
+              "tax_included",
+              "subtotal",
+              "total"
+            ],
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "minor_unit": {
+                "const": true
+              },
+              "exact": {
+                "const": true
+              },
+              "basis": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "from"
+                ]
+              },
+              "tax_included": {
+                "type": "boolean"
+              },
+              "taxes_extra": {
+                "type": "boolean"
+              },
+              "subtotal": {
+                "type": "integer",
+                "description": "Minor units of the currency (stay/1 §1.1)"
+              },
+              "charges": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "discounts": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "total": {
+                "type": "integer",
+                "description": "Minor units of the currency (stay/1 §1.1)"
+              }
+            }
+          },
+          "ordering": {
+            "type": "object",
+            "required": [
+              "methods"
+            ],
+            "properties": {
+              "methods": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "host_confirms"
+                  ]
+                }
+              },
+              "visits": {
+                "type": "boolean"
+              }
+            }
+          },
+          "agent_permission": {
+            "type": "object"
+          }
+        }
+      },
+      "EstimateAnswer": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "estimate",
+              "needs_visit",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "offer": {
+            "type": "object",
+            "required": [
+              "kind",
+              "protocol_version",
+              "offer",
+              "signature"
+            ],
+            "properties": {
+              "kind": {
+                "const": "signed_quote_offer"
+              },
+              "protocol_version": {
+                "const": "0.1"
+              },
+              "offer": {
+                "$ref": "#/components/schemas/QuoteOffer"
+              },
+              "signature": {
+                "type": "object",
+                "required": [
+                  "jws"
+                ],
+                "properties": {
+                  "jws": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "reason"
+              ],
+              "properties": {
+                "line": {
+                  "type": "integer"
+                },
+                "service": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "unknown_service",
+                    "unknown_add_on",
+                    "unavailable",
+                    "quantity_out_of_range",
+                    "missing_answer",
+                    "outside_service_area",
+                    "postal_code_required"
+                  ]
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "JobRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "offer",
+              "customer"
+            ],
+            "properties": {
+              "method": {
+                "const": "host_confirms"
+              },
+              "offer": {
+                "type": "string",
+                "description": "The offer's signature.jws"
+              },
+              "customer": {
+                "$ref": "#/components/schemas/Customer"
+              },
+              "address": {
+                "$ref": "#/components/schemas/Address"
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "book_visit": {
+                "type": "object",
+                "required": [
+                  "start"
+                ],
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "JobAnswer": {
+        "type": "object",
+        "required": [
+          "state",
+          "id"
+        ],
+        "properties": {
+          "state": {
+            "const": "requested"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "visit": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "requested"
+              },
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+              }
+            }
+          }
+        }
+      },
+      "JobState": {
+        "type": "object",
+        "required": [
+          "id",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "reviewing",
+              "scheduled",
+              "quoted",
+              "accepted",
+              "completed",
+              "declined",
+              "cancelled"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+          },
+          "quote": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "description": "Minor units of the currency (stay/1 §1.1)"
+              },
+              "currency": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

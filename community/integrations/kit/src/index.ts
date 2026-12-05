@@ -8,6 +8,7 @@
  *   createStayApp    stay/1's routes, limits and error format around the adapter's own functions
  *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
  *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
+ *   createQuoteApp   the same for quote/1 (DRAFT): services, signed estimate, job request; priceEstimate (quote.ts)
  *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
@@ -31,6 +32,7 @@ export { canonical, contractOffers, type OfferKind, type SignedContractOffer } f
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
+export { JOB_STATES, MAX_ADD_ONS, MAX_ANSWERS, MAX_DAYS_AHEAD_QUOTE, MAX_DESCRIPTION, MAX_JOB_LINES, MAX_JOB_QUANTITY, MAX_PREFERRED_DATES, PRICE_MODELS, QUOTE_METHODS, SERVICE_ID, createQuoteApp, estimateBody, inServiceArea, needsVisitBody, priceEstimate, quoteOffers, readEstimate, readJobRequest, readPostalCode, readQuoteMethod, unknownJob, type EstimateLine, type EstimateProblem, type EstimateRequest, type JobAddress, type JobLine, type JobRequestExtras, type JobState, type PriceModel, type Priced, type QuoteAdapter, type QuoteAddOn, type QuoteService, type SignedQuoteOffer } from "./quote.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
