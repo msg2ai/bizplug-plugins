@@ -2,7 +2,7 @@
 // the adapter refuses. Every request is signed as BizPlug signs (stay/1 §2.2), with the development key the adapter
 // made on its first `--dev` run, so the adapter checks these requests exactly as it will check BizPlug's.
 //
-//   node ../kit/bin/play.ts api_key=...                 from an adapter's folder, while `npm run dev` runs there
+//   node ../../kit/bin/play.ts api_key=...              from an adapter's folder, while `npm run dev` runs there
 //   node bin/play.ts key=demo-key                       in the kit, against `npm run example`
 //
 //   [base_url]            default http://127.0.0.1:8787 (or ADAPTER_BASE_URL)

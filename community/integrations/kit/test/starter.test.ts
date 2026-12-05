@@ -40,6 +40,8 @@ test("new: one command makes an adapter that passes its own tests and its demo",
   const listing = JSON.parse(readFileSync(join(dir, "listing", "sun-stays.json"), "utf8"));
   assert.deepEqual([listing.id, listing.name, listing.systems, listing.contract], ["sun-stays", "Sun & Stays (open-source adapter)", ["Sun & Stays"], "stay/1"]);
   assert.equal(listing.added, new Date().toISOString().slice(0, 10));
+  // The code sits in its industry's folder; vacation-rentals unless --industry says otherwise.
+  assert.equal(listing.source, "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/sun-stays");
   assert.match(readFileSync(join(dir, "LICENSE"), "utf8"), /^MIT License\n\nCopyright \(c\) \d{4} Example Ltd\n/);
   assert.match(readFileSync(join(dir, "src", "config.ts"), "utf8"), /id: "sun-stays", tokenPrefix: "sun"/);
 
@@ -64,6 +66,8 @@ test("new: an id, a name or a folder that cannot be used is refused, and nothing
   refused([], /Which booking system\?/);
   for (const id of ["ab", "My-Pms", "my_pms", "my--pms", "-pms", "pms-", "a".repeat(41), "my pms"]) refused([id, "--dir", join(room, "x")], /cannot be an id/);
   for (const id of ["starter", "kit"]) refused([id, "--dir", join(room, "x")], /taken by the kit itself/);
+  for (const industry of ["Food", "food_trucks", "-bars", "ab"]) refused(["acme", "--industry", industry, "--dir", join(room, "x")], /cannot be an industry/);
+  refused(["acme", "--industry", "kit", "--dir", join(room, "x")], /taken by the kit itself/);
   refused(["acme", "--name", 'Acme "PMS"', "--dir", join(room, "x")], /cannot be the name/);
   refused(["acme", "--name", "<b>Acme</b>", "--dir", join(room, "x")], /cannot be the name/);
   refused(["acme", "--prefix", "A1", "--dir", join(room, "x")], /cannot be the prefix/);
@@ -78,6 +82,15 @@ test("new: an id, a name or a folder that cannot be used is refused, and nothing
   writeFileSync(join(taken, "notes.txt"), "mine");
   refused(["taken", "--dir", taken], /already exists and is not empty/);
   assert.equal(readFileSync(join(taken, "notes.txt"), "utf8"), "mine");
+});
+
+test("new: --industry puts the adapter in that industry's folder and says so in its draft listing", () => {
+  const dir = join(room, "restaurants", "table-co");
+  const made = run([NEW, "table-co", "--industry", "restaurants", "--dir", dir]);
+  assert.equal(made.status, 0, made.stderr);
+  const listing = JSON.parse(readFileSync(join(dir, "listing", "table-co.json"), "utf8"));
+  assert.equal(listing.source, "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/table-co");
+  assert.match(listing.docs_url, /\/community\/integrations\/restaurants\/table-co\/README\.md$/);
 });
 
 test("new: the longest id and name still give a draft listing that BizPlug's listing check takes", async () => {

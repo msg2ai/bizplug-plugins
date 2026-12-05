@@ -9,7 +9,7 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 ![A stay/1 adapter between BizPlug and a booking system: BizPlug calls the adapter with a connection token and a signature, the adapter calls the booking system's API with the business's own credentials and answers; a quote is a signed offer. A connection lives in its token, a quote in its offer, a booking in its id.](architecture.svg)
 
-**Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests, and the [implementation guide](GUIDE.md) walks through making it yours.
+**Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
 
 ## Try it
 
@@ -34,7 +34,7 @@ npm run play -- key=demo-key --book bizplug_checkout   # in another terminal: Bi
   ok    the hold was released again
 ```
 
-Each real adapter has the same in one command, with a stand-in for its booking system, so nothing leaves your machine: `cd ../lodgify && npm run demo`.
+Each real adapter has the same in one command, with a stand-in for its booking system, so nothing leaves your machine: `cd ../vacation-rentals/lodgify && npm run demo`.
 
 BizPlug's own conformance test runs against development mode too. `play` prints a connection token at the end:
 
@@ -47,8 +47,8 @@ An adapter that answers under a path, as each does when several run in one proce
 ## Write your own adapter
 
 ```bash
-node bin/new.ts acme --name "Acme PMS"     # in this folder: makes ../acme
-cd ../acme
+node bin/new.ts acme --name "Acme PMS"     # in this folder: makes ../vacation-rentals/acme
+cd ../vacation-rentals/acme
 npm run demo                               # the new adapter, with BizPlug's part played against it
 npm test                                   # its 19 tests
 ```
@@ -58,7 +58,7 @@ The command copies the [starter](starter/) under your booking system's name: a c
 The shape of every adapter, in short. [`example/adapter.ts`](example/adapter.ts) is a whole one in a single file, for reading; this kit's own tests run against it.
 
 ```ts
-import { createKit, createStayApp, json, loadKitConfig, main, type AdapterModule } from "../kit/src/index.ts";
+import { createKit, createStayApp, json, loadKitConfig, main, type AdapterModule } from "../../../kit/src/index.ts";
 
 type Connection = { apiKey: string };        // what a business gives when it connects
 
@@ -188,7 +188,7 @@ Each adapter's README lists its own variables on top of these.
 
 **One adapter:** `node src/server.ts` in its folder. It answers at `ADAPTER_BASE_URL`.
 
-**All of them in one process:** `node server.mts` in `community/integrations`, or the [`Dockerfile`](../Dockerfile) there. One port, one pair of keys and one store; each adapter answers under its id, `<ADAPTER_BASE_URL>/lodgify`. One process costs less to run. Separate processes keep one adapter's fault away from the others. Both are the same code.
+**All of them in one process:** `node server.mts` in `community/integrations` (the adapters sit in industry folders, `<industry>/<id>`), or the [`Dockerfile`](../Dockerfile) there. One port, one pair of keys and one store; each adapter answers under its id, `<ADAPTER_BASE_URL>/lodgify`. One process costs less to run. Separate processes keep one adapter's fault away from the others. Both are the same code.
 
 Then check the deployment: `<base_url>/` names the adapter and its key set, and `<base_url>/v1/status` answers 401, because nobody signed the request.
 

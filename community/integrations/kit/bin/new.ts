@@ -2,13 +2,15 @@
 // is a complete stay/1 adapter that already passes its tests and the demo against a stand-in; you then replace the
 // stand-in's API with your booking system's (GUIDE.md).
 //
-//   node kit/bin/new.ts <id> [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]
+//   node kit/bin/new.ts <id> [--industry <industry>] [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]
 //
 //   <id>        the listing's id and the folder's name: 3 to 40 lower-case letters, digits and single hyphens
+//   --industry  the industry folder it goes in, next to the kit: vacation-rentals (the default; stay/1 is for plug-ins
+//               booked by the night), restaurants, ... Lower-case letters, digits and single hyphens
 //   --name      the booking system's name as people write it (default: from the id)
 //   --prefix    what this adapter's connection tokens start with, 2 to 8 letters and digits (default: from the id)
 //   --author    who holds the copyright, for the MIT licence file
-//   --dir       where to make it (default: next to the kit, in a folder named <id>)
+//   --dir       where to make it (default: next to the kit, in <industry>/<id>)
 //
 // Nothing is installed and nothing is fetched: this copies files and changes names in them.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -19,7 +21,7 @@ const kitDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const starter = join(kitDir, "starter");
 
 function stop(message: string): never {
-  console.error(`${message}\n\nUsage: node ${relative(process.cwd(), join(kitDir, "bin", "new.ts")) || "new.ts"} <id> [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]`);
+  console.error(`${message}\n\nUsage: node ${relative(process.cwd(), join(kitDir, "bin", "new.ts")) || "new.ts"} <id> [--industry <industry>] [--name "<Booking system>"] [--prefix <letters>] [--author "<you>"] [--dir <folder>]`);
   process.exit(1);
 }
 
@@ -28,7 +30,7 @@ const flags: Record<string, string> = {};
 const rest: string[] = [];
 for (let i = 0; i < argv.length; i++) {
   if (!argv[i].startsWith("--")) rest.push(argv[i]);
-  else if (!["name", "prefix", "author", "dir"].includes(argv[i].slice(2))) stop(`Not understood: ${argv[i]}`);
+  else if (!["industry", "name", "prefix", "author", "dir"].includes(argv[i].slice(2))) stop(`Not understood: ${argv[i]}`);
   else if (argv[i + 1] === undefined) stop(`${argv[i]} needs a value.`);
   else flags[argv[i].slice(2)] = argv[++i];
 }
@@ -37,6 +39,11 @@ if (rest.length !== 1) stop(rest.length ? `One id, please: ${rest.join(" ")}` : 
 const id = rest[0];
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || id.length < 3 || id.length > 40) stop(`"${id}" cannot be an id: 3 to 40 lower-case letters, digits and single hyphens.`);
 if (["starter", "kit", "example", "integrations"].includes(id)) stop(`"${id}" is taken by the kit itself.`);
+
+/** The industry folder the adapter goes in, beside the kit: community/integrations/<industry>/<id>. */
+const industry = flags.industry ?? "vacation-rentals";
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(industry) || industry.length < 3 || industry.length > 40) stop(`"${industry}" cannot be an industry: 3 to 40 lower-case letters, digits and single hyphens, such as vacation-rentals.`);
+if (["starter", "kit", "example", "integrations"].includes(industry)) stop(`"${industry}" is taken by the kit itself.`);
 
 const words = id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const name = (flags.name ?? words).trim();
@@ -47,7 +54,7 @@ if (!/^[a-z][a-z0-9]{1,7}$/.test(prefix)) stop(`"${prefix}" cannot be the prefix
 const author = (flags.author ?? `The bizplug-${id} authors`).trim();
 if (!author || author.length > 100 || /[\u0000-\u001f<>]/.test(author)) stop("--author must be a name of at most 100 characters.");
 
-const dest = resolve(flags.dir ?? join(kitDir, "..", id));
+const dest = resolve(flags.dir ?? join(kitDir, "..", industry, id));
 if (existsSync(dest) && (!statSync(dest).isDirectory() || readdirSync(dest).length)) stop(`${dest} already exists and is not empty.`);
 if (dest === kitDir || dest.startsWith(kitDir + sep)) stop("Make the adapter outside the kit's own folder.");
 // The adapter's files name the kit by a relative path, and there is none between two drives.
@@ -70,6 +77,8 @@ const NAMES: [string, string][] = [
   ["node ../bin/", `node ${kitFromRoot}/bin/`],
   ["](../GUIDE.md)", `](${kitFromRoot}/GUIDE.md)`],
   ["](../README.md)", `](${kitFromRoot}/README.md)`],
+  // Where the draft listing says the code is: <industry>/<id> in the public repository.
+  ["community/integrations/starter", `community/integrations/${industry}/${id}`],
   ['"added": "2026-12-04"', `"added": "${today}"`],
   ["Starter PMS", name],
   ["STARTER_", `${upper}_`],

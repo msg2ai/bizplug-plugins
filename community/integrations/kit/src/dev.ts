@@ -4,7 +4,8 @@
  * No BizPlug account, no database, no keys to make. The adapter answers on http://127.0.0.1:<port>; its signing key,
  * its secret key and a development key that stands in for BizPlug's are made on the first run and kept in
  * `.dev/keys.json` (so a connection made yesterday still opens today). With that last key you sign requests as
- * BizPlug would, and the adapter checks them exactly as it checks BizPlug's: `node ../kit/bin/play.ts`.
+ * BizPlug would, and the adapter checks them exactly as it checks BizPlug's: `npm run play` in the adapter's folder
+ * (`node ../../kit/bin/play.ts` from `<industry>/<id>`).
  *
  * Refused anywhere but localhost, and when NODE_ENV is production.
  */
