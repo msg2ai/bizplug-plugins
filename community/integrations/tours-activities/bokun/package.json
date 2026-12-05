@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-bokun",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: a tour operator's or attraction's Bókun products, start times and places left, signed ticket quotes and bookings for BizPlug plug-ins, by the activity/1 DRAFT contract over Bókun's OCTO API.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
