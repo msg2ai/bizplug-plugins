@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "foodics",
+  "kind": "open",
+  "name": "Foodics orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Foodics menu for one branch in your plug-in, quotes priced by Foodics with your VAT, and pick-up orders that reach your cashier as pending orders you accept.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Foodics"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://restaurants.adapters.bizplug.ai/foodics",
+  "jwks_url": "https://restaurants.adapters.bizplug.ai/foodics/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "access_token", "label": "Foodics access token", "type": "secret", "help": "The access token Foodics gave the BizPlug app when you authorized it in your Foodics console.", "required": true },
+      { "key": "branch", "label": "Branch reference (optional)", "type": "text", "help": "The branch that takes BizPlug's orders, by its reference (Foodics console: Branches) or its id. Empty: your only branch that receives online orders.", "required": false },
+      { "key": "menu_group_id", "label": "Menu group ID (optional)", "type": "text", "help": "Only the products of this Foodics menu group, such as your online menu. Empty: every active product.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-thu 12:00-23:00; fri 13:00-23:30; sat-sun 12:00-23:00. Empty: any time, and you accept each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 20.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Such as Asia/Riyadh or Asia/Qatar. Empty: the time offset in your Foodics settings.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/foodics",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/foodics/README.md",
+  "added": "2026-12-05"
+}
