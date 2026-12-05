@@ -4,20 +4,27 @@
  * github.com/msg2ai/bizplug-integrations (paid integrations, listings only). One function with no imports, because
  * its text is copied into each repository's own check and it must agree with what BizPlug reads.
  *
- * A listing describes an adapter that speaks one of BizPlug's contracts (`stay/1`, docs/stay-contract.md). It is
+ * A listing describes an adapter that speaks one of BizPlug's contracts (`stay/1`, docs/stay-contract.md; the DRAFT
+ * restaurant contracts `order/1` and `table/1`, whose text is in the public repository's kit/contracts). It is
  * text that is shown, never code: no field is evaluated or rendered as HTML.
  */
 export type IntegrationListingRules = {
   /** Which repository the file is in: `open` takes only open-source, free listings, `paid` only partner-billed ones. */
   repo: "open" | "paid";
-  /** Contracts BizPlug serves, and the spans and capabilities each allows. */
-  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[] }>;
+  /**
+   * Contracts BizPlug serves, and the spans and capabilities each allows. `places` is the capability that makes the
+   * booking, order or reservation, which bizplug_checkout and host_confirms need.
+   */
+  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string }>;
   /** Ids already taken: listings in either repository, and BizPlug's own integration tiles (`ADDONS` ids in plugin-addons.ts). */
   takenIds: string[];
 };
 
 export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
-  "stay/1": { spans: ["nights"], capabilities: ["units", "calendar", "quote", "book"], required: ["units", "calendar", "quote"] },
+  "stay/1": { spans: ["nights"], capabilities: ["units", "calendar", "quote", "book"], required: ["units", "calendar", "quote"], places: "book" },
+  // DRAFT restaurant contracts: a listing can be checked and merged, but no plug-in connects one yet (integration-listings.ts).
+  "order/1": { spans: ["orders"], capabilities: ["location", "menu", "quote", "order"], required: ["menu", "quote"], places: "order" },
+  "table/1": { spans: ["tables"], capabilities: ["location", "availability", "quote", "reserve"], required: ["availability", "quote"], places: "reserve" },
 };
 
 const CHECKOUT = ["partner_link", "bizplug_checkout", "host_confirms"];
@@ -127,7 +134,8 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
 
   // Checkout.
   const checkout = list("checkout", l.checkout, CHECKOUT, 1, CHECKOUT.length);
-  if ((checkout.includes("bizplug_checkout") || checkout.includes("host_confirms")) && !caps.includes("book")) bad("checkout", 'bizplug_checkout and host_confirms need the "book" capability');
+  const places = contract?.places ?? "book";
+  if ((checkout.includes("bizplug_checkout") || checkout.includes("host_confirms")) && !caps.includes(places)) bad("checkout", `bizplug_checkout and host_confirms need the "${places}" capability`);
   if (checkout.includes("partner_link")) {
     const hosts = list("booking_hosts", l.booking_hosts, null, 1, 5);
     for (const h of hosts) if (!HOST.test(h)) bad("booking_hosts", `"${h}" is not a host name`);
