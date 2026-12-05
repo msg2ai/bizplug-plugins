@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "odoo",
+  "kind": "open",
+  "name": "Odoo orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Odoo products, variants and prices in your plug-in, signed quotes with taxes, and pickup orders as Odoo quotations you confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["Odoo"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://retail.adapters.bizplug.ai/odoo",
+  "jwks_url": "https://retail.adapters.bizplug.ai/odoo/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "odoo_url", "label": "Odoo address", "type": "text", "help": "The address you open Odoo at, for example https://mycompany.odoo.com.", "required": true },
+      { "key": "api_key", "label": "Odoo API key", "type": "secret", "help": "Made by the Odoo user orders are placed as: Preferences, Account Security, New API Key. Odoo keys last at most three months.", "required": true },
+      { "key": "database", "label": "Database name (Odoo 17 and 18, or several databases)", "type": "text", "help": "Needed for Odoo 17 and 18, and when your server hosts several databases. Odoo Online on version 19 or later does not need it.", "required": false },
+      { "key": "login", "label": "User login (Odoo 17 and 18)", "type": "text", "help": "The same user's login, usually an email address. Needed for Odoo 17 and 18 only.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: any time, and you confirm each order.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 60.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/retail/odoo",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/retail/odoo/README.md",
+  "added": "2026-12-05"
+}
