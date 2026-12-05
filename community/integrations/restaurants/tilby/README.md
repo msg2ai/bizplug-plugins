@@ -11,10 +11,10 @@ documented at https://developer.tilby.com (index: https://developer.tilby.com/ll
 
 | Listing | Contract | Answers at | What a business gets |
 | --- | --- | --- | --- |
-| [`tilby.json`](../../tilby.json) | `order/1` | `<ADAPTER_BASE_URL>/tilby` | Its Tilby menu (items, prices, photos, allergens, options) in the plug-in, signed takeaway quotes, and pickup orders sent to Tilby as open take-away sales it confirms |
-| [`tilby-tables.json`](../../tilby-tables.json) | `table/1` | `<ADAPTER_BASE_URL>/tilby-tables` | Open times derived from its Tilby booking shifts, and reservation requests sent to Tilby as provisional bookings it confirms |
+| [`tilby.json`](listing/tilby.json) | `order/1` | `<ADAPTER_BASE_URL>/tilby` | Its Tilby menu (items, prices, photos, allergens, options) in the plug-in, signed takeaway quotes, and pickup orders sent to Tilby as open take-away sales it confirms |
+| [`tilby-tables.json`](listing/tilby-tables.json) | `table/1` | `<ADAPTER_BASE_URL>/tilby-tables` | Open times derived from its Tilby booking shifts, and reservation requests sent to Tilby as provisional bookings it confirms |
 
-The base URLs in the listings (`restaurants.adapters.bizplug.ai`) are placeholders: nothing is deployed.
+The base URLs in the listings (`restaurants.adapters.bizplug.ai`) are placeholders: nothing is deployed. The two listings stay in this folder (`listing/`), not as `community/integrations/<id>.json`, so BizPlug does not offer them to businesses until the adapter is deployed at a real address; move them up then.
 
 ## Try it
 
