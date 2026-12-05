@@ -1,0 +1,27 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "starter",
+  "kind": "open",
+  "name": "Starter Calendar (open-source adapter)",
+  "summary": "DRAFT: your Starter Calendar services and open times in your plug-in, with appointments made in Starter Calendar.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "appt/1",
+  "systems": ["Starter Calendar"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://starter.your-host.example",
+  "jwks_url": "https://starter.your-host.example/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["starter.your-host.example"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Starter Calendar API key", "type": "secret", "help": "The API key of your Starter Calendar account.", "required": true }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/starter",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/starter/README.md",
+  "added": "2026-12-04"
+}

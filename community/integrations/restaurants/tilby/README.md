@@ -57,7 +57,7 @@ the sale's seller) and seals it with the settings into the connection token. Not
 | categories | `categories` used by an item, in Tilby's `index` order |
 | `image_urls` | `images[].image_url` (not deleted, https only), then `thumbnail` |
 | `allergens` | `allergens[].name` as the shop entered them; none claimed when there are none. Tilby has no dietary field: `dietary` is never set |
-| `option_groups` | the category's `variations`, then the item's: one value each (`required` makes it a required choice); a value adds `price_difference`, or `price_difference_type: "perc"` percent of the item's price, only when exact |
+| `option_groups` | the category's `variations`, then the item's: one value each (`required` makes it a required choice); a value adds `price_difference`, or `price_difference_type: "perc"` percent of the item's price. A value whose price is not a whole number of cents is **left out** (order/1 requires an exact integer; a basket naming it is `unknown_option`); a required choice left with no value makes the item `available: false`, quoted as `no_price` |
 | `variants` | none: Tilby's `combinations` are retail SKUs, not menu sizes |
 
 **Quote** (`POST /v1/quote`): priced here from the menu (read again when older than a minute), line by line, VAT
@@ -133,7 +133,8 @@ token from each shop's owner. Each integration has a Client ID that decides whic
    as an order to prepare, and whether it prints (there is an `auto_print_order` field and a PDF on automatic
    printing, not read here). Whether `channel: "bizplug"` is accepted or must be a configured channel.
 4. Whether `sale_customer` without a known `customer_id` is accepted, and whether it creates a customer.
-5. Whether a percentage `price_difference` applies to the price list's price, and what a variation value's `price`
+5. Whether a percentage `price_difference` applies to the price list's price (here it does, and a value whose
+   percentage does not come to whole cents is left out of the menu: check how often real menus hit this), and what a variation value's `price`
    field (beside `price_difference`) means. Whether one value per variation is the rule (`max: 1` here).
 6. Whether `final_net_price` must agree with Tilby's own rounding, and whether `amount`/`final_amount` are
    recomputed by Tilby.

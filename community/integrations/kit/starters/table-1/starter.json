@@ -1,0 +1,11 @@
+{
+  "contract": "table/1",
+  "system": "Starter Tables",
+  "industry": "restaurants",
+  "what": "a table/1 adapter (DRAFT contract)",
+  "files": {
+    "src/system.ts": "the calls to {name}'s API",
+    "test/helpers.ts": "the stand-in that answers as {name}'s documentation says",
+    "src/app.ts": "only where {name} differs: how a restaurant connects, how its times and states read"
+  }
+}

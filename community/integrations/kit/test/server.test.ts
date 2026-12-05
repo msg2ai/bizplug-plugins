@@ -104,3 +104,43 @@ test("among several adapters, the one that will not start is named, and a failed
   const ok = await start([harbourAdapter({ id: "alpha" })], { env: withFile });
   assert.equal(ok.store.kind, "file");
 });
+
+test("served with others, an adapter whose own settings are missing is skipped with a log line; named in ADAPTERS or alone, it stops the start", async () => {
+  const shared: Env = env({ ADAPTER_BASE_URL: "http://127.0.0.1:1" });
+  // Like Jobber: an OAuth app's id and secret and a store that survives a restart, or it will not start.
+  const oauth: Parameters<typeof run>[0][number] = {
+    id: "oauthy",
+    needs: { env: ["OAUTHY_CLIENT_ID", "OAUTHY_CLIENT_SECRET"], durableStore: true },
+    create(e, deps) {
+      if (!e.OAUTHY_CLIENT_ID || !e.OAUTHY_CLIENT_SECRET) throw new Error("Set OAUTHY_CLIENT_ID and OAUTHY_CLIENT_SECRET");
+      if (!deps.store.durable) throw new Error("set STORE_URL");
+      return harbourAdapter({ id: "oauthy" }).create(e, deps);
+    },
+  };
+  const lines: string[] = [];
+  const r = await start([harbourAdapter({ id: "alpha" }), oauth], { env: shared, log: (l) => lines.push(l) });
+  assert.deepEqual(r.apps.map((a) => a.id), ["alpha"]);
+  assert.deepEqual(r.skipped, [{ id: "oauthy", missing: ["OAUTHY_CLIENT_ID", "OAUTHY_CLIENT_SECRET", "a durable STORE_URL"] }]);
+  assert.ok(lines.some((l) => /^oauthy: skipped, not set up: needs OAUTHY_CLIENT_ID, OAUTHY_CLIENT_SECRET, a durable STORE_URL/.test(l)), lines.join("\n"));
+  assert.ok(lines.some((l) => /\(stay\/1\): http:\/\/127\.0\.0\.1:1\/alpha/.test(l)), "each adapter's line names its contract");
+  const index = await (await fetch(`http://127.0.0.1:${r.port}/`)).json();
+  assert.deepEqual(index.adapters.map((a: { id: string }) => a.id), ["alpha"]);
+
+  // Asked for by name: the operator meant it, so a missing setting is an error, as before.
+  await assert.rejects(run([harbourAdapter({ id: "alpha" }), oauth], { env: { ...shared, ADAPTERS: "alpha,oauthy" }, quiet: true, port: 0 }), /^Error: oauthy: Set OAUTHY_CLIENT_ID/);
+  // Alone: nothing else to serve, so the start fails with the adapter's own message.
+  await assert.rejects(run([oauth], { env: shared, quiet: true, port: 0 }), /^Error: Set OAUTHY_CLIENT_ID/);
+  // Its settings there but the start fails for another reason: never skipped.
+  const broken = { ...oauth, create: () => { throw new Error("OAUTHY_REGION must be eu or us"); } };
+  const set = { ...shared, OAUTHY_CLIENT_ID: "x", OAUTHY_CLIENT_SECRET: "y", STORE_URL: `file:${join(tmp(), "kv.db")}` };
+  await assert.rejects(run([harbourAdapter({ id: "alpha" }), broken], { env: set, quiet: true, port: 0 }), /^Error: oauthy: OAUTHY_REGION must be eu or us$/);
+  // Set up: it runs.
+  const all = await start([harbourAdapter({ id: "alpha" }), oauth], { env: { ...shared, OAUTHY_CLIENT_ID: "x", OAUTHY_CLIENT_SECRET: "y", STORE_URL: `file:${join(tmp(), "kv.db")}` } });
+  assert.deepEqual(all.apps.map((a) => a.id), ["alpha", "oauthy"]);
+  assert.deepEqual(all.skipped, []);
+  // Every one skipped: the start fails and says why.
+  await assert.rejects(run([oauth, { ...oauth, id: "oauthz" }], { env: shared, quiet: true, port: 0 }), /No adapter to run: every one is missing what it needs \(oauthy: .*; oauthz: /);
+  // An adapter without `needs` (guesty, hospitable, lodgify, tilby) fails the start as it always has.
+  const picky: Parameters<typeof run>[0][number] = { id: "picky", create() { throw new Error("PICKY_CLIENT_ID is not set"); } };
+  await assert.rejects(run([harbourAdapter({ id: "alpha" }), picky], { env: shared, quiet: true, port: 0 }), /^Error: picky: PICKY_CLIENT_ID is not set$/);
+});

@@ -6,13 +6,15 @@
  * list 1, `department<N>_id` for the others), and a department carries the VAT rate (`vat.value`) a sale item needs.
  * Options: an item's `variations` (and its category's) are choices of one value each, a value adding
  * `price_difference` as an amount or, with `price_difference_type: "perc"`, as a percentage of the item's price.
- * Nothing is ever rounded: an amount that is not a whole number of cents is left without a price, and a basket that
- * needs it is not quoted.
+ * Nothing is ever rounded. An item whose price is not a whole number of cents has no price (`price: null`, which
+ * order/1 allows) and is not quoted. An option whose price is not a whole number of cents is left out of the menu
+ * (order/1 requires an exact integer for an option), so a basket naming it is refused as `unknown_option`; when that
+ * leaves a required choice with nothing to choose, the item is shown `available: false` and quoted as `no_price`.
  */
 import { toMinor, type Basket } from "../../../kit/src/index.ts";
 import type { TilbyCategory, TilbyDepartment, TilbyItem, TilbyVariation } from "./tilby.ts";
 
-export type MenuOption = { id: string; name: string; price: number | null; default: boolean; variationId: number; valueId: number };
+export type MenuOption = { id: string; name: string; price: number; default: boolean; variationId: number; valueId: number };
 export type MenuGroup = { id: string; name: string; min: number; max: number; options: MenuOption[] };
 /** An item as the menu shows it, and what a sale needs of it (`sale`, never shown). */
 export type MenuItem = {
@@ -25,6 +27,8 @@ export type MenuItem = {
   image_urls: string[];
   allergens?: string[];
   available: boolean;
+  /** A required choice whose every value had no exact price: shown `available: false`, quoted `no_price` (never shown). */
+  unpriced?: true;
   option_groups: MenuGroup[];
   sale: { itemId: number; sku?: string; categoryId?: number; categoryName?: string; department: TilbyDepartment | null; vatPerc: number | null };
 };
@@ -64,22 +68,32 @@ function optionPrice(diff: unknown, type: unknown, base: number | null, currency
   return toMinor(diff, currency);
 }
 
-function groupsOf(variations: TilbyVariation[], base: number | null, currency: string): MenuGroup[] {
+/** The option groups of an item, without the values that have no exact price; `unpriced` when a required group lost every value. */
+function groupsOf(variations: TilbyVariation[], base: number | null, currency: string): { groups: MenuGroup[]; unpriced: boolean } {
   const seen = new Set<number>();
   const out: MenuGroup[] = [];
+  let unpriced = false;
   for (const v of [...variations].filter(live).sort(byIndex)) {
     if (typeof v.id !== "number" || seen.has(v.id)) continue;
     seen.add(v.id);
-    const options = (v.variation_values ?? [])
+    const values = (v.variation_values ?? [])
       .filter(live)
       .sort((a, b) => (a.index ?? 1e9) - (b.index ?? 1e9))
-      .filter((x) => typeof x.id === "number" && text(x.value, 120))
-      .map((x): MenuOption => ({ id: `${v.id}.${x.id}`, name: text(x.value, 120), price: optionPrice(x.price_difference, x.price_difference_type, base, currency), default: x.default_value === true, variationId: v.id!, valueId: x.id! }));
-    if (!options.length) continue;
+      .filter((x) => typeof x.id === "number" && text(x.value, 120));
+    const options = values.flatMap((x): MenuOption[] => {
+      const price = optionPrice(x.price_difference, x.price_difference_type, base, currency);
+      // Never a rounded price: a value without an exact one is not offered.
+      return price === null ? [] : [{ id: `${v.id}.${x.id}`, name: text(x.value, 120), price, default: x.default_value === true, variationId: v.id!, valueId: x.id! }];
+    });
+    if (!options.length) {
+      // A required choice with nothing that can be priced: the item cannot be ordered.
+      if (v.required && values.length) unpriced = true;
+      continue;
+    }
     // A Tilby variation takes one value (a sale item's variations name one variation_value_id each).
     out.push({ id: String(v.id), name: text(v.name, 120) || "Option", min: v.required ? 1 : 0, max: 1, options });
   }
-  return out;
+  return { groups: out, unpriced };
 }
 
 export function mapMenu(items: TilbyItem[], categories: TilbyCategory[], departments: TilbyDepartment[], priceList: number, currency: string): Menu {
@@ -97,6 +111,7 @@ export function mapMenu(items: TilbyItem[], categories: TilbyCategory[], departm
       const images = [...(i.images ?? []).filter(live).map((x) => https(x.image_url)), https(i.thumbnail)].filter((x): x is string => Boolean(x));
       const allergens = (i.allergens ?? []).map((a) => text(a?.name, 60)).filter(Boolean).slice(0, 20);
       const description = text(i.description, 1000);
+      const { groups, unpriced } = groupsOf([...(cat?.variations ?? []), ...(i.variations ?? [])], price, currency);
       return {
         id: String(i.id),
         name: text(i.name, 120),
@@ -106,8 +121,9 @@ export function mapMenu(items: TilbyItem[], categories: TilbyCategory[], departm
         ...(vat !== null ? { tax_rate: vat } : {}),
         image_urls: [...new Set(images)].slice(0, 5),
         ...(allergens.length ? { allergens } : {}),
-        available: true,
-        option_groups: groupsOf([...(cat?.variations ?? []), ...(i.variations ?? [])], price, currency),
+        available: !unpriced,
+        ...(unpriced ? { unpriced: true as const } : {}),
+        option_groups: groups,
         sale: { itemId: i.id, ...(i.sku ? { sku: i.sku } : {}), ...(cat ? { categoryId: cat.id, categoryName: text(cat.name, 120) } : {}), department: dept, vatPerc: vat },
         order: [cat?.index ?? 1e9, i.index ?? 1e9],
       };
@@ -131,7 +147,7 @@ export function publicMenu(menu: Menu) {
     minor_unit: true,
     prices_include_tax: true,
     categories: menu.categories,
-    items: menu.items.map(({ sale: _sale, option_groups, ...i }) => ({ ...i, option_groups: option_groups.map((g) => ({ id: g.id, name: g.name, min: g.min, max: g.max, options: g.options.map((o) => ({ id: o.id, name: o.name, price: o.price, default: o.default })) })) })),
+    items: menu.items.map(({ sale: _sale, unpriced: _unpriced, option_groups, ...i }) => ({ ...i, option_groups: option_groups.map((g) => ({ id: g.id, name: g.name, min: g.min, max: g.max, options: g.options.map((o) => ({ id: o.id, name: o.name, price: o.price, default: o.default })) })) })),
   };
 }
 
@@ -157,6 +173,7 @@ export function priceBasket(menu: Menu, basket: Basket): { ok: true; lines: Pric
     const it = menu.items.find((i) => i.id === l.item);
     const no = (reason: Problem["reason"]) => problems.push({ line, item: l.item, reason });
     if (!it) return no("unknown_item");
+    if (it.unpriced) return no("no_price");
     if (!it.available) return no("sold_out");
     if (l.variant) return no("unknown_option");
     const chosen: MenuOption[] = [];
@@ -171,10 +188,10 @@ export function priceBasket(menu: Menu, basket: Basket): { ok: true; lines: Pric
       if (n < g.min) return no("options_required");
     }
     // A sale item needs a department and a VAT rate: without them the item cannot reach the till.
-    if (it.price === null || chosen.some((o) => o.price === null) || !it.sale.department || it.sale.vatPerc === null) return no("no_price");
-    const unit = it.price + chosen.reduce((s, o) => s + (o.price as number), 0);
+    if (it.price === null || !it.sale.department || it.sale.vatPerc === null) return no("no_price");
+    const unit = it.price + chosen.reduce((s, o) => s + o.price, 0);
     if (unit < 0) return no("no_price");
-    lines.push({ item: it.id, name: it.name, options: chosen.map((o) => ({ id: o.id, name: o.name, price: o.price as number })), quantity: l.quantity, unit_price: unit, total: unit * l.quantity, ...(it.tax_rate !== undefined ? { tax_rate: it.tax_rate } : {}), menuItem: it, chosen });
+    lines.push({ item: it.id, name: it.name, options: chosen.map((o) => ({ id: o.id, name: o.name, price: o.price })), quantity: l.quantity, unit_price: unit, total: unit * l.quantity, ...(it.tax_rate !== undefined ? { tax_rate: it.tax_rate } : {}), menuItem: it, chosen });
   });
   if (problems.length) return { ok: false, problems };
   return { ok: true, lines, subtotal: lines.reduce((s, l) => s + l.total, 0) };

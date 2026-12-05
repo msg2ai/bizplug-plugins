@@ -45,7 +45,7 @@ test("new: one command makes an adapter that passes its own tests and its demo",
   assert.match(readFileSync(join(dir, "LICENSE"), "utf8"), /^MIT License\n\nCopyright \(c\) \d{4} Example Ltd\n/);
   assert.match(readFileSync(join(dir, "src", "config.ts"), "utf8"), /id: "sun-stays", tokenPrefix: "sun"/);
 
-  const tests = run(["--test", ...readdirSync(join(dir, "test")).filter((f) => f.endsWith(".test.ts")).map((f) => join("test", f))], dir);
+  const tests = run(["--test", "--test-reporter=tap", ...readdirSync(join(dir, "test")).filter((f) => f.endsWith(".test.ts")).map((f) => join("test", f))], dir);
   assert.equal(tests.status, 0, tests.stdout.slice(-3000));
   assert.match(tests.stdout, /# pass 19\n# fail 0/);
 

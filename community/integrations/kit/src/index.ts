@@ -1,6 +1,6 @@
 /**
  * The BizPlug adapter kit: everything a stay/1 adapter needs that is not about its booking system, and the same for
- * the order/1 and table/1 DRAFT contracts (contracts/).
+ * the DRAFT contracts (contracts/README.md): order/1, table/1, appt/1, quote/1, activity/1, rental/1 and track/1.
  *
  *   createKit        sealed connection tokens, offers, booking links and booking ids; BizPlug's signature; the store;
  *                    a stay, a calendar range and a guest read as stay/1 defines them
@@ -9,7 +9,13 @@
  *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
  *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
  *   createQuoteApp   the same for quote/1 (DRAFT): services, signed estimate, job request; priceEstimate (quote.ts)
- *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
+ *   createApptApp    the same for appt/1 (DRAFT): services, open times, signed slot offer, appointment (appt.ts)
+ *   createActivityApp  activity/1 (DRAFT): dated activities, signed ticket offer, booking (activity.ts)
+ *   createRentalApp  rental/1 (DRAFT): time-range rentals, signed rental offer, booking (rental.ts)
+ *   createTrackApp   track/1 (DRAFT): directory, verified record lookup, request and its state; no offer (track.ts)
+ *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
+ *   contractOffers   signed offers of every contract after stay/1 (OFFER_CONTRACTS); placeOnce: one offer makes one
+ *                    order (offers.ts, once.ts); local times across daylight-saving changes (zone.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
  * No dependencies: node:crypto, node:http and, only when STORE_URL asks for it, node:sqlite, node:net or the
@@ -28,12 +34,18 @@ export { CALENDAR_DAYS, DAY_MS, MAX_UNITS, UNIT_ID, dayNumber, isoDay, isoSecond
 export { MAX_BOOKING_ID, MAX_TOKEN, createKit, type Conn, type Kit, type KitDeps, type SignedOffer } from "./kit.ts";
 export { READ_DEADLINE_MS, WRITE_DEADLINE_MS, cap, createContractApp, createStayApp, errorResponse, json, page, plain, within, type ContractRoutes, type Handler, type StayAdapter } from "./app.ts";
 export { readCustomer, readNote, type Customer } from "./customer.ts";
-export { canonical, contractOffers, type OfferKind, type SignedContractOffer } from "./offers.ts";
+export { OFFER_CONTRACTS, canonical, contractOffers, type OfferKind, type SignedContractOffer } from "./offers.ts";
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
+export { WEEKDAYS, addDays, hhmm, isTimeZone, localDateTime, localDay, localParts, localTime, validTimeZone, validZone, zonedTime, zonedToUtc, type Weekday } from "./zone.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
+export { DAYS, isOpen, local, parseHours, toUtc, weekday, type Day, type Hours } from "./hours.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
+export { APPT_DAYS_AHEAD, APPT_METHODS, APPT_STATES, MAX_DURATION, MAX_RANGE_DAYS, MIN_DURATION, createApptApp, rangeDays, readApptAvailability, readApptCustomer, readApptMethod, readApptRequest, unknownAppointment, type ApptAdapter, type ApptAvailability, type ApptCustomer, type ApptMethod, type ApptRequest, type ApptState } from "./appt.ts";
 export { JOB_STATES, MAX_ADD_ONS, MAX_ANSWERS, MAX_DAYS_AHEAD_QUOTE, MAX_DESCRIPTION, MAX_JOB_LINES, MAX_JOB_QUANTITY, MAX_PREFERRED_DATES, PRICE_MODELS, QUOTE_METHODS, SERVICE_ID, createQuoteApp, estimateBody, inServiceArea, needsVisitBody, priceEstimate, quoteOffers, readEstimate, readJobRequest, readPostalCode, readQuoteMethod, unknownJob, type EstimateLine, type EstimateProblem, type EstimateRequest, type JobAddress, type JobLine, type JobRequestExtras, type JobState, type PriceModel, type Priced, type QuoteAdapter, type QuoteAddOn, type QuoteService, type SignedQuoteOffer } from "./quote.ts";
-export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
+export { ACTIVITY_DAYS_AHEAD, ACTIVITY_ID, ACTIVITY_METHODS, ACTIVITY_RANGE_DAYS, ACTIVITY_STATES, MAX_ACTIVITY_EXTRAS, MAX_EXTRA_QUANTITY, MAX_TICKETS, MAX_TICKET_LINES, activityOffers, createActivityApp, readActivityMethod, readActivityRange, readActivityRequest, ticketCount, type ActivityAdapter, type ActivityMethod, type ActivityRange, type ActivityRequest, type ActivityState, type ExtraLine, type TicketLine } from "./activity.ts";
+export { MAX_RENTAL_EXTRAS, MAX_RENTAL_AHEAD_DAYS, MAX_RENTAL_DAYS, MAX_RENTAL_QUANTITY, MAX_WINDOW_DAYS, RATE_UNITS, RENTAL_METHODS, RENTAL_SPANS, RESOURCE_ID, UNIT_MS, billableUnits, cheapestRate, createRentalApp, freeWindows, overlaps, readRange, readRentalAvailability, readRentalMethod, readRentalRequest, rentalOffers, rentalRequest, unknownRental, type AvailabilityQuery, type Range, type Rate, type RateUnit, type RentalAdapter, type RentalMethod, type RentalRequest, type SignedRentalOffer } from "./rental.ts";
+export { DIRECTORY_MAX_PAGE, DIRECTORY_PAGE, LOOKUPS_PER_CONNECTION, LOOKUPS_PER_REFERENCE, LOOKUP_WINDOW_MS, NOT_FOUND, REFERENCE, REQUEST_ID, REQUEST_STATES, TRACK_ID, TRACK_METHODS, VERIFIERS, createTrackApp, lookupLimits, readDirectoryQuery, readLookup, readTrackRequest, requestKey, sameText, type DirectoryQuery, type Lookup, type RequestState, type TrackAdapter, type TrackRequest, type Verifier } from "./track.ts";
+export { listener, main, missingNeeds, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
 export { createCaller, payloadOf, type Answer, type CallOptions, type Caller, type CallerOptions } from "./caller.ts";

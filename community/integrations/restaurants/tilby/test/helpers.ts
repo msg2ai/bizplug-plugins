@@ -55,6 +55,8 @@ export function fixtures() {
       { id: 204, name: "Fuori menu", category_id: 1, on_sale: false, price1: 7, department_id: 10 },
       { id: 205, name: "Pasto staff", category_id: 3, on_sale: true, price1: 5, department_id: 10 },
       { id: 206, name: "Senza reparto", category_id: 2, on_sale: true, price1: 3.333 },
+      // A required choice whose every value is a percentage that does not come to whole cents of 10.33.
+      { id: 104, name: "Pizza del giorno", category_id: 1, on_sale: true, index: 4, price1: 10.33, department_id: 10, variations: [{ id: 64, name: "Formato", required: true, variation_values: [{ id: 641, value: "Media", price_difference: 15, price_difference_type: "perc" }, { id: 642, value: "Grande", price_difference: 25, price_difference_type: "perc" }] }] },
     ],
     shifts: [
       { id: 1, name: "Pranzo", start_period: "2020-01-01", end_period: "2030-12-31", start_time: "12:00:00", end_time: "14:30:00", weekdays_period: ["Mo", "Tu", "We", "Th", "Fr"], default_duration: 60, online_seats_limit: 20, instore_seats_limit: null },

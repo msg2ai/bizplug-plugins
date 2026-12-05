@@ -1,0 +1,11 @@
+{
+  "contract": "quote/1",
+  "system": "Starter Jobs",
+  "industry": "home-services",
+  "what": "a quote/1 adapter (DRAFT contract)",
+  "files": {
+    "src/system.ts": "the calls to {name}'s API",
+    "test/helpers.ts": "the stand-in that answers as {name}'s documentation says",
+    "src/app.ts": "only where {name} differs: how its services are priced, how a request becomes a lead, its lead states"
+  }
+}

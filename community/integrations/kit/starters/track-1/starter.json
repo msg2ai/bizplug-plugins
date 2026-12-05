@@ -1,0 +1,11 @@
+{
+  "contract": "track/1",
+  "system": "Starter Members",
+  "industry": "associations",
+  "what": "a track/1 adapter (DRAFT contract)",
+  "files": {
+    "src/system.ts": "the calls to {name}'s API",
+    "test/helpers.ts": "the stand-in that answers as {name}'s documentation says",
+    "src/app.ts": "only where {name} differs: how an organization connects, what its directory may show, its states"
+  }
+}

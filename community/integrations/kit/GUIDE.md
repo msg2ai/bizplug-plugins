@@ -2,10 +2,11 @@
 
 This guide takes you from nothing to a [`stay/1`](../../../integrations/stay-1.md) adapter for a booking system (a PMS) that BizPlug does not reach yet. One command makes an adapter that already works. You then make three files yours, and run the checks that stand in for BizPlug.
 
-**Restaurants (DRAFT):** two more contracts are drafted beside `stay/1`, not yet called by BizPlug: [`order/1`](contracts/order-1.md) (a menu, a signed price for a basket, an order) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request). The kit serves them with `createOrderApp` and `createTableApp` in place of `createStayApp`; everything else in this guide (the connection, the signature, offers, the store, the stand-in, deploying) is the same. The reference is [../restaurants/tilby/](../restaurants/tilby/). `bin/new.ts` still makes a `stay/1` adapter.
+**Every contract, not only `stay/1`.** Seven more contracts are drafted beside `stay/1` and served by this kit: `order/1` (a menu or catalog and an order), `table/1` (a table), `appt/1` (an appointment), `quote/1` (a priced job), `activity/1` (tickets for a date), `rental/1` (something for a range of time) and `track/1` (records and requests). [contracts/README.md](contracts/README.md) says which fits which business, and each has a starter and a reference adapter. The short path for any of them is the next section; the steps after it walk through `stay/1` in detail, and everything in them about the connection, the signature, offers, the store, the stand-in and deploying is the same for every contract.
 
 You need no access to BizPlug to build and test it: no account, no key and no test plug-in. You need no database, and no host before you deploy in step 9. Everything BizPlug does to an adapter is played on your own machine, with real signatures.
 
+- [Build an adapter in an afternoon](#build-an-adapter-in-an-afternoon)
 - [What you are building](#what-you-are-building)
 - [Before you start](#before-you-start)
 - [Step 1: make the adapter](#step-1-make-the-adapter)
@@ -21,6 +22,56 @@ You need no access to BizPlug to build and test it: no account, no key and no te
 - [Security checklist](#security-checklist)
 - [When something fails](#when-something-fails)
 - [The kit at a glance](#the-kit-at-a-glance)
+
+## Build an adapter in an afternoon
+
+For any contract, four commands and three files. Nothing to install, no account anywhere, Node.js 22.18 or later.
+
+**1. Pick the contract** by what the business sells ([contracts/README.md](contracts/README.md)), and read the
+contract's page once: what each call answers, and what the signed offer promises.
+
+**2. Make the adapter.** One command copies the contract's starter: a complete adapter for an imaginary system,
+with a stand-in for that system's API, tests that pass, a demo and a draft listing.
+
+```bash
+cd bizplug-plugins/community/integrations
+node kit/bin/new.ts acme --contract appt/1 --name "Acme Scheduling"     # appointments/acme
+cd appointments/acme
+npm test            # passes before you change anything
+npm run demo        # BizPlug played against it, every request signed: ends "Everything BizPlug needs answered."
+```
+
+`--contract` is `stay/1` (the default), `order/1`, `table/1`, `appt/1`, `quote/1`, `activity/1`, `rental/1` or
+`track/1`; the adapter goes in the industry folder of that contract's reference (`--industry` picks another).
+
+**3. Make three files yours**, in this order; `new.ts` prints which they are for your contract:
+
+| File | What changes |
+| --- | --- |
+| `src/system.ts` (`src/pms.ts` for `stay/1`) | The calls to the real API: its address, its authentication, its answers turned into the contract's. Nothing else. |
+| `test/helpers.ts` | The stand-in: answer as the real API's documentation says, with its real field names, so the tests prove the mapping. |
+| `src/app.ts` | Only where the real system differs from the imaginary one: how a business connects, what it can sell, which booking methods it offers. Keep `placeOnce` and the kit's readers. |
+
+Run `npm test` after each change. Then `listing/<id>.json` and `README.md`: what a business enters and where it
+finds it.
+
+**4. Check it as BizPlug will.** The conformance runner calls a running adapter the way BizPlug does, signed with the
+development key, and checks every answer against the contract's OpenAPI file: status, every read, the signed offer
+(its signature against your key set, its lifetime, its domain), and with `--write` the booking or order, that
+repeating it makes no second one, that a changed offer is refused, its state and its cancellation.
+
+```bash
+npm run demo -- --keep                                     # serves on 127.0.0.1, prints its address and a token
+node ../../kit/bin/conform.ts http://127.0.0.1:<port> --contract appt/1 --dev --token <the token> --write
+```
+
+Against the real system, `npm run dev` and `--field api_key=<a real key>` in place of `--token`: then `--write`
+makes real bookings, so leave it out or use a test account. `--listing listing/acme.json` also checks the answers
+against your listing, and `--json` prints the checks for CI.
+
+**5. Open the pull request**: your folder only (`community/integrations/<industry>/<id>/`). The repository's checks
+run your tests on Node 22 and look for secrets. For a DRAFT contract BizPlug does not accept the listing yet: keep it
+in your folder's `listing/`.
 
 ## What you are building
 
@@ -98,7 +149,7 @@ cd bizplug-plugins/community/integrations
 node kit/bin/new.ts acme --name "Acme PMS"
 ```
 
-`acme` is your integration's id: 3 to 40 lower-case letters, digits and single hyphens. The adapter goes in its industry's folder, `vacation-rentals/acme` (`stay/1` is for plug-ins booked by the night; `--industry <industry>` picks another folder, such as `restaurants`). The id becomes the folder's name, the listing's id and, when several adapters share an address, the path yours answers under. The command copies the kit's [starter](starter/) under that name. It installs nothing and fetches nothing.
+`acme` is your integration's id: 3 to 40 lower-case letters, digits and single hyphens. The adapter goes in its industry's folder, `vacation-rentals/acme` (`stay/1` is for plug-ins booked by the night; `--industry <industry>` picks another folder, such as `restaurants`). The id becomes the folder's name, the listing's id and, when several adapters share an address, the path yours answers under. The command copies the kit's [`stay/1` starter](starters/stay-1/) under that name (`--contract` picks another contract's). It installs nothing and fetches nothing.
 
 ```
 Made vacation-rentals/acme: a stay/1 adapter for Acme PMS, 13 files. It answers from a stand-in until you give it Acme PMS's API.
@@ -317,7 +368,7 @@ npm run demo -- --keep        # the demo, then it keeps serving and prints a con
 npx @bizplug/cli integration test http://127.0.0.1:<its port> --insecure-local --token <the token> --book
 ```
 
-It calls status, units, the calendar (and a 63-day range that must be refused), a quote, an unknown unit and a wrong token, and checks the signed offer the way BizPlug does: the signature against your key set, the lifetime, the stay, the price, the booking methods. With `--book` it also makes a hold or a request, and releases a hold again. Against the starter's demo, version 0.5.1 of the test answers `All 17 checks passed.`
+It calls status, units, the calendar (and a 63-day range that must be refused), a quote, an unknown unit and a wrong token, and checks the signed offer the way BizPlug does: the signature against your key set, the lifetime, the stay, the price, the booking methods. With `--book` it also makes a hold or a request, and releases a hold again. Against the starter's demo, version 0.5.1 of the test answers `All 17 checks passed.` The kit's own runner does the same for every contract, signed with the development key instead of test signatures: `node ../../kit/bin/conform.ts http://127.0.0.1:<its port> --contract stay/1 --dev --token <the token> --write` ([Build an adapter in an afternoon](#build-an-adapter-in-an-afternoon)).
 
 Against the real booking system it is the same command with `npm run dev` and the token `play` printed. `--book` then makes a real hold or request.
 
@@ -373,11 +424,18 @@ An open listing needs public source under an open-source licence, and it may liv
 
 | Read | For |
 |---|---|
-| [starter/](starter/) | The plainest complete adapter: an API key, all three ways to book. |
+| [starters/](starters/) | The plainest complete adapter of each contract: an API key, a stand-in, every call. `stay-1` offers all three ways to book. |
 | [../vacation-rentals/lodgify/](../vacation-rentals/lodgify/) | An API key in the token, requests to the host, a business's own booking page with placeholders, a chosen list of properties. |
 | [../vacation-rentals/guesty/](../vacation-rentals/guesty/) | A client id and secret, an access token kept sealed in the store and shared by an account's connections, holds and requests made from the booking system's own quote. |
 | [../vacation-rentals/hospitable/](../vacation-rentals/hospitable/) | A sign-in (OAuth) with renewed tokens, the booking system's own quotes and booking links, no reservation by API. |
 | [../restaurants/tilby/](../restaurants/tilby/) | DRAFT `order/1` and `table/1`: a static token, a menu priced locally, one offer one order (`placeOnce`), two listings served from one folder. |
+| [../appointments/calcom/](../appointments/calcom/) | DRAFT `appt/1`: an API key, open times asked for as exact local days (clock changes included), one offer one booking with a lost answer found by a mark the booking carries, a paid service sent to the business's own page, reschedule. |
+| [../retail/shopify/](../retail/shopify/) | DRAFT `order/1` for shops: a self-serve app's client credentials exchanged for a 24-hour token kept sealed in the store, a catalog searched upstream, a quote priced by the system itself (`draftOrderCalculate`), a draft order checked against the signed total. |
+| [../home-services/jobber/](../home-services/jobber/) | DRAFT `quote/1`: an OAuth sign-in with rotating refresh tokens in a durable store, a catalog priced locally into a signed estimate or "needs a visit", a request sent for the business to price. |
+| [../tours-activities/bokun/](../tours-activities/bokun/) | DRAFT `activity/1` over the OCTO API: products, start times and places left, tickets per category, one offer one booking. |
+| [../rentals/booqable/](../rentals/booqable/) | DRAFT `rental/1`: resources priced by the hour, day or week, free windows, a time zone per company, one offer one booking. |
+| [../associations/wildapricot/](../associations/wildapricot/) | DRAFT `track/1`: a member directory, a look-up that needs a second detail and is rate-limited, a request and its state; no offer. |
+| [../retail/woocommerce/](../retail/woocommerce/) | DRAFT `order/1` for shops at a merchant's own address: an address checked to be public, a key sent as Basic auth or query string, tax worked out exactly from the store's rates, an order made pending and checked against the signed total before it counts. |
 
 ## Security checklist
 

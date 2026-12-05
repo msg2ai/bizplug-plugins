@@ -1,5 +1,5 @@
 /**
- * stay/1 (and the order/1 and table/1 drafts: order.ts, table.ts) over a fetch-style handler: Request in, Response out. The kit does what every adapter must do the same way
+ * stay/1 (and the order/1, table/1 and appt/1 drafts: order.ts, table.ts, appt.ts) over a fetch-style handler: Request in, Response out. The kit does what every adapter must do the same way
  * (the path under base_url, the body, BizPlug's signature, the connection token, the error format, answering before
  * BizPlug stops waiting); the adapter gives one function per call. server.ts runs the handler on node:http.
  */
@@ -69,7 +69,7 @@ export type StayAdapter<T extends object> = {
 };
 
 /**
- * What every contract's handler shares (stay/1, and the order/1 and table/1 drafts): the path under base_url, the
+ * What every contract's handler shares (stay/1, and the order/1, table/1 and appt/1 drafts): the path under base_url, the
  * key set, /go links, the adapter's own pages, the body, BizPlug's signature, the connection token, connecting and
  * disconnecting, the error format and the deadlines. `route` answers the contract's own calls, or null for none.
  */

@@ -1,0 +1,11 @@
+{
+  "contract": "appt/1",
+  "system": "Starter Calendar",
+  "industry": "appointments",
+  "what": "an appt/1 adapter (DRAFT contract)",
+  "files": {
+    "src/system.ts": "the calls to {name}'s API",
+    "test/helpers.ts": "the stand-in that answers as {name}'s documentation says",
+    "src/app.ts": "only where {name} differs: how a service is booked (at once, asked, on its own page), its states"
+  }
+}
