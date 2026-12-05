@@ -3,15 +3,17 @@
 **Status: DRAFT reference, not connectable.** An [`order/1`](../../kit/contracts/order-1.md) adapter for
 [Foodics](https://www.foodics.com/), the cloud POS and restaurant management system used by restaurants, cafés and
 kitchens in Saudi Arabia, the UAE, Qatar, Kuwait, Oman, Jordan and Egypt. Built on the [kit](../../kit/README.md).
-BizPlug does not call `order/1` yet, and nothing here has run against a real Foodics account: every test runs against
-a stand-in built from Foodics' published API documentation. See [Verify against a real account](#verify-against-a-real-account).
+BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
+integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
+adapter is not deployed or listed, and nothing here has run against a real Foodics account: every test runs against a
+stand-in built from Foodics' published API documentation. See [Verify against a real account](#verify-against-a-real-account).
 
 | Listing | Contract | Answers at | What a restaurant gets |
 | --- | --- | --- | --- |
 | [`foodics.json`](listing/foodics.json) | `order/1` | `<ADAPTER_BASE_URL>/foodics` | Its Foodics menu for one branch (branch prices, stock, modifiers) in the plug-in, quotes priced by Foodics' own orders calculator with its VAT and rounding, signed, and pick-up orders that reach the branch's cashier as pending orders it accepts or declines |
 
 The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed and BizPlug takes `order/1` listings.
+stays in this folder (`listing/`) until the adapter is deployed.
 
 ## Try it
 
@@ -42,7 +44,7 @@ exchanged within 600 seconds at `POST https://api.foodics.com/oauth/token` (`gra
 revoke it in its console.
 
 This adapter takes that token as a connect field (`connect.kind: "fields"`), so whoever runs the app's OAuth flow
-(BizPlug, once Foodics approves a BizPlug app, or a partner with its own app) gives it to BizPlug once. An OAuth
+(BizPlug, once Foodics creates the BizPlug app it is being asked for, or a partner with its own app) gives it to BizPlug once. An OAuth
 connect flow inside the adapter (`connect.kind: "oauth"`, the way the Hospitable adapter signs in) is the natural next
 step once a production app exists; it is not built.
 

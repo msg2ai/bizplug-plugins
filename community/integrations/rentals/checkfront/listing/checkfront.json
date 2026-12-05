@@ -67,7 +67,7 @@
         "key": "quantity_param",
         "label": "Quantity parameter (optional)",
         "type": "text",
-        "help": "The id of the booking parameter that counts how many are rented (Manage > Settings > Configure). Default qty.",
+        "help": "The id of the booking parameter that counts how many are rented. Default qty (Checkfront's example uses it; not yet checked in a real account).",
         "required": false
       },
       {

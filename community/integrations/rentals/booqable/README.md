@@ -1,9 +1,10 @@
 # Booqable adapter (DRAFT reference for `rental/1`)
 
-**Status: DRAFT reference, not connectable.** This is the first time-range rental adapter, built to prove the
+**Status: DRAFT reference, not deployed or listed.** This is the first time-range rental adapter, built to prove the
 [`rental/1`](../../kit/contracts/rental-1.md) DRAFT contract and the [kit](../../kit/README.md)'s rental helpers
-(`kit/src/rental.ts`) against a real rental system's documented API. BizPlug does not call `rental/1` yet, the listing
-check does not accept it, and nothing here has run against a real Booqable account: every test runs against a
+(`kit/src/rental.ts`) against a real rental system's documented API. BizPlug's listing check knows `rental/1`, and a business can connect a `rental/1` integration under Partner
+integrations in the BizPlug portal (plug-in 0.100.0), but the plug-in does not read it yet when answering customers: it
+keeps using the business's published rates. This adapter is not deployed, and nothing here has run against a real Booqable account: every test runs against a
 stand-in built from Booqable's published API docs. See [To verify](#to-verify-in-a-booqable-trial).
 
 [Booqable](https://booqable.com) is rental management software used by equipment, bike, camera, party, AV and
@@ -14,9 +15,9 @@ https://developers.booqable.com (index: https://developers.booqable.com/llms.txt
 | --- | --- | --- | --- |
 | [`listing/booqable.json`](listing/booqable.json) | `rental/1` | `<ADAPTER_BASE_URL>/booqable` | Its Booqable rental products in the plug-in, live availability for the customer's start and end times, Booqable's own price signed, and bookings sent to Booqable as draft orders it reserves (or reserved at once) |
 
-The listing sits in this folder, not in `community/integrations/`, because the listing check refuses
-`contract: "rental/1"` until BizPlug's side adds it (see [BizPlug's side](#bizplugs-side)). Its base URL
-(`rentals.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+The listing sits in this folder, not in `community/integrations/`, because nothing is deployed: its base URL
+(`rentals.adapters.bizplug.ai`) is a placeholder. It passes the listing check as it is (see
+[BizPlug's side](#bizplugs-side)).
 
 ### Why Booqable
 
@@ -169,13 +170,13 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `BOOQABLE_DOMAIN` | default `booqable.com` | Companies are at `https://<slug>.<domain>/api/4`. Every company's token is sent there: https only. |
 
-`node src/server.ts` runs it alone. It is not in `../../server.mts` or the `Dockerfile` yet (BizPlug does not call
-`rental/1`).
+`node src/server.ts` runs it alone; `../../server.mts` (and the `Dockerfile`) also serves it with the other adapters.
 
 ## BizPlug's side
 
-What BizPlug needs before a business can connect it: `rental/1` in the listing check's contracts
-(`{ spans: ["hours", "days"], capabilities: ["locations", "resources", "availability", "quote", "book"], required:
-["resources", "availability", "quote"], places: "book" }`), a rental provider for the stay engine's coworking and
-car-rental rows (and an `hours` span), and the portal's Integrations panel for `rental/1`. See the contract's
+BizPlug's listing check knows `rental/1` (`{ spans: ["hours", "days"], capabilities: ["locations", "resources",
+"availability", "quote", "book"], required: ["resources", "availability", "quote"], places: "book" }`, with
+`instant` among the checkout values), and a business can connect a `rental/1` integration under Partner integrations
+in the BizPlug portal (plug-in 0.100.0). Not yet: the plug-in reading it when answering customers; it keeps using
+the business's published rates. See the contract's
 [open points](../../kit/contracts/rental-1.md#11-open-points-before-publishing).

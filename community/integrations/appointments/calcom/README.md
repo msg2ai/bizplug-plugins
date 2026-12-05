@@ -1,10 +1,12 @@
 # Cal.com adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** This is the first appointment adapter, built to prove the
-[`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the [kit](../../kit/README.md) against a real scheduling
-system's documented API. BizPlug does not call `appt/1` yet, the listing check does not accept it, and nothing here
-has run against a real Cal.com account: every test runs against a stand-in built from Cal.com's published API v2
-reference. See [What is verified](#what-is-verified-and-what-is-not).
+**Status: DRAFT reference, not deployed or listed, so not connectable yet.** This is the first appointment adapter,
+built to prove the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the [kit](../../kit/README.md) against
+a real scheduling system's documented API. BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a
+business can connect an `appt/1` integration under Partner integrations and the plug-in uses it when answering
+customers; but this adapter is not deployed or listed, and nothing here has run against a real Cal.com account: every
+test runs against a stand-in built from Cal.com's published API v2 reference. See [What is
+verified](#what-is-verified-and-what-is-not).
 
 [Cal.com](https://cal.com) is scheduling software: a business publishes event types (a 45-minute check-up, a
 discovery call, a haircut) on booking pages, with its hours, buffers and calendars deciding the open times. It serves
@@ -21,11 +23,10 @@ industry that uses them: one Cal.com, Calendly or practice-system adapter serves
 BizPlug's one appointment engine does. Future `appt/1` adapters go beside this one.
 
 **Why the listing is in `listing/` and not `community/integrations/calcom.json`.** The listing check
-(`integrations/check-listing.ts`, a copy of BizPlug's) does not know `appt/1` yet, nor the `instant` checkout value,
-so a listing file at the top of `community/integrations/` would fail this repository's CI. As Guesty's did before it
-was listed, the listing waits here. With `appt/1` added to BizPlug's check (spans `slots`; capabilities `location`,
-`services`, `staff`, `availability`, `quote`, `book`, `reschedule`; `places: "book"`; and `instant` among the checkout
-values) it passes as it is; that was tried on a patched copy of the check. The base URL in it (`appointments.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+(`integrations/integration-listing-check.ts`, a copy of BizPlug's) knows `appt/1` (spans `slots`; capabilities
+`location`, `services`, `staff`, `availability`, `quote`, `book`, `reschedule`; `places: "book"`; `instant` among the
+checkout values), and this listing passes it as it is. It waits here because nothing is deployed: the base URL in it
+(`appointments.adapters.bizplug.ai`) is a placeholder.
 
 ## Try it
 

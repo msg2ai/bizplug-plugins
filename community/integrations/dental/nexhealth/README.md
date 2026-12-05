@@ -1,7 +1,9 @@
 # NexHealth adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`appt/1`](../../kit/contracts/appt-1.md) yet, the
-listing check does not accept it, and nothing here has run against a real NexHealth account: every test runs against a
+**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
+and a business can connect an `appt/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
+which the plug-in then uses when answering customers. This adapter is not deployed, and nothing here has run against a real
+NexHealth account: every test runs against a
 stand-in built from NexHealth's published API reference. See [What is verified](#what-is-verified-and-what-is-not).
 
 [NexHealth](https://www.nexhealth.com) is a patient experience platform for practices. Its **Synchronizer API**
@@ -22,9 +24,8 @@ Hero, Cloud9 and Dolphin and OrthoTrac for orthodontics) and medical practices o
 ModMed or NextGen Office. **Countries:** the systems are US products and the location fields are US-shaped (`state`,
 `zip_code`); NexHealth's API docs do not state a country limit (unverified).
 
-The listing waits in `listing/` (not at the top of `community/integrations/`) for the same reason as
-[Cal.com's](../../appointments/calcom/README.md): the listing check does not know `appt/1` yet. Its base URL is a
-placeholder: nothing is deployed.
+The listing waits in `listing/` (not at the top of `community/integrations/`) because nothing is
+deployed: its base URL is a placeholder. It passes the listing check as it is.
 
 ## Try it
 
@@ -199,4 +200,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `NEXHEALTH_API_BASE` | default `https://nexhealth.info` | The Synchronizer API. Every key and every patient's details are sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; the lead registers it in `../../server.mts` with the others.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with
+the other adapters under `/nexhealth`.

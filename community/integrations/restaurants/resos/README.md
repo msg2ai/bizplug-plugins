@@ -2,8 +2,9 @@
 
 **Status: DRAFT reference, not connectable.** This adapter serves a restaurant's [resOS](https://resos.com) table
 reservations to its BizPlug plug-in by the [`table/1`](../../kit/contracts/table-1.md) DRAFT contract, built on the
-[adapter kit](../../kit/README.md). BizPlug does not call `table/1` yet, the listing check does not accept it, and
-nothing here has run against a real resOS restaurant: every test runs against a stand-in built from resOS's published
+[adapter kit](../../kit/README.md). BizPlug's listing check accepts `table/1`, but `table/1` cannot be
+connected in the BizPlug portal (a restaurant connects `order/1` there), so no plug-in calls this adapter. It is not
+deployed or listed, and nothing here has run against a real resOS restaurant: every test runs against a stand-in built from resOS's published
 OpenAPI file. See [Verify against a real account](#verify-against-a-real-account).
 
 resOS is a table reservation system for restaurants, cafés and bars. Its REST API is documented in one OpenAPI file,

@@ -15,7 +15,7 @@
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "merchant_id", "label": "Clover merchant ID", "type": "text", "help": "The 13-character ID of your Clover business, shown in the Clover Dashboard (its web address after /m/, or under Account & Setup).", "required": true },
+      { "key": "merchant_id", "label": "Clover merchant ID", "type": "text", "help": "The 13-character ID of your Clover business. It may show in the Clover Dashboard's web address after /m/, or under Account & Setup (not yet checked).", "required": true },
       { "key": "api_token", "label": "Clover API token", "type": "secret", "help": "Make one in the Clover Dashboard: Account & Setup, API Tokens, Create new token, with read access to Merchant, Inventory and Orders and write access to Orders.", "required": true },
       { "key": "region", "label": "Clover region", "type": "select", "options": ["na", "eu", "la", "sandbox"], "help": "na: United States and Canada; eu: Europe; la: Latin America; sandbox: a Clover developer test merchant. Default na.", "required": false },
       { "key": "order_type", "label": "Order type for these orders (optional)", "type": "text", "help": "The name of a Clover order type, such as Take Out. Empty: your take-out or pickup type, else your default one.", "required": false },

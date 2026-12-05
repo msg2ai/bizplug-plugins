@@ -16,8 +16,8 @@
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "account_id", "label": "Hostaway account ID", "type": "text", "help": "The account ID shown in Hostaway under Settings > Hostaway API.", "required": true },
-      { "key": "api_key", "label": "Hostaway API key", "type": "secret", "help": "Made in Hostaway under Settings > Hostaway API.", "required": true },
+      { "key": "account_id", "label": "Hostaway account ID", "type": "text", "help": "The account ID (a number) in your Hostaway dashboard, probably under Settings, Hostaway API (not yet checked).", "required": true },
+      { "key": "api_key", "label": "Hostaway API key", "type": "secret", "help": "An API key made in your Hostaway dashboard, probably under Settings, Hostaway API (not yet checked).", "required": true },
       { "key": "booking_url", "label": "Your booking page", "type": "url", "help": "Where guests book and pay on your own site. May use {unit}, {check_in}, {check_out}, {adults}, {children}, {guests}; {unit} is the Hostaway listing ID.", "required": true },
       { "key": "listing_ids", "label": "Hostaway listing IDs (optional)", "type": "text", "help": "Only these listings, separated by commas, at most 50. Empty offers your active listings (the first 50). All of them must be priced in one currency.", "required": false }
     ]

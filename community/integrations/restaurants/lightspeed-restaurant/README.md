@@ -4,8 +4,10 @@
 issued through Lightspeed's partner and developer programme, not self-serve. This adapter was built **from the public
 documentation only** (the API reference at https://api-docs.lsk.lightspeed.app, its OpenAPI file `source.json`, and
 the guides at https://api-portal.lsk.lightspeed.app, read in December 2026). It has never run against a Lightspeed
-account: every test and the demo run against a stand-in built from those docs. BizPlug does not call the
-[`order/1`](../../kit/contracts/order-1.md) DRAFT contract yet, and the listing check does not accept it. See
+account: every test and the demo run against a stand-in built from those docs. BizPlug's listing check accepts
+the [`order/1`](../../kit/contracts/order-1.md) DRAFT contract, a business can connect an `order/1` integration under
+Partner integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers;
+this adapter is not deployed or listed. See
 [Verify against a real account](#verify-against-a-real-account).
 
 [Lightspeed Restaurant](https://www.lightspeedhq.com/pos/restaurant/) (K-Series) is a cloud POS for restaurants,

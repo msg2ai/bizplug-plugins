@@ -16,9 +16,9 @@
     "kind": "fields",
     "fields": [
       { "key": "shop_domain", "label": "Shopify store address", "type": "text", "help": "Your store's myshopify.com address, for example your-store.myshopify.com.", "required": true },
-      { "key": "client_id", "label": "App client ID", "type": "text", "help": "From the app you created for your store in Shopify's Dev Dashboard (Settings). Leave empty if you use an Admin API access token.", "required": false },
-      { "key": "client_secret", "label": "App client secret", "type": "secret", "help": "The same app's client secret.", "required": false },
-      { "key": "admin_token", "label": "Admin API access token (older apps)", "type": "secret", "help": "Only for a custom app made in your store admin before 2026 (shpat_...). Otherwise use the client ID and secret.", "required": false },
+      { "key": "client_id", "label": "App client ID", "type": "text", "help": "Needed, with the client secret, unless you give an Admin API access token: from the app you created for your store in Shopify's Dev Dashboard (Settings).", "required": false },
+      { "key": "client_secret", "label": "App client secret", "type": "secret", "help": "Needed with the client ID: the same app's client secret.", "required": false },
+      { "key": "admin_token", "label": "Admin API access token (older apps)", "type": "secret", "help": "Needed only instead of the client ID and secret: the Admin API access token of a custom app made in your store admin before 2026 (shpat_...).", "required": false },
       { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: any time, and you confirm each order.", "required": false },
       { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 60.", "required": false },
       { "key": "reserve_hours", "label": "Hours to hold the items (optional)", "type": "text", "help": "How long a draft order holds its items in stock while you confirm it. Default 24; 0 does not hold them.", "required": false }

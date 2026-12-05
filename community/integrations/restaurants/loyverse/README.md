@@ -1,8 +1,15 @@
 # Loyverse adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`order/1`](../../kit/contracts/order-1.md) yet,
-the listing check does not accept it, and nothing here has run against a real Loyverse account: every test runs
-against a stand-in built from Loyverse's published OpenAPI file. See [Verify against a real account](#verify-against-a-real-account).
+**Status: DRAFT reference, not connectable.** BizPlug's listing check accepts [`order/1`](../../kit/contracts/order-1.md),
+a business can connect an `order/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
+and the plug-in then uses it when answering customers. But this adapter is not deployed or listed, and nothing here
+has run against a real Loyverse account: every test runs against a stand-in built from Loyverse's published OpenAPI
+file.
+
+**This adapter offers only `bizplug_checkout`, and BizPlug has not built `bizplug_checkout` for orders.** BizPlug
+places `order/1` orders only as `host_confirms` today, which Loyverse cannot take (below). So, if it were connected,
+the plug-in could show the Loyverse menu, but each order would reach the restaurant as a request from BizPlug, not as
+a Loyverse receipt, until BizPlug builds its checkout for orders. See [Verify against a real account](#verify-against-a-real-account).
 
 [Loyverse](https://loyverse.com) is a free point of sale for cafés, restaurants, bars and small shops, used worldwide.
 Its API is documented at https://developer.loyverse.com/docs/ (the OpenAPI file:
@@ -13,7 +20,7 @@ https://developer.loyverse.com/docs/API-Reference__v1.0.yaml).
 | [`loyverse.json`](listing/loyverse.json) | `order/1` | `<ADAPTER_BASE_URL>/loyverse` | Its Loyverse menu (items, variants, modifiers, prices, photos) for one store in the plug-in, signed pickup quotes, and orders paid in BizPlug's checkout, recorded in Loyverse as paid sales receipts |
 
 The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed at a real address and the contract is published.
+stays in this folder (`listing/`) until the adapter is deployed at a real address.
 
 ## What Loyverse's API can do with an order, and what this adapter does
 
@@ -150,8 +157,9 @@ the endpoints and fields above, paging, soft deletion, the error list, 401/402/4
 
 ## Limits
 
-- **No `host_confirms`**: Loyverse's API cannot hold an unpaid order (above). BizPlug's checkout is not built on
-  BizPlug's side yet either, so until it is this adapter quotes and holds but nothing is paid or written.
+- **No `host_confirms`**: Loyverse's API cannot hold an unpaid order (above). BizPlug has not built
+  `bizplug_checkout` for orders yet either, so until it does, an order through this adapter reaches the restaurant as
+  a request from BizPlug: nothing is paid or written to Loyverse.
 - **Added taxes** (`ADDED`, as US sales tax usually is): Loyverse does not document how it rounds them, so an item
   with one is shown without a price and not quoted. A menu priced this way cannot be ordered from.
 - A hold reserves nothing in Loyverse: an item sold out at the till in the 45 minutes is still recorded when paid.

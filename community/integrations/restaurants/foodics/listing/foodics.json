@@ -15,7 +15,7 @@
   "connect": {
     "kind": "fields",
     "fields": [
-      { "key": "access_token", "label": "Foodics access token", "type": "secret", "help": "The access token Foodics gave the BizPlug app when you authorized it in your Foodics console.", "required": true },
+      { "key": "access_token", "label": "Foodics access token", "type": "secret", "help": "The access token Foodics gives an app you authorize in your Foodics console. The BizPlug app is still being requested from Foodics; until then, a partner's own Foodics app.", "required": true },
       { "key": "branch", "label": "Branch reference (optional)", "type": "text", "help": "The branch that takes BizPlug's orders, by its reference (Foodics console: Branches) or its id. Empty: your only branch that receives online orders.", "required": false },
       { "key": "menu_group_id", "label": "Menu group ID (optional)", "type": "text", "help": "Only the products of this Foodics menu group, such as your online menu. Empty: every active product.", "required": false },
       { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-thu 12:00-23:00; fri 13:00-23:30; sat-sun 12:00-23:00. Empty: any time, and you accept each order.", "required": false },

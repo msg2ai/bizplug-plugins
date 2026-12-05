@@ -62,7 +62,7 @@ harm: it makes a real booking in Smoobu.
 
 ## How to connect
 
-In the BizPlug portal, under Integrations, the business fills in:
+In the BizPlug portal, under Partner integrations, the business fills in:
 
 | Field | What it is |
 | --- | --- |

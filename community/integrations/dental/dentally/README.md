@@ -1,7 +1,9 @@
 # Dentally adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`appt/1`](../../kit/contracts/appt-1.md) yet, the
-listing check does not accept it, and nothing here has run against a real Dentally practice: every test runs against
+**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
+and a business can connect an `appt/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
+which the plug-in then uses when answering customers. This adapter is not deployed, and nothing here has run against a real
+Dentally practice: every test runs against
 a stand-in built from Dentally's published NexGen API description. See
 [What is verified](#what-is-verified-and-what-is-not).
 
@@ -19,9 +21,8 @@ uses NexGen only.
 (`servers` in its OpenAPI description); its v1 documentation also names a Canadian host, which NexGen does not list
 yet. Nothing in this adapter is specific to one country.
 
-**Why the listing is in `listing/`.** As for the [Cal.com adapter](../../appointments/calcom/README.md): the listing check
-does not know `appt/1` yet, so the listing waits here. Its base URL (`appointments.adapters.bizplug.ai`) is a
-placeholder: nothing is deployed.
+**Why the listing is in `listing/`.** Nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a placeholder,
+so the listing waits here until the adapter runs at a real address. It passes the listing check as it is.
 
 ## Try it
 

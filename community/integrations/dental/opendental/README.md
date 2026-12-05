@@ -1,7 +1,9 @@
 # Open Dental adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** BizPlug does not call [`appt/1`](../../kit/contracts/appt-1.md) yet,
-the listing check does not accept it, and nothing here has run against a real Open Dental database: every test runs
+**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
+and a business can connect an `appt/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
+which the plug-in then uses when answering customers. This adapter is not deployed, and nothing here has run against a real
+Open Dental database: every test runs
 against a stand-in built from Open Dental's published API documentation. See
 [What is verified](#what-is-verified-and-what-is-not).
 
@@ -15,8 +17,8 @@ practice's eConnector) or on the practice's own network. This adapter uses Remot
 | --- | --- | --- | --- |
 | [`listing/opendental.json`](listing/opendental.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/opendental` | Its appointment types as services, its providers as staff, real open times from its schedule, appointments made on its Open Dental schedule (for the practice to confirm, or confirmed at once), state, moving and cancelling |
 
-The listing waits in `listing/`, as Cal.com's does, until BizPlug's listing check accepts `appt/1`. Its base URL
-(`appointments.adapters.bizplug.ai`) is a placeholder: nothing is deployed.
+The listing waits in `listing/` because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a
+placeholder. It passes the listing check as it is.
 
 ## Try it
 
@@ -208,8 +210,8 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 
 | Variable | | |
 | --- | --- | --- |
-| `OPENDENTAL_DEVELOPER_KEY` | required | The developer key from Open Dental's API Developer Portal. Served with other adapters (`../../server.mts`), the adapter is skipped while it is unset. |
+| `OPENDENTAL_DEVELOPER_KEY` | required | The developer key from Open Dental's API Developer Portal. Unset, the adapter does not start. |
 | `OPENDENTAL_API_BASE` | default `https://api.opendental.com/api/v1` | Every practice's customer key is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) runs it with
-the others under `/opendental`.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with
+the other adapters under `/opendental`, and skips it with a log line while `OPENDENTAL_DEVELOPER_KEY` is not set.

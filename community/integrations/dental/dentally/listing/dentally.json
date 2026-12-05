@@ -51,14 +51,14 @@
         "key": "client_id",
         "label": "Dentally client id (Practice Integration Program only)",
         "type": "text",
-        "help": "Only when Dentally issued API credentials to your practice itself. Leave empty when your practice subscribed to this integration through Dentally.",
+        "help": "Needed, with the client secret, when Dentally issued API credentials to your practice itself. Leave both empty when your practice subscribed to this integration through Dentally.",
         "required": false
       },
       {
         "key": "client_secret",
         "label": "Dentally client secret (Practice Integration Program only)",
         "type": "secret",
-        "help": "Issued with the client id.",
+        "help": "Needed with the client id, when Dentally issued API credentials to your practice itself. Empty otherwise.",
         "required": false
       },
       {

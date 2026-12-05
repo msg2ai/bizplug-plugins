@@ -1,10 +1,12 @@
 # Calendly adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** An appointment adapter for [Calendly](https://calendly.com), built on
-the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the [kit](../../kit/README.md), next to the
-[Cal.com](../calcom/README.md) reference. BizPlug does not call `appt/1` yet, the listing check does not accept it,
-and nothing here has run against a real Calendly account: every test runs against a stand-in built from Calendly's
-published API v2 reference. See [What is verified](#what-is-verified-and-what-is-not).
+**Status: DRAFT reference, not deployed or listed, so not connectable yet.** An appointment adapter for
+[Calendly](https://calendly.com), built on the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract and the
+[kit](../../kit/README.md), next to the [Cal.com](../calcom/README.md) reference. BizPlug's listing check accepts
+`appt/1`, and from plug-in 0.100.0 a business can connect an `appt/1` integration under Partner integrations and the
+plug-in uses it when answering customers; but this adapter is not deployed or listed, and nothing here has run against
+a real Calendly account: every test runs against a stand-in built from Calendly's published API v2 reference. See
+[What is verified](#what-is-verified-and-what-is-not).
 
 Calendly is scheduling software: a user publishes event types (a 30-minute consultation, a demo, a check-up) on a
 scheduling page, and its availability, buffers and connected calendars decide the open times. Its API v2 is
@@ -15,9 +17,8 @@ https://developer.calendly.com/openapi/calendly-api.yaml).
 | --- | --- | --- | --- |
 | [`listing/calendly.json`](listing/calendly.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/calendly` | Its Calendly event types as services, the real open times in the plug-in, appointments made in Calendly through its Scheduling API, event types with questions only the customer can answer on its own Calendly page; state and cancelling |
 
-The listing stays in this folder for the reason the Cal.com README gives: the listing check does not know `appt/1`
-or the `instant` checkout value yet. Its base URL (`appointments.adapters.bizplug.ai`) is a placeholder: nothing is
-deployed.
+The listing waits in `listing/` because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a
+placeholder. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 
@@ -211,5 +212,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `CALENDLY_API_BASE` | default `https://api.calendly.com` | Calendly's API. Every business's token is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) can run it
-with the others under `/calendly` once it is registered there.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it
+with the others under `/calendly`.

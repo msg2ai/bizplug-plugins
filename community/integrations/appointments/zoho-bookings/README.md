@@ -1,9 +1,11 @@
 # Zoho Bookings adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not connectable.** An appointment adapter for the [`appt/1`](../../kit/contracts/appt-1.md)
-DRAFT contract, built on the [kit](../../kit/README.md) against Zoho Bookings' published API v1. BizPlug does not
-call `appt/1` yet, the listing check does not accept it, and nothing here has run against a real Zoho account: every
-test runs against a stand-in built from Zoho's reference pages. See [What is verified](#what-is-verified-and-what-is-not).
+**Status: DRAFT reference, not deployed or listed, so not connectable yet.** An appointment adapter for the
+[`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract, built on the [kit](../../kit/README.md) against Zoho
+Bookings' published API v1. BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a business can connect
+an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this adapter
+is not deployed or listed, and nothing here has run against a real Zoho account: every test runs against a stand-in
+built from Zoho's reference pages. See [What is verified](#what-is-verified-and-what-is-not).
 
 [Zoho Bookings](https://www.zoho.com/bookings/) is Zoho's appointment scheduling app: a business sets up workspaces,
 services (one-to-one appointments, classes, resources, collective bookings) and staff with their working hours, and
@@ -16,9 +18,8 @@ at https://www.zoho.com/bookings/help/api/v1/.
 | --- | --- | --- | --- |
 | [`listing/zoho-bookings.json`](listing/zoho-bookings.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/zoho-bookings` | Its Zoho Bookings appointment services and staff, the real open times in the plug-in, appointments made in Zoho Bookings at once, with or without a chosen staff member; state, moving and cancelling |
 
-The listing waits in `listing/` for the same reason as [Cal.com's](../calcom/README.md): the listing check does not
-know `appt/1` or the `instant` checkout value yet. Its base URL (`appointments.adapters.bizplug.ai`) is a placeholder:
-nothing is deployed.
+The listing waits in `listing/` because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a
+placeholder. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 
@@ -222,6 +223,6 @@ The Zoho CRM "multi DC" page names `accounts.zoho.com.cn` and the API domains `w
 ## Deploy
 
 As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)); this adapter has no variables of its own.
-`node src/server.ts` runs it alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) can run it with the
-others under `/zoho-bookings` once registered there. A store that survives a restart (`STORE_URL`) is not required,
+`node src/server.ts` runs it alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with the
+others under `/zoho-bookings`. A store that survives a restart (`STORE_URL`) is not required,
 but saves an access-token renewal per connection at each restart.
