@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "bigcommerce",
+  "kind": "open",
+  "name": "BigCommerce orders (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your BigCommerce products, sizes, options, stock and prices in your plug-in, signed quotes, and pickup orders you confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "order/1",
+  "systems": ["BigCommerce"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://retail.adapters.bizplug.ai/bigcommerce",
+  "jwks_url": "https://retail.adapters.bizplug.ai/bigcommerce/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "store_hash", "label": "Store hash", "type": "text", "help": "The part after /stores/ in your API account's API path, such as abc123 in https://api.bigcommerce.com/stores/abc123/v3/.", "required": true },
+      { "key": "access_token", "label": "Access token", "type": "secret", "help": "The access token of a store-level API account (Settings > Store-level API accounts) with the scopes in the adapter's README.", "required": true },
+      { "key": "location_id", "label": "Pickup location ID (optional)", "type": "text", "help": "The inventory location orders are picked up at. Empty: your first active physical location.", "required": false },
+      { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: the location's operating hours in BigCommerce, or any time if it has none.", "required": false },
+      { "key": "lead_minutes", "label": "Minutes to prepare an order (optional)", "type": "text", "help": "The shortest time from now an order can be picked up. Default 60.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/retail/bigcommerce",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/retail/bigcommerce/README.md",
+  "added": "2026-12-05"
+}
