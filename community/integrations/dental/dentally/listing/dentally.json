@@ -1,0 +1,101 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "dentally",
+  "kind": "open",
+  "name": "Dentally appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Dentally practitioners and open times in your plug-in; your patients request appointments in Dentally.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "appt/1",
+  "systems": [
+    "Dentally"
+  ],
+  "spans": [
+    "slots"
+  ],
+  "capabilities": [
+    "location",
+    "services",
+    "staff",
+    "availability",
+    "quote",
+    "book",
+    "reschedule"
+  ],
+  "base_url": "https://appointments.adapters.bizplug.ai/dentally",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/dentally/.well-known/jwks.json",
+  "checkout": [
+    "host_confirms",
+    "partner_link"
+  ],
+  "booking_hosts": [
+    "appointments.adapters.bizplug.ai"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "practice_id",
+        "label": "Dentally practice id",
+        "type": "text",
+        "help": "Your practice's UUID in Dentally (the X-Practice-Id Dentally gave with your API access).",
+        "required": true
+      },
+      {
+        "key": "client_id",
+        "label": "Dentally client id (Practice Integration Program only)",
+        "type": "text",
+        "help": "Only when Dentally issued API credentials to your practice itself. Leave empty when your practice subscribed to this integration through Dentally.",
+        "required": false
+      },
+      {
+        "key": "client_secret",
+        "label": "Dentally client secret (Practice Integration Program only)",
+        "type": "secret",
+        "help": "Issued with the client id.",
+        "required": false
+      },
+      {
+        "key": "services",
+        "label": "Appointment reasons booked online, with their length",
+        "type": "text",
+        "help": "Names (or ids) of your Dentally appointment reasons with minutes, separated by commas, such as: Examination=20, Scale and polish=30. Up to 120 minutes each.",
+        "required": true
+      },
+      {
+        "key": "practitioners",
+        "label": "Practitioners (optional)",
+        "type": "text",
+        "help": "Names or ids, separated by commas. Empty: every active practitioner (of the site, when you name one).",
+        "required": false
+      },
+      {
+        "key": "site",
+        "label": "Site (optional)",
+        "type": "text",
+        "help": "The site's name or id in Dentally, when your practice has several.",
+        "required": false
+      },
+      {
+        "key": "booking_url",
+        "label": "Your online booking page (optional)",
+        "type": "text",
+        "help": "Where patients new to your practice book. Without it, only patients Dentally already knows by email can request a time here.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/dental/dentally",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/dental/dentally/README.md",
+  "added": "2026-12-05"
+}
