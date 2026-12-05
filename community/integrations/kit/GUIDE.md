@@ -70,8 +70,9 @@ makes real bookings, so leave it out or use a test account. `--listing listing/a
 against your listing, and `--json` prints the checks for CI.
 
 **5. Open the pull request**: your folder only (`community/integrations/<industry>/<id>/`). The repository's checks
-run your tests on Node 22 and look for secrets. For a DRAFT contract BizPlug does not accept the listing yet: keep it
-in your folder's `listing/`.
+run your tests on Node 22 and look for secrets. Keep the listing in your folder's `listing/` until the adapter is
+deployed and has run against a real account: the listing check knows every contract, and a listing merged as
+`community/integrations/<id>.json` is offered to businesses (step "Two pull requests" below).
 
 ## What you are building
 
@@ -437,7 +438,7 @@ An open listing needs public source under an open-source licence, and it may liv
 | [../associations/wildapricot/](../associations/wildapricot/) | DRAFT `track/1`: a member directory, a look-up that needs a second detail and is rate-limited, a request and its state; no offer. |
 | [../retail/woocommerce/](../retail/woocommerce/) | DRAFT `order/1` for shops at a merchant's own address: an address checked to be public, a key sent as Basic auth or query string, tax worked out exactly from the store's rates, an order made pending and checked against the signed total before it counts. |
 
-These are the adapters merged here. More are in open pull requests, at least one for every contract: [contracts/README.md](contracts/README.md) lists them all per contract.
+These are the first adapters of each contract. Every adapter merged here, per contract, is in [contracts/README.md](contracts/README.md).
 
 ## Security checklist
 
