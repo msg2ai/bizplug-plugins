@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "acuity",
+  "kind": "open",
+  "name": "Acuity Scheduling appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Acuity Scheduling appointment types, calendars and real open times in your plug-in, with appointments made in Acuity.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Acuity Scheduling"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://appointments.adapters.bizplug.ai/acuity",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/acuity/.well-known/jwks.json",
+  "checkout": ["instant", "partner_link"],
+  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "user_id", "label": "Acuity user ID", "type": "text", "help": "In Acuity Scheduling: Integrations > API (scroll to API Credentials). A number.", "required": true },
+      { "key": "api_key", "label": "Acuity API key", "type": "secret", "help": "On the same page as the user ID.", "required": true },
+      { "key": "appointment_types", "label": "Appointment types to offer (optional)", "type": "text", "help": "Their ids, separated by commas. Empty offers every appointment type that is not private.", "required": false },
+      { "key": "paid_types", "label": "Priced appointment types (optional)", "type": "text", "help": "page (default): booked on your Acuity scheduling page. visit: booked here, paid at the visit.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/appointments/acuity",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/appointments/acuity/README.md",
+  "added": "2026-12-05"
+}
