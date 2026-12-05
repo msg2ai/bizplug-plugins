@@ -162,10 +162,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plug-in. Questions: info@bizplug.ai.
 
-## Version 0.96.0
+## Version 0.97.0
 
 All 94 plug-ins share one version. What changed in each:
 
+- **0.97.0** (5 December 2026): Plan a meal: a restaurant's guests say how many they are, their budget and what to avoid, and get a menu course by course from the restaurant's own dishes and prices.
 - **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
 - **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
 - **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.

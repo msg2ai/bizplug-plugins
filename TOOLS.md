@@ -1,6 +1,6 @@
 # Tools
 
-Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.96.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
+Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.97.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
 
 ## How a plug-in is called
 
@@ -449,6 +449,26 @@ Read-only. Only when the business published its menu to read (menu.csv), from ve
 | --- | --- | --- | --- |
 | `section` | string |  | Optional: one section of the menu, by its name. |
 | `query` | string |  | Optional: words to look for, such as a dish or an ingredient. |
+
+### `plan_meal` (Plan a meal)
+
+Read-only. Only on restaurants whose published menu has a few dishes in more than one course, from version 0.97.0. Industries: Restaurants & Food Service.
+
+How the plug-in's instructions tell the assistant to use it: Use it when the customer asks what to eat for a number of people, a budget per person, a diet or things to avoid. Call it again with exclude_dishes (or include_dishes, or courses) to change a course.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `guests` | integer | yes | How many people eat, in all. |
+| `budget_per_person` | number |  | Optional: about how much each person wants to spend, in the restaurant's currency, as a number. |
+| `courses` | array of string |  | Optional: the courses wanted, by the menu's own section names (from get_food_menu) or plainly (starter, first course, main course, dessert). Default: one from each main course group. |
+| `avoid` | array of string |  | Optional: words no dish for anyone may contain, such as pork, nuts or mushrooms. Synonyms are matched too (pork: maiale, salsiccia, prosciutto...). |
+| `diners` | array of object |  | Optional: some of the guests with a need of their own, e.g. [{"count": 1, "diet": "vegetarian"}]. They get their own dish where needed. |
+| `diners[].count` | integer | yes |  |
+| `diners[].diet` | `vegetarian` or `vegan` or `pescatarian` or `gluten-free` |  |  |
+| `diners[].avoid` | array of string |  |  |
+| `exclude_dishes` | array of string |  | Optional: dishes not to propose, by name: to change a course, pass the dish it had. |
+| `include_dishes` | array of string |  | Optional: dishes the customer wants, by name, used where they fit. |
+| `notes` | string |  | Optional: anything else the customer said about the meal, carried into the summary as written. |
 
 ### `check_direct_offer` (Direct offer from the host's website)
 

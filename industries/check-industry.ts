@@ -1453,6 +1453,7 @@ const RULES: IndustryFileRules = {
     "place_delivery_order",
     "place_order",
     "place_pickup_order",
+    "plan_meal",
     "plan_stay",
     "rank_members",
     "report_issue",

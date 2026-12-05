@@ -1,5 +1,5 @@
 {
-  "version": "0.96.0",
+  "version": "0.97.0",
   "note": "Inputs of the industry-wide plug-in (https://mcp.bizplug.ai/plugin/<industry>). A business's own plug-in (https://mcp.bizplug.ai/plugin/<industry>/<business>) takes the same inputs without \"business\". Generated from the BizPlug plug-in server; see TOOLS.md.",
   "industries": {
     "events": {
@@ -3410,6 +3410,104 @@
             },
             "required": [
               "business"
+            ]
+          }
+        },
+        {
+          "name": "plan_meal",
+          "title": "Plan a meal",
+          "description": "Propose a meal for a group, course by course, from this restaurant's published dishes and prices only: how many of each dish, the price of each, the total and the amount per person. Pass what they said as arguments. Read-only: nothing is ordered or reserved, and the restaurant confirms allergens and diets.",
+          "rules": [
+            "Use it when the customer asks what to eat for a number of people, a budget per person, a diet or things to avoid.",
+            "Call it again with exclude_dishes (or include_dishes, or courses) to change a course."
+          ],
+          "readOnly": true,
+          "when": "Only on restaurants whose published menu has a few dishes in more than one course, from version 0.97.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "guests": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30,
+                "description": "How many people eat, in all."
+              },
+              "budget_per_person": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Optional: about how much each person wants to spend, in the restaurant's currency, as a number."
+              },
+              "courses": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Optional: the courses wanted, by the menu's own section names (from get_food_menu) or plainly (starter, first course, main course, dessert). Default: one from each main course group."
+              },
+              "avoid": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Optional: words no dish for anyone may contain, such as pork, nuts or mushrooms. Synonyms are matched too (pork: maiale, salsiccia, prosciutto...)."
+              },
+              "diners": {
+                "type": "array",
+                "description": "Optional: some of the guests with a need of their own, e.g. [{\"count\": 1, \"diet\": \"vegetarian\"}]. They get their own dish where needed.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "diet": {
+                      "type": "string",
+                      "enum": [
+                        "vegetarian",
+                        "vegan",
+                        "pescatarian",
+                        "gluten-free"
+                      ]
+                    },
+                    "avoid": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "count"
+                  ]
+                }
+              },
+              "exclude_dishes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Optional: dishes not to propose, by name: to change a course, pass the dish it had."
+              },
+              "include_dishes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Optional: dishes the customer wants, by name, used where they fit."
+              },
+              "notes": {
+                "type": "string",
+                "description": "Optional: anything else the customer said about the meal, carried into the summary as written."
+              }
+            },
+            "required": [
+              "business",
+              "guests"
             ]
           }
         },

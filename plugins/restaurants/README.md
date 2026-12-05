@@ -1,6 +1,6 @@
 # BizPlug Restaurants & Food Service
 
-Version 0.96.0. Order ahead and takeaway for restaurants & food service businesses.
+Version 0.97.0. Order ahead and takeaway for restaurants & food service businesses.
 
 - Main function: Order ahead and takeaway
 - MCP server URL: `https://mcp.bizplug.ai/plugin/restaurants` (streamable HTTP, no sign-in)
@@ -11,6 +11,7 @@ Version 0.96.0. Order ahead and takeaway for restaurants & food service business
 
 - **Menu and prices**: See the menu, with prices.
 - **Menu**: The dishes and drinks, as the business publishes them.
+- **Plan a meal**: Say how many you are, your budget and what to avoid: a menu course by course, from the restaurant's own dishes and prices.
 - **Make a reservation**: Book a table: the restaurant's own booking page or form.
 - **Place an order**: Send your order. The restaurant confirms it and takes payment itself.
 - **Ask a question**: Answers from the business's own information: menu, allergens, hours and reservation requests.
@@ -31,11 +32,13 @@ Version 0.96.0. Order ahead and takeaway for restaurants & food service business
 | `get_contact` | Return the business's published contact details and opening hours for anything the other tools cannot do. |
 | `open_form` | Open one of this restaurants & food service business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for. Nothing is submitted: the customer checks the form and submits it on the form tool's page. |
 | `get_food_menu` | The business's menu as it publishes it: its sections, dishes and drinks, each with its description and its price where the business gives one. Optional section and query. Read-only: nothing is ordered here. |
+| `plan_meal` | Propose a meal for a group, course by course, from this restaurant's published dishes and prices only: how many of each dish, the price of each, the total and the amount per person. Use it when the customer asks what to eat for a number of people, a budget per person, a diet or things to avoid. Pass what they said as arguments; call it again with exclude_dishes (or include_dishes, or courses) to change a course. Read-only: nothing is ordered or reserved, and the restaurant confirms allergens and diets. |
 | `take_survey` | Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it. Use only once the customer asked for the survey and gave their own number. |
 | `my_registration` | Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only. |
 
 ## Changes
 
+- **0.97.0** (5 December 2026): Plan a meal: a restaurant's guests say how many they are, their budget and what to avoid, and get a menu course by course from the restaurant's own dishes and prices.
 - **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
 - **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
 - **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.

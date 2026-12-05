@@ -107,6 +107,8 @@ const ICONS: Record<string, string> = {
   bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   megaphone: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
   news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>',
+  // 0.97.0: Plan a meal (meal-plan.ts).
+  mealplan: '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4"/><path d="M17 21V3c-2 1-3 4-3 8h3"/>',
   // 0.48.0, the rental concierge.
   explore: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3M8 18h6"/>',
@@ -410,6 +412,7 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .cq{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:inherit;font:inherit;font-size:13.5px;cursor:pointer}.cq:hover{border-color:var(--a1)}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}.ggrid .chouse{grid-column:1/-1;margin-top:0}
 .gcard{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}.gcard img{width:100%;height:150px;object-fit:cover;display:block;background:var(--line)}.gcard .gbody{padding:10px 12px 12px}.gcard b{display:block;font-size:15px}.gcard small{display:block;color:var(--muted);margin-top:2px}.gcard p{margin:6px 0 0;line-height:1.45;color:var(--muted)}
+.mptot{display:flex;gap:10px;margin-top:14px}.mptot div{flex:1;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.mptot span{display:block;color:var(--muted);font-size:12.5px}.mptot b{display:block;font-size:18px;margin-top:2px}.mpq{color:var(--muted);font-weight:600;white-space:nowrap}.mpwarn{font-style:italic}.mphead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px}.mphead .qlabel{margin-top:0}
 .drow{display:flex;gap:14px;align-items:center}button.srow{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}button.srow.on{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2) inset}.drow img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:12px}.drow .dtx{flex:1;min-width:0}.drow .pr{color:var(--a2)}
 .gsec{position:relative;margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--line)}.gsec img{width:100%;height:110px;object-fit:cover;display:block}.gsec span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
 .chouse{margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.chouse summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px}.chouse summary small{color:var(--muted)}.chouse p{margin:8px 0 0;line-height:1.45}
@@ -1979,6 +1982,40 @@ function dishesView() {
   const body = groups.map((g) => (g.label ? '<div class="qlabel" style="margin-top:14px">' + esc(g.label) + "</div>" : "") + '<div class="list">' + g.items.map(row).join("") + "</div>").join("");
   return top(o ? o.title : d.title || "Menu") + find + secs + (body || '<div class="empty">Nothing matches</div>') + (d.note ? '<div class="note">' + esc(d.note) + "</div>" : "") + links("");
 }
+// 0.97.0 (meal-plan.ts): Plan a meal. A short form (how many, the budget, vegetarians, words to avoid), then the plan
+// course by course from the restaurant's own dishes and prices: each dish with its photo, how many, the price and the
+// line total, then the total and the amount per person. Send with my reservation opens the reservation form with the
+// plan in its special requests; Change asks the assistant for another dish. Nothing is ordered or reserved here.
+function mealFormView() {
+  const o = opt("mealplan");
+  return '<div class="form">' + top(o ? o.title : "Plan a meal") + '<div class="hint">' + esc((o && o.description) || "") + "</div>" +
+    '<div class="row">' + field("mpguests", "Guests", { type: "number", min: 1, placeholder: "4" }) + field("mpbudget", "Budget per person", { type: "number", optional: true, placeholder: "30" }) + "</div>" +
+    '<div class="row">' + field("mpveg", "Vegetarians", { type: "number", optional: true, placeholder: "0" }) + field("mpavoid", "Words to avoid", { optional: true, placeholder: "pork, nuts" }) + "</div>" +
+    errLine() + '<div class="actions">' + primary("Plan the meal", "mplan") + "</div>" +
+    '<div class="note">Only the restaurant&rsquo;s published dishes and prices. Nothing is ordered or reserved.</div></div>';
+}
+function mealPlanView() {
+  const d = state.data.mealPlan || { courses: [] }, o = opt("mealplan");
+  const line = (x) => '<div class="it drow">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy">' : "") +
+    '<div class="dtx"><div class="nm"><b>' + esc(x.name) + ' <span class="mpq">×' + esc(String(x.quantity)) + "</span></b>" + '<span class="pr">' + esc(x.total || tr("Price on request")) + "</span></div>" +
+    '<div class="bl">' + [x.unit ? esc(x.unit) + " " + esc(tr("each")) : "", x.who ? esc(x.who) : "", (x.incl || []).length ? esc(tr("including")) + " " + esc(x.incl.join(", ")) : ""].filter(Boolean).join(" · ") + "</div>" +
+    (x.unmarked ? '<div class="bl mpwarn">' + esc(tr("Not marked for this diet on the menu: ask the restaurant.")) + "</div>" : "") + "</div></div>";
+  const courses = (d.courses || []).map((c, i) => '<div class="mphead"><div class="qlabel">' + esc(c.label) + "</div>" + (c.lines.length ? '<button class="link" data-mpswap="' + i + '">Change</button>' : "") + "</div>" +
+    '<div class="list">' + (c.lines.length ? c.lines.map(line).join("") : '<div class="empty">' + esc(tr("Nothing in this course fits.")) + "</div>") + "</div>" +
+    ((c.missing || []).length && c.lines.length ? '<div class="note">' + esc(tr("Nothing in this course fits:")) + " " + esc(c.missing.join(", ")) + "</div>" : "")).join("");
+  const totals = '<div class="mptot"><div><span>Total</span><b>' + esc(d.total || "") + "</b></div><div><span>Per person</span><b>" + esc(d.perPerson || "") + "</b></div></div>";
+  const notes = [
+    (d.unpriced || []).length ? esc(tr("Not in the total (price on request):")) + " " + esc(d.unpriced.join(", ")) : "",
+    d.over ? esc(tr("Over the budget per person by")) + " " + esc(d.over) : "",
+    (d.dropped || []).length ? esc(tr("Left out to stay within the budget:")) + " " + esc(d.dropped.join(", ")) : "",
+    (d.notFound || []).length ? esc(tr("Not on the menu:")) + " " + esc(d.notFound.join(", ")) : "",
+  ].filter(Boolean).map((t) => '<div class="note">' + t + "</div>").join("");
+  const rf = cform("make_reservation");
+  const acts = '<div class="actions" style="margin-top:12px">' + (rf && inCard() ? '<button class="btn go" data-act="mpreserve">Send with my reservation</button>' : "") + '<button class="btn" data-act="mpchange">Change a course</button></div>';
+  return top(o ? o.title : "Plan a meal") + (d.party ? '<div class="hint">' + esc(d.party) + "</div>" : "") + (d.sample ? '<div class="note">Sample data, not a real business.</div>' : "") +
+    courses + totals + notes + acts +
+    '<div class="note">A suggestion from the restaurant&rsquo;s published menu. Nothing is ordered or reserved; the restaurant confirms allergens and diets.</div>';
+}
 function houseView() {
   const d = state.data.house || { items: [], homes: [] }, o = opt("house");
   const homes = (d.homes || []).length > 1 ? '<div class="qlabel">Your ' + esc(cw().home) + '</div><div class="qs" style="margin-top:0">' + chip("All " + esc(cw().homes), "data-chome", "", !d.home) + d.homes.map((h) => chip(esc(h.name), "data-chome", h.id, d.home === h.id)).join("") + "</div>" : "";
@@ -3052,6 +3089,8 @@ function openOption(i) {
   // 0.88.0: the menu of dishes opens with its list: a hotel's room service menu, a restaurant's menu. It used to sit
   // under the rental concierge's kinds, so on every other business the button opened its question form instead.
   if (o.kind === "dishes") { state.f.dq = ""; run(o.tool, {}, o.example); return; }
+  // 0.97.0: Plan a meal opens its short form; without a card that runs tools, the chat plans it.
+  if (o.kind === "mealplan") { if (!inCard()) { ask(o.example); return; } state.error = ""; state.view = "mealform"; render(); return; }
   // 0.25.0: committees, and news, events and newsletter, each on its own screen.
   if (o.kind === "forms") { state.formSel = ""; state.data.forms = { items: p().forms || [] }; state.view = "forms"; render(); return; }
   if (o.kind === "committees" || o.kind === "news" || o.kind === "social") { state.socNet = ""; run(o.tool, { section: o.kind }, o.example); return; }
@@ -3149,7 +3188,7 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
   const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : (views[state.view] || menuView)();
   const ownHead = state.view === "menu" && p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
   // 0.87.0 (layoutInner): a layout that styles the screens behind the menu gets each of them inside its own class.
@@ -3200,6 +3239,36 @@ function render() {
   // 0.88.0: the menu of dishes' section chips and search; the tool is the menu option's own (they used to look in the
   // rental concierge's tools, which has none, so neither did anything on a restaurant or a hotel).
   const dishTool = () => ((opt("dishes") || {}).tool);
+  // 0.97.0: Plan a meal: the form's button, Send with my reservation (the reservation form, with the plan in its
+  // special requests and the party in its number of people) and Change, which asks the assistant for another dish.
+  on('[data-act="mplan"]', () => guard(() => {
+    const o = opt("mealplan");
+    if (!o || state.busy) return;
+    const g = Math.floor(num("mpguests") || 0);
+    need(g >= 1 && g <= 30, "Say how many guests, from 1 to 30.");
+    const veg = Math.min(g, Math.floor(num("mpveg") || 0));
+    const avoid = v("mpavoid").split(/[,;]+/).map((x) => x.trim()).filter(Boolean).slice(0, 12);
+    run(o.tool, clean({ guests: g, budget_per_person: num("mpbudget"), avoid: avoid.length ? avoid : undefined, diners: veg ? [{ count: veg, diet: "vegetarian" }] : undefined }), o.example);
+  }));
+  on('[data-act="mpreserve"]', () => {
+    const f = cform("make_reservation"), d = state.data.mealPlan || {};
+    if (!f || !inCard()) return;
+    const fields = f.fields || [];
+    const notes = fields.find((x) => x.key === "requests") || fields.find((x) => x.type === "textarea");
+    const people = fields.find((x) => x.key === "people") || fields.find((x) => x.type === "number");
+    if (notes && d.summary) state.f["c_" + f.key + "_" + notes.key] = String(d.summary).slice(0, 2000);
+    if (people && d.guests) state.f["c_" + f.key + "_" + people.key] = String(d.guests);
+    save(); state.cf = f.key; state.rf = null; state.error = ""; state.view = "cform"; render();
+  });
+  const mpDishes = (c) => (c.lines || []).map((x) => x.name).join(", ");
+  on("[data-mpswap]", (b) => {
+    const d = state.data.mealPlan || {}, c = (d.courses || [])[Number(b.dataset.mpswap)];
+    if (c) ask("In my meal plan at " + (d.business || "the restaurant") + " (" + (d.party || "") + "), please change the " + c.label + ": not " + mpDishes(c) + ".");
+  });
+  on('[data-act="mpchange"]', () => {
+    const d = state.data.mealPlan || {};
+    ask("I'd like to change a course in my meal plan at " + (d.business || "the restaurant") + " (" + (d.party || "") + "). Now: " + (d.courses || []).filter((c) => (c.lines || []).length).map((c) => c.label + ": " + mpDishes(c)).join("; ") + ". What else could we have?");
+  });
   on("[data-dsec]", (b) => run(dishTool(), clean({ section: b.dataset.dsec, query: v("dq") }), ""));
   on('[data-act="dfind"]', () => run(dishTool(), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
   on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; render(); });
@@ -3213,14 +3282,14 @@ function render() {
   // assistant, which finds or fills the right thing (askOwn; customFormsFirst routes it to a form when one fits).
   const mfind = app.querySelector("[data-mfind]");
   if (mfind) {
-    const tiles = Array.from(app.querySelectorAll("[data-mtext]")) as HTMLElement[];
+    const tiles = Array.from(app.querySelectorAll("[data-mtext]"));
     const apply = () => {
-      const words = (mfind as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = mfind.value.toLowerCase().split(/\s+/).filter(Boolean);
       tiles.forEach((tile) => { tile.hidden = words.length ? !words.every((w) => (tile.dataset.mtext || "").includes(w)) : false; });
     };
     mfind.addEventListener("input", apply);
     const askIt = () => {
-      const q = (mfind as HTMLInputElement).value.trim();
+      const q = mfind.value.trim();
       if (q) askOwn(q, app.querySelector("[data-mask]"));
     };
     mfind.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); askIt(); } });
