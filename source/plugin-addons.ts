@@ -633,10 +633,10 @@ const PARTNER_ORDERS: Addon = {
 
 // Partner integrations for the other contracts (partner-contracts.ts, docs/partner-integrations.md): the same panel as
 // PARTNER_STAYS, listing the integrations of the one contract the plug-in's industry connects. appt/1 is used by the
-// plug-in from 0.100.0 (appt-provider.ts); quote/1, activity/1, rental/1 and track/1 can be connected and checked, and
-// the plug-in does not read from them yet, which their tiles say.
+// plug-in from 0.100.0 (appt-provider.ts); quote/1, activity/1, rental/1 and track/1 from 0.101.0 (quote-,
+// activity-, rental- and track-provider.ts).
 const CONNECT_STEP = "Pick the integration for your system and press Connect. Depending on the partner, you sign in on its own page or fill in the fields it asks for here; either way, what you enter goes to the partner, and BizPlug keeps only the connection token the partner answers.";
-const NOT_YET = (published: string) => `Your plug-in does not read from this integration yet: it keeps using ${published}. You can connect it and check the connection now.`;
+const VERSION_STEP = (v: string) => `It applies to your test and live plug-in at once, from plug-in version ${v}. If your plug-in runs an older version, press Upgrade on its Overview tab.`;
 const PARTNER_APPOINTMENTS: Addon = {
   id: "partner-appointments", name: "Partner integrations", group: "scheduling", status: "included",
   what: "Your services and real open times straight from your own scheduling system (for example Cal.com), through an integration a partner built for it. Before an appointment is made, your system signs the exact time, and the appointment is made in your system.",
@@ -650,17 +650,58 @@ const PARTNER_APPOINTMENTS: Addon = {
   ],
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
 };
-const notYetAddon = (id: string, group: AddonGroup, what: string, system: string, published: string, check: string): Addon => ({
-  id, name: "Partner integrations", group, status: "included",
-  what: `${what} Your plug-in does not read from it yet.`,
-  needs: [`A partner integration listed for your ${system}. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug.`],
-  steps: [CONNECT_STEP, `Press Check the connection: it shows what your system calls the account and ${check}.`, NOT_YET(published), `To stop, press Disconnect.`],
+const PARTNER_QUOTES: Addon = {
+  id: "partner-quotes", name: "Partner integrations", group: "jobs", status: "included",
+  what: "Your services and how each is priced straight from your own job or quoting system (for example Jobber), through an integration a partner built for it. Your system signs an estimate of the job the customer describes, and the request arrives there for you to price and confirm. An estimate is never a final price.",
+  needs: ["A partner integration listed for your job or quoting system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account and the services it gives.",
+    "Requests are sent to your system for you to review, price and confirm. Nothing is charged in the chat.",
+    VERSION_STEP("0.101.0"),
+    "To stop, press Disconnect: your plug-in uses your published price list again.",
+  ],
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
-});
-const PARTNER_QUOTES = notYetAddon("partner-quotes", "jobs", "Connect your own job or quoting system (for example Jobber) through an integration a partner built for it: your services and how each is priced, signed estimates, and requests sent to your system for you to price and confirm.", "job or quoting system", "your published price list", "the services it gives");
-const PARTNER_ACTIVITIES = notYetAddon("partner-activities", "activities", "Connect your own tour, ticket or activity booking system (for example Bókun) through an integration a partner built for it: your products, open dates and start times, ticket prices and places left.", "booking system", "your published dates and prices", "the products it gives");
-const PARTNER_RENTALS = notYetAddon("partner-rentals", "rentals", "Connect your own rental or booking system (for example Booqable) through an integration a partner built for it: what you rent out, live availability and exact prices for the days asked.", "rental or booking system", "your published rates", "what it rents out");
-const PARTNER_RECORDS = notYetAddon("partner-records", "records", "Connect your own membership or records system (for example Wild Apricot) through an integration a partner built for it: look-ups of a member's or customer's record, and requests sent to your system.", "membership or records system", "your published information", "what can be looked up and asked for");
+};
+const PARTNER_ACTIVITIES: Addon = {
+  id: "partner-activities", name: "Partner integrations", group: "activities", status: "included",
+  what: "Your products, open dates, start times and places left straight from your own tour, ticket or activity booking system (for example Bókun), through an integration a partner built for it. Before a booking, your system signs the exact price of the tickets, and the booking is made in your system.",
+  needs: ["A partner integration listed for your booking system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account and the products it gives.",
+    "Choose how customers book, among the ways the integration offers: booked at once in your booking system, as a request you confirm there, or on the booking link the integration gives.",
+    VERSION_STEP("0.101.0"),
+    "To stop, press Disconnect: your plug-in uses your published dates and prices again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+const PARTNER_RENTALS: Addon = {
+  id: "partner-rentals", name: "Partner integrations", group: "rentals", status: "included",
+  what: "What you rent out and what is free straight from your own rental or booking system (for example Booqable), through an integration a partner built for it. Before a booking, your system signs the exact price for the days asked, and the booking is made in your system.",
+  needs: ["A partner integration listed for your rental or booking system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account and what it rents out.",
+    "Choose how customers book, among the ways the integration offers: booked at once in your system, as a request you confirm there, or on the booking link the integration gives.",
+    VERSION_STEP("0.101.0"),
+    "To stop, press Disconnect: your plug-in uses your published rates again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+const PARTNER_RECORDS: Addon = {
+  id: "partner-records", name: "Partner integrations", group: "records", status: "included",
+  what: "Look-ups of a member's or customer's record in your own membership or records system (for example Wild Apricot), through an integration a partner built for it: by its reference and the email on it, showing its status only. Requests arrive in your system for you to review, and where the integration offers it, your member search lists the members you publish there.",
+  needs: ["A partner integration listed for your membership or records system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug."],
+  steps: [
+    CONNECT_STEP,
+    "Press Check the connection: it shows what your system calls the account and what can be looked up and asked for.",
+    "Requests are sent to your system for you to review. Nothing is approved or charged in the chat.",
+    VERSION_STEP("0.101.0"),
+    "To stop, press Disconnect: your plug-in uses your published information again.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
 
 /** The Partner integrations tile of a plug-in, by its engine and span: one contract per industry (partner-contracts.ts). */
 function partnerAddon(engine: Engine, span?: Span): Addon[] {

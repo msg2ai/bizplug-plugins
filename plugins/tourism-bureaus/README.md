@@ -1,6 +1,6 @@
 # BizPlug Tourism Bureaus & Destinations
 
-Version 0.100.0. Places to stay and things to do, with booking requests for tourism bureaus & destinations businesses.
+Version 0.101.0. Places to stay and things to do, with booking requests for tourism bureaus & destinations businesses.
 
 - Main function: Places to stay and things to do, with booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tourism-bureaus` (streamable HTTP, no sign-in)
@@ -34,6 +34,7 @@ Version 0.100.0. Places to stay and things to do, with booking requests for tour
 
 ## Changes
 
+- **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.
 - **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.
 - **0.99.0** (6 December 2026): Partner integrations for menus and shops: an order plug-in reads its menu or catalog from the business's own system, prices the basket with that system's signed quote and sends the order there.
 - **0.98.0** (5 December 2026): Plan a meal moves to the chat: the option asks ChatGPT or Claude, which plans the meal course by course from the restaurant's published menu and prices.

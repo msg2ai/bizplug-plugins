@@ -52,10 +52,10 @@ Each adapter speaks one contract, and a plug-in connects only the contracts made
 | `order/1` | plug-ins that take orders (restaurants, cafés, shops) | From plug-in version 0.99.0, under **Ordering and shop systems (POS, e-commerce)** |
 | `table/1` | restaurants that take table reservations | No plug-in connects it yet (DRAFT contract) |
 | `appt/1` | plug-ins booked by the appointment (salons, clinics, studios, consultants) | From plug-in version 0.100.0, under **Scheduling systems** |
-| `quote/1` | home and field services that send estimates | From plug-in version 0.100.0, under **Job and quoting systems (field service)** (connected and checked; the plug-in does not read from it yet) |
-| `activity/1` | tours, activities and tickets on a date or at a time | From plug-in version 0.100.0, under **Tour, ticket and activity booking systems** (connected and checked; the plug-in does not read from it yet) |
-| `rental/1` | equipment and other rentals by the hour or the day | From plug-in version 0.100.0, under **Rental and booking systems** (connected and checked; the plug-in does not read from it yet) |
-| `track/1` | associations and other plug-ins that look up members or records and take applications | From plug-in version 0.100.0, under **Membership and records systems** (connected and checked; the plug-in does not read from it yet) |
+| `quote/1` | home and field services that send estimates | From plug-in version 0.101.0, under **Job and quoting systems (field service)** |
+| `activity/1` | tours, activities and tickets on a date or at a time | From plug-in version 0.101.0, under **Tour, ticket and activity booking systems** |
+| `rental/1` | equipment and other rentals by the hour or the day | From plug-in version 0.101.0, under **Rental and booking systems** |
+| `track/1` | associations and other plug-ins that look up members or records and take applications | From plug-in version 0.101.0, under **Membership and records systems** |
 
 Where a plug-in connects the contract, the first steps are the same for every adapter:
 
@@ -1016,7 +1016,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 ### Estimates and job requests: `quote/1`
 
-For home and field services that send estimates. Connected under **Job and quoting systems (field service)**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for an estimate, and check the services and the price.
+For home and field services that send estimates. Connected under **Job and quoting systems (field service)**. On test, ask for an estimate, and check the services and the price.
 
 #### Jobber
 
@@ -1077,7 +1077,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [home-se
 
 ### Tours and activities: `activity/1`
 
-For tours, activities and tickets on a date or at a time. Connected under **Tour, ticket and activity booking systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for an activity on a date, and check the times and the price.
+For tours, activities and tickets on a date or at a time. Connected under **Tour, ticket and activity booking systems**. On test, ask for an activity on a date, and check the times and the price.
 
 #### Bókun
 
@@ -1136,7 +1136,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [tours-a
 
 ### Rentals: `rental/1`
 
-For equipment and other rentals by the hour or the day. Connected under **Rental and booking systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, ask for a rental, and check what is available and the price.
+For equipment and other rentals by the hour or the day. Connected under **Rental and booking systems**. On test, ask for a rental, and check what is available and the price.
 
 #### Booqable
 
@@ -1201,7 +1201,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [rentals
 
 ### Members and look-ups: `track/1`
 
-For associations and other plug-ins that look up members or records and take applications. Connected under **Membership and records systems**. The plug-in does not read from this contract yet when it answers customers: it keeps using what the business published. On test, look up a member or a record, and check what it shows.
+For associations and other plug-ins that look up members or records and take applications. Connected under **Membership and records systems**. On test, look up a member or a record, and check what it shows.
 
 #### Wild Apricot
 
