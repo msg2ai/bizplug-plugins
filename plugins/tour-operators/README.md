@@ -1,6 +1,6 @@
 # BizPlug Tour Operators
 
-Version 0.95.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
+Version 0.96.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
 
 - Main function: Tour departures, price per traveller and trips day by day
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tour-operators` (streamable HTTP, no sign-in)
@@ -38,6 +38,7 @@ Version 0.95.0. Tour departures, price per traveller and trips day by day for to
 
 ## Changes
 
+- **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
 - **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
 - **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.
 - **0.93.0** (4 December 2026): Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.

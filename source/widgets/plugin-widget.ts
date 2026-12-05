@@ -1171,8 +1171,11 @@ function menuView() {
   const lay = !pick && p().bound ? activeLayout() : "";
   const drawn = lay ? layoutMenu(lay) : "";
   if (drawn) return drawn + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
-  return pick + '<div class="grid">' + opts.map((o, i) =>
-    '<button class="tile' + (i === 0 ? " hero" : "") + (i > 0 && opts.length % 2 === 0 && i === opts.length - 1 ? " wide" : "") + '" data-open="' + state.options.indexOf(o) + '"><span class="ic">' + icon(o.icon || o.kind) + "</span><span>" +
+  // 0.93.0 (menuAsk): a search box above the tiles. Typing narrows the buttons; Ask hands the words to the
+  // assistant, which answers in the chat and fills in the form that fits (customFormsFirst does the routing).
+  const find = p().menuAsk && opts.length ? '<div class="find"><input type="search" data-mfind placeholder="' + esc(tr("Search")) + '" aria-label="' + esc(tr("Search")) + '"><button class="btn" data-mask>' + esc(tr("Ask")) + "</button></div>" : "";
+  return pick + find + '<div class="grid">' + opts.map((o, i) =>
+    '<button class="tile' + (i === 0 ? " hero" : "") + (i > 0 && opts.length % 2 === 0 && i === opts.length - 1 ? " wide" : "") + '" data-open="' + state.options.indexOf(o) + '" data-mtext="' + esc((o.title + " " + o.description).toLowerCase()) + '"><span class="ic">' + icon(o.icon || o.kind) + "</span><span>" +
     '<div class="tt">' + esc(o.title) + (i === 0 ? '<span class="badge">Start here</span>' : "") + '</div><div class="dd">' + esc(o.description) + "</div></span></button>").join("") + "</div>" +
     (p().bound || pick ? "" : '<div class="note">This plug-in serves every business in its industry: the assistant will ask which business you mean.</div>') +
     actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
@@ -3206,6 +3209,23 @@ function render() {
   on('[data-act="fullscreen"]', () => { const full = curMode() === "fullscreen"; displayMode(full ? "inline" : "fullscreen"); state.full = !full; setTimeout(render, 250); });
   on("[data-view]", (b) => { state.view = b.dataset.view; state.error = ""; render(); });
   // 0.48.0: the rental concierge's screens.
+  // 0.93.0 (menuAsk): the menu's search narrows the tiles as the customer types; Ask hands the words to the
+  // assistant, which finds or fills the right thing (askOwn; customFormsFirst routes it to a form when one fits).
+  const mfind = app.querySelector("[data-mfind]");
+  if (mfind) {
+    const tiles = Array.from(app.querySelectorAll("[data-mtext]")) as HTMLElement[];
+    const apply = () => {
+      const words = (mfind as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
+      tiles.forEach((tile) => { tile.hidden = words.length ? !words.every((w) => (tile.dataset.mtext || "").includes(w)) : false; });
+    };
+    mfind.addEventListener("input", apply);
+    const askIt = () => {
+      const q = (mfind as HTMLInputElement).value.trim();
+      if (q) askOwn(q, app.querySelector("[data-mask]"));
+    };
+    mfind.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); askIt(); } });
+    app.querySelector("[data-mask]")?.addEventListener("click", askIt);
+  }
   conciergeHandlers(on, app, guard);
   // 0.50.0: trips day by day.
   itineraryHandlers(on);

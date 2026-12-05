@@ -67,6 +67,7 @@
     },
     "askMore": true,
     "askHint": true,
+    "menuAsk": true,
     "slug": "demo-hotel",
     "quick": {
       "maxGuests": 4

@@ -61,6 +61,7 @@
     "eventPanels": true,
     "askMore": true,
     "askHint": true,
+    "menuAsk": true,
     "slug": "demo-cafe",
     "quick": {
       "categories": [

@@ -1,6 +1,6 @@
 # BizPlug Theme Parks & Attractions
 
-Version 0.95.0. Ticket availability for a visit date for theme parks & attractions businesses.
+Version 0.96.0. Ticket availability for a visit date for theme parks & attractions businesses.
 
 - Main function: Ticket availability for a visit date
 - MCP server URL: `https://mcp.bizplug.ai/plugin/theme-parks` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.95.0. Ticket availability for a visit date for theme parks & attractio
 
 ## Changes
 
+- **0.96.0** (5 December 2026): The menu has a search box: what a customer types narrows the buttons, and Ask hands the words to the assistant, which finds or fills the right thing.
 - **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
 - **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.
 - **0.93.0** (4 December 2026): Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.

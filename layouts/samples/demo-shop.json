@@ -66,6 +66,7 @@
     "eventPanels": true,
     "askMore": true,
     "askHint": true,
+    "menuAsk": true,
     "slug": "demo-shop",
     "quick": {
       "categories": [
