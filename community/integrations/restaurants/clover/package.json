@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-clover",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: a restaurant's Clover menu, signed pickup quotes with the tax Clover computes, and open orders sent to its Clover devices for BizPlug plug-ins, by the order/1 DRAFT contract.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
