@@ -3,7 +3,7 @@
   "id": "cloudbeds",
   "kind": "open",
   "name": "Cloudbeds (open-source adapter)",
-  "summary": "Your Cloudbeds room types, open nights, nightly rates and Cloudbeds' own total with taxes and fees in your plug-in. Guests book on your Cloudbeds booking engine or your own site.",
+  "summary": "Your Cloudbeds room types, open nights, rates and total with taxes and fees in your plug-in. Guests book on your Cloudbeds booking engine or your own site.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "stay/1",
   "systems": ["Cloudbeds"],
