@@ -1,0 +1,23 @@
+{
+  "name": "bizplug-servicem8",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: a home-service business's ServiceM8 price list for BizPlug plug-ins, signed estimates, and job requests sent to ServiceM8 as quotes for the business to price and confirm, by the quote/1 DRAFT contract.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
