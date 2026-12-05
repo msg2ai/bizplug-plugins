@@ -35,3 +35,4 @@ export { listener, main, mount, run, type AdapterModule, type Running } from "./
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
 export { createCaller, payloadOf, type Answer, type CallOptions, type Caller, type CallerOptions } from "./caller.ts";
+export { ACTIVITY_DAYS_AHEAD, ACTIVITY_ID, ACTIVITY_METHODS, ACTIVITY_RANGE_DAYS, ACTIVITY_STATES, MAX_EXTRAS, MAX_EXTRA_QUANTITY, MAX_TICKETS, MAX_TICKET_LINES, activityOffers, createActivityApp, isTimeZone, localTime, readActivityMethod, readActivityRange, readActivityRequest, ticketCount, zonedTime, type ActivityAdapter, type ActivityMethod, type ActivityRange, type ActivityRequest, type ActivityState, type ExtraLine, type TicketLine } from "./activity.ts";
