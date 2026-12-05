@@ -9,10 +9,10 @@
   "systems": ["Boulevard"],
   "spans": ["slots"],
   "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
-  "base_url": "https://appointments.adapters.bizplug.ai/boulevard",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/boulevard/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/boulevard",
+  "jwks_url": "https://adapters.bizplug.ai/boulevard/.well-known/jwks.json",
   "checkout": ["instant", "partner_link"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

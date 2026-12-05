@@ -9,10 +9,10 @@
   "systems": ["Smoobu"],
   "spans": ["nights"],
   "capabilities": ["units", "calendar", "quote", "book"],
-  "base_url": "https://stays.adapters.bizplug.ai/smoobu",
-  "jwks_url": "https://stays.adapters.bizplug.ai/smoobu/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/smoobu",
+  "jwks_url": "https://adapters.bizplug.ai/smoobu/.well-known/jwks.json",
   "checkout": ["partner_link", "host_confirms"],
-  "booking_hosts": ["stays.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

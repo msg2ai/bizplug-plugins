@@ -206,7 +206,7 @@ earlier version are not used. Connection tokens made by an earlier version do no
 
 The key set is served at `<base_url>/.well-known/jwks.json` (the listing's `jwks_url`). `src/server.ts` runs
 `createLodgify` in `src/app.ts`, a fetch-style `Request → Response` handler, on `node:http`. The adapter answers
-only plain paths under the path of `ADAPTER_BASE_URL` (`https://stays.adapters.bizplug.ai/lodgify/...`); any other
+only plain paths under the path of `ADAPTER_BASE_URL` (`https://adapters.bizplug.ai/lodgify/...`); any other
 path, a path with `//` in it and an absolute address in the request line answer 404. It does not look at the `Host`
 header: the proxy in front of it decides which host reaches it.
 
@@ -231,7 +231,7 @@ read.
 **With the other adapters, in one process.** `node server.mts` in `community/integrations` runs Guesty, Hospitable
 and Lodgify together with the other adapters it imports (Cal.com, Jobber, Booqable, Bokun, Wild Apricot,
 Tilby, Shopify, WooCommerce): one port, one pair of keys, one store. Each answers under its id, so `ADAPTER_BASE_URL` is the
-address above them (`https://stays.adapters.bizplug.ai`, for `.../lodgify`). `ADAPTERS=lodgify` runs this one alone
+address above them (`https://adapters.bizplug.ai`, for `.../lodgify`). `ADAPTERS=lodgify` runs this one alone
 at the same address. The [`Dockerfile`](../../Dockerfile) there builds that server as a container image, with nothing
 installed in it but Node.
 
@@ -347,9 +347,9 @@ it:
 ## Publishing
 
 This code is meant for the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
-`community/integrations/vacation-rentals/lodgify/`. The listing (`listing/lodgify.json` here) is added there by its own pull request,
-as `community/integrations/lodgify.json`, once the adapter is deployed at its `base_url` and has been tested with a
-real Lodgify account. `listing/self-hosted/lodgify-self-hosted.json` is an example for a host who runs the adapter
+`community/integrations/vacation-rentals/lodgify/`. BizPlug runs it at `https://adapters.bizplug.ai/lodgify`. The listing (`listing/lodgify.json` here)
+still waits until the adapter has been tested with a real Lodgify account; a separate pull request then publishes it
+as `community/integrations/lodgify.json`. `listing/self-hosted/lodgify-self-hosted.json` is an example for a host who runs the adapter
 for their own account.
 
 ## Licence

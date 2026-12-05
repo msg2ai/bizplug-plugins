@@ -21,6 +21,8 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
+**Where BizPlug runs them.** BizPlug hosts every adapter here in one Vercel project, `bizplug-adapters`, built from the [Dockerfile](Dockerfile) with [server.mts](server.mts) and `ADAPTER_BASE_URL=https://adapters.bizplug.ai`, so each answers at `https://adapters.bizplug.ai/<id>`. Its store is MongoDB (`STORE_URL` and `STORE_DB`), so the image is built with the MongoDB driver (`mongodb@6`). 34 adapters run there. Four are deployed but not started, because BizPlug's own settings with their system are missing: Jobber (`JOBBER_CLIENT_ID`, `JOBBER_CLIENT_SECRET`), Lightspeed Restaurant (`LIGHTSPEED_RESTAURANT_CLIENT_ID`, `LIGHTSPEED_RESTAURANT_CLIENT_SECRET`), Mindbody (`MINDBODY_API_KEY`) and Open Dental (`OPENDENTAL_DEVELOPER_KEY`). Hospitable runs, but its sign-in waits for Hospitable's approval and `HOSPITABLE_CLIENT_ID` and `HOSPITABLE_CLIENT_SECRET`. None has been tested against a real account of its booking system yet, so none is listed.
+
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
 
 **BizPlug's signature on every call.** A connection token alone opens nothing: each call must also carry a signature of BizPlug's, made for that one request and accepted once ([security](kit/README.md#security)).
@@ -65,7 +67,7 @@ Where a plug-in connects the contract, the first steps are the same for every ad
 4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
 5. Ask the plug-in on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
 
-An adapter that is **not listed yet** cannot be picked in the portal: its listing file is added here only once the adapter is deployed and has been run against a real account. Until then these steps say what connecting will ask for. BizPlug is not affiliated with any of these systems.
+An adapter that is **not listed yet** cannot be picked in the portal. Every adapter below is deployed by BizPlug at `https://adapters.bizplug.ai/<id>` (four are not started yet: see **Where BizPlug runs them** above), and its listing file is added here once the adapter has been run against a real account. Until then these steps say what connecting will ask for. BizPlug is not affiliated with any of these systems.
 
 ### Stays: `stay/1`
 
@@ -117,7 +119,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 
 **In the BizPlug portal**
 
-1. With the adapter BizPlug hosts: press **Connect on stays.adapters.bizplug.ai**, sign in at Hospitable and approve. There is nothing to type, and no property IDs to choose: your listed properties with a guest capacity are offered (the first 50).
+1. With the adapter BizPlug hosts: press **Connect on adapters.bizplug.ai**, sign in at Hospitable and approve. There is nothing to type, and no property IDs to choose: your listed properties with a guest capacity are offered (the first 50).
 2. With your own adapter (its own listing file): **Hospitable access token** (required) and **Hospitable property IDs** (optional, separated by commas), then **Connect**. A long list of IDs may not fit beside the access token, and Connect then says so: leave the list empty to offer every listed property (the first 50).
 
 **How guests book:** On Hospitable's own booking link for the quote. The adapter offers no request to the host and no BizPlug checkout.
@@ -424,7 +426,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and the adapter has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
+- Not listed yet: the adapter is deployed but not started until BizPlug has its Lightspeed API client, and it has not been run against a real Lightspeed account: it is built from Lightspeed's public documentation and tested against a stand-in.
 - Pickup only: no delivery, combos, table orders, discounts or tips, and no payment in BizPlug. At most 10 locations and 500 items per menu.
 - No price is quoted while the location is not ready for online orders, or where tax is added at the till (North American menus, usually).
 - An order cannot be withdrawn through the plug-in: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
@@ -455,7 +457,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and the adapter has not been run against a real Shopify store. Its README lists what is still to verify in a development store.
+- Not listed yet: the adapter is deployed but has not been run against a real Shopify store. Its README lists what is still to verify in a development store.
 - Pickup only: no shipping or local delivery, no discount codes or automatic discounts, gift cards or subscriptions.
 - Quotes are in the shop's currency only. Stock is the total over all locations, and the pickup address is the shop's address.
 - Products with more than 25 variants are not shown in full in the menu, but can still be ordered.
@@ -486,7 +488,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and the adapter has not been run against a real store. Its README lists what is still to verify on a test store.
+- Not listed yet: the adapter is deployed but has not been run against a real store. Its README lists what is still to verify on a test store.
 - The adapter works out the tax itself from your tax settings; an order whose WooCommerce total differs from the signed total is deleted and refused. Compound tax rates are not priced.
 - Pickup only: no shipping or local delivery, coupons, product add-ons, bundles, grouped products or variations with an "any" attribute.
 - A store that redirects (for example from `http` to `https`, or to `www.`) is refused.
@@ -520,7 +522,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and the adapter has not been run against a real BigCommerce store. Its README lists what is still to verify against a real account.
+- Not listed yet: the adapter is deployed but has not been run against a real BigCommerce store. Its README lists what is still to verify against a real account.
 - Orders made this way send no order email (BigCommerce documents this). An order whose BigCommerce total differs from the signed total, for example from a price list or customer group price, is archived at once and refused.
 - Pickup only: no shipping or delivery, coupons, promotions, bulk pricing, gift wrapping or digital products. A product with a required text, date, file, checkbox or product-list option cannot be ordered.
 - Quotes are in the store's default currency. The menu shows up to 100 products without a search, 50 with one. A location's special opening hours (holidays) are not read.
@@ -553,7 +555,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [retail/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and the adapter has not been run against a real Odoo database. Its README lists what is still to verify against a real account.
+- Not listed yet: the adapter is deployed but has not been run against a real Odoo database. Its README lists what is still to verify against a real account.
 - API keys last at most three months: make a new one and connect again before it runs out.
 - Only simple percentage taxes are priced; a fixed, group or code tax, or a basket mixing included and added taxes, gets no quote. A quotation whose Odoo total differs from the signed total is deleted and refused.
 - Pickup only: no delivery or shipping, pricelists, discounts, optional products, product images or stock counts. Odoo Point of Sale and Odoo 16 or earlier are not served.
@@ -650,7 +652,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Seated and recurring event types are shown but not booked through the plug-in, and a host cannot be chosen for team or round-robin event types. An event type that is not paid shows no price.
 - Cal.com allows 120 API requests a minute per key; each open-times lookup is one request.
 - The adapter has not been run against a live Cal.com account yet: it is tested against a stand-in built from Cal.com's API reference.
@@ -680,7 +682,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Acuity has no step where you confirm a booking, and the customer's note is not passed on: only an admin may set notes.
 - Classes and series are shown but not booked through the plug-in; add-ons, coupons and packages are not used.
 - The adapter has not been run against a live Acuity account yet. Whether Acuity accepts an unpaid booking of a priced type through its API (the `visit` option) is still to verify.
@@ -710,7 +712,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published. Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published. Calendly says personal access tokens are for internal applications, so the adapter is to move to signing in with Calendly before it goes live.
 - Paid event types are not offered (Calendly's API cannot book them), no prices are shown, and only an event type's default length can be booked. Group events are shown, not booked.
 - A booking cannot be moved through the plug-in: the customer moves it on Calendly's own reschedule page.
 - Calendly allows 50 API requests a minute per user on the Free plan and 500 on paid plans.
@@ -743,7 +745,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Classes, group bookings, recurring series and products are not offered. One location per connection, and a moved booking keeps its performer.
 - The customer's note is not passed to SimplyBook.me: its booking call has no free-text field.
 - The adapter has not been run against a live SimplyBook.me account yet: it is tested against a stand-in built from SimplyBook.me's API documentation.
@@ -777,7 +779,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - When the day's API calls run out, the adapter gives no open times until Zoho's day resets, and the plug-in falls back to your published hours.
 - Classes, resources and collective bookings are shown but not booked. One workspace per connection. Custom booking fields are not sent and prepaid services are not detected (both to verify).
 - The adapter has not been run against a live Zoho account yet: it is tested against a stand-in built from Zoho's API reference.
@@ -812,7 +814,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but not started until BizPlug has its Mindbody API key, and has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Appointments only: classes, enrollments and courses are not covered. No price is shown and no pass is applied: you settle payment as usual.
 - A site that requires more client fields than name, email and phone may refuse new clients (to verify); existing clients book as usual.
 - The adapter has not been run against a live Mindbody site yet: it is tested against a stand-in built from Mindbody's Public API v6.
@@ -843,7 +845,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [appoint
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - A meeting cannot be cancelled or moved through the plug-in: HubSpot's API does neither, so the customer contacts you. No prices are shown, and group or round-robin members cannot be chosen.
 - The customer's note and guests are not passed to HubSpot.
 - The adapter has not been run against a live HubSpot account yet: it is tested against a stand-in built from HubSpot's API reference. Among other things, the units of the booking's start time and length are to verify.
@@ -874,7 +876,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - A cancellation inside the center's cancellation-fee window is refused, so no fee is charged through the chat. A price is shown only when it includes tax.
 - One customer and one service per appointment: no group bookings, add-ons, packages, classes or memberships, and no payment in the chat.
 - Zenoti allows 60 API calls a minute for the whole organization, and open times cost two calls per day shown.
@@ -908,7 +910,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [wellnes
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - Add-ons, options, group bookings, classes, packages and memberships are not offered. A moved appointment keeps the same person.
 - Cancelling through the plug-in is assumed not to charge your Boulevard cancellation fee; this is still to verify, as is whether the app's scopes cover every call.
 - The adapter has not been run against a live Boulevard business yet: it is built from Boulevard's public developer documentation and tested against a stand-in.
@@ -941,7 +943,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown (NexHealth states none), and appointments cannot be moved through the plug-in.
 - A cancellation is written back to every system except OrthoTrac and PracticeWorks; on those two it stays in NexHealth and your office does not see it. A booking NexHealth fails to write into your system stays a request until your office acts.
 - The adapter has not been run against a live NexHealth account yet: it is tested against a stand-in built from NexHealth's API reference.
@@ -975,7 +977,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but not started until BizPlug has its Open Dental developer key, and has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown, and practices with several clinics are not supported. Insurance, birth date and other intake questions are not asked: you ask them when you confirm.
 - Open Dental allows one API request a second per customer key; each open-times lookup is one request, and each appointment three or four.
 - The adapter has not been run against a live Open Dental database yet: it is tested against a stand-in built from Open Dental's API documentation.
@@ -1010,7 +1012,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [dental/
 
 **Good to know**
 
-- Not listed yet: nothing is deployed. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
+- Not listed yet: the adapter is deployed but has not been run against a real account yet. Plug-ins connect `appt/1` from 0.100.0, once a listing is published.
 - No prices are shown: Dentally prices treatments through fees, not appointment reasons. Rooms, several sites per connection and treatment-plan appointments are not used, and a moved appointment keeps its practitioner.
 - The adapter has not been run against a live Dentally practice yet: it is tested against a stand-in built from Dentally's NexGen API description. How Dentally's free times are cut into starts, and that a `Pending` appointment holds its time, are still to verify.
 
@@ -1262,7 +1264,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [associa
 
 **Good to know**
 
-- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- Not listed yet: the adapter is deployed but has not been run against a real account, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
 - The directory shows at most 500 opted-in members with an active status. A member look-up needs the member number and the email on record, and answers only status, level and renewal date.
 - Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
 - No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.

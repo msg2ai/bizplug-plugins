@@ -9,8 +9,8 @@
   "systems": ["Airtable"],
   "spans": ["records"],
   "capabilities": ["directory", "lookup", "submit"],
-  "base_url": "https://associations.adapters.bizplug.ai/airtable-members",
-  "jwks_url": "https://associations.adapters.bizplug.ai/airtable-members/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/airtable-members",
+  "jwks_url": "https://adapters.bizplug.ai/airtable-members/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

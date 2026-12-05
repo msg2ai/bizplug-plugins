@@ -27,8 +27,8 @@
     "quote",
     "book"
   ],
-  "base_url": "https://rentals.adapters.bizplug.ai/booqable",
-  "jwks_url": "https://rentals.adapters.bizplug.ai/booqable/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/booqable",
+  "jwks_url": "https://adapters.bizplug.ai/booqable/.well-known/jwks.json",
   "checkout": [
     "host_confirms"
   ],

@@ -9,8 +9,8 @@
   "systems": ["Tilby"],
   "spans": ["orders"],
   "capabilities": ["location", "menu", "quote", "order"],
-  "base_url": "https://restaurants.adapters.bizplug.ai/tilby",
-  "jwks_url": "https://restaurants.adapters.bizplug.ai/tilby/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/tilby",
+  "jwks_url": "https://adapters.bizplug.ai/tilby/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

@@ -6,14 +6,16 @@ shop industries (retail, fashion, electronics, furniture, beauty e-commerce, flo
 a reference on the [kit](../../kit/README.md).
 BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
-adapter is not deployed or listed, and nothing here has run against a real store: every test runs against a stand-in built from the WooCommerce REST API v3 documentation. See
+adapter, though deployed, is not listed, and nothing here has run against a real store: every test runs against a stand-in built from the WooCommerce REST API v3 documentation. See
 [To verify](#to-verify-on-a-test-store).
 
 | Listing | Contract | Answers at | What a shop gets |
 | --- | --- | --- | --- |
 | [`woocommerce.json`](listing/woocommerce.json) | `order/1` | `<ADAPTER_BASE_URL>/woocommerce` | Its WooCommerce products (variations by size and colour, prices, stock, photos, categories) in the plug-in, quotes with its own VAT or sales tax, signed, and pickup orders sent to WooCommerce for it to confirm |
 
-The base URL in the listing (`retail.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing stays in this folder (`listing/`), not as `community/integrations/<id>.json`, until the adapter is deployed. Why `retail/`: see
+BizPlug runs this adapter at `https://adapters.bizplug.ai/woocommerce`. The listing still waits in this folder
+(`listing/`) until the adapter has been tested on a real WooCommerce store; a separate pull request then publishes it as
+`community/integrations/woocommerce.json`. Why `retail/`: see
 the [Shopify adapter](../shopify/README.md) (one platform serves many order industries; restaurants stay in
 `restaurants/`).
 

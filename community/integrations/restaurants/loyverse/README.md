@@ -2,7 +2,7 @@
 
 **Status: DRAFT reference, not connectable.** BizPlug's listing check accepts [`order/1`](../../kit/contracts/order-1.md),
 a business can connect an `order/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
-and the plug-in then uses it when answering customers. But this adapter is not deployed or listed, and nothing here
+and the plug-in then uses it when answering customers. But this adapter, though deployed, is not listed, and nothing here
 has run against a real Loyverse account: every test runs against a stand-in built from Loyverse's published OpenAPI
 file.
 
@@ -19,8 +19,9 @@ https://developer.loyverse.com/docs/API-Reference__v1.0.yaml).
 | --- | --- | --- | --- |
 | [`loyverse.json`](listing/loyverse.json) | `order/1` | `<ADAPTER_BASE_URL>/loyverse` | Its Loyverse menu (items, variants, modifiers, prices, photos) for one store in the plug-in, signed pickup quotes, and orders paid in BizPlug's checkout, recorded in Loyverse as paid sales receipts |
 
-The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed at a real address.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/loyverse`. The listing still waits in this folder (`listing/`)
+until the adapter has been tested on a real Loyverse account; a separate pull request then publishes it as
+`community/integrations/loyverse.json`.
 
 ## What Loyverse's API can do with an order, and what this adapter does
 

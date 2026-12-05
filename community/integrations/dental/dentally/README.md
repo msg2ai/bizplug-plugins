@@ -1,8 +1,8 @@
 # Dentally adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
+**Status: DRAFT reference, deployed but not listed.** BizPlug's listing check knows [`appt/1`](../../kit/contracts/appt-1.md),
 and a business can connect an `appt/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0),
-which the plug-in then uses when answering customers. This adapter is not deployed, and nothing here has run against a real
+which the plug-in then uses when answering customers. This adapter is deployed but not listed, and nothing here has run against a real
 Dentally practice: every test runs against
 a stand-in built from Dentally's published NexGen API description. See
 [What is verified](#what-is-verified-and-what-is-not).
@@ -21,8 +21,9 @@ uses NexGen only.
 (`servers` in its OpenAPI description); its v1 documentation also names a Canadian host, which NexGen does not list
 yet. Nothing in this adapter is specific to one country.
 
-**Why the listing is in `listing/`.** Nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a placeholder,
-so the listing waits here until the adapter runs at a real address. It passes the listing check as it is.
+**Why the listing is in `listing/`.** BizPlug runs this adapter at `https://adapters.bizplug.ai/dentally`. The listing
+still waits in `listing/` until the adapter has been tested on a real Dentally practice; a separate pull request then
+publishes it as `community/integrations/dentally.json`. It passes the listing check as it is.
 
 ## Try it
 

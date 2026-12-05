@@ -9,10 +9,10 @@
   "systems": ["Calendly"],
   "spans": ["slots"],
   "capabilities": ["location", "services", "availability", "quote", "book"],
-  "base_url": "https://appointments.adapters.bizplug.ai/calendly",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/calendly/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/calendly",
+  "jwks_url": "https://adapters.bizplug.ai/calendly/.well-known/jwks.json",
   "checkout": ["instant", "partner_link"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

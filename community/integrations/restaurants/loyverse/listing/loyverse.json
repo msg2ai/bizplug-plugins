@@ -9,8 +9,8 @@
   "systems": ["Loyverse"],
   "spans": ["orders"],
   "capabilities": ["location", "menu", "quote", "order"],
-  "base_url": "https://restaurants.adapters.bizplug.ai/loyverse",
-  "jwks_url": "https://restaurants.adapters.bizplug.ai/loyverse/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/loyverse",
+  "jwks_url": "https://adapters.bizplug.ai/loyverse/.well-known/jwks.json",
   "checkout": ["bizplug_checkout"],
   "connect": {
     "kind": "fields",

@@ -9,8 +9,8 @@
   "systems": ["resOS"],
   "spans": ["tables"],
   "capabilities": ["location", "availability", "quote", "reserve"],
-  "base_url": "https://restaurants.adapters.bizplug.ai/resos",
-  "jwks_url": "https://restaurants.adapters.bizplug.ai/resos/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/resos",
+  "jwks_url": "https://adapters.bizplug.ai/resos/.well-known/jwks.json",
   "checkout": ["host_confirms", "instant"],
   "connect": {
     "kind": "fields",

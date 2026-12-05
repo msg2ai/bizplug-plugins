@@ -9,8 +9,8 @@
   "systems": ["WooCommerce"],
   "spans": ["orders"],
   "capabilities": ["location", "menu", "quote", "order"],
-  "base_url": "https://retail.adapters.bizplug.ai/woocommerce",
-  "jwks_url": "https://retail.adapters.bizplug.ai/woocommerce/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/woocommerce",
+  "jwks_url": "https://adapters.bizplug.ai/woocommerce/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

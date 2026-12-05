@@ -9,8 +9,8 @@
   "systems": ["ServiceM8"],
   "spans": ["jobs"],
   "capabilities": ["location", "services", "estimate", "request"],
-  "base_url": "https://jobs.adapters.bizplug.ai/servicem8",
-  "jwks_url": "https://jobs.adapters.bizplug.ai/servicem8/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/servicem8",
+  "jwks_url": "https://adapters.bizplug.ai/servicem8/.well-known/jwks.json",
   "checkout": ["host_confirms"],
   "connect": {
     "kind": "fields",

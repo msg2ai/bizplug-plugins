@@ -9,8 +9,8 @@
   "systems": ["Zoho Bookings"],
   "spans": ["slots"],
   "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
-  "base_url": "https://appointments.adapters.bizplug.ai/zoho-bookings",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/zoho-bookings/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/zoho-bookings",
+  "jwks_url": "https://adapters.bizplug.ai/zoho-bookings/.well-known/jwks.json",
   "checkout": ["instant"],
   "connect": {
     "kind": "fields",

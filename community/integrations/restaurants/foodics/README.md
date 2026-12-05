@@ -5,15 +5,16 @@
 kitchens in Saudi Arabia, the UAE, Qatar, Kuwait, Oman, Jordan and Egypt. Built on the [kit](../../kit/README.md).
 BizPlug's listing check accepts `order/1`, a business can connect an `order/1` integration under Partner
 integrations in the BizPlug portal (plug-in 0.100.0), and the plug-in then uses it when answering customers. But this
-adapter is not deployed or listed, and nothing here has run against a real Foodics account: every test runs against a
+adapter, though deployed, is not listed, and nothing here has run against a real Foodics account: every test runs against a
 stand-in built from Foodics' published API documentation. See [Verify against a real account](#verify-against-a-real-account).
 
 | Listing | Contract | Answers at | What a restaurant gets |
 | --- | --- | --- | --- |
 | [`foodics.json`](listing/foodics.json) | `order/1` | `<ADAPTER_BASE_URL>/foodics` | Its Foodics menu for one branch (branch prices, stock, modifiers) in the plug-in, quotes priced by Foodics' own orders calculator with its VAT and rounding, signed, and pick-up orders that reach the branch's cashier as pending orders it accepts or declines |
 
-The base URL in the listing (`restaurants.adapters.bizplug.ai`) is a placeholder: nothing is deployed. The listing
-stays in this folder (`listing/`) until the adapter is deployed.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/foodics`. The listing still waits in this folder (`listing/`)
+until the adapter has been tested on a real Foodics account; a separate pull request then publishes it as
+`community/integrations/foodics.json`.
 
 ## Try it
 

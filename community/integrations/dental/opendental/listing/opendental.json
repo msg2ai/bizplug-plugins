@@ -28,8 +28,8 @@
     "book",
     "reschedule"
   ],
-  "base_url": "https://appointments.adapters.bizplug.ai/opendental",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/opendental/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/opendental",
+  "jwks_url": "https://adapters.bizplug.ai/opendental/.well-known/jwks.json",
   "checkout": [
     "instant",
     "host_confirms"

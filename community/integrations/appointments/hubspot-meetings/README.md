@@ -1,9 +1,8 @@
 # HubSpot Meetings adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed, so not connectable yet.** BizPlug's listing check accepts
+**Status: DRAFT reference, deployed but not listed, so not connectable yet.** BizPlug's listing check accepts
 [`appt/1`](../../kit/contracts/appt-1.md), and from plug-in 0.100.0 a business can connect an `appt/1` integration
-under Partner integrations and the plug-in uses it when answering customers; but this adapter is not deployed or
-listed, and nothing here has run against a real HubSpot account: every test runs against a stand-in built from
+under Partner integrations and the plug-in uses it when answering customers; but this adapter, though deployed, is not listed, and nothing here has run against a real HubSpot account: every test runs against a stand-in built from
 HubSpot's published API reference. See [What is verified](#what-is-verified-and-what-is-not).
 
 [HubSpot](https://www.hubspot.com) is a CRM. Its meetings tool gives each user, or a team, **scheduling pages**
@@ -18,8 +17,10 @@ https://developers.hubspot.com/docs/api-reference/latest/meetings/scheduler/guid
 | --- | --- | --- | --- |
 | [`listing/hubspot-meetings.json`](listing/hubspot-meetings.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/hubspot-meetings` | Its HubSpot scheduling pages as services, their real open times in the plug-in, meetings booked through HubSpot (a calendar event, a contact and a CRM meeting), pages HubSpot's API cannot book sent to the page itself; the meeting's state. No cancelling and no moving: HubSpot's API does neither |
 
-The listing waits in `listing/` because nothing is deployed: its base URL is a placeholder. It passes BizPlug's
-listing check (`integrations/integration-listing-check.ts`) as it is.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/hubspot-meetings`. The listing still waits in `listing/` until
+the adapter has been tested on a real HubSpot account; a separate pull request then publishes it as
+`community/integrations/hubspot-meetings.json`. It passes BizPlug's listing check
+(`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 

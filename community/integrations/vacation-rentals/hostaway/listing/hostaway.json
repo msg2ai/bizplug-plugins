@@ -9,10 +9,10 @@
   "systems": ["Hostaway"],
   "spans": ["nights"],
   "capabilities": ["units", "calendar", "quote"],
-  "base_url": "https://stays.adapters.bizplug.ai/hostaway",
-  "jwks_url": "https://stays.adapters.bizplug.ai/hostaway/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/hostaway",
+  "jwks_url": "https://adapters.bizplug.ai/hostaway/.well-known/jwks.json",
   "checkout": ["partner_link"],
-  "booking_hosts": ["stays.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

@@ -9,10 +9,10 @@
   "systems": ["Bókun"],
   "spans": ["dates", "times"],
   "capabilities": ["location", "products", "availability", "quote", "book"],
-  "base_url": "https://activities.adapters.bizplug.ai/bokun",
-  "jwks_url": "https://activities.adapters.bizplug.ai/bokun/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/bokun",
+  "jwks_url": "https://adapters.bizplug.ai/bokun/.well-known/jwks.json",
   "checkout": ["instant", "host_confirms", "partner_link"],
-  "booking_hosts": ["activities.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

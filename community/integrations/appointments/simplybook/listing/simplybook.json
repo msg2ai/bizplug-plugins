@@ -9,10 +9,10 @@
   "systems": ["SimplyBook.me"],
   "spans": ["slots"],
   "capabilities": ["location", "services", "staff", "availability", "quote", "book", "reschedule"],
-  "base_url": "https://appointments.adapters.bizplug.ai/simplybook",
-  "jwks_url": "https://appointments.adapters.bizplug.ai/simplybook/.well-known/jwks.json",
+  "base_url": "https://adapters.bizplug.ai/simplybook",
+  "jwks_url": "https://adapters.bizplug.ai/simplybook/.well-known/jwks.json",
   "checkout": ["instant", "host_confirms", "partner_link"],
-  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "booking_hosts": ["adapters.bizplug.ai"],
   "connect": {
     "kind": "fields",
     "fields": [

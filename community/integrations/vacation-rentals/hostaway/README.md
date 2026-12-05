@@ -197,9 +197,9 @@ sandbox that this README could confirm):
 ## Publishing
 
 This code is meant for the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
-`community/integrations/vacation-rentals/hostaway/`. The listing (`listing/hostaway.json` here) is added there by its
-own pull request, as `community/integrations/hostaway.json`, once the adapter is deployed at its `base_url` and has
-been tested with a real Hostaway account. BizPlug is not affiliated with Hostaway.
+`community/integrations/vacation-rentals/hostaway/`. BizPlug runs it at `https://adapters.bizplug.ai/hostaway`. The listing
+(`listing/hostaway.json` here) still waits until the adapter has been tested with a real Hostaway account; a separate
+pull request then publishes it as `community/integrations/hostaway.json`. BizPlug is not affiliated with Hostaway.
 
 ## Licence
 

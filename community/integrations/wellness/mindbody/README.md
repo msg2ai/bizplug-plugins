@@ -1,10 +1,10 @@
 # Mindbody adapter (DRAFT reference for `appt/1`)
 
-**Status: DRAFT reference, not deployed or listed, so not connectable yet.** An appointment adapter for
+**Status: DRAFT reference, deployed but not started or listed, so not connectable yet.** An appointment adapter for
 [Mindbody](https://www.mindbodyonline.com), built against the [`appt/1`](../../kit/contracts/appt-1.md) DRAFT contract
 and the [kit](../../kit/README.md). BizPlug's listing check accepts `appt/1`, and from plug-in 0.100.0 a business can
 connect an `appt/1` integration under Partner integrations and the plug-in uses it when answering customers; but this
-adapter is not deployed or listed, and nothing here has run against a real Mindbody site: every test runs against a
+adapter, though deployed, is not started or listed, and nothing here has run against a real Mindbody site: every test runs against a
 stand-in built from Mindbody's published Public API v6. See [What is verified](#what-is-verified-and-what-is-not).
 
 **Live use needs Mindbody's approval.** Mindbody gives an API key to a *developer account*. That account works
@@ -24,9 +24,11 @@ documented at https://developers.mindbodyonline.com/PublicDocumentation/V6. This
 | [`listing/mindbody.json`](listing/mindbody.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/mindbody` | Its appointment session types bookable online as services, its appointment staff, the real open times, appointments made in Mindbody (booked at once, or as requests it accepts in Mindbody); state, moving and cancelling |
 
 **The industry folder.** This adapter lives in `community/integrations/wellness/` with the other wellness, beauty and
-fitness systems; it implements the same `appt/1` contract as [Cal.com](../../appointments/calcom/README.md). Its
-listing waits in `listing/` because nothing is deployed: its base URL (`appointments.adapters.bizplug.ai`) is a
-placeholder. It passes BizPlug's listing check (`integrations/integration-listing-check.ts`) as it is.
+fitness systems; it implements the same `appt/1` contract as [Cal.com](../../appointments/calcom/README.md). BizPlug has
+deployed this adapter at `https://adapters.bizplug.ai/mindbody`, but it is not started until BizPlug has its own
+Mindbody API key (`MINDBODY_API_KEY`). The listing still waits in `listing/` until the adapter has been tested on a real
+Mindbody site; a separate pull request then publishes it as `community/integrations/mindbody.json`. It passes BizPlug's
+listing check (`integrations/integration-listing-check.ts`) as it is.
 
 ## Try it
 
