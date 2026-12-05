@@ -5,7 +5,8 @@
 #
 #   docker build -t bizplug-adapters .                                  from community/integrations
 #   docker run --rm -p 8787:80 --env-file <your variables> bizplug-adapters
-#   docker run ... bizplug-adapters node lodgify/src/server.ts          one adapter alone, at the root of its address
+#   docker run ... bizplug-adapters node vacation-rentals/lodgify/src/server.ts
+#                                                                       one adapter alone, at the root of its address
 #
 # The variables are in kit/README.md (Deploy). Only a MongoDB store needs a package, its driver:
 #   docker build --build-arg MONGODB=mongodb@6 -t bizplug-adapters .
@@ -19,12 +20,12 @@ ARG MONGODB=""
 RUN if [ -n "$MONGODB" ]; then npm install --no-save --no-audit --no-fund "$MONGODB"; fi
 COPY kit/package.json kit/
 COPY kit/src kit/src
-COPY guesty/package.json guesty/
-COPY guesty/src guesty/src
-COPY hospitable/package.json hospitable/
-COPY hospitable/src hospitable/src
-COPY lodgify/package.json lodgify/
-COPY lodgify/src lodgify/src
+COPY vacation-rentals/guesty/package.json vacation-rentals/guesty/
+COPY vacation-rentals/guesty/src vacation-rentals/guesty/src
+COPY vacation-rentals/hospitable/package.json vacation-rentals/hospitable/
+COPY vacation-rentals/hospitable/src vacation-rentals/hospitable/src
+COPY vacation-rentals/lodgify/package.json vacation-rentals/lodgify/
+COPY vacation-rentals/lodgify/src vacation-rentals/lodgify/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80

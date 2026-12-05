@@ -96,16 +96,16 @@ cd bizplug-plugins/community/integrations
 node kit/bin/new.ts acme --name "Acme PMS"
 ```
 
-`acme` is your integration's id: 3 to 40 lower-case letters, digits and single hyphens. It becomes the folder's name, the listing's id and, when several adapters share an address, the path yours answers under. The command copies the kit's [starter](starter/) under that name. It installs nothing and fetches nothing.
+`acme` is your integration's id: 3 to 40 lower-case letters, digits and single hyphens. The adapter goes in its industry's folder, `vacation-rentals/acme` (`stay/1` is for plug-ins booked by the night; `--industry <industry>` picks another folder, such as `restaurants`). The id becomes the folder's name, the listing's id and, when several adapters share an address, the path yours answers under. The command copies the kit's [starter](starter/) under that name. It installs nothing and fetches nothing.
 
 ```
-Made acme: a stay/1 adapter for Acme PMS, 13 files. It answers from a stand-in until you give it Acme PMS's API.
+Made vacation-rentals/acme: a stay/1 adapter for Acme PMS, 13 files. It answers from a stand-in until you give it Acme PMS's API.
 ```
 
 Then see it work:
 
 ```bash
-cd acme
+cd vacation-rentals/acme
 npm run demo
 ```
 
@@ -144,7 +144,7 @@ So you start from an adapter that passes, and every change you make from here is
 | `README.md` | A template: what a business enters, what is kept where, what was never verified. |
 | `package.json`, `tsconfig.json`, `.gitignore`, `LICENSE` | `npm run demo`, `dev`, `play`, `test`, `keys`, `start`. MIT, as an open listing needs an open-source licence. |
 
-`--prefix` chooses what the tokens start with, `--author` the name in the licence, `--dir` another folder ([your own repository](#your-own-repository)).
+`--industry` chooses the industry folder (default `vacation-rentals`), `--prefix` what the tokens start with, `--author` the name in the licence, `--dir` another folder ([your own repository](#your-own-repository)).
 
 ## Step 2: the booking system's API (`src/pms.ts`)
 
@@ -286,7 +286,7 @@ The starter offers all three ways to book. Take out what your booking system can
 |---|---|
 | Hold a stay for 35 minutes | `bizplug_checkout`: from `methods()`, from the listing's `checkout`, the hold in `book`, and `confirm` and `release`. |
 | Take a request for the host | `host_confirms`: from `methods()` and the listing's `checkout`. |
-| Make any reservation by API | Both of them. `book` then only answers a quote's link again, `"book"` leaves the listing's `capabilities`, and `bookingState`, `confirm` and `release` leave `createStayApp`. The [Hospitable adapter](../hospitable/) is built this way. |
+| Make any reservation by API | Both of them. `book` then only answers a quote's link again, `"book"` leaves the listing's `capabilities`, and `bookingState`, `confirm` and `release` leave `createStayApp`. The [Hospitable adapter](../vacation-rentals/hospitable/) is built this way. |
 | Price a stay | `quote` answers `{ state: "unknown", reason }`. Units and the calendar still work. |
 | Send guests to a page of the business's own, because guests book on the booking system's pages | The `booking_url` field. Pass the API's own booking link through `kit.links.mint` instead, and say in `mayForward` which hosts it may lead to. |
 
@@ -340,7 +340,7 @@ Set `STORE_URL` when more than one instance runs, or when something must survive
 
 **Two pull requests** to [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins):
 
-1. **The code:** your folder, `community/integrations/<id>/`, with the draft listing inside it. The pull request may change files in `community/integrations/` only. It is scanned for secret files (`.env`, `.pem`, `.key`) and for text that looks like a key, and your adapter's tests are run, as long as its `package.json` has no `dependencies`.
+1. **The code:** your folder, `community/integrations/<industry>/<id>/` (such as `vacation-rentals/acme/`), with the draft listing inside it. The pull request may change files in `community/integrations/` only. It is scanned for secret files (`.env`, `.pem`, `.key`) and for text that looks like a key, and your adapter's tests are run, as long as its `package.json` has no `dependencies`.
 2. **The listing:** `community/integrations/<id>.json` by itself, once the adapter is deployed and has been run against a real account. The BizPlug team reviews it. After the merge, businesses find the integration in their portal under **Integrations** and connect it themselves.
 
 You host your adapter yourself, at your listing's `base_url`. If you host several, [`server.mts`](../server.mts) and the [`Dockerfile`](../Dockerfile) show how one process serves them all: each answers under `<ADAPTER_BASE_URL>/<id>`, with one pair of keys and one store between them.
@@ -357,24 +357,24 @@ Some booking systems sign a business in on their own pages (OAuth) and give no k
 - What a sign-in leaves you with (a refresh token) changes at every renewal, so it cannot travel in the connection token. Keep it in the store with `kit.secrets.set`, sealed under a name of its own, and remove it in `disconnected`.
 - That needs a store that survives a restart. Refuse to start on a server without one, as `kit.store.durable` says.
 
-The [Hospitable adapter](../hospitable/src/app.ts) does all of this: one attempt for each state, a return accepted only from the browser that started, a code that works once.
+The [Hospitable adapter](../vacation-rentals/hospitable/src/app.ts) does all of this: one attempt for each state, a return accepted only from the browser that started, a code that works once.
 
 ### An access token that must be kept
 
-Some APIs want an access token bought with a client id and a secret, and give only a few (Guesty: five a day for each client id). Keep the access token in the store, sealed, under `kit.secrets.name(clientId, clientSecret)`. Every connection and every instance of that account then shares one token, and a copy of the store shows neither the id nor the secret. Require a store that survives a restart. The [Guesty adapter](../guesty/src/app.ts) is the model.
+Some APIs want an access token bought with a client id and a secret, and give only a few (Guesty: five a day for each client id). Keep the access token in the store, sealed, under `kit.secrets.name(clientId, clientSecret)`. Every connection and every instance of that account then shares one token, and a copy of the store shows neither the id nor the secret. Require a store that survives a restart. The [Guesty adapter](../vacation-rentals/guesty/src/app.ts) is the model.
 
 ### Your own repository
 
-An open listing needs public source under an open-source licence, and it may live in a repository of your own: only the listing file has to be in BizPlug's. Copy the `kit` folder into your repository (MIT, no dependencies), and run the same command: `node kit/bin/new.ts <id>` makes `<id>/` next to it. `--dir <folder>` puts the adapter elsewhere on the same drive. Its files name the kit by a relative path, so keep the two where they are, or correct the imports when you move one. The kit is not on npm.
+An open listing needs public source under an open-source licence, and it may live in a repository of your own: only the listing file has to be in BizPlug's. Copy the `kit` folder into your repository (MIT, no dependencies), and run the same command: `node kit/bin/new.ts <id>` makes `vacation-rentals/<id>/` next to it (or `<industry>/<id>/` with `--industry`). `--dir <folder>` puts the adapter elsewhere on the same drive. Its files name the kit by a relative path, so keep the two where they are, or correct the imports when you move one. The kit is not on npm.
 
 ### Which adapter to read
 
 | Read | For |
 |---|---|
 | [starter/](starter/) | The plainest complete adapter: an API key, all three ways to book. |
-| [../lodgify/](../lodgify/) | An API key in the token, requests to the host, a business's own booking page with placeholders, a chosen list of properties. |
-| [../guesty/](../guesty/) | A client id and secret, an access token kept sealed in the store and shared by an account's connections, holds and requests made from the booking system's own quote. |
-| [../hospitable/](../hospitable/) | A sign-in (OAuth) with renewed tokens, the booking system's own quotes and booking links, no reservation by API. |
+| [../vacation-rentals/lodgify/](../vacation-rentals/lodgify/) | An API key in the token, requests to the host, a business's own booking page with placeholders, a chosen list of properties. |
+| [../vacation-rentals/guesty/](../vacation-rentals/guesty/) | A client id and secret, an access token kept sealed in the store and shared by an account's connections, holds and requests made from the booking system's own quote. |
+| [../vacation-rentals/hospitable/](../vacation-rentals/hospitable/) | A sign-in (OAuth) with renewed tokens, the booking system's own quotes and booking links, no reservation by API. |
 
 ## Security checklist
 
