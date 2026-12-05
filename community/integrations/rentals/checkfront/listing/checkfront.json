@@ -3,7 +3,7 @@
   "id": "checkfront",
   "kind": "open",
   "name": "Checkfront rentals (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Checkfront items rented by the day or the hour, live availability, Checkfront's own prices and bookings made in Checkfront for you to confirm.",
+  "summary": "DRAFT, not connectable yet: your Checkfront items rented by the day or hour, live availability, Checkfront's prices, and bookings in Checkfront you confirm.",
   "partner": {
     "name": "Rethink AI",
     "url": "https://www.bizplug.ai",
