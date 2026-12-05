@@ -4,6 +4,8 @@ This guide takes you from nothing to a [`stay/1`](../../../integrations/stay-1.m
 
 **Restaurants (DRAFT):** two more contracts are drafted beside `stay/1`, not yet called by BizPlug: [`order/1`](contracts/order-1.md) (a menu, a signed price for a basket, an order) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request). The kit serves them with `createOrderApp` and `createTableApp` in place of `createStayApp`; everything else in this guide (the connection, the signature, offers, the store, the stand-in, deploying) is the same. The reference is [../restaurants/tilby/](../restaurants/tilby/). `bin/new.ts` still makes a `stay/1` adapter.
 
+**Appointments (DRAFT):** [`appt/1`](contracts/appt-1.md) is drafted for every business that sells time (a practice, a salon, a tutor, a firm's consultation): services, open times for one over up to 14 days, a signed offer for one time, and an appointment confirmed at once, requested for the business to confirm, or made on the business's own booking page. The kit serves it with `createApptApp`, reads what BizPlug asks with `readApptAvailability`, `readApptRequest`, `readApptCustomer` and `readApptMethod`, and turns local days and times into UTC instants across clock changes (`localDay`, `zonedToUtc`, `localParts`). The reference is [../appointments/calcom/](../appointments/calcom/); appointment adapters go in `appointments/<id>`, whichever industry uses them.
+
 You need no access to BizPlug to build and test it: no account, no key and no test plug-in. You need no database, and no host before you deploy in step 9. Everything BizPlug does to an adapter is played on your own machine, with real signatures.
 
 - [What you are building](#what-you-are-building)
@@ -378,6 +380,7 @@ An open listing needs public source under an open-source licence, and it may liv
 | [../vacation-rentals/guesty/](../vacation-rentals/guesty/) | A client id and secret, an access token kept sealed in the store and shared by an account's connections, holds and requests made from the booking system's own quote. |
 | [../vacation-rentals/hospitable/](../vacation-rentals/hospitable/) | A sign-in (OAuth) with renewed tokens, the booking system's own quotes and booking links, no reservation by API. |
 | [../restaurants/tilby/](../restaurants/tilby/) | DRAFT `order/1` and `table/1`: a static token, a menu priced locally, one offer one order (`placeOnce`), two listings served from one folder. |
+| [../appointments/calcom/](../appointments/calcom/) | DRAFT `appt/1`: an API key, open times asked for as exact local days (clock changes included), one offer one booking with a lost answer found by a mark the booking carries, a paid service sent to the business's own page, reschedule. |
 
 ## Security checklist
 

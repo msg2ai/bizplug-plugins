@@ -1,0 +1,29 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "calcom",
+  "kind": "open",
+  "name": "Cal.com appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Cal.com event types and real open times in your plug-in, with appointments made in Cal.com.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Cal.com"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "availability", "quote", "book", "reschedule"],
+  "base_url": "https://appointments.adapters.bizplug.ai/calcom",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/calcom/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["appointments.adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Cal.com API key", "type": "secret", "help": "In Cal.com: Settings > Security > API keys. A live key starts with cal_live_.", "required": true },
+      { "key": "event_types", "label": "Event types to offer (optional)", "type": "text", "help": "Their ids or slugs, separated by commas. Empty offers every event type that is not hidden.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: the time zone of your Cal.com profile.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/appointments/calcom",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/appointments/calcom/README.md",
+  "added": "2026-12-04"
+}

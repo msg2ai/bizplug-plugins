@@ -1,6 +1,6 @@
 /**
  * The BizPlug adapter kit: everything a stay/1 adapter needs that is not about its booking system, and the same for
- * the order/1 and table/1 DRAFT contracts (contracts/).
+ * the order/1, table/1 and appt/1 DRAFT contracts (contracts/).
  *
  *   createKit        sealed connection tokens, offers, booking links and booking ids; BizPlug's signature; the store;
  *                    a stay, a calendar range and a guest read as stay/1 defines them
@@ -9,7 +9,9 @@
  *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
  *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
  *   createQuoteApp   the same for quote/1 (DRAFT): services, signed estimate, job request; priceEstimate (quote.ts)
- *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
+ *   createApptApp    the same for appt/1 (DRAFT): services, open times, signed slot offer, appointment (appt.ts);
+ *                    local times across daylight-saving changes (zone.ts)
+ *   contractOffers   signed offers of order/1, table/1 and appt/1; placeOnce: one offer makes one order (offers.ts, once.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
  * No dependencies: node:crypto, node:http and, only when STORE_URL asks for it, node:sqlite, node:net or the
@@ -34,6 +36,8 @@ export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METH
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
 export { JOB_STATES, MAX_ADD_ONS, MAX_ANSWERS, MAX_DAYS_AHEAD_QUOTE, MAX_DESCRIPTION, MAX_JOB_LINES, MAX_JOB_QUANTITY, MAX_PREFERRED_DATES, PRICE_MODELS, QUOTE_METHODS, SERVICE_ID, createQuoteApp, estimateBody, inServiceArea, needsVisitBody, priceEstimate, quoteOffers, readEstimate, readJobRequest, readPostalCode, readQuoteMethod, unknownJob, type EstimateLine, type EstimateProblem, type EstimateRequest, type JobAddress, type JobLine, type JobRequestExtras, type JobState, type PriceModel, type Priced, type QuoteAdapter, type QuoteAddOn, type QuoteService, type SignedQuoteOffer } from "./quote.ts";
 export { MAX_EXTRAS, MAX_RENTAL_AHEAD_DAYS, MAX_RENTAL_DAYS, MAX_RENTAL_QUANTITY, MAX_WINDOW_DAYS, RATE_UNITS, RENTAL_METHODS, RENTAL_SPANS, RESOURCE_ID, UNIT_MS, billableUnits, cheapestRate, createRentalApp, freeWindows, localDateTime, overlaps, readRange, readRentalAvailability, readRentalMethod, readRentalRequest, rentalOffers, rentalRequest, unknownRental, validTimeZone, zonedTime, type AvailabilityQuery, type Range, type Rate, type RateUnit, type RentalAdapter, type RentalMethod, type RentalRequest, type SignedRentalOffer } from "./rental.ts";
+export { APPT_DAYS_AHEAD, APPT_METHODS, APPT_STATES, MAX_DURATION, MAX_RANGE_DAYS, MIN_DURATION, createApptApp, rangeDays, readApptAvailability, readApptCustomer, readApptMethod, readApptRequest, unknownAppointment, type ApptAdapter, type ApptAvailability, type ApptCustomer, type ApptMethod, type ApptRequest, type ApptState } from "./appt.ts";
+export { WEEKDAYS, addDays, hhmm, localDay, localParts, validZone, zonedToUtc, type Weekday } from "./zone.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";

@@ -13,6 +13,8 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 **Priced jobs (DRAFT).** [`quote/1`](contracts/quote-1.md) is drafted for businesses that price jobs (cleaning, plumbing, HVAC, landscaping, moving, solar, catering...): location and service area, services and how each is priced (fixed, from, per unit, on request, add-ons), a signed estimate for a described job or "needs a visit", a request the business prices and confirms, its state, withdraw. `createQuoteApp` serves it, `priceEstimate` works out an estimate from a catalog, `quoteOffers` signs it (all in `src/quote.ts`). The reference adapter is [Jobber](../home-services/jobber/).
 
+**Appointments (DRAFT).** [`appt/1`](contracts/appt-1.md) is drafted for BizPlug's appointment engine (dental, beauty, fitness, legal, tutoring, demos and the rest): location and hours, services (duration, price or none, online or not), optional staff, open times for a service over 1 to 14 days in any time zone, a signed offer for one time, an appointment (`instant`, `host_confirms` or `partner_link`), its state, cancel and reschedule. `createApptApp` serves it; `zone.ts` gives every adapter the same local-time arithmetic across clock changes. The reference adapter is [Cal.com](../appointments/calcom/).
+
 **Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
 
 ## Try it
