@@ -1,0 +1,69 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "zenoti",
+  "kind": "open",
+  "name": "Zenoti appointments (DRAFT reference adapter)",
+  "summary": "DRAFT, not connectable yet: your Zenoti center's services, therapists and real open times in your plug-in, with appointments made in Zenoti.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "appt/1",
+  "systems": [
+    "Zenoti"
+  ],
+  "spans": [
+    "slots"
+  ],
+  "capabilities": [
+    "location",
+    "services",
+    "staff",
+    "availability",
+    "quote",
+    "book",
+    "reschedule"
+  ],
+  "base_url": "https://appointments.adapters.bizplug.ai/zenoti",
+  "jwks_url": "https://appointments.adapters.bizplug.ai/zenoti/.well-known/jwks.json",
+  "checkout": [
+    "instant"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "api_key",
+        "label": "Zenoti API key",
+        "type": "secret",
+        "help": "In Zenoti, at organization level: Configuration > Integrations > Apps, add a backend app, give it read and write access to centers, guests and appointments, then Generate API Key.",
+        "required": true
+      },
+      {
+        "key": "center",
+        "label": "Center (id or code)",
+        "type": "text",
+        "help": "The center BizPlug books in. Needed when your organization has more than one center.",
+        "required": false
+      },
+      {
+        "key": "time_zone",
+        "label": "Time zone (optional)",
+        "type": "text",
+        "help": "Such as Europe/Amsterdam. Default: read from the center's time zone in Zenoti.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/wellness/zenoti",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/wellness/zenoti/README.md",
+  "added": "2026-12-05"
+}
