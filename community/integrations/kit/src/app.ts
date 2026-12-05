@@ -1,5 +1,5 @@
 /**
- * stay/1 over a fetch-style handler: Request in, Response out. The kit does what every adapter must do the same way
+ * stay/1 (and the order/1 and table/1 drafts: order.ts, table.ts) over a fetch-style handler: Request in, Response out. The kit does what every adapter must do the same way
  * (the path under base_url, the body, BizPlug's signature, the connection token, the error format, answering before
  * BizPlug stops waiting); the adapter gives one function per call. server.ts runs the handler on node:http.
  */
@@ -68,12 +68,31 @@ export type StayAdapter<T extends object> = {
   deadlines?: { read: number; write: number };
 };
 
-export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapter<T>): Handler {
+/**
+ * What every contract's handler shares (stay/1, and the order/1 and table/1 drafts): the path under base_url, the
+ * key set, /go links, the adapter's own pages, the body, BizPlug's signature, the connection token, connecting and
+ * disconnecting, the error format and the deadlines. `route` answers the contract's own calls, or null for none.
+ */
+export type ContractRoutes<T extends object> = {
+  /** "stay/1": named in `GET /` and in "Not a ... call." */
+  contract: string;
+  /** Paths whose calls the contract itself demands BizPlug's signature on, beside /v1/connect. */
+  signed: string[];
+  connect?: (body: Record<string, unknown>) => Promise<Response>;
+  connectToken?: (body: Record<string, unknown>) => Promise<Response>;
+  disconnected?: (conn: Conn<T>) => void | Promise<void>;
+  pages?: (req: Request, url: URL, path: string) => Promise<Response | null>;
+  mayForward?: (target: URL) => boolean;
+  deadlines?: { read: number; write: number };
+  /** One of the contract's calls with a connection, or null when the method and path are none of its calls. */
+  route: (conn: Conn<T>, method: string, path: string, url: URL, body: Record<string, unknown>, deadlines: { read: number; write: number }) => Promise<Response> | null;
+};
+
+export function createContractApp<T extends object>(kit: Kit<T>, routes: ContractRoutes<T>): Handler {
   const { cfg } = kit;
   const basePath = cfg.baseUrl.pathname.replace(/\/$/, "");
-  const readDeadline = adapter.deadlines?.read ?? READ_DEADLINE_MS;
-  const writeDeadline = adapter.deadlines?.write ?? WRITE_DEADLINE_MS;
-  const notFound = () => new AdapterError("not_found", "Not a stay/1 call.");
+  const deadlines = { read: routes.deadlines?.read ?? READ_DEADLINE_MS, write: routes.deadlines?.write ?? WRITE_DEADLINE_MS };
+  const notFound = () => new AdapterError("not_found", `Not ${/^[aeiou]/.test(routes.contract) ? "an" : "a"} ${routes.contract} call.`);
 
   /** Only ever to an address this adapter sealed into the link itself; nothing in the request decides it. */
   async function goTo(id: string): Promise<Response> {
@@ -86,7 +105,7 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
     } catch {
       return gone();
     }
-    if (target.protocol !== "https:" || target.username || target.password || target.port || (adapter.mayForward && !adapter.mayForward(target))) return gone();
+    if (target.protocol !== "https:" || target.username || target.password || target.port || (routes.mayForward && !routes.mayForward(target))) return gone();
     // A business that disconnected has its links end with the connection.
     let revoked: boolean;
     try {
@@ -101,7 +120,7 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
   return async function handle(req: Request): Promise<Response> {
     try {
       const incoming = new URL(req.url);
-      // Only a plain path: "//host/..." would be read as another host, and is nobody's stay/1 call.
+      // Only a plain path: "//host/..." would be read as another host, and is nobody's call.
       if (!incoming.pathname.startsWith("/") || incoming.pathname.includes("//") || incoming.pathname.includes("\\")) throw notFound();
       // The URL BizPlug called: this adapter's public origin, with the path and query as received.
       const url = new URL(cfg.baseUrl.origin + incoming.pathname + incoming.search);
@@ -114,9 +133,9 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
       const go = /^\/go\/([A-Za-z0-9_-]{40,4000})$/.exec(path);
       if (m === "GET" && go) return await goTo(go[1]);
       // What answers here, for whoever opens the address: no secret, nothing about a business.
-      if (m === "GET" && path === "/") return json(200, { adapter: cfg.listingId, contract: "stay/1", jwks_url: `${kit.base}/.well-known/jwks.json` }, { "cache-control": "public, max-age=300" });
-      if (m === "GET" && adapter.pages && !path.startsWith("/v1/")) {
-        const own = await adapter.pages(req, url, path);
+      if (m === "GET" && path === "/") return json(200, { adapter: cfg.listingId, contract: routes.contract, jwks_url: `${kit.base}/.well-known/jwks.json` }, { "cache-control": "public, max-age=300" });
+      if (m === "GET" && routes.pages && !path.startsWith("/v1/")) {
+        const own = await routes.pages(req, url, path);
         if (own) return own;
       }
       if (!path.startsWith("/v1/")) throw notFound();
@@ -132,34 +151,27 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
         }
         if (!body || typeof body !== "object" || Array.isArray(body)) throw bad("The body must be a JSON object.");
       }
-      // stay/1 §2.2 demands the signature on connect and book. On the read calls it is on unless switched off.
-      const signed = path.startsWith("/v1/connect") || path.startsWith("/v1/book");
+      // Every contract demands the signature on connect and on its writes. On the read calls it is on unless switched off.
+      const signed = path.startsWith("/v1/connect") || routes.signed.some((p) => path.startsWith(p));
       if (signed || cfg.requireSignedReads) await kit.signatures.verify(m, url, req.headers.get("bizplug-signature"), raw);
 
       if (path === "/v1/connect" && m === "POST") {
-        if (!adapter.connect) throw new AdapterError("not_found", "This adapter connects with a sign-in, not a form.");
-        return await within(writeDeadline, adapter.connect(body));
+        if (!routes.connect) throw new AdapterError("not_found", "This adapter connects with a sign-in, not a form.");
+        return await within(deadlines.write, routes.connect(body));
       }
       if (path === "/v1/connect/token" && m === "POST") {
-        if (!adapter.connectToken) throw new AdapterError("not_found", "This adapter connects with a form, not a redirect.");
-        return await within(writeDeadline, adapter.connectToken(body));
+        if (!routes.connectToken) throw new AdapterError("not_found", "This adapter connects with a form, not a redirect.");
+        return await within(deadlines.write, routes.connectToken(body));
       }
       const conn = await kit.connection(req);
       if (path === "/v1/connect" && m === "DELETE") {
         await kit.revoke(conn.id);
-        await adapter.disconnected?.(conn);
+        await routes.disconnected?.(conn);
         return json(200, { ok: true });
       }
-      if (path === "/v1/status" && m === "GET") return await within(readDeadline, adapter.status(conn));
-      if (path === "/v1/units" && m === "GET") return await within(readDeadline, adapter.units(conn));
-      if (path === "/v1/calendar" && m === "GET") return await within(readDeadline, adapter.calendar(conn, url));
-      if (path === "/v1/quote" && m === "POST") return await within(readDeadline, adapter.quote(conn, body));
-      if (path === "/v1/book" && m === "POST") return await within(writeDeadline, adapter.book(conn, body));
-      const one = /^\/v1\/book\/([A-Za-z0-9_-]{1,128})(\/confirm)?$/.exec(path);
-      if (one && !one[2] && m === "GET" && adapter.bookingState) return await within(readDeadline, adapter.bookingState(conn, one[1]));
-      if (one && !one[2] && m === "DELETE" && adapter.release) return await within(writeDeadline, adapter.release(conn, one[1]));
-      if (one && one[2] && m === "POST" && adapter.confirm) return await within(writeDeadline, adapter.confirm(conn, one[1], body));
-      throw notFound();
+      const answer = routes.route(conn, m, path, url, body, deadlines);
+      if (!answer) throw notFound();
+      return await answer;
     } catch (e) {
       if (e instanceof AdapterError) return errorResponse(e);
       // Never the error's text: it may carry one of the booking system's answers, with a guest's details in it.
@@ -167,4 +179,29 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
       return errorResponse(new AdapterError("upstream_unavailable", "The adapter could not answer."));
     }
   };
+}
+
+export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapter<T>): Handler {
+  return createContractApp<T>(kit, {
+    contract: "stay/1",
+    signed: ["/v1/book"],
+    connect: adapter.connect,
+    connectToken: adapter.connectToken,
+    disconnected: adapter.disconnected,
+    pages: adapter.pages,
+    mayForward: adapter.mayForward,
+    deadlines: adapter.deadlines,
+    route(conn, m, path, url, body, d) {
+      if (path === "/v1/status" && m === "GET") return within(d.read, adapter.status(conn));
+      if (path === "/v1/units" && m === "GET") return within(d.read, adapter.units(conn));
+      if (path === "/v1/calendar" && m === "GET") return within(d.read, adapter.calendar(conn, url));
+      if (path === "/v1/quote" && m === "POST") return within(d.read, adapter.quote(conn, body));
+      if (path === "/v1/book" && m === "POST") return within(d.write, adapter.book(conn, body));
+      const one = /^\/v1\/book\/([A-Za-z0-9_-]{1,128})(\/confirm)?$/.exec(path);
+      if (one && !one[2] && m === "GET" && adapter.bookingState) return within(d.read, adapter.bookingState(conn, one[1]));
+      if (one && !one[2] && m === "DELETE" && adapter.release) return within(d.write, adapter.release(conn, one[1]));
+      if (one && one[2] && m === "POST" && adapter.confirm) return within(d.write, adapter.confirm(conn, one[1], body));
+      return null;
+    },
+  });
 }
