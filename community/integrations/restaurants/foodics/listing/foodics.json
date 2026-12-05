@@ -3,7 +3,7 @@
   "id": "foodics",
   "kind": "open",
   "name": "Foodics orders (DRAFT reference adapter)",
-  "summary": "DRAFT, not connectable yet: your Foodics menu for one branch in your plug-in, quotes priced by Foodics with your VAT, and pick-up orders that reach your cashier as pending orders you accept.",
+  "summary": "DRAFT, not connectable yet: one branch's Foodics menu in your plug-in, quotes priced by Foodics with VAT, and pick-up orders that reach your cashier to accept.",
   "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
   "contract": "order/1",
   "systems": ["Foodics"],
