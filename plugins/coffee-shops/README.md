@@ -1,6 +1,6 @@
 # BizPlug Coffee Shops & Cafes
 
-Version 0.94.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
+Version 0.95.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
 
 - Main function: Mobile order-ahead for pickup
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coffee-shops` (streamable HTTP, no sign-in)
@@ -10,6 +10,7 @@ Version 0.94.0. Mobile order-ahead for pickup for coffee shops & cafes businesse
 ## What a customer can do
 
 - **Menu and prices**: See the drinks and snacks, with prices.
+- **Menu**: The dishes and drinks, as the business publishes them.
 - **Order ahead**: Order ahead for pickup. The coffee shop confirms it and takes payment itself.
 - **Ask a question**: Answers from the business's own information: menu, hours, specials and catering orders.
 - **Order status**: Check an order with its reference.
@@ -28,11 +29,13 @@ Version 0.94.0. Mobile order-ahead for pickup for coffee shops & cafes businesse
 | `get_business_info` | Answer a general question about this coffee shops & cafes business using only its published profile: menu, hours, specials and catering orders. Creates nothing. If the profile does not cover the question, say so and use get_contact. |
 | `get_contact` | Return the business's published contact details and opening hours for anything the other tools cannot do. |
 | `open_form` | Open one of this coffee shops & cafes business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for. Nothing is submitted: the customer checks the form and submits it on the form tool's page. |
+| `get_food_menu` | The business's menu as it publishes it: its sections, dishes and drinks, each with its description and its price where the business gives one. Optional section and query. Read-only: nothing is ordered here. |
 | `take_survey` | Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it. Use only once the customer asked for the survey and gave their own number. |
 | `my_registration` | Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only. |
 
 ## Changes
 
+- **0.95.0** (4 December 2026): Coffee shops and bakeries can publish a menu to read: their dishes and drinks, by section, with photos and prices, under a Menu option on the card.
 - **0.94.0** (4 December 2026): The card's own words can be offered in Filipino as well, next to the 15 languages it already speaks.
 - **0.93.0** (4 December 2026): Assign a form to your requests: the request option on your card opens that form, and every such request is sent with it — one form per kind, you choose.
 - **0.92.0** (4 December 2026): Your own forms come up wherever a request does: the assistant sends the form that fits instead of the general request, and the request screen in your card lists your forms.

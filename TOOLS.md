@@ -1,6 +1,6 @@
 # Tools
 
-Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.94.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
+Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.95.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
 
 ## How a plug-in is called
 
@@ -443,7 +443,7 @@ A few industries switch on an option that adds tools. Each is offered only when 
 
 ### `get_food_menu` (Menu)
 
-Read-only. Only when the business published its menu to read (menu.csv), from version 0.88.0. Industries: Restaurants & Food Service, Hospitality & Hotels.
+Read-only. Only when the business published its menu to read (menu.csv), from version 0.88.0. Industries: Restaurants & Food Service, Coffee Shops & Cafes, Hospitality & Hotels.
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
