@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-woocommerce",
+  "version": "0.1.0",
+  "description": "DRAFT reference adapter: a shop's WooCommerce catalog, signed quotes with the store's own tax rates, and pickup orders sent to WooCommerce as on-hold orders the shop confirms, by the order/1 DRAFT contract.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

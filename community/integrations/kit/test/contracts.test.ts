@@ -27,3 +27,19 @@ for (const [name, routes] of Object.entries(ROUTES)) {
     for (const route of routes) assert.ok(page.includes(route), `${name}.md names ${route}`);
   });
 }
+
+test("order-1: the retail additions are optional, in the OpenAPI file and on the page", () => {
+  const spec = JSON.parse(read("order-1.openapi.json"));
+  const s = spec.components.schemas;
+  assert.deepEqual(spec.paths["/v1/menu"].get.parameters.map((p: { name: string; required: boolean }) => [p.name, p.required]), [["q", false], ["category", false]]);
+  assert.equal(s.Menu.properties.truncated.type, "boolean");
+  for (const k of ["sku", "stock", "variant_required"]) assert.ok(s.MenuItem.properties[k] && !s.MenuItem.required.includes(k), `item ${k}`);
+  const variant = s.MenuItem.properties.variants.items;
+  for (const k of ["attributes", "sku", "stock", "image_url"]) assert.ok(variant.properties[k] && !variant.required.includes(k), `variant ${k}`);
+  const problem = s.QuoteAnswer.properties.problems.items;
+  for (const r of ["variant_required", "insufficient_stock"]) assert.ok(problem.properties.reason.enum.includes(r), r);
+  // What Tilby answers is still valid: no field it leaves out became required.
+  assert.deepEqual(s.MenuItem.required, ["id", "name", "price", "available"]);
+  const page = read("order-1.md");
+  for (const word of ["variant_required", "insufficient_stock", "truncated", "attributes", "`q`"]) assert.ok(page.includes(word), word);
+});

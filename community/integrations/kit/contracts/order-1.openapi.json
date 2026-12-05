@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BizPlug order/1 (DRAFT)",
-    "version": "0.1.0-draft",
+    "version": "0.2.0-draft",
     "description": "DRAFT, not served by BizPlug yet. The text is community/integrations/kit/contracts/order-1.md, which wins where they disagree."
   },
   "servers": [
@@ -217,7 +217,7 @@
     },
     "/v1/menu": {
       "get": {
-        "summary": "Categories, items, variants, options, prices, photos, allergens, availability",
+        "summary": "Categories, items, variants, options, prices, photos, allergens, availability, stock; optionally searched",
         "responses": {
           "200": {
             "description": "OK",
@@ -244,7 +244,29 @@
           "503": {
             "$ref": "#/components/responses/Error"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Words to search the catalog for (a shop's large catalog). An adapter may ignore it and answer the whole menu.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Only the items of this category. An adapter may ignore it.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+            }
+          }
+        ]
       }
     },
     "/v1/quote": {
@@ -846,6 +868,10 @@
               "$ref": "#/components/schemas/MenuItem"
             },
             "maxItems": 500
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More items exist than answered (at most 500): search with q or category"
           }
         },
         "required": [
@@ -936,6 +962,40 @@
                 },
                 "available": {
                   "type": "boolean"
+                },
+                "sku": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "stock": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "image_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "attributes": {
+                  "type": "array",
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "value": {
+                        "type": "string",
+                        "maxLength": 60
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -1003,6 +1063,19 @@
                 "options"
               ]
             }
+          },
+          "sku": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Quantity that can still be ordered, when counted and not sold beyond"
+          },
+          "variant_required": {
+            "type": "boolean",
+            "description": "Only sold as one of its variants; price is then the lowest variant price"
           }
         },
         "required": [
@@ -1162,8 +1235,15 @@
                     "closed",
                     "too_soon",
                     "fulfilment_not_offered",
-                    "outside_delivery_area"
+                    "outside_delivery_area",
+                    "variant_required",
+                    "insufficient_stock"
                   ]
+                },
+                "stock": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "With insufficient_stock: the quantity that can be ordered"
                 }
               },
               "required": [

@@ -13,6 +13,7 @@
  *   createActivityApp  activity/1 (DRAFT): dated activities, signed ticket offer, booking (activity.ts)
  *   createRentalApp  rental/1 (DRAFT): time-range rentals, signed rental offer, booking (rental.ts)
  *   createTrackApp   track/1 (DRAFT): directory, verified record lookup, request and its state; no offer (track.ts)
+ *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
  *   contractOffers   signed offers of every contract after stay/1 (OFFER_CONTRACTS); placeOnce: one offer makes one
  *                    order (offers.ts, once.ts); local times across daylight-saving changes (zone.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
@@ -37,6 +38,7 @@ export { OFFER_CONTRACTS, canonical, contractOffers, type OfferKind, type Signed
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
 export { WEEKDAYS, addDays, hhmm, isTimeZone, localDateTime, localDay, localParts, localTime, validTimeZone, validZone, zonedTime, zonedToUtc, type Weekday } from "./zone.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
+export { DAYS, isOpen, local, parseHours, toUtc, weekday, type Day, type Hours } from "./hours.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
 export { APPT_DAYS_AHEAD, APPT_METHODS, APPT_STATES, MAX_DURATION, MAX_RANGE_DAYS, MIN_DURATION, createApptApp, rangeDays, readApptAvailability, readApptCustomer, readApptMethod, readApptRequest, unknownAppointment, type ApptAdapter, type ApptAvailability, type ApptCustomer, type ApptMethod, type ApptRequest, type ApptState } from "./appt.ts";
 export { JOB_STATES, MAX_ADD_ONS, MAX_ANSWERS, MAX_DAYS_AHEAD_QUOTE, MAX_DESCRIPTION, MAX_JOB_LINES, MAX_JOB_QUANTITY, MAX_PREFERRED_DATES, PRICE_MODELS, QUOTE_METHODS, SERVICE_ID, createQuoteApp, estimateBody, inServiceArea, needsVisitBody, priceEstimate, quoteOffers, readEstimate, readJobRequest, readPostalCode, readQuoteMethod, unknownJob, type EstimateLine, type EstimateProblem, type EstimateRequest, type JobAddress, type JobLine, type JobRequestExtras, type JobState, type PriceModel, type Priced, type QuoteAdapter, type QuoteAddOn, type QuoteService, type SignedQuoteOffer } from "./quote.ts";
