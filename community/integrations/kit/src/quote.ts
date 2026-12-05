@@ -12,12 +12,11 @@
  * Kept in this one file, beside the other contracts, so that it adds to the kit without changing it: the signed
  * offers of quote/1 (`quoteOffers`) follow offers.ts's rules with an offer kind of their own.
  */
-import { signJws, verifyJws } from "./jws.ts";
 import { AdapterError, bad } from "./errors.ts";
 import { readNote } from "./customer.ts";
 import { createContractApp, within, type Handler } from "./app.ts";
 import { dayNumber, DAY_MS, isoSeconds } from "./stay.ts";
-import { canonical } from "./offers.ts";
+import { contractOffers, type SignedContractOffer } from "./offers.ts";
 import { dateTime, MENU_ID } from "./order.ts";
 import type { Conn, Kit } from "./kit.ts";
 
@@ -35,8 +34,6 @@ export const MAX_PREFERRED_DATES = 3;
 export const MAX_DAYS_AHEAD_QUOTE = 365;
 /** A job's description, as the customer typed it: sent only with the request. */
 export const MAX_DESCRIPTION = 2000;
-/** An offer is valid at most this long (stay/1 §6.1, and the same in every contract). */
-const MAX_OFFER_MS = 15 * 60_000;
 
 /** How a service is priced (quote-1.md §5). */
 export const PRICE_MODELS = ["fixed", "from", "per_unit", "on_request"] as const;
@@ -281,52 +278,20 @@ export function priceEstimate(catalog: QuoteService[], est: EstimateRequest, are
   return { state: "estimate", lines, subtotal, basis: lines.some((l) => l.from) ? "from" : "fixed", taxable: lines.some((l) => l.taxable) };
 }
 
-export type SignedQuoteOffer = { kind: "signed_quote_offer"; protocol_version: "0.1"; offer: Record<string, unknown>; signature: { jws: string } };
+export type SignedQuoteOffer = SignedContractOffer<"quote_offer">;
 
 /**
  * Signed offers of quote/1 (§6.1), by the rules of offers.ts: signed with the adapter's key, valid at most 15
  * minutes, `canonical_domain` the base_url's host, `node_id` the listing's id, and an `offer_id` that carries,
- * sealed, the connection it was made for and whatever the adapter needs again. Nothing is stored.
+ * sealed, the connection it was made for and whatever the adapter needs again. Nothing is stored. `read` refuses
+ * with "offer is not an estimate ...".
  */
 export function quoteOffers<T extends object>(kit: Kit<T>) {
-  const { cfg } = kit;
+  const base = contractOffers(kit, "quote_offer");
   return {
-    draft(conn: Conn<T>, request: EstimateRequest, options: { keep?: unknown; validMs?: number } = {}): Record<string, unknown> {
-      const made = kit.now();
-      return {
-        kind: "quote_offer",
-        protocol_version: "0.1",
-        contract: "quote/1",
-        canonical_domain: cfg.baseUrl.hostname,
-        node_id: cfg.listingId,
-        offer_id: kit.offers.id(conn, options.keep ?? null),
-        generated_at: isoSeconds(made),
-        valid_until: isoSeconds(made + Math.min(Math.max(options.validMs ?? 10 * 60_000, 1000), MAX_OFFER_MS)),
-        request,
-        agent_permission: { may_quote_as_official_direct_offer: true },
-      };
-    },
-    sign(offer: Record<string, unknown>): SignedQuoteOffer {
-      if (offer.kind !== "quote_offer") throw new Error("An offer of this kind is a quote_offer.");
-      return { kind: "signed_quote_offer", protocol_version: "0.1", offer, signature: { jws: signJws(offer, cfg.signingKey, cfg.publicKey.kid!) } };
-    },
-    /** As offers.ts `read`: this adapter's quote offer, for this connection, that a request can be made from. Throws 400 otherwise. */
-    read<K = unknown>(conn: Conn<T>, jws: unknown): { offer: Record<string, unknown>; kept: K; key: string } {
-      const v = verifyJws(jws, { keys: [cfg.publicKey] });
-      const text = v.ok && typeof v.payload.offer_id === "string" ? kit.vault.openText("offer", v.payload.offer_id) : null;
-      if (!v.ok || text === null || v.payload.kind !== "quote_offer") throw bad("offer is not an estimate this adapter signed.");
-      let inside: unknown;
-      try {
-        inside = JSON.parse(text);
-      } catch {
-        inside = null;
-      }
-      if (!Array.isArray(inside) || inside[0] !== conn.id) throw bad("offer is not an estimate for this connection.");
-      if ((v.payload.availability as { available?: unknown } | undefined)?.available !== true) throw bad("offer is not an estimate a request can be made from.");
-      return { offer: v.payload, kept: inside[1] as K, key: kit.offers.key(v.payload.offer_id as string) };
-    },
-    expired: (offer: Record<string, unknown>): boolean => kit.offers.validUntil(offer) <= kit.now(),
-    same: (offer: Record<string, unknown>, request: EstimateRequest): boolean => canonical(offer.request) === canonical(request),
+    ...base,
+    draft: (conn: Conn<T>, request: EstimateRequest, options: { keep?: unknown; validMs?: number } = {}) => base.draft(conn, request, options),
+    same: (offer: Record<string, unknown>, request: EstimateRequest): boolean => base.same(offer, request),
   };
 }
 

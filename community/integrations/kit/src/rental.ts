@@ -20,7 +20,7 @@
  */
 import { AdapterError, bad } from "./errors.ts";
 import { createContractApp, within, type Handler } from "./app.ts";
-import { contractOffers, type OfferKind } from "./offers.ts";
+import { contractOffers, type SignedContractOffer } from "./offers.ts";
 import { dateTime, MENU_ID } from "./order.ts";
 import { isoSeconds } from "./stay.ts";
 import type { Conn, Kit } from "./kit.ts";
@@ -43,7 +43,7 @@ export const MAX_WINDOW_DAYS = 31;
 export const MAX_RENTAL_AHEAD_DAYS = 400;
 /** At most this many of one resource in one rental (desks for a team, bikes for a group). */
 export const MAX_RENTAL_QUANTITY = 50;
-export const MAX_EXTRAS = 20;
+export const MAX_RENTAL_EXTRAS = 20;
 /** A start a little in the past (a slow chat) is still "now". */
 const PAST_SLACK_MS = 5 * 60_000;
 const DAY = 86_400_000;
@@ -117,7 +117,7 @@ export function readRentalRequest(body: Record<string, unknown>, now: number = D
   const r = readRange(body.start, body.end, { now, maxDays: MAX_RENTAL_DAYS });
   if (r.startMs < now - PAST_SLACK_MS) throw bad("start has passed.");
   const raw = body.extras === undefined || body.extras === null ? [] : body.extras;
-  if (!Array.isArray(raw) || raw.length > MAX_EXTRAS) throw bad(`extras must be a list of at most ${MAX_EXTRAS}.`);
+  if (!Array.isArray(raw) || raw.length > MAX_RENTAL_EXTRAS) throw bad(`extras must be a list of at most ${MAX_RENTAL_EXTRAS}.`);
   const extras = raw.map((x, i) => {
     const e = x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : null;
     if (!e) throw bad(`extras[${i}] must be an object.`);
@@ -186,54 +186,11 @@ export function cheapestRate(rates: Rate[], ms: number): { unit: RateUnit; units
   return best;
 }
 
-const formatters = new Map<string, Intl.DateTimeFormat>();
-function zoned(ms: number, timeZone: string) {
-  let f = formatters.get(timeZone);
-  if (!f) {
-    f = new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    formatters.set(timeZone, f);
-  }
-  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
-  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, seconds: Number(p.second), minutes: Number(p.hour) * 60 + Number(p.minute) };
-}
-
-/** True for an IANA time zone this runtime knows (Europe/Amsterdam, UTC). */
-export function validTimeZone(timeZone: unknown): timeZone is string {
-  if (typeof timeZone !== "string" || !/^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+$|^UTC$/.test(timeZone)) return false;
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** An instant as a location reads it: `2027-03-12T09:30` in its time zone. */
-export const localDateTime = (ms: number, timeZone: string) => {
-  const p = zoned(ms, timeZone);
-  return `${p.date}T${p.time}`;
-};
-
-/**
- * The instant of a local wall-clock time (`2027-03-12T09:30`, or a date and minutes since midnight) in `timeZone`.
- * In a daylight-saving gap the time an hour later; in the repeated hour, the first.
- */
-export function zonedTime(local: string, timeZone: string): number {
-  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(local);
-  if (!m) return NaN;
-  const wall = Date.parse(`${m[1]}T00:00:00Z`) + (Number(m[2]) * 60 + Number(m[3])) * 60_000 + Number(m[4] ?? 0) * 1000;
-  if (Number.isNaN(wall)) return NaN;
-  let guess = wall;
-  // Two passes find the offset at that moment, also across a change of offset.
-  for (let i = 0; i < 2; i++) {
-    const p = zoned(guess, timeZone);
-    guess += wall - (Date.parse(`${p.date}T00:00:00Z`) + p.minutes * 60_000 + p.seconds * 1000);
-  }
-  return guess;
-}
+// Local time (validTimeZone, localDateTime, zonedTime) is zone.ts's, shared with appt/1 and activity/1.
+export { localDateTime, validTimeZone, zonedTime } from "./zone.ts";
 
 /** The kind of signed offer rental/1 makes (rental/1 §6.1). */
-export type SignedRentalOffer = { kind: "signed_rental_offer"; protocol_version: "0.1"; offer: Record<string, unknown>; signature: { jws: string } };
+export type SignedRentalOffer = SignedContractOffer<"rental_offer">;
 
 /**
  * Signed `rental_offer`s, by the rules of every contract after stay/1 (offers.ts): the adapter's key, at most 15
@@ -241,14 +198,11 @@ export type SignedRentalOffer = { kind: "signed_rental_offer"; protocol_version:
  * the adapter keeps. `same` compares the rental BizPlug sends at /v1/book with the one signed.
  */
 export function rentalOffers<T extends object>(kit: Kit<T>) {
-  // offers.ts knows order/1 and table/1 by name; a rental offer is the same machinery under its own kind.
-  const base = contractOffers(kit, "rental_offer" as unknown as OfferKind);
+  const base = contractOffers(kit, "rental_offer");
   return {
-    draft: (conn: Conn<T>, request: RentalRequest, options: { keep?: unknown; validMs?: number } = {}): Record<string, unknown> => ({ ...base.draft(conn, request, options), contract: "rental/1" }),
-    sign: (offer: Record<string, unknown>) => base.sign(offer) as unknown as SignedRentalOffer,
-    read: base.read,
-    expired: base.expired,
-    same: (offer: Record<string, unknown>, request: RentalRequest) => base.same(offer, request as unknown as Record<string, unknown>),
+    ...base,
+    draft: (conn: Conn<T>, request: RentalRequest, options: { keep?: unknown; validMs?: number } = {}) => base.draft(conn, request, options),
+    same: (offer: Record<string, unknown>, request: RentalRequest): boolean => base.same(offer, request),
   };
 }
 

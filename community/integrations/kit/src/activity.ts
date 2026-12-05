@@ -13,7 +13,7 @@
  */
 import { bad } from "./errors.ts";
 import { createContractApp, within, type Handler } from "./app.ts";
-import { contractOffers, type OfferKind, type SignedContractOffer } from "./offers.ts";
+import { contractOffers } from "./offers.ts";
 import { dateTime } from "./order.ts";
 import { DAY_MS, dayNumber, isoDay, isoSeconds } from "./stay.ts";
 import type { Conn, Kit } from "./kit.ts";
@@ -29,7 +29,7 @@ export const MAX_TICKETS = 100;
 export const MAX_EXTRA_QUANTITY = 99;
 /** At most this many ticket lines and extras in one quote. */
 export const MAX_TICKET_LINES = 10;
-export const MAX_EXTRAS = 20;
+export const MAX_ACTIVITY_EXTRAS = 20;
 /** A requested start a little in the past (a slow chat) is still bookable when the business allows it. */
 const PAST_SLACK_MS = 5 * 60_000;
 
@@ -129,7 +129,7 @@ export function readActivityRequest(body: Record<string, unknown>, now: number =
   });
   if (!tickets.length) throw bad("tickets must name at least one ticket.");
   if (tickets.reduce((n, t) => n + t.quantity, 0) > MAX_TICKETS) throw bad(`At most ${MAX_TICKETS} tickets in one booking.`);
-  const extras = body.extras === undefined || body.extras === null ? [] : lines(body.extras, "extras", MAX_EXTRAS, (l, f) => {
+  const extras = body.extras === undefined || body.extras === null ? [] : lines(body.extras, "extras", MAX_ACTIVITY_EXTRAS, (l, f) => {
     const x = id(l.id, `${f}.id`, "/v1/products");
     return { key: x, id: x, quantity: quantity(l.quantity, `${f}.quantity`, MAX_EXTRA_QUANTITY) };
   });
@@ -159,68 +159,17 @@ export function readActivityMethod(body: Record<string, unknown>, allowed: reado
  * `contract: "activity/1"`.
  */
 export function activityOffers<T extends object>(kit: Kit<T>) {
-  const base = contractOffers(kit, "activity_offer" as OfferKind);
+  const base = contractOffers(kit, "activity_offer");
   return {
     ...base,
-    draft: (conn: Conn<T>, request: ActivityRequest, options: { keep?: unknown; validMs?: number } = {}): Record<string, unknown> => ({
-      ...base.draft(conn, request as unknown as Record<string, unknown>, options),
-      contract: "activity/1",
-    }),
-    sign: (offer: Record<string, unknown>) => base.sign(offer) as unknown as Omit<SignedContractOffer, "kind"> & { kind: "signed_activity_offer" },
+    draft: (conn: Conn<T>, request: ActivityRequest, options: { keep?: unknown; validMs?: number } = {}) => base.draft(conn, request, options),
+    same: (offer: Record<string, unknown>, request: ActivityRequest): boolean => base.same(offer, request),
   };
 }
 
-// ---------- local time ----------
+// ---------- local time: zone.ts's, shared with appt/1 and rental/1 ----------
 
-const formatters = new Map<string, Intl.DateTimeFormat>();
-function parts(ms: number, timeZone: string) {
-  let f = formatters.get(timeZone);
-  if (!f) {
-    f = new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    formatters.set(timeZone, f);
-  }
-  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
-  return { date: `${p.year}-${p.month}-${p.day}`, minutes: Number(p.hour) * 60 + Number(p.minute), seconds: Number(p.second) };
-}
-
-/** True for an IANA time zone this runtime knows (Europe/Rome, Asia/Dubai, UTC). */
-export function isTimeZone(timeZone: unknown): timeZone is string {
-  if (typeof timeZone !== "string" || !/^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+$|^UTC$/.test(timeZone)) return false;
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** An instant as the business reads it: its local date and "HH:MM". */
-export function localTime(ms: number, timeZone: string): { date: string; time: string } {
-  const p = parts(ms, timeZone);
-  return { date: p.date, time: `${String(Math.floor(p.minutes / 60)).padStart(2, "0")}:${String(p.minutes % 60).padStart(2, "0")}` };
-}
-
-/**
- * The UTC instant (ms) of a local date and wall-clock time ("09:30" or "09:30:00") where the business is. In a DST
- * gap (a time that does not exist that night) the time an hour later; in the repeated hour, the first of the two.
- * NaN when the date or time cannot be read.
- */
-export function zonedTime(date: string, time: string, timeZone: string): number {
-  const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(time);
-  const d = dayNumber(date);
-  if (!m || Number.isNaN(d) || Number(m[1]) > 24 || Number(m[2]) > 59) return NaN;
-  const wall = d * DAY_MS + (Number(m[1]) * 60 + Number(m[2])) * 60_000 + Number(m[3] ?? 0) * 1000;
-  let guess = wall;
-  // Two passes find the offset at that moment, also across a DST change.
-  for (let i = 0; i < 2; i++) {
-    const p = parts(guess, timeZone);
-    guess += wall - (Date.parse(`${p.date}T00:00:00Z`) + p.minutes * 60_000 + p.seconds * 1000);
-  }
-  // The repeated hour: an hour earlier reads the same wall time, take the first.
-  const earlier = parts(guess - 3600_000, timeZone);
-  if (Date.parse(`${earlier.date}T00:00:00Z`) + earlier.minutes * 60_000 + earlier.seconds * 1000 === wall) guess -= 3600_000;
-  return guess;
-}
+export { isTimeZone, localTime, zonedTime } from "./zone.ts";
 
 // ---------- routes ----------
 
