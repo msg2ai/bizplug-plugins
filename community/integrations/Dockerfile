@@ -30,6 +30,18 @@ COPY restaurants/tilby/package.json restaurants/tilby/
 COPY restaurants/tilby/src restaurants/tilby/src
 COPY appointments/calcom/package.json appointments/calcom/
 COPY appointments/calcom/src appointments/calcom/src
+COPY associations/wildapricot/package.json associations/wildapricot/
+COPY associations/wildapricot/src associations/wildapricot/src
+COPY home-services/jobber/package.json home-services/jobber/
+COPY home-services/jobber/src home-services/jobber/src
+COPY rentals/booqable/package.json rentals/booqable/
+COPY rentals/booqable/src rentals/booqable/src
+COPY retail/shopify/package.json retail/shopify/
+COPY retail/shopify/src retail/shopify/src
+COPY retail/woocommerce/package.json retail/woocommerce/
+COPY retail/woocommerce/src retail/woocommerce/src
+COPY tours-activities/bokun/package.json tours-activities/bokun/
+COPY tours-activities/bokun/src tours-activities/bokun/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80

@@ -53,7 +53,21 @@ export type AdapterModule = {
   /** The listing's id, and the path the adapter answers under when several share a process. */
   id: string;
   create: (env: Env, deps: { store: Kv; fetch?: FetchLike; now?: () => number }) => { handle: Handler; cfg: KitConfig; notes?: string[]; contract?: string };
+  /**
+   * What this adapter needs of its own beyond what every adapter reads, when it cannot start without it outside
+   * development (an OAuth app's id and secret, a store that survives a restart). Served with others (server.mts), an
+   * adapter whose start fails while one of these is missing is skipped with a log line, so one adapter that is not
+   * set up never stops the others; named in ADAPTERS, or run alone, it fails the start as before.
+   */
+  needs?: { env?: string[]; durableStore?: boolean };
 };
+
+/** The part of `needs` that is missing from `env` and `store`: the names of unset variables, and "a durable STORE_URL". */
+export function missingNeeds(needs: AdapterModule["needs"], env: Env, store: { durable?: boolean }): string[] {
+  const missing = (needs?.env ?? []).filter((k) => !env[k]?.trim());
+  if (needs?.durableStore && !store.durable) missing.push("a durable STORE_URL");
+  return missing;
+}
 
 /** Each adapter's handler under `/<its base path>`; anything else is nobody's. */
 export function mount(apps: { cfg: KitConfig; handle: Handler; contract?: string }[]): Handler {
@@ -68,19 +82,27 @@ export function mount(apps: { cfg: KitConfig; handle: Handler; contract?: string
   };
 }
 
-export type Running = { server: Server; port: number; apps: { id: string; cfg: KitConfig; handle: Handler; notes?: string[]; contract?: string }[]; store: Kv; close: () => Promise<void> };
+export type Running = {
+  server: Server;
+  port: number;
+  apps: { id: string; cfg: KitConfig; handle: Handler; notes?: string[]; contract?: string }[];
+  /** Adapters served with others that were left out because what they need of their own is not set (`needs`). */
+  skipped: { id: string; missing: string[] }[];
+  store: Kv;
+  close: () => Promise<void>;
+};
 
 /**
  * Builds the adapters from the environment and listens. `--dev` on the command line (or ADAPTER_DEV=on) fills in
  * everything a try-out on localhost needs (dev.ts); without it every required variable must be set.
  */
-export async function run(adapters: AdapterModule[], options: { env?: Env; argv?: string[]; port?: number; quiet?: boolean; fetch?: FetchLike; devDir?: string } = {}): Promise<Running> {
+export async function run(adapters: AdapterModule[], options: { env?: Env; argv?: string[]; port?: number; quiet?: boolean; log?: (line: string) => void; fetch?: FetchLike; devDir?: string } = {}): Promise<Running> {
   const argv = options.argv ?? process.argv.slice(2);
   let env: Env = { ...(options.env ?? process.env) };
   const dev = argv.includes("--dev") || env.ADAPTER_DEV === "on";
   const port = options.port ?? (Number(env.PORT) || 8787);
   if (dev) env = devEnv(env, port, options.devDir);
-  const log = options.quiet ? () => undefined : (line: string) => console.log(line);
+  const log = options.log ?? (options.quiet ? () => undefined : (line: string) => console.log(line));
 
   const wanted = (env.ADAPTERS ?? "").split(/[\s,]+/).filter(Boolean);
   const unknown = wanted.filter((id) => !adapters.some((a) => a.id === id));
@@ -91,19 +113,29 @@ export async function run(adapters: AdapterModule[], options: { env?: Env; argv?
   const store = await openStore(env);
   const shared = adapters.length > 1;
   const root = (env.ADAPTER_BASE_URL ?? "").trim().replace(/\/+$/, "");
-  let apps: Running["apps"];
+  let apps: Running["apps"] = [];
+  const skipped: Running["skipped"] = [];
   let server: Server;
   try {
-    apps = chosen.map((a) => {
+    for (const a of chosen) {
       // Several adapters: each under its own id, which is then also its listing id.
       const own: Env = shared ? { ...env, ADAPTER_BASE_URL: root ? `${root}/${a.id}` : "", LISTING_ID: a.id } : env;
       try {
-        return { id: a.id, ...a.create(own, { store, ...(options.fetch ? { fetch: options.fetch } : {}) }) };
+        apps.push({ id: a.id, ...a.create(own, { store, ...(options.fetch ? { fetch: options.fetch } : {}) }) });
       } catch (e) {
+        // Served with others and not asked for by name: an adapter whose own settings are missing is left out, and
+        // says so, rather than stopping every other adapter. Any other failure stops the start, as it always has.
+        const missing = shared && !wanted.includes(a.id) ? missingNeeds(a.needs, own, store) : [];
+        if (missing.length) {
+          skipped.push({ id: a.id, missing });
+          log(`${a.id}: skipped, not set up: needs ${missing.join(", ")} (name it in ADAPTERS to make this an error)`);
+          continue;
+        }
         // Among several adapters, the one that would not start is named.
         throw shared && e instanceof Error ? new Error(`${a.id}: ${e.message}`) : e;
       }
-    });
+    }
+    if (!apps.length) throw new Error(`No adapter to run: every one is missing what it needs (${skipped.map((x) => `${x.id}: ${x.missing.join(", ")}`).join("; ")}).`);
     const handle = apps.length === 1 && !shared ? apps[0].handle : mount(apps);
     server = createServer(listener(handle, apps.length === 1 ? apps[0].cfg.name : "bizplug-adapters"));
     // A caller that sends its request too slowly is let go: BizPlug sends a whole call at once, at most 1 MB.
@@ -120,7 +152,7 @@ export async function run(adapters: AdapterModule[], options: { env?: Env; argv?
   }
   const listening = (server.address() as { port: number }).port;
   for (const a of apps) {
-    log(`${a.cfg.name}: ${a.cfg.baseUrl} (port ${listening}); store: ${store.kind}; BizPlug's signature required on ${a.cfg.requireSignedReads ? "every call" : "connect and book"}${a.cfg.testMode ? "; TEST SIGNATURES ACCEPTED" : ""}`);
+    log(`${a.cfg.name} (${a.contract ?? "stay/1"}): ${a.cfg.baseUrl} (port ${listening}); store: ${store.kind}; BizPlug's signature required on ${a.cfg.requireSignedReads ? "every call" : "connect and book"}${a.cfg.testMode ? "; TEST SIGNATURES ACCEPTED" : ""}`);
     if (a.cfg.bizplugKeys) log(`${a.cfg.name}: trusting the key set in BIZPLUG_KEYS_JSON, not BizPlug's own`);
     for (const note of a.notes ?? []) log(`${a.cfg.name}: ${note}`);
   }
@@ -132,7 +164,7 @@ export async function run(adapters: AdapterModule[], options: { env?: Env; argv?
     await new Promise((ok) => server.close(ok));
     await store.close?.();
   };
-  return { server, port: listening, apps, store, close };
+  return { server, port: listening, apps, skipped, store, close };
 }
 
 /** `run`, for an adapter's own server.ts: a start that fails says why in one line and exits; SIGTERM closes cleanly. */

@@ -545,4 +545,12 @@ export function createJobber(env: Env, deps: Deps = {}) {
 }
 
 /** The adapter as a server runs it (../../../kit/src/server.ts). */
-export const jobber: AdapterModule = { id: "jobber", create: (env, deps) => createJobber(env, deps) };
+/**
+ * Outside development Jobber needs its OAuth app and a store that keeps renewed tokens: served with other adapters
+ * (server.mts) without them it is skipped with a log line, not a failed start (kit/src/server.ts `needs`).
+ */
+export const jobber: AdapterModule = {
+  id: "jobber",
+  needs: { env: ["JOBBER_CLIENT_ID", "JOBBER_CLIENT_SECRET"], durableStore: true },
+  create: (env, deps) => createJobber(env, deps),
+};
