@@ -437,6 +437,8 @@ An open listing needs public source under an open-source licence, and it may liv
 | [../associations/wildapricot/](../associations/wildapricot/) | DRAFT `track/1`: a member directory, a look-up that needs a second detail and is rate-limited, a request and its state; no offer. |
 | [../retail/woocommerce/](../retail/woocommerce/) | DRAFT `order/1` for shops at a merchant's own address: an address checked to be public, a key sent as Basic auth or query string, tax worked out exactly from the store's rates, an order made pending and checked against the signed total before it counts. |
 
+These are the adapters merged here. More are in open pull requests, at least one for every contract: [contracts/README.md](contracts/README.md) lists them all per contract.
+
 ## Security checklist
 
 The kit does the first half without being asked: BizPlug's signature on every call and each accepted once, sealed tokens with a key derived for each use, links nobody else can make, errors and logs without secrets ([Security](README.md#security)). The second half is yours:

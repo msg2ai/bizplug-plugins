@@ -7,30 +7,32 @@ Researched December 2026. A catalog for engineers choosing which adapter to buil
 - **[V]** read in the vendor's official docs during this research. **[S]** secondary source only (search summary, aggregator, help page, blog). **[?]** not found or not reachable.
 - Many vendor doc sites could not be fetched during this pass (DNS failures, 403/401, index-only pages), so most rows lean on [S]. Treat [S] and [?] as leads to confirm before you start, not as facts. Plans, prices and approval rules change; check the vendor page the same day you start.
 - Status: **buildable now** = self-serve credential plus docs enough to build and test against a stand-in or a free/trial account. **on request** = you must ask the vendor (email, form, support) or a plan upgrade is needed before you get a credential or sandbox. **partner-only** = signed agreement or approval program first. **avoid** = no API, shut down, or not for customers.
-- "Fits" names the contract. `appt/1` (draft, reference Cal.com), `order/1` and `table/1` (draft, reference Tilby), `quote/1` (draft, reference Jobber), `stay/1` (live: Guesty, Lodgify, Hospitable). "needs new contract" means the platform's shape is not covered today (see [Contract gaps](#contract-gaps)).
+- "Fits" names the contract. `stay/1` (live), and the DRAFT contracts in [kit/contracts/](kit/contracts/README.md): `order/1`, `table/1`, `appt/1`, `quote/1`, `activity/1`, `rental/1` and `track/1`. Their reference adapters are listed there and in the line below. "needs new contract" means the platform's shape was not covered when this was researched (see [Contract gaps](#contract-gaps)); `activity/1`, `rental/1` and `track/1` have been drafted since.
 - Regions: BizPlug has clients in Qatar, Italy and the US. Where a platform is not available there, the row says so.
 - Evidence and longer notes live outside the repo (per-engine research files); each row's docs link is the place to re-verify.
 
-Already built or in progress, so not in the wanted list: stay/1 Guesty, Lodgify, Hospitable; Tilby (order/1, table/1); Shopify, WooCommerce (order/1, being built); Cal.com (appt/1); Jobber (quote/1).
+**Already built, so not in the wanted list.** On main, each in its folder under `community/integrations/`: Guesty, Lodgify, Hospitable (`vacation-rentals/`, stay/1); Tilby (`restaurants/tilby`, order/1 and table/1); Shopify, WooCommerce (`retail/`, order/1); Cal.com (`appointments/calcom`, appt/1); Jobber (`home-services/jobber`, quote/1); Bókun (`tours-activities/bokun`, activity/1); Booqable (`rentals/booqable`, rental/1); Wild Apricot (`associations/wildapricot`, track/1).
+
+In an open pull request, not merged yet: Smoobu [#56](https://github.com/msg2ai/bizplug-plugins/pull/56), Beds24 [#61](https://github.com/msg2ai/bizplug-plugins/pull/61), Hostaway [#63](https://github.com/msg2ai/bizplug-plugins/pull/63), Cloudbeds [#64](https://github.com/msg2ai/bizplug-plugins/pull/64) (stay/1); BigCommerce [#65](https://github.com/msg2ai/bizplug-plugins/pull/65), Odoo [#66](https://github.com/msg2ai/bizplug-plugins/pull/66), Foodics [#67](https://github.com/msg2ai/bizplug-plugins/pull/67), Loyverse [#70](https://github.com/msg2ai/bizplug-plugins/pull/70), Clover [#71](https://github.com/msg2ai/bizplug-plugins/pull/71), Lightspeed Restaurant [#78](https://github.com/msg2ai/bizplug-plugins/pull/78) (order/1); resOS [#68](https://github.com/msg2ai/bizplug-plugins/pull/68) (table/1); SimplyBook.me [#54](https://github.com/msg2ai/bizplug-plugins/pull/54), Acuity Scheduling [#57](https://github.com/msg2ai/bizplug-plugins/pull/57), Calendly [#62](https://github.com/msg2ai/bizplug-plugins/pull/62), Zoho Bookings [#69](https://github.com/msg2ai/bizplug-plugins/pull/69), Mindbody [#72](https://github.com/msg2ai/bizplug-plugins/pull/72), NexHealth [#73](https://github.com/msg2ai/bizplug-plugins/pull/73), HubSpot Meetings [#74](https://github.com/msg2ai/bizplug-plugins/pull/74), Open Dental [#75](https://github.com/msg2ai/bizplug-plugins/pull/75), Dentally [#76](https://github.com/msg2ai/bizplug-plugins/pull/76), Zenoti [#77](https://github.com/msg2ai/bizplug-plugins/pull/77), Boulevard [#79](https://github.com/msg2ai/bizplug-plugins/pull/79) (appt/1); ServiceM8 [#55](https://github.com/msg2ai/bizplug-plugins/pull/55) (quote/1); Rezdy [#58](https://github.com/msg2ai/bizplug-plugins/pull/58) (activity/1); Checkfront [#60](https://github.com/msg2ai/bizplug-plugins/pull/60) (rental/1); Airtable, as `airtable-members` [#59](https://github.com/msg2ai/bizplug-plugins/pull/59) (track/1).
 
 ## Wanted adapters: build one (best first)
 
-Ranked by reach (users, and fit for Qatar/Italy/US) times how buildable it is today. Platforms already in progress are left out.
+Ranked by reach (users, and fit for Qatar/Italy/US) times how buildable it is today. Platforms already built or in an open pull request (above) are left out.
 
 | # | Platform | Engine | Contract | Why it is here | Check first |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Cloudbeds** | stay | stay/1, no change | API key from the property account, docs in an llms.txt index [V], global PMS. | A test property: sandbox is by email to integrations@cloudbeds.com [V]. |
-| 2 | **Hostaway** | stay | stay/1, no change | Dashboard-made client secret, OAuth client-credentials, 24-month token [V]. | Plan gate and a trial account [?]. |
-| 3 | **Calendly** | appt | appt/1 | Personal token or OAuth, available-times plus `POST /invitees`, webhooks on every plan [V]. Largest scheduling reach. | Payment-required event types cannot be booked by API [V]; no price or images. |
-| 4 | **BigCommerce** | order | order/1 | Static store-level `X-Auth-Token` fits the `fields` connect [V]. | Quote and hold are local (no draft object); trial store [?]. |
-| 5 | **Beds24** | stay | stay/1, no change | Invite code to refresh token, self-serve [V]; strong in EU/UK [S]. | Refresh logic; no sandbox found. |
-| 6 | **Zoho Bookings** | appt | appt/1 | Self-serve OAuth client; data centers include EU, India and Saudi Arabia [V], the only appt option with Gulf-region data. | One date per availability call; store the data-center domain in the token. |
-| 7 | **ServiceM8** | quote | quote/1 | Private-app API key, self-serve [V]; AU/NZ/UK/US. | Few prices or images in services; no sandbox stated. |
-| 8 | **Mindbody** | appt | appt/1 | Free sandbox (SiteId -99) [S], widest wellness/fitness reach. | Live use needs Mindbody approval and per-site activation [S]. |
-| 9 | **Airtable + Google Sheets** | track | track (new) | Universal fallback for the small-org long tail (chambers, directories, nonprofits); free to test [S]. Sheets quota 300 requests/min per project [V]. | Needs a field-mapping convention; see gaps. |
-| 10 | **Foodics** | order | order/1 | The main Qatar/Saudi POS: `orders_calculator`, create, cancel, sandbox at `api-sandbox.foodics.com`, non-expiring OAuth tokens [V]. | App and sandbox are created by email to support@foodics.com [V]; regions served not stated in docs [?]. |
+| 1 | **Square** (Catalog + Orders, Appointments) | order, appt | order/1, appt/1 | Fully self-serve, free sandbox with 10 test accounts; CalculateOrder, DRAFT order and PICKUP fit order/1, and Appointments has the best catalog (prices and images) [V]. | Not in Italy or Qatar [V/S]; Appointments writes need a paid Plus/Premium plan [V]. |
+| 2 | **Google Sheets** | track | track/1 | Universal fallback for the small-org long tail, next to Airtable; free to test [V]. | 300 requests/min per project, 60/min per user [V]; needs the same field-mapping convention as the Airtable adapter. |
+| 3 | **Cliniko** | appt | appt/1 | Per-user API key, self-serve [V]; clinics. | Regional shards (au1 etc.) go in the sealed token [V]; trial [?]. |
+| 4 | **PrestaShop** | order | order/1 | Merchant enables the webservice [V]; EU strong [S]. | Self-hosted: the shop URL goes in the token; totals are computed locally. |
+| 5 | **Ecwid** | order | order/1 | Custom app secret token or OAuth [V]. | No test mode: use a spare store [V]; plan gate [?]. |
+| 6 | **Zid** | order | order/1 | Self-serve Partner Dashboard app, draft orders [V]; KSA and MENA, the nearest open option to Qatar [S]. | OAuth2 plus `X-Manager-Token`, both rotate [V]; payment only through a ZidPay link. |
+| 7 | **OwnerRez** | stay | stay/1, no change | Personal token for one's own account, OAuth app for many [V]. | US-centric [S]; sandbox [?]. |
+| 8 | **Mews** | stay | stay/1, no change | Public demo at `api.mews-demo.com` [V]; EU strong [S]. | Production needs certification [V]; a BizPlug-level ClientToken plus a per-business AccessToken. |
+| 9 | **Pretix** | activity | activity/1 | Token from team settings, hosted or self-hosted [V]; EU, usable in Italy [S]. | A test-mode event [?]; `simulate` as the quote step. |
+| 10 | **Microsoft Bookings** | appt | appt/1 | Graph API on M365 Business Premium [V]; global per tenant. | Tenant admin consent; shared bookings only [V]. |
 
-Next in line: Cliniko (appt, per-user key [V]), Rezdy (needs the dated-slot contract), Square Appointments and Square orders (not in Italy or Qatar), Ecwid, Pretix (events, EU), Open311 (track, open standard), OfficeRnD (coworking), Smoobu and OwnerRez (stay/1), Resos (table/1), HubSpot/Pipedrive (quote fallback), AirLabs/AviationStack (airlines).
+Next in line: Lightspeed Retail X-Series (order/1), Open311 (track/1, open standard), HubSpot CRM and Pipedrive (quote/1 fallback), OfficeRnD (coworking), Housecall Pro and Zuper (quote/1), AirLabs/AviationStack (airlines, track/1), and Vagaro (appt/1, on request).
 
 ## appt (32 industries)
 
@@ -38,26 +40,26 @@ Contract appt/1: services with price (and image where the vendor has one), slots
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cal.com | appt/1 (reference) | Self-serve API key; most endpoints list Teams/Orgs plan [V] | Bearer `cal_...` key, or OAuth [V] | Test keys exist [V] | Global, self-host possible | in progress | [docs](https://cal.com/docs/api-reference/v2/introduction) |
-| Calendly | appt/1 | Personal token (admin/owner) or OAuth app [V] | Bearer / OAuth2 [V] | None documented [?] | Global | buildable now | [docs](https://developer.calendly.com) |
-| Zoho Bookings | appt/1 | Self-serve OAuth client in Zoho API console; plan gate [?] | OAuth2 `Zoho-oauthtoken` [V] | None documented; Free plan has an API quota [V] | 8 data centers incl. EU, India, Saudi Arabia [V] | buildable now | [docs](https://www.zoho.com/bookings/help/api/v1/) |
+| Cal.com | appt/1 (reference) | Self-serve API key; most endpoints list Teams/Orgs plan [V] | Bearer `cal_...` key, or OAuth [V] | Test keys exist [V] | Global, self-host possible | built: `appointments/calcom` | [docs](https://cal.com/docs/api-reference/v2/introduction) |
+| Calendly | appt/1 | Personal token (admin/owner) or OAuth app [V] | Bearer / OAuth2 [V] | None documented [?] | Global | in PR #62 | [docs](https://developer.calendly.com) |
+| Zoho Bookings | appt/1 | Self-serve OAuth client in Zoho API console; plan gate [?] | OAuth2 `Zoho-oauthtoken` [V] | None documented; Free plan has an API quota [V] | 8 data centers incl. EU, India, Saudi Arabia [V] | in PR #69 | [docs](https://www.zoho.com/bookings/help/api/v1/) |
 | Cliniko | appt/1 (clinics) | Per-user API key, self-serve [V] | Basic, key as username [V] | Free trial [?] | Regional shards (au1 etc.) [V] | buildable now | [docs](https://docs.api.cliniko.com/developer-portal) |
 | Square Appointments | appt/1 (best catalog: prices + images) | Self-serve; writes need paid Plus/Premium [V] | OAuth or personal access token [V] | Square Sandbox [V] | US, CA, AU, UK, ES [S]; not Italy or Qatar | buildable now (US/UK/ES) | [docs](https://developer.squareup.com/docs/bookings-api/what-it-is) |
-| Mindbody | appt/1 (classes and appointments) | Self-serve dev account; live needs approval and per-site activation [S] | `Api-Key` + `SiteId` headers [S] | Free sandbox SiteId -99 [S] | Global, US-heavy | buildable now (sandbox); live on request | [docs](https://developers.mindbodyonline.com/PublicDocumentation/V6) |
-| Acuity Scheduling | appt/1 | Self-serve key; top plan only [S] | Basic (user id + key) or OAuth2 [V] | None documented [?] | Global (US-hosted) | buildable now, plan-gated | [docs](https://developers.acuityscheduling.com) |
-| SimplyBook.me | appt/1 | API plugin + key in admin; plan unconfirmed [?] | JSON-RPC `getToken` (company login + key) [V] | None documented [?] | Global, EU/Asia hosts [S] | buildable now (JSON-RPC, clunky) | [docs](https://simplybook.me/en/api/developer-api) |
+| Mindbody | appt/1 (classes and appointments) | Self-serve dev account; live needs approval and per-site activation [S] | `Api-Key` + `SiteId` headers [S] | Free sandbox SiteId -99 [S] | Global, US-heavy | in PR #72 | [docs](https://developers.mindbodyonline.com/PublicDocumentation/V6) |
+| Acuity Scheduling | appt/1 | Self-serve key; top plan only [S] | Basic (user id + key) or OAuth2 [V] | None documented [?] | Global (US-hosted) | in PR #57 | [docs](https://developers.acuityscheduling.com) |
+| SimplyBook.me | appt/1 | API plugin + key in admin; plan unconfirmed [?] | JSON-RPC `getToken` (company login + key) [V] | None documented [?] | Global, EU/Asia hosts [S] | in PR #54 | [docs](https://simplybook.me/en/api/developer-api) |
 | Microsoft Bookings | appt/1 (shared bookings only) | Tenant admin consent; M365 Business Premium [V] | Entra OAuth [V] | M365 dev tenant [?] | Global (per tenant) | buildable now (consent hurdle) | [docs](https://learn.microsoft.com/en-us/graph/api/resources/booking-api-overview) |
-| Zenoti | appt/1 | API key via "backend app" onboarding [V]; plan gate [?] | Key then 24 h access token with refresh [V] | None mentioned [V] | Global, strong Middle East/India [S] | on request | [docs](https://docs.zenoti.com/) |
+| Zenoti | appt/1 | API key via "backend app" onboarding [V]; plan gate [?] | Key then 24 h access token with refresh [V] | None mentioned [V] | Global, strong Middle East/India [S] | in PR #77 | [docs](https://docs.zenoti.com/) |
 | Phorest | appt/1 (salons) | Email api-requests@phorest.com with account number [S] | HTTP Basic issued by support [S] | [?] | EU and US/AU gateways [S] | on request | [docs](https://developer.phorest.com/docs/common-api-use-cases) |
 | Vagaro | appt/1 (limited) | Request in account Developers section; manual review; paid plan [S] | Token API [S] | [?] | US-centric | on request | [docs](https://docs.vagaro.com/) |
-| Boulevard | appt/1 | Client API gated to Enterprise tier [S] | Business ID + API key, GraphQL [S] | Dev sandbox [S] | US | on request | [docs](https://developers.joinblvd.com/2020-01/client-api/overview) |
+| Boulevard | appt/1 | Client API gated to Enterprise tier [S] | Business ID + API key, GraphQL [S] | Dev sandbox [S] | US | in PR #79 | [docs](https://developers.joinblvd.com/2020-01/client-api/overview) |
 | Pabau | appt/1 (med-spa) | Docs hub public; key from account [?] | Account key (sources conflict) [S] | [?] | UK/EU/ME [?] | on request | [docs](https://support.pabau.com/en/pabau2/how-to-access-the-pabau-api-documentation) |
 | Glofox (ABC) | appt/1 (classes) | Email apiactivation@abcfitness.com [S] | Branch ID + key + token headers [S] | [?] | Global | on request | [docs](https://api-portal.glofox.com/api-portal/) |
 | Wodify / Pike13 / TeamUp / Momence | appt/1 (classes) | Tier- or application-gated; details mostly [S] | Key or OAuth [S] | [?] | US-heavy (TeamUp UK/EU) | on request | [Wodify](https://docs.wodify.com/docs/getting-started), [Pike13](https://www.pike13.com/api-developer-center), [TeamUp](https://goteamup.com/features/teamup-api) |
 | Setmore | appt/1 | Email api@setmore.com; Pro plan [V] | OAuth2 [V/S] | None, live accounts only [V] | Global [?] | on request | [docs](https://www.setmore.com/developers) |
 | Timely | appt/1 (salons) | Admin-generated key [V]; plan [?] | API key [V] | [?] | [?] | on request | [docs](https://www.timely.com/api/) |
 | Clio Manage | calendar entries only (legal) | Free dev account after intake review [V] | OAuth2 [V] | Dev account [V] | US, CA, EU, AU instances | on request; not a slot engine | [docs](https://docs.developers.clio.com) |
-| Dentally | appt/1 (dental) | Access process unknown [?] | OAuth-like scopes (weak) | Sandbox host [V] | UK, APAC, CA | on request | [docs](https://developer.dentally.co) |
+| Dentally | appt/1 (dental) | Access process unknown [?] | OAuth-like scopes (weak) | Sandbox host [V] | UK, APAC, CA | in PR #76 | [docs](https://developer.dentally.co) |
 | Doctolib | appt/1 | Partner-only; docs password-gated [S] | Issued by Doctolib [S] | [?] | FR, DE, IT [?] | partner-only | [docs](https://partner-api.doctolib.com/documentation/guide/introduction) |
 | Jane App | read-mostly | Approval-based partner program; API lacks booking-create and availability [V] | OAuth2 + PKCE [S] | Partner sandbox [S] | CA/US/AU/UK | partner-only | [docs](https://developers.jane.app) |
 | Booksy | appt/1 | Partner onboarding only [S] | RS256 JWT then bearer [S] | [?] | US/PL/UK/IT [?] | partner-only | (401 to us) |
@@ -73,34 +75,34 @@ Contract order/1 (catalog with prices and images, signed quote, order, status, c
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| WooCommerce | order/1 | Merchant makes REST keys in settings [V] | Basic key/secret over HTTPS [V] | Any free WP + Woo install [S] | Global, big in Italy [S] | in progress | [docs](https://woocommerce.github.io/woocommerce-rest-api-docs/) |
-| Shopify | order/1 (draft order = hold; cart `checkoutUrl` handoff) | Self-serve app [V]; legacy custom apps no longer creatable; client-credentials tokens only for your own org's stores (24 h) [V]; per-merchant install via OAuth [?] | Admin API token / Storefront token [V] | Free dev store [?] | Global | in progress | [docs](https://shopify.dev/docs/api/admin-graphql/latest/mutations/draftOrderCreate) |
-| BigCommerce | order/1 | Store-level API account, self-serve [V] | Static `X-Auth-Token` + scopes [V] | Trial store [?] | Global | buildable now | [docs](https://docs.bigcommerce.com/docs/start/authentication/api-accounts) |
+| WooCommerce | order/1 | Merchant makes REST keys in settings [V] | Basic key/secret over HTTPS [V] | Any free WP + Woo install [S] | Global, big in Italy [S] | built: `retail/woocommerce` | [docs](https://woocommerce.github.io/woocommerce-rest-api-docs/) |
+| Shopify | order/1 (draft order = hold; cart `checkoutUrl` handoff) | Self-serve app [V]; legacy custom apps no longer creatable; client-credentials tokens only for your own org's stores (24 h) [V]; per-merchant install via OAuth [?] | Admin API token / Storefront token [V] | Free dev store [?] | Global | built: `retail/shopify` | [docs](https://shopify.dev/docs/api/admin-graphql/latest/mutations/draftOrderCreate) |
+| BigCommerce | order/1 | Store-level API account, self-serve [V] | Static `X-Auth-Token` + scopes [V] | Trial store [?] | Global | in PR #65 | [docs](https://docs.bigcommerce.com/docs/start/authentication/api-accounts) |
 | Ecwid | order/1 | Custom app secret token; plan [?] | Secret token or OAuth [V] | No test mode; use a spare store [V] | Global | buildable now | [docs](https://docs.ecwid.com/api-reference/rest-api) |
 | Square (Catalog + Orders) | order/1 best fit (CalculateOrder, DRAFT order, PICKUP) | Fully self-serve [V] | OAuth2 or personal token [V] | Free sandbox, 10 test accounts [V] | US, UK, FR, ES, IE, AU, CA, JP; **not Italy, not Qatar** [V/S] | buildable now | [docs](https://developer.squareup.com/docs/devtools/sandbox/overview) |
 | PrestaShop | order/1 | Merchant enables webservice [V] | Webservice key per resource [V] | Self-hosted | EU strong [S] | buildable now (shop URL in token) | [docs](https://devdocs.prestashop-project.org/9/webservice/tutorials/creating-access/) |
 | Lightspeed Retail X-Series | order/1 | Personal token (Plus plan) or OAuth; unapproved apps up to 30 stores [V] | Bearer; OAuth refresh rotates [V] | Trial [?] | Global | buildable now | [docs](https://x-series-api.lightspeedhq.com/docs/authorization) |
 | Lightspeed Retail R-Series | order/1 | OAuth2 client registration [V partial] | OAuth2 [V] | [?] | NA mostly | on request | [docs](https://developers.lightspeedhq.com/retail/introduction/introduction/) |
-| Foodics (Qatar/Saudi POS) | order/1 (calculator, create, cancel) | App and sandbox by email to support@foodics.com [V] | OAuth2, tokens do not expire; 90 req/min [V] | Yes `api-sandbox.foodics.com/v5` [V] | MENA; regions not stated [?] | on request | [docs](https://developers.foodics.com/guides/get-started) |
+| Foodics (Qatar/Saudi POS) | order/1 (calculator, create, cancel) | App and sandbox by email to support@foodics.com [V] | OAuth2, tokens do not expire; 90 req/min [V] | Yes `api-sandbox.foodics.com/v5` [V] | MENA; regions not stated [?] | in PR #67 | [docs](https://developers.foodics.com/guides/get-started) |
 | Zid (Saudi) | order/1 (draft order) | Partner Dashboard app, self-serve [V] | OAuth2 + `X-Manager-Token`; both tokens rotate [V] | [?] | KSA, MENA [S] | buildable now (payment via ZidPay link only) | [docs](https://docs.zid.sa/authorization) |
 | Salla (Saudi) | order/1 partial; create-order unconfirmed [?] | Verified Partners account [V] | OAuth2, 14-day token + refresh [V] | [?] | KSA, MENA [S] | buildable now for catalog; order [?] | [docs](https://docs.salla.dev/) |
 | Wix Stores | order/1 (Create Order, Draft Orders) | Wix app; unpublished apps capped at 5 calls/hour per site | OAuth app, `MANAGE-ORDERS` [V] | [?] | Global | buildable only once published in App Market | [docs](https://dev.wix.com/docs/api-reference/business-solutions/e-commerce/orders/orders/create-order.md) |
 | Squarespace Commerce | read catalog/orders; create is import only | API key needs Commerce Advanced; OAuth needs approval [V] | Key or OAuth [V] | none stated [?] | Global | on request; use link handoff | [docs](https://developers.squarespace.com/commerce-apis/authentication-and-permissions) |
 | Magento / Adobe Commerce | order/1 | Self-hosted integration; SaaS via IMS [V] | OAuth1a / IMS [V] | Self-hosted | Global | buildable (details unverified) | [docs](https://developer.adobe.com/commerce/webapi/rest/) |
-| Odoo | order/1, quote/1 | JSON-2 API; external API on the Custom plan on odoo.com [V] | Bearer API key [V] | Local instance | Global, common in Italian SMEs | buildable now | [docs](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) |
-| Clover | order/1 plausible | Self-serve dev account; app review to publish [V] | OAuth2 [V] | Yes `apisandbox.dev.clover.com` [V] | NA, AT/DE/IE/NL/UK; not Italy [S] | buildable now, weak for IT | [docs](https://docs.clover.com/dev/docs/making-rest-api-calls) |
-| Tilby (Italian POS) | order/1 + table/1 | Sandbox on request, certification, paid quote for production [V] | Static shop token [V] | On request [V] | Italy | in progress (on request) | [docs](https://developer.tilby.com/docs) |
+| Odoo | order/1, quote/1 | JSON-2 API; external API on the Custom plan on odoo.com [V] | Bearer API key [V] | Local instance | Global, common in Italian SMEs | order/1 in PR #66 | [docs](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) |
+| Clover | order/1 plausible | Self-serve dev account; app review to publish [V] | OAuth2 [V] | Yes `apisandbox.dev.clover.com` [V] | NA, AT/DE/IE/NL/UK; not Italy [S] | in PR #71 | [docs](https://docs.clover.com/dev/docs/making-rest-api-calls) |
+| Tilby (Italian POS) | order/1 + table/1 | Sandbox on request, certification, paid quote for production [V] | Static shop token [V] | On request [V] | Italy | built: `restaurants/tilby` | [docs](https://developer.tilby.com/docs) |
 | Cassa in Cloud (TeamSystem) | order/1 [?] | Access process unknown [?] | [?] | [?] | Italy, very widespread | on request, unverified | [portal](https://api-doc.cassanova.com/) |
 | Deliverect | order/1 channel side | Partner application, staging, certification [V] | OAuth client-credentials + HMAC [V] | Staging after signup [V] | Italy and EU | partner-only | [docs](https://developers.deliverect.com/docs/become-an-integration-partner) |
 | Toast | order/1 | Partner program and approval [V/S] | Client credentials | After approval | US, CA, UK, IE; not Italy | partner-only | [docs](https://doc.toasttab.com/doc/devguide/integrationDevProcess.html) |
-| Lightspeed Restaurant (K-Series) | order/1 | Approval-gated, per-business fee [S] | OAuth2 [S] | Trial host after approval [V] | Italy present [S] | on request | [docs](https://api-docs.lsk.lightspeed.app) |
+| Lightspeed Restaurant (K-Series) | order/1 | Approval-gated, per-business fee [S] | OAuth2 [S] | Trial host after approval [V] | Italy present [S] | in PR #78 | [docs](https://api-docs.lsk.lightspeed.app) |
 | Recharge | subscriptions only | Merchant token [V] | `X-Recharge-Access-Token` [V] | [?] | Global | on request; not order/1 | [docs](https://developer.rechargepayments.com/2021-11/) |
 
 Table reservations (table/1):
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| resOS | table/1 (dates, times, booking, cancel; `status: request` = host confirms) | Self-serve key in dashboard [V]; free-plan API access [?] | HTTP Basic, key as username [V] | A free account [?] | Mostly Nordics/EU; Italian UI unclear [?] | buildable now | [spec](https://resos.com/openapi.json) |
+| resOS | table/1 (dates, times, booking, cancel; `status: request` = host confirms) | Self-serve key in dashboard [V]; free-plan API access [?] | HTTP Basic, key as username [V] | A free account [?] | Mostly Nordics/EU; Italian UI unclear [?] | in PR #68 | [spec](https://resos.com/openapi.json) |
 | Formitable | table/1 + order | Public app or per-restaurant key by contacting Formitable [V] | `ApiKey` header [V] | Test restaurant provided [V] | Benelux | on request | [docs](https://formitable.com/en/developers/rest/) |
 | Zenchef | table/1 | Docs and demo restaurant by email api-tech-help@zenchef.com [V] | [?] | Demo restaurant on pre-prod [V] | FR/IT/ES/DE | on request | [help](https://help.zenchef.com/hc/en-gb/articles/27690768125597-Zenchef-API) |
 | TheFork | table/1 | Contract first [V] | Auth0 client-credentials [V] | None [V] | Very strong in Italy | partner-only | [docs](https://docs.thefork.io) |
@@ -113,8 +115,8 @@ Contract quote/1 (request, price or "we will quote", status, cancel).
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Jobber | quote/1 (reference) | Self-serve dev account [S] | OAuth2, GraphQL [S] | Dev account / GraphiQL [S] | Global, US/CA-centric | in progress | [docs](https://developer.getjobber.com/docs/) |
-| ServiceM8 | quote/1 | Private app key, self-serve; public app needs partner registration [V] | `X-API-Key` or OAuth2 [V] | None stated [?] | AU/NZ/UK/US | buildable now | [docs](https://developer.servicem8.com/docs/) |
+| Jobber | quote/1 (reference) | Self-serve dev account [S] | OAuth2, GraphQL [S] | Dev account / GraphiQL [S] | Global, US/CA-centric | built: `home-services/jobber` | [docs](https://developer.getjobber.com/docs/) |
+| ServiceM8 | quote/1 | Private app key, self-serve; public app needs partner registration [V] | `X-API-Key` or OAuth2 [V] | None stated [?] | AU/NZ/UK/US | in PR #55 | [docs](https://developer.servicem8.com/docs/) |
 | Housecall Pro | quote/1 | API needs the MAX plan; keys by admin [V] | API key [V]; OAuth for partners [S] | Mentioned only [V] | US | buildable now (MAX merchants) | [docs](https://docs.housecallpro.com/) |
 | Zuper | quote/1 | Self-serve key in Developer Hub [V]; plan [?] | `x-api-key` [S]; region base URL discovery [S] | [?] | Multi-region | buildable now | [docs](https://docs.zuper.co/Settings/Developer_Hub/API_Keys) |
 | Workiz | quote/1 | Developer API add-on [S] | API key v2 [S] | [?] | US | buildable now | [docs](https://developer.workiz.com/v2/) |
@@ -145,18 +147,18 @@ stay/1 (per night) fits lodging; tours, tickets, desks and equipment need a date
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cloudbeds | stay/1 | API key from property account; partner flow for apps [V] | `x-api-key` / Bearer, or OAuth2 [V] | Partner test account by email integrations@cloudbeds.com [V] | Global, strong US/EU [S] | buildable now | [docs](https://developers.cloudbeds.com/llms.txt) |
-| Hostaway | stay/1 | Dashboard-generated client secret [V]; plan gate [?] | OAuth2 client-credentials, 24-month token [V] | [?] | Global [S] | buildable now (needs a trial or customer account) | [docs](https://api.hostaway.com/documentation) |
-| Beds24 | stay/1 | Invite code in Settings > Marketplace > API [V] | Invite code to refresh token / long-life read-only token [V] | None found [?] | Global, big in EU/UK [S] | buildable now | [docs](https://wiki.beds24.com/index.php/API_V2.0) |
+| Cloudbeds | stay/1 | API key from property account; partner flow for apps [V] | `x-api-key` / Bearer, or OAuth2 [V] | Partner test account by email integrations@cloudbeds.com [V] | Global, strong US/EU [S] | in PR #64 | [docs](https://developers.cloudbeds.com/llms.txt) |
+| Hostaway | stay/1 | Dashboard-generated client secret [V]; plan gate [?] | OAuth2 client-credentials, 24-month token [V] | [?] | Global [S] | in PR #63 | [docs](https://api.hostaway.com/documentation) |
+| Beds24 | stay/1 | Invite code in Settings > Marketplace > API [V] | Invite code to refresh token / long-life read-only token [V] | None found [?] | Global, big in EU/UK [S] | in PR #61 | [docs](https://wiki.beds24.com/index.php/API_V2.0) |
 | OwnerRez | stay/1 | Personal token for own account; OAuth app for many customers [V] | Basic PAT or OAuth2 [V] | [?] | US-centric [S] | buildable now | [docs](https://www.ownerrez.com/support/articles/api-overview) |
-| Smoobu | stay/1 | Key in Settings > Advanced > API Keys; docs ask you to contact them first [V] | HMAC headers; legacy `Api-Key` header ended 2026-10-31 [V] | [?] | EU/DE-centric [S] | buildable now (HMAC needs a secret pair in the token) | [docs](https://docs.smoobu.com/) |
+| Smoobu | stay/1 | Key in Settings > Advanced > API Keys; docs ask you to contact them first [V] | HMAC headers; legacy `Api-Key` header ended 2026-10-31 [V] | [?] | EU/DE-centric [S] | in PR #56 | [docs](https://docs.smoobu.com/) |
 | Mews | stay/1 | Public demo tokens; production needs certification [V] | ClientToken + AccessToken + client name [V] | Public demo `api.mews-demo.com` [V] | EU strong, global [S] | buildable now vs demo; production on request | [docs](https://docs.mews.com/connector-api/guidelines/authentication.md) |
 | Apaleo | stay/1 | Developer account by email api@apaleo.com [V] | OAuth2 [V] | Developer account [V] | EU (DE) [S] | on request | [docs](https://apaleo.dev/) |
 | RoomRaccoon, Little Hotelier / SiteMinder | stay/1 | Partner onboarding [S] | API key [S] | Partner [S] | EU/AU/global | partner-only | [SiteMinder](https://developer.siteminder.com/sm-apis/apps/getting-started) |
 | Booking.com, Airbnb connectivity | n/a | Partner-only [S]; use the PMS or channel manager | | | Global | partner-only | |
-| Rezdy | activities, needs new contract | Key from dashboard (Integrations > Rezdy API), up to 48 h [V] | `apiKey` [V] | Staging `api.rezdy-staging.com` + demo keys [V] | AU/global, EU/US [S] | buildable now | [docs](https://developers.rezdy.com/rezdyapi/index-supplier.html) |
-| Bokun | activities, needs new contract | API keys in settings; API is a Pro-plan feature [S] | HMAC-signed headers [S] | Test UIs [S] | Iceland/EU/global [S] | buildable now if Pro (verify) | [docs](https://bokun.dev/) |
-| Checkfront | activities, needs new contract | Key + secret or OAuth2 from Manage > Developer [S]; v4 at apiv4.checkfront.com [S] | Basic / OAuth2 [S] | [?] | Global [S] | buildable (verify v4) | [docs](https://developers.checkfront.com/) |
+| Rezdy | activities, needs new contract | Key from dashboard (Integrations > Rezdy API), up to 48 h [V] | `apiKey` [V] | Staging `api.rezdy-staging.com` + demo keys [V] | AU/global, EU/US [S] | in PR #58 | [docs](https://developers.rezdy.com/rezdyapi/index-supplier.html) |
+| Bokun | activities, needs new contract | API keys in settings; API is a Pro-plan feature [S] | HMAC-signed headers [S] | Test UIs [S] | Iceland/EU/global [S] | built: `tours-activities/bokun` | [docs](https://bokun.dev/) |
+| Checkfront | activities, needs new contract | Key + secret or OAuth2 from Manage > Developer [S]; v4 at apiv4.checkfront.com [S] | Basic / OAuth2 [S] | [?] | Global [S] | in PR #60 | [docs](https://developers.checkfront.com/) |
 | TourCMS | activities | Operator key from account [S] | HMAC-SHA256, XML [S] | [?] | UK/EU/global | on request | [docs](https://www.tourcms.com/support/api/mp/) |
 | Regiondo | activities (EU) | Keys in operator dashboard; docs gated [S] | Header hash [S] | `sandbox-api.regiondo.com` [S] | DACH/EU | on request | |
 | Xola | activities | App approval before key works [S] | `X-API-KEY` [S] | Sandbox endpoint [S] | US-heavy | on request | [docs](https://developers.xola.com/docs/integrate-with-xola) |
@@ -169,7 +171,7 @@ stay/1 (per night) fits lodging; tours, tickets, desks and equipment need a date
 | Eventbrite | events | OAuth/token [?] | OAuth [?] | none documented | Global incl. Italy | read, refund, webhooks only; no order create [V]; link handoff | [docs](https://www.eventbrite.com/platform/api) |
 | Humanitix | events | Scoped key by account owner [V] | `x-api-key` [V] | [?] | AU/NZ/UK/US [S] | read-only (writes in alpha) [V] | [docs](https://help.humanitix.com/en/articles/8888275-public-api-documentation) |
 | Tixr | events (nightlife) | Apply for partner key [S] | Key pair [S] | [?] | US | partner-only | |
-| Booqable | equipment rental, needs new contract | Self-serve token; API is Beta [V] | Bearer [V] | [?] | Global [S] | buildable now | [docs](https://developers.booqable.com/) |
+| Booqable | equipment rental, needs new contract | Self-serve token; API is Beta [V] | Bearer [V] | [?] | Global [S] | built: `rentals/booqable` | [docs](https://developers.booqable.com/) |
 | HQ Rental, Rent Centric, RentalCarSoftware, TSD | car rental | No public docs found [?] | | | | on request / partner-only | |
 | HoneyBook | wedding | No public API [S] | | | | avoid | |
 
@@ -181,7 +183,7 @@ No `track` contract exists yet; these are status lookups (case, request, members
 
 | Platform | Fits | Access | Auth | Sandbox | Regions | Status | Docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Airtable | Universal fallback | Self-serve token [?] | PAT / OAuth [?] | Free base [?] | Global | buildable now | [docs](https://airtable.com/developers/web/api/introduction) |
+| Airtable | Universal fallback | Self-serve token [?] | PAT / OAuth [?] | Free base [?] | Global | in PR #59 (`airtable-members`) | [docs](https://airtable.com/developers/web/api/introduction) |
 | Google Sheets | Universal fallback | Free; 300 req/min per project, 60/min per user [V] | OAuth / service account [?] | Any sheet | Global | buildable now | [docs](https://developers.google.com/sheets/api/limits) |
 | Notion | Directory fallback | Integration share | Bearer [?]; database query changed at version 2025-09-03 [V] | Any workspace | Global | buildable now | [docs](https://developers.notion.com/reference/post-database-query) |
 | Open311 GeoReport v2 | Government, utilities, public works (create + token lookup) | Per-city endpoint; most need a city `api_key`; some read-only [V] | `api_key` param [V] | Per city [?] | US mainly, some elsewhere | buildable now (easy stand-in) | [spec](https://wiki.open311.org/GeoReport_v2/) |
@@ -190,7 +192,7 @@ No `track` contract exists yet; these are status lookups (case, request, members
 | AviationStack | Airlines | Self-serve key; `/flights` on all plans [S] | `access_key` [S] | Free plan [S] | Global | buildable now | [docs](https://docs.apilayer.com/aviationstack/docs/api-documentation) |
 | FlightAware AeroAPI | Airlines | Self-serve, usage-billed [S] | `x-apikey` [S] | Personal tier, about $5/month free usage [S] | Global | buildable now | [docs](https://www.flightaware.com/commercial/aeroapi/) |
 | Amadeus Self-Service | Airlines (flight status) | Self-serve; test env, production approval [S] | OAuth2 client credentials [S] | Test env [S] | Global | buildable now [S] | [docs](https://developers.amadeus.com/) |
-| Wild Apricot | Associations, chambers (members, events) | Key or OAuth app [S] | Basic "APIKEY" / OAuth2 [S] | [?] | Global | buildable now [S] | [docs](https://api.wildapricot.org/v2.2) |
+| Wild Apricot | Associations, chambers (members, events) | Key or OAuth app [S] | Basic "APIKEY" / OAuth2 [S] | [?] | Global | built: `associations/wildapricot` | [docs](https://api.wildapricot.org/v2.2) |
 | Neon One | Nonprofits, associations | Org id + API key [V] | HTTP Basic [V] | Sandbox mentioned [V outline] | Global | buildable now (verify plan) | [docs](https://developer.neoncrm.com/api-v2/) |
 | Bloomerang | Nonprofits (donor lookup) | Key or OAuth [S] | `X-API-KEY` / OAuth2 [S] | None offered [S] | US/global | buildable now (own account) | [docs](https://bloomerang.com/features/integrations/api/) |
 | Mobilize | Political campaigns (public events, read) | Public GET, no auth [S] | none | n/a | US | buildable now (read-only) | [docs](https://github.com/mobilizeamerica/api) |
@@ -208,6 +210,8 @@ No `track` contract exists yet; these are status lookups (case, request, members
 Chambers, associations, nonprofits and political-campaign tools are where Qatar (Glue Up is the likely Gulf platform, not verified), Italy and US clients overlap; a second research pass on the [?] row is the highest-value follow-up for track.
 
 ## Contract gaps
+
+As researched. Since then the kit has drafted `activity/1` (dated activities and tickets), `rental/1` (time-range rentals) and `track/1` (look-ups, directories and applications), with reference adapters ([kit/contracts/](kit/contracts/README.md)).
 
 - **Dated slots (tours, activities, tickets, coworking desks, venues).** stay/1 is per night. Needs a slot contract: catalog with ticket or party types and per-type prices, availability by date plus start time with remaining capacity, create booking with participants and booking-form answers, a quote or hold step (Rezdy quote, Pretix `simulate`, TourCMS check-availability), cancel with fee semantics, webhooks, and a payment mode (many require payment at creation). OCTO (open ticketing standard) would cover Peek, Bokun, Ventrata and others, but its access is partner-gated.
 - **Ticket platforms without order creation** (Eventbrite, Humanitix, probably Ticket Tailor): catalog plus link to the hosted checkout only (`partner_link`).
