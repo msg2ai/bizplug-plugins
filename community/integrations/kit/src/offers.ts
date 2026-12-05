@@ -1,5 +1,5 @@
 /**
- * Signed offers for the contracts after stay/1 (DRAFTS: contracts/order-1.md, contracts/table-1.md). stay/1's offer is
+ * Signed offers for the contracts after stay/1 (DRAFTS: contracts/order-1.md, contracts/table-1.md, contracts/appt-1.md). stay/1's offer is
  * a Vacation Rental Protocol offer and keeps its own helpers (kit.offers). These follow the same rules with a shape of
  * their own: signed with the adapter's key (the JWKS at `<base_url>/.well-known/jwks.json`), valid at most 15
  * minutes, `canonical_domain` the base_url's host, `node_id` the listing's id, and an `offer_id` that carries, sealed,
@@ -13,8 +13,8 @@ import type { Conn, Kit } from "./kit.ts";
 /** stay/1 §6.1, and the same in every contract: an offer is valid at most this long. */
 const MAX_OFFER_MS = 15 * 60_000;
 
-export type OfferKind = "order_offer" | "table_offer";
-const CONTRACT: Record<OfferKind, string> = { order_offer: "order/1", table_offer: "table/1" };
+export type OfferKind = "order_offer" | "table_offer" | "appt_offer";
+const CONTRACT: Record<OfferKind, string> = { order_offer: "order/1", table_offer: "table/1", appt_offer: "appt/1" };
 
 export type SignedContractOffer = { kind: `signed_${OfferKind}`; protocol_version: "0.1"; offer: Record<string, unknown>; signature: { jws: string } };
 

@@ -11,6 +11,8 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 **Restaurants (DRAFT).** Two contracts are drafted beside `stay/1` and served by this kit, though BizPlug does not call them yet: [`order/1`](contracts/order-1.md) (location, menu, a signed price for a basket, an order, its state, cancel) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request, its state, cancel), each with its OpenAPI file in [contracts/](contracts/). `createOrderApp` and `createTableApp` take the place of `createStayApp`; `contractOffers` signs their offers and `placeOnce` makes one offer place one order. The reference adapter is [Tilby](../restaurants/tilby/).
 
+**Appointments (DRAFT).** [`appt/1`](contracts/appt-1.md) is drafted for BizPlug's appointment engine (dental, beauty, fitness, legal, tutoring, demos and the rest): location and hours, services (duration, price or none, online or not), optional staff, open times for a service over 1 to 14 days in any time zone, a signed offer for one time, an appointment (`instant`, `host_confirms` or `partner_link`), its state, cancel and reschedule. `createApptApp` serves it; `zone.ts` gives every adapter the same local-time arithmetic across clock changes. The reference adapter is [Cal.com](../appointments/calcom/).
+
 **Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
 
 ## Try it

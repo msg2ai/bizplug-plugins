@@ -28,6 +28,8 @@ COPY vacation-rentals/lodgify/package.json vacation-rentals/lodgify/
 COPY vacation-rentals/lodgify/src vacation-rentals/lodgify/src
 COPY restaurants/tilby/package.json restaurants/tilby/
 COPY restaurants/tilby/src restaurants/tilby/src
+COPY appointments/calcom/package.json appointments/calcom/
+COPY appointments/calcom/src appointments/calcom/src
 COPY server.mts ./
 # Vercel sends traffic to port 80 unless PORT says otherwise.
 ENV PORT=80

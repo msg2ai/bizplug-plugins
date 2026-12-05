@@ -1,6 +1,6 @@
 /**
  * The BizPlug adapter kit: everything a stay/1 adapter needs that is not about its booking system, and the same for
- * the order/1 and table/1 DRAFT contracts (contracts/).
+ * the order/1, table/1 and appt/1 DRAFT contracts (contracts/).
  *
  *   createKit        sealed connection tokens, offers, booking links and booking ids; BizPlug's signature; the store;
  *                    a stay, a calendar range and a guest read as stay/1 defines them
@@ -8,7 +8,9 @@
  *   createStayApp    stay/1's routes, limits and error format around the adapter's own functions
  *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
  *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
- *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
+ *   createApptApp    the same for appt/1 (DRAFT): services, open times, signed slot offer, appointment (appt.ts);
+ *                    local times across daylight-saving changes (zone.ts)
+ *   contractOffers   signed offers of order/1, table/1 and appt/1; placeOnce: one offer makes one order (offers.ts, once.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
  * No dependencies: node:crypto, node:http and, only when STORE_URL asks for it, node:sqlite, node:net or the
@@ -31,6 +33,8 @@ export { canonical, contractOffers, type OfferKind, type SignedContractOffer } f
 export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
 export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
 export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
+export { APPT_DAYS_AHEAD, APPT_METHODS, APPT_STATES, MAX_DURATION, MAX_RANGE_DAYS, MIN_DURATION, createApptApp, rangeDays, readApptAvailability, readApptCustomer, readApptMethod, readApptRequest, unknownAppointment, type ApptAdapter, type ApptAvailability, type ApptCustomer, type ApptMethod, type ApptRequest, type ApptState } from "./appt.ts";
+export { WEEKDAYS, addDays, hhmm, localDay, localParts, validZone, zonedToUtc, type Weekday } from "./zone.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";
