@@ -213,4 +213,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | `OPENDENTAL_DEVELOPER_KEY` | required | The developer key from Open Dental's API Developer Portal. Unset, the adapter does not start. |
 | `OPENDENTAL_API_BASE` | default `https://api.opendental.com/api/v1` | Every practice's customer key is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone. It is not in `../../server.mts` or the [Dockerfile](../../Dockerfile) yet.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with
+the other adapters under `/opendental`, and skips it with a log line while `OPENDENTAL_DEVELOPER_KEY` is not set.

@@ -197,5 +197,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `HUBSPOT_API_BASE` | default `https://api.hubapi.com` | HubSpot's API. Every business's key is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) would run it
-with the others under `/hubspot-meetings` once it is registered there.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it
+with the others under `/hubspot-meetings`.

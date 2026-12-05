@@ -212,5 +212,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `CALENDLY_API_BASE` | default `https://api.calendly.com` | Calendly's API. Every business's token is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) can run it
-with the others under `/calendly` once it is registered there.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it
+with the others under `/calendly`.

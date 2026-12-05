@@ -200,4 +200,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `NEXHEALTH_API_BASE` | default `https://nexhealth.info` | The Synchronizer API. Every key and every patient's details are sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone. It is not in `../../server.mts` or the `Dockerfile` yet.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with
+the other adapters under `/nexhealth`.

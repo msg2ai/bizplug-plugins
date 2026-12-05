@@ -223,6 +223,6 @@ The Zoho CRM "multi DC" page names `accounts.zoho.com.cn` and the API domains `w
 ## Deploy
 
 As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)); this adapter has no variables of its own.
-`node src/server.ts` runs it alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) can run it with the
-others under `/zoho-bookings` once registered there. A store that survives a restart (`STORE_URL`) is not required,
+`node src/server.ts` runs it alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with the
+others under `/zoho-bookings`. A store that survives a restart (`STORE_URL`) is not required,
 but saves an access-token renewal per connection at each restart.

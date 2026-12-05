@@ -194,5 +194,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `ACUITY_API_BASE` | default `https://acuityscheduling.com/api/v1` | Every business's user id and API key are sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` (once the adapter is registered there) runs it with
-the others under `/acuity`.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it
+with the others under `/acuity`.

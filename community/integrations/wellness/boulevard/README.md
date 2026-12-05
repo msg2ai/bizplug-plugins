@@ -235,4 +235,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `BOULEVARD_HOST` | default `https://dashboard.boulevard.io` | `https://sandbox.joinblvd.com` for sandbox businesses. Every business's client secret is sent here: https only (http on localhost in development mode). One deployment serves one environment. |
 
-`node src/server.ts` runs the adapter alone; registering it in `../../server.mts` is left to the maintainers.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with
+the other adapters under `/boulevard`.

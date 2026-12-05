@@ -214,4 +214,5 @@ As every adapter ([kit/README.md: Deploy](../../kit/README.md#deploy)), plus:
 | --- | --- | --- |
 | `ZENOTI_API_BASE` | default `https://api.zenoti.com` | Zenoti's API. Every business's API key is sent here: https only (http on localhost in development mode). |
 
-`node src/server.ts` runs the adapter alone; `../../server.mts` runs it with the others once it is registered there.
+`node src/server.ts` runs the adapter alone; `../../server.mts` (and the [Dockerfile](../../Dockerfile)) serves it with the
+others under `/zenoti`.
