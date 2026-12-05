@@ -52,13 +52,13 @@ export function listener(handle: Handler, name = "bizplug-adapter") {
 export type AdapterModule = {
   /** The listing's id, and the path the adapter answers under when several share a process. */
   id: string;
-  create: (env: Env, deps: { store: Kv; fetch?: FetchLike; now?: () => number }) => { handle: Handler; cfg: KitConfig; notes?: string[] };
+  create: (env: Env, deps: { store: Kv; fetch?: FetchLike; now?: () => number }) => { handle: Handler; cfg: KitConfig; notes?: string[]; contract?: string };
 };
 
 /** Each adapter's handler under `/<its base path>`; anything else is nobody's. */
-export function mount(apps: { cfg: KitConfig; handle: Handler }[]): Handler {
+export function mount(apps: { cfg: KitConfig; handle: Handler; contract?: string }[]): Handler {
   const byPath = apps.map((a) => ({ path: a.cfg.baseUrl.pathname.replace(/\/$/, ""), handle: a.handle })).sort((a, b) => b.path.length - a.path.length);
-  const index = JSON.stringify({ adapters: apps.map((a) => ({ id: a.cfg.listingId, base_url: a.cfg.baseUrl.toString().replace(/\/$/, ""), contract: "stay/1" })) });
+  const index = JSON.stringify({ adapters: apps.map((a) => ({ id: a.cfg.listingId, base_url: a.cfg.baseUrl.toString().replace(/\/$/, ""), contract: a.contract ?? "stay/1" })) });
   return async (req) => {
     const pathname = new URL(req.url).pathname;
     const app = byPath.find((a) => !a.path || pathname === a.path || pathname.startsWith(`${a.path}/`));
@@ -68,7 +68,7 @@ export function mount(apps: { cfg: KitConfig; handle: Handler }[]): Handler {
   };
 }
 
-export type Running = { server: Server; port: number; apps: { id: string; cfg: KitConfig; handle: Handler; notes?: string[] }[]; store: Kv; close: () => Promise<void> };
+export type Running = { server: Server; port: number; apps: { id: string; cfg: KitConfig; handle: Handler; notes?: string[]; contract?: string }[]; store: Kv; close: () => Promise<void> };
 
 /**
  * Builds the adapters from the environment and listens. `--dev` on the command line (or ADAPTER_DEV=on) fills in

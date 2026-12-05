@@ -1,10 +1,14 @@
 /**
- * The BizPlug adapter kit: everything a stay/1 adapter needs that is not about its booking system.
+ * The BizPlug adapter kit: everything a stay/1 adapter needs that is not about its booking system, and the same for
+ * the order/1 and table/1 DRAFT contracts (contracts/).
  *
  *   createKit        sealed connection tokens, offers, booking links and booking ids; BizPlug's signature; the store;
  *                    a stay, a calendar range and a guest read as stay/1 defines them
  *   toMinor ...      money in stay/1's minor units, or null where a currency cannot be passed on safely
  *   createStayApp    stay/1's routes, limits and error format around the adapter's own functions
+ *   createOrderApp   the same for order/1 (DRAFT): menu, signed basket quote, order (order.ts)
+ *   createTableApp   the same for table/1 (DRAFT): open times, signed slot offer, reservation request (table.ts)
+ *   contractOffers   signed offers of order/1 and table/1; placeOnce: one offer makes one order (offers.ts, once.ts)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
  * No dependencies: node:crypto, node:http and, only when STORE_URL asks for it, node:sqlite, node:net or the
@@ -21,7 +25,12 @@ export { KEYS_MAX_AGE_MS, SignatureVerifier, type FetchLike } from "./signature.
 export { asMinor, fromMinor, minorDigits, priceable, toMinor } from "./money.ts";
 export { CALENDAR_DAYS, DAY_MS, MAX_UNITS, UNIT_ID, dayNumber, isoDay, isoSeconds, publicHttps, readCalendar, readGuest, readStay, type CalendarRange, type Guest, type Stay } from "./stay.ts";
 export { MAX_BOOKING_ID, MAX_TOKEN, createKit, type Conn, type Kit, type KitDeps, type SignedOffer } from "./kit.ts";
-export { READ_DEADLINE_MS, WRITE_DEADLINE_MS, cap, createStayApp, errorResponse, json, page, plain, within, type Handler, type StayAdapter } from "./app.ts";
+export { READ_DEADLINE_MS, WRITE_DEADLINE_MS, cap, createContractApp, createStayApp, errorResponse, json, page, plain, within, type ContractRoutes, type Handler, type StayAdapter } from "./app.ts";
+export { readCustomer, readNote, type Customer } from "./customer.ts";
+export { canonical, contractOffers, type OfferKind, type SignedContractOffer } from "./offers.ts";
+export { CLAIM_MS, RETRY_MS, placeOnce, type OnceOptions } from "./once.ts";
+export { MAX_AHEAD_MS, MAX_LINES, MAX_OPTIONS, MAX_QUANTITY, MENU_ID, ORDER_METHODS, createOrderApp, dateTime, readBasket, readMethod, readOrderExtras, unknownOrder, type Basket, type BasketLine, type DeliveryAddress, type Fulfilment, type OrderAdapter, type OrderMethod } from "./order.ts";
+export { MAX_DAYS_AHEAD, MAX_PARTY, TABLE_METHODS, createTableApp, readAvailability, readTableRequest, type TableAdapter, type TableRequest } from "./table.ts";
 export { listener, main, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";

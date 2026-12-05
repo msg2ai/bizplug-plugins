@@ -9,6 +9,8 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 
 ![A stay/1 adapter between BizPlug and a booking system: BizPlug calls the adapter with a connection token and a signature, the adapter calls the booking system's API with the business's own credentials and answers; a quote is a signed offer. A connection lives in its token, a quote in its offer, a booking in its id.](architecture.svg)
 
+**Restaurants (DRAFT).** Two contracts are drafted beside `stay/1` and served by this kit, though BizPlug does not call them yet: [`order/1`](contracts/order-1.md) (location, menu, a signed price for a basket, an order, its state, cancel) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request, its state, cancel), each with its OpenAPI file in [contracts/](contracts/). `createOrderApp` and `createTableApp` take the place of `createStayApp`; `contractOffers` signs their offers and `placeOnce` makes one offer place one order. The reference adapter is [Tilby](../restaurants/tilby/).
+
 **Building an adapter for another booking system?** `node bin/new.ts <id>` makes one that already passes its tests (in `../vacation-rentals/<id>`; `--industry` picks another industry's folder), and the [implementation guide](GUIDE.md) walks through making it yours.
 
 ## Try it
