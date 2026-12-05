@@ -1,0 +1,29 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "hubspot-meetings",
+  "kind": "open",
+  "name": "HubSpot Meetings",
+  "summary": "Your HubSpot scheduling pages and their real open times in your plug-in, with meetings booked in HubSpot.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["HubSpot"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "availability", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/hubspot-meetings",
+  "jwks_url": "https://adapters.bizplug.ai/hubspot-meetings/.well-known/jwks.json",
+  "checkout": ["instant", "host_confirms", "partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "access_token", "label": "HubSpot service key", "type": "secret", "help": "In HubSpot: Development > Keys > Service keys > Create service key, with the scopes scheduler.meetings.meeting-link.read, crm.objects.contacts.read and crm.objects.contacts.write. It starts with pat-.", "required": true },
+      { "key": "meeting_links", "label": "Scheduling pages to offer (optional)", "type": "text", "help": "Their ids or slugs, separated by commas. Empty offers every scheduling page of the account (the first 25).", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default: the time zone of your HubSpot account.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/appointments/hubspot-meetings",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/appointments/hubspot-meetings/README.md",
+  "added": "2026-12-05"
+}

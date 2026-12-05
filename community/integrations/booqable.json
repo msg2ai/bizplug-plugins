@@ -1,0 +1,82 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "booqable",
+  "kind": "open",
+  "name": "Booqable rentals",
+  "summary": "Booqable rental products with live availability, exact prices and bookings sent to Booqable.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "rental/1",
+  "systems": [
+    "Booqable"
+  ],
+  "spans": [
+    "hours",
+    "days"
+  ],
+  "capabilities": [
+    "locations",
+    "resources",
+    "availability",
+    "quote",
+    "book"
+  ],
+  "base_url": "https://adapters.bizplug.ai/booqable",
+  "jwks_url": "https://adapters.bizplug.ai/booqable/.well-known/jwks.json",
+  "checkout": [
+    "host_confirms"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "company_slug",
+        "label": "Booqable address",
+        "type": "text",
+        "help": "The first part of your Booqable address, before .booqable.com.",
+        "required": true
+      },
+      {
+        "key": "api_token",
+        "label": "Booqable access token",
+        "type": "secret",
+        "help": "Made in Booqable under your user's settings (/employees/current): name it BizPlug and create it.",
+        "required": true
+      },
+      {
+        "key": "resource_type",
+        "label": "What you rent out (optional)",
+        "type": "text",
+        "help": "equipment (default), vehicle, desk, office, meeting_room, day_pass, venue, court or other. A product tagged with one of these in Booqable is that type.",
+        "required": false
+      },
+      {
+        "key": "confirmation",
+        "label": "How bookings are confirmed (optional)",
+        "type": "text",
+        "help": "request (default): a draft order you reserve in Booqable; instant: reserved at once when free; both.",
+        "required": false
+      },
+      {
+        "key": "lead_minutes",
+        "label": "Minutes of notice (optional)",
+        "type": "text",
+        "help": "The shortest time from now a rental can start. Default 60.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/rentals/booqable",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/rentals/booqable/README.md",
+  "added": "2026-12-04"
+}

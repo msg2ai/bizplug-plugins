@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "hostaway",
+  "kind": "open",
+  "name": "Hostaway (open-source adapter)",
+  "summary": "Your Hostaway listings, open nights and nightly prices in your plug-in, with quotes priced by Hostaway. Guests book on your own booking page.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Hostaway"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote"],
+  "base_url": "https://adapters.bizplug.ai/hostaway",
+  "jwks_url": "https://adapters.bizplug.ai/hostaway/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "account_id", "label": "Hostaway account ID", "type": "text", "help": "The account ID (a number) in your Hostaway dashboard, probably under Settings, Hostaway API (not yet checked).", "required": true },
+      { "key": "api_key", "label": "Hostaway API key", "type": "secret", "help": "An API key made in your Hostaway dashboard, probably under Settings, Hostaway API (not yet checked).", "required": true },
+      { "key": "booking_url", "label": "Your booking page", "type": "url", "help": "Where guests book and pay on your own site. May use {unit}, {check_in}, {check_out}, {adults}, {children}, {guests}; {unit} is the Hostaway listing ID.", "required": true },
+      { "key": "listing_ids", "label": "Hostaway listing IDs (optional)", "type": "text", "help": "Only these listings, separated by commas, at most 50. Empty offers your active listings (the first 50). All of them must be priced in one currency.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/hostaway",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/hostaway/README.md",
+  "added": "2026-12-05"
+}
