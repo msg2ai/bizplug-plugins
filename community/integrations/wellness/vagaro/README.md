@@ -1,7 +1,8 @@
 # Vagaro adapter (DRAFT reference for `appt/1`, read-only)
 
-**Status: DRAFT reference, not deployed or listed, so not connectable yet.** Nothing here has run against a real
-Vagaro business: Vagaro's API is enabled per business on request, and this adapter was built from Vagaro's **public**
+**Status: DRAFT reference; BizPlug runs it at `https://adapters.bizplug.ai/vagaro` and its listing is published as
+`community/integrations/vagaro.json` (from the draft in `listing/`), so a business can connect it. Connect it on a test
+plug-in first:** nothing here has run against a real Vagaro business: Vagaro's API is enabled per business on request, and this adapter was built from Vagaro's **public**
 developer documentation alone (https://docs.vagaro.com), with a stand-in for its API. See
 [What is verified](#what-is-verified-and-what-is-not).
 
@@ -11,7 +12,7 @@ studios book their services and staff in it, and customers book on the business'
 
 | Listing | Contract | Answers at | What a business gets |
 | --- | --- | --- | --- |
-| [`listing/vagaro.json`](listing/vagaro.json) (DRAFT) | `appt/1` | `<ADAPTER_BASE_URL>/vagaro` | Its Vagaro location, services (length, price), staff and **real open times** in its plug-in; the customer books the chosen time on the business's own Vagaro page (`partner_link`) |
+| [`listing/vagaro.json`](listing/vagaro.json) | `appt/1` | `<ADAPTER_BASE_URL>/vagaro` | Its Vagaro location, services (length, price), staff and **real open times** in its plug-in; the customer books the chosen time on the business's own Vagaro page (`partner_link`) |
 
 **Why read-only.** Vagaro's public API has no call that makes, moves or cancels an appointment
 ([What Vagaro's API offers](#what-vagaros-api-offers)). It does search open times, so the plug-in can show real open

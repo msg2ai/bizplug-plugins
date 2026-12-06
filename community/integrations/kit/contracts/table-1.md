@@ -1,6 +1,7 @@
 # Table reservation contract `table/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug does not call `table/1` yet and the listing check does not accept it. This is
+**Status: DRAFT, served from plug-in version 0.102.0.** The listing check accepts `table/1`, and a restaurant connects it
+in the portal as a second partner integration beside its `order/1` one; its reservation requests then go through it. This is
 the reference the first restaurant adapters are built against ([Tilby](../../restaurants/tilby/README.md)); it may
 change in any way until it is published.
 
@@ -99,8 +100,6 @@ already seated or completed answers `409 unavailable`.
 
 ## 6. Open points (before publishing)
 
-- BizPlug's side: `table/1` in the listing check, a reservation provider, and the restaurant industry's
-  `reservations` feature reading availability from the adapter.
 - Deposits and card guarantees (no money in this draft).
 - How a restaurant's own confirmation reaches the customer: BizPlug would poll `GET /v1/reservation/{id}` when
   asked; no webhooks.

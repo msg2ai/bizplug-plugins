@@ -1,0 +1,32 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "vagaro",
+  "kind": "open",
+  "name": "Vagaro appointments",
+  "summary": "Your Vagaro services, staff and real open times in your plug-in; customers book on your own Vagaro page.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "appt/1",
+  "systems": ["Vagaro"],
+  "spans": ["slots"],
+  "capabilities": ["location", "services", "staff", "availability", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/vagaro",
+  "jwks_url": "https://adapters.bizplug.ai/vagaro/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai", "www.vagaro.com"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "region", "label": "Vagaro region", "type": "text", "help": "The subdomain of your Vagaro login address, such as us04.", "required": true },
+      { "key": "client_id", "label": "Client ID", "type": "text", "help": "From Vagaro: Settings, Developers, APIs & Webhooks (API access must be enabled for your account).", "required": true },
+      { "key": "client_secret", "label": "Client secret", "type": "secret", "help": "The client secret shown beside that client ID in Vagaro's APIs & Webhooks settings.", "required": true },
+      { "key": "timezone", "label": "Time zone", "type": "text", "help": "Your location's time zone, such as America/New_York. Vagaro's API does not state it.", "required": true },
+      { "key": "business_id", "label": "Business ID (optional)", "type": "text", "help": "Needed only when your credentials open several locations: one connection per location.", "required": false },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "text", "help": "Where customers book. Default: your Vagaro listing page.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/wellness/vagaro",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/wellness/vagaro/README.md",
+  "added": "2026-12-05"
+}
