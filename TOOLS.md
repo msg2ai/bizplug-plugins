@@ -886,7 +886,7 @@ Read-only. Only when the business published its startups (startups.csv). Industr
 
 | Input | Type | Required | What it is |
 | --- | --- | --- | --- |
-| `query` | string |  | Optional words to look for in the startup names and in what it does, sector. |
+| `query` | string |  | Optional words to look for in the startup names and in what it does, sector, legal name. |
 | `sector` | string |  | Optional: one of the business's own sector values, to show only those. |
 | `program` | string |  | Optional: one of the business's own program values, to show only those. |
 | `id` | string |  | Optional: one startup's id or exact name, to open only that one. |

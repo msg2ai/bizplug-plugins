@@ -697,6 +697,14 @@
           "help": ""
         },
         {
+          "key": "legal_name",
+          "label": "Legal name",
+          "required": false,
+          "type": "text",
+          "example": "Graphio AI, Inc.",
+          "help": ""
+        },
+        {
           "key": "website",
           "label": "Website",
           "required": false,
@@ -710,6 +718,14 @@
           "required": false,
           "type": "url",
           "example": "https://linkedin.com/company/x",
+          "help": "A full https address."
+        },
+        {
+          "key": "crunchbase",
+          "label": "Crunchbase",
+          "required": false,
+          "type": "url",
+          "example": "https://www.crunchbase.com/organization/x",
           "help": "A full https address."
         }
       ],

@@ -34705,7 +34705,7 @@
               },
               "query": {
                 "type": "string",
-                "description": "Optional words to look for in the startup names and in what it does, sector."
+                "description": "Optional words to look for in the startup names and in what it does, sector, legal name."
               },
               "sector": {
                 "type": "string",

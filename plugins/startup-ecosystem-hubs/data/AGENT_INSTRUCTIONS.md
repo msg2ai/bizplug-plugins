@@ -169,8 +169,10 @@ Columns (first row of the file, exactly these names):
 - `program`: Program, text. Use the same words for the same value: people filter by it. Example: gBETA Charlotte
 - `cohort`: Cohort, text.  Example: Spring 2025
 - `city`: City, text.  Example: Charlotte, NC
+- `legal_name`: Legal name, text.  Example: Graphio AI, Inc.
 - `website`: Website, url. A full https address. Example: https://example.org
 - `linkedin`: LinkedIn, url. A full https address. Example: https://linkedin.com/company/x
+- `crunchbase`: Crunchbase, url. A full https address. Example: https://www.crunchbase.com/organization/x
 
 How to collect it:
 1. List each startup you publish, one per row, with the columns above.

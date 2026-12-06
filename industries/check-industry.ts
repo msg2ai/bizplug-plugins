@@ -44,7 +44,7 @@ type IndustryFileRules = {
 };
 
 /** The largest industry file, in bytes (UTF-8): the sync, the preview and the public check all refuse a larger one. */
-const MAX_INDUSTRY_FILE_BYTES = 8_000;
+const MAX_INDUSTRY_FILE_BYTES = 12_000;
 
 /** The size of an industry file's text in bytes, as GitHub counts it. */
 function industryFileBytes(text: string): number {
