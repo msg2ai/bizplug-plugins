@@ -1,0 +1,26 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "luma",
+  "kind": "open",
+  "name": "Luma events (open-source adapter, DRAFT contract)",
+  "summary": "DRAFT, not connectable yet: your Luma calendar's upcoming public events, registration look-ups by email, and seat requests you approve in Luma.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "track/1",
+  "systems": ["Luma"],
+  "spans": ["records"],
+  "capabilities": ["events", "lookup", "submit"],
+  "base_url": "https://adapters.bizplug.ai/luma",
+  "jwks_url": "https://adapters.bizplug.ai/luma/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Luma calendar API key", "type": "secret", "help": "Made on the calendar in Luma, under Settings, Developer, API Keys (needs Luma Plus). A key made for one calendar, not for an organization.", "required": true }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/startup-ecosystem/luma",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/startup-ecosystem/luma/README.md",
+  "added": "2026-12-06"
+}
