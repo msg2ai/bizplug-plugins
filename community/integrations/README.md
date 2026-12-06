@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -1288,3 +1288,60 @@ Listed: it can be connected in the portal. Code and details: [associations/airta
 - Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
 - No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.
 - The adapter is a DRAFT and has not been run against a real Airtable base yet: every test runs against a stand-in built from Airtable's Web API documentation. Whether a missing select option is added for an editor's token is to verify.
+
+#### Luma
+
+Not listed yet: it cannot be connected in the portal. Code and details: [startup-ecosystem/luma/](startup-ecosystem/luma/README.md).
+
+**You need**
+
+- A Luma calendar on Luma Plus: Luma's API needs it.
+- The events you want shown are managed by that calendar and set to public.
+
+**In Luma**
+
+1. In Luma, open the calendar, then Settings, Developer, API Keys, and make an API key for that calendar. A key made for an organization is refused: the adapter serves one calendar.
+
+**In the BizPlug portal**
+
+1. **Luma calendar API key** (required).
+2. Press **Connect**. The adapter checks the key with Luma and takes the calendar's name as its label.
+
+**How requests arrive:** A person asks for a seat at one of the calendar's upcoming public events; they are added in Luma as pending approval, and the host approves or declines there. Paid tickets are bought on Luma.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- No member directory. A registration look-up needs the event (its ID or link) and the email the person registered with, and answers only the registration's state.
+- Someone already on the guest list is never added again. A seat request cannot be withdrawn through the plug-in, and the person's message is not passed on: Luma's API has no field for it.
+- The adapter is a DRAFT and has not been run against a real Luma calendar yet: every test runs against a stand-in built from Luma's API reference.
+
+#### Glue Up
+
+Not listed yet: it cannot be connected in the portal. Code and details: [associations/glueup/](associations/glueup/README.md).
+
+**You need**
+
+- A Glue Up organization with APIs enabled on its account, and the public and private key of its API account.
+- For enquiries: a subscriber list in Glue Up they are added to. Without one, no requests are taken.
+
+**In Glue Up**
+
+1. Ask Glue Up to enable APIs on your account if they are not, and note the API account's public key and private key.
+2. Note your organization's number in Glue Up, and the server it is on: glueup.com, glueup.cn or glueup.ru.
+3. For enquiries, create or pick a subscriber list and note its number.
+
+**In the BizPlug portal**
+
+1. **Glue Up API public key**, **Glue Up API private key**, **Glue Up organization number** and **Organization name** (required).
+2. **Glue Up server (optional)**: `global` (default), `cn` or `ru`. **Enquiry list number (optional)**.
+3. Press **Connect**. The adapter reads your company directory once, which checks the keys, the organization and the server together.
+
+**How requests arrive:** An enquiry is added to your enquiry list in Glue Up with the person's message as a note, for your team to follow up. Membership applications stay on your own Glue Up forms.
+
+**Good to know**
+
+- Not listed yet: nothing is deployed, and plug-ins can connect `track/1` from 0.100.0 but do not read from it yet.
+- The directory shows active company memberships by name only. A member look-up needs the member ID and the email on record, and answers only that the membership is active and its type.
+- An enquiry's state always reads received, and it cannot be withdrawn through the plug-in: Glue Up's API cannot read or undo it.
+- The adapter is a DRAFT and has not been run against a real Glue Up account yet: every test runs against a stand-in built from Glue Up's open API v2 document.
