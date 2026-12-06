@@ -76,10 +76,10 @@ How to collect it:
 Your menu to read, when you take no orders here: the dishes and drinks, by section, with a photo and a price where you give one. Customers read it in the card under Menu.
 
 Columns (first row of the file, exactly these names):
-- `section`: Section, text. The part of the menu it is under, in your own words: Breakfast, Starters, Main courses, Desserts, Drinks. Example: Main courses
-- `name` (required): Dish or drink, text. Its name, as on your menu. Example: Grilled sea bass
-- `description`: Description, text. One sentence, in your own words. Example: With lemon, olive oil and a green salad.
-- `price`: Price, number. Optional: a number in your currency, without a symbol. Leave it empty when you publish no price. Example: 680
+- `section`: Section, text. The part of the menu it is under, in your own words: Breakfast, Starters, Main courses, Desserts, Drinks. Example: Pastries
+- `name` (required): Dish or drink, text. Its name, as on your menu. Example: Almond croissant
+- `description`: Description, text. One sentence, in your own words. Example: Baked every morning, with toasted almonds.
+- `price`: Price, number. Optional: a number in your currency, without a symbol. Leave it empty when you publish no price. Example: 3.95
 - `image`: Photo, url. Optional: the https address of a PNG, JPEG or WebP picture of the dish. An item with a photo is shown as a picture card. Example: 
 
 How to collect it:
@@ -93,7 +93,7 @@ Columns (first row of the file, exactly these names):
 - `network`: Network, text. instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address. Example: instagram
 - `url` (required): Address, url. The profile, the feed or the post, as an https address. Example: https://www.instagram.com/yourbusiness/
 - `image`: Picture, url. For a pinned post: its picture, an https PNG, JPEG or WebP image. Example: https://example.com/post.jpg
-- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: Our new menu is here.
+- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: What's new at Harbor Street Coffee this month.
 - `date`: Date, text. For a pinned post: YYYY-MM-DD. Example: 2026-11-20
 
 How to collect it:

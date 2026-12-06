@@ -458,7 +458,7 @@
           "label": "Meeting day",
           "required": false,
           "type": "text",
-          "example": "2nd floor",
+          "example": "South End, Charlotte",
           "help": "The meeting day, so people can filter by it."
         },
         {
@@ -616,7 +616,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Sample School Clubs this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {

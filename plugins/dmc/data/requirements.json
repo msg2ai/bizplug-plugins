@@ -314,7 +314,7 @@
           "label": "Last day",
           "required": false,
           "type": "date",
-          "example": "2027-05-14",
+          "example": "2027-05-19",
           "help": "YYYY-MM-DD."
         },
         {
@@ -481,7 +481,7 @@
           "label": "Trip id",
           "required": true,
           "type": "text",
-          "example": "blue-danube-5",
+          "example": "peru-10-days",
           "help": "The id from trips.csv."
         },
         {
@@ -505,7 +505,7 @@
           "label": "Title",
           "required": true,
           "type": "text",
-          "example": "Embark in Passau",
+          "example": "Arrive in Lima",
           "help": ""
         },
         {
@@ -513,7 +513,7 @@
           "label": "Place",
           "required": false,
           "type": "text",
-          "example": "Passau, Germany",
+          "example": "Lima, Peru",
           "help": "Where the day is; the card offers directions to it."
         },
         {
@@ -590,7 +590,7 @@
           "label": "Trip id",
           "required": true,
           "type": "text",
-          "example": "blue-danube-5",
+          "example": "peru-10-days",
           "help": "The id from trips.csv."
         },
         {
@@ -614,7 +614,7 @@
           "label": "Kind",
           "required": false,
           "type": "text",
-          "example": "cruise",
+          "example": "transfer",
           "help": "One of: flight, hotel, cruise, transfer, train, activity, meal, guide, note."
         },
         {
@@ -622,7 +622,7 @@
           "label": "Title",
           "required": true,
           "type": "text",
-          "example": "Board the ship",
+          "example": "Airport pick-up to the hotel",
           "help": ""
         },
         {
@@ -904,7 +904,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Andes Path DMC this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {

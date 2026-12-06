@@ -80,7 +80,7 @@ Columns (first row of the file, exactly these names):
 - `network`: Network, text. instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address. Example: instagram
 - `url` (required): Address, url. The profile, the feed or the post, as an https address. Example: https://www.instagram.com/yourbusiness/
 - `image`: Picture, url. For a pinned post: its picture, an https PNG, JPEG or WebP image. Example: https://example.com/post.jpg
-- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: Our new menu is here.
+- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: What's new at Circuit Corner this month.
 - `date`: Date, text. For a pinned post: YYYY-MM-DD. Example: 2026-11-20
 
 How to collect it:

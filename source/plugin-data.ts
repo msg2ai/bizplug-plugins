@@ -325,7 +325,7 @@ const wordedMembersDataset = (w: MemberWords): Dataset => ({
   columns: membersDataset.columns.map((c) =>
     c.key === "name" ? col("name", capOf(w.one), true, "text", c.example, `The ${w.one}'s name.`)
     : c.key === "industry" ? col("industry", capOf(w.category), false, "text", c.example, `A short label people can filter by. Use the same label for similar ${w.many}.`)
-    : c.key === "location" ? col("location", capOf(w.place), false, "text", c.example, `The ${w.place}, so people can filter by it.`)
+    : c.key === "location" ? col("location", capOf(w.place), false, "text", "South End, Charlotte", `The ${w.place}, so people can filter by it.`)
     : c),
   collect: [`List only ${w.many} that agreed to be listed in the plug-in.`, "Shared contact details only, such as a group mailbox. Never a named person's own email, phone number or address; leave the cell empty instead."],
 });
@@ -395,7 +395,7 @@ const newsletterDataset: Dataset = {
 
 // Every industry, plug-in version 0.30.0 (`socialFeed`, social-feed.ts): Social media on the card. One file for the
 // three kinds of row: where to follow the business, the public feeds read automatically, and posts it pins itself.
-const socialDataset: Dataset = {
+const socialDataset = (ex?: IndustryExample): Dataset => ({
   id: "social",
   file: "social.csv",
   title: "Social media",
@@ -407,7 +407,7 @@ const socialDataset: Dataset = {
     col("network", "Network", false, "text", "instagram", "instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address."),
     col("url", "Address", true, "url", "https://www.instagram.com/yourbusiness/", "The profile, the feed or the post, as an https address."),
     col("image", "Picture", false, "url", "https://example.com/post.jpg", "For a pinned post: its picture, an https PNG, JPEG or WebP image."),
-    col("text", "Text", false, "text", "Our new menu is here.", "For a pinned post: its caption, or the first lines of it."),
+    col("text", "Text", false, "text", ex ? `What's new at ${ex.business} this month.` : "What's new this month.", "For a pinned post: its caption, or the first lines of it."),
     col("date", "Date", false, "text", "2026-11-20", "For a pinned post: YYYY-MM-DD."),
   ],
   collect: [
@@ -416,7 +416,7 @@ const socialDataset: Dataset = {
     "Pin a few recent posts from LinkedIn, Instagram, X, Facebook or TikTok with their own picture and text: only posts the business published.",
     "A pinned post may also be one of the business's own YouTube videos (a watch, youtu.be or Shorts address): it plays inside the card, and needs no picture.",
   ],
-};
+});
 
 // Coworking (`visits` in industry-functions.ts): the locations Book a tour and Day pass work from, from plug-in
 // version 0.22.0 (visits.ts). Tours run at a location unless it says no; a day pass is sold only where it says yes.
@@ -531,7 +531,14 @@ const houseDataset: Dataset = {
 };
 
 // 0.88.0 (menu-card.ts): the dishes and drinks to read: a hotel's room service menu, a restaurant's menu without ordering.
-const menuCardDataset = (kind: "roomService" | "menu"): Dataset => ({
+/** The example row of menu.csv, per industry, so a coffee shop's template shows a coffee shop's menu (section, name, description, price). */
+const MENU_EXAMPLES: Record<string, [string, string, string, string]> = {
+  restaurants: ["Main courses", "Grilled sea bass", "With lemon, olive oil and a green salad.", "24"],
+  "coffee-shops": ["Pastries", "Almond croissant", "Baked every morning, with toasted almonds.", "3.95"],
+  hospitality: ["All day", "Club sandwich", "Chicken, bacon, egg and tomato, with fries.", "18"],
+};
+const menuExample = (industry: string, kind: "roomService" | "menu") => MENU_EXAMPLES[industry] ?? (kind === "roomService" ? MENU_EXAMPLES.hospitality : MENU_EXAMPLES.restaurants);
+const menuCardDataset = (kind: "roomService" | "menu", industry: string): Dataset => ({
   id: "menu",
   file: "menu.csv",
   title: kind === "roomService" ? "Room service menu" : "Menu (to read)",
@@ -541,10 +548,10 @@ const menuCardDataset = (kind: "roomService" | "menu"): Dataset => ({
   required: false,
   maxRows: 200,
   columns: [
-    col("section", "Section", false, "text", "Main courses", "The part of the menu it is under, in your own words: Breakfast, Starters, Main courses, Desserts, Drinks."),
-    col("name", "Dish or drink", true, "text", "Grilled sea bass", "Its name, as on your menu."),
-    col("description", "Description", false, "text", "With lemon, olive oil and a green salad.", "One sentence, in your own words."),
-    col("price", "Price", false, "number", "680", "Optional: a number in your currency, without a symbol. Leave it empty when you publish no price."),
+    col("section", "Section", false, "text", menuExample(industry, kind)[0], "The part of the menu it is under, in your own words: Breakfast, Starters, Main courses, Desserts, Drinks."),
+    col("name", "Dish or drink", true, "text", menuExample(industry, kind)[1], "Its name, as on your menu."),
+    col("description", "Description", false, "text", menuExample(industry, kind)[2], "One sentence, in your own words."),
+    col("price", "Price", false, "number", menuExample(industry, kind)[3], "Optional: a number in your currency, without a symbol. Leave it empty when you publish no price."),
     col("image", "Photo", false, "url", "", "Optional: the https address of a PNG, JPEG or WebP picture of the dish. An item with a photo is shown as a picture card."),
   ],
   collect: ["Take the dishes, their descriptions and their prices from the business's own menu, in its words. Never invent a dish or a price; leave the price empty when the business publishes none."],
@@ -567,7 +574,7 @@ const tripsDataset = (dmc: boolean): Dataset => ({
     col("code", "Trip code", false, "text", "", "Only for one traveller's or group's own trip: at least 8 letters or digits, hard to guess (e.g. DANUBE-7Q4K-2M). Give it to them yourself; it is never shown or listed. Empty for an itinerary anyone may browse."),
     col("kind", "Kind", false, "text", dmc ? "proposal" : "cruise", "One of: tour, cruise, package, proposal."),
     col("start", "First day", false, "date", "2027-05-10", "YYYY-MM-DD. Empty for an itinerary without fixed dates."),
-    col("end", "Last day", false, "date", "2027-05-14", "YYYY-MM-DD."),
+    col("end", "Last day", false, "date", dmc ? "2027-05-19" : "2027-05-14", "YYYY-MM-DD."),
     col("travellers", "Who travels", false, "text", "", "Only on a trip with a code, in words: \"2 adults\", \"Lopez family (4)\". Never passport or ID numbers."),
     col("people", "Number of travellers", false, "number", "", "For the price per person of a proposal."),
     col("summary", "Summary", false, "text", "", "One or two sentences."),
@@ -593,7 +600,7 @@ const tripsDataset = (dmc: boolean): Dataset => ({
     "Never put passport numbers, dates of birth, card numbers or health details in any file.",
   ],
 });
-const tripDaysDataset: Dataset = {
+const tripDaysDataset = (dmc: boolean): Dataset => ({
   id: "trip_days",
   file: "trip_days.csv",
   title: "Trip days",
@@ -601,11 +608,11 @@ const tripDaysDataset: Dataset = {
   required: false,
   maxRows: 2000,
   columns: [
-    col("trip", "Trip id", true, "text", "blue-danube-5", "The id from trips.csv."),
+    col("trip", "Trip id", true, "text", dmc ? "peru-10-days" : "blue-danube-5", "The id from trips.csv."),
     col("day", "Day", true, "number", "1", "1 for the first day."),
     col("date", "Date", false, "date", "", "YYYY-MM-DD; worked out from the trip's first day when empty."),
-    col("title", "Title", true, "text", "Embark in Passau", ""),
-    col("place", "Place", false, "text", "Passau, Germany", "Where the day is; the card offers directions to it."),
+    col("title", "Title", true, "text", dmc ? "Arrive in Lima" : "Embark in Passau", ""),
+    col("place", "Place", false, "text", dmc ? "Lima, Peru" : "Passau, Germany", "Where the day is; the card offers directions to it."),
     col("summary", "What happens", false, "text", "", "A short paragraph."),
     col("image", "Picture", false, "url", "", "An https photo of the day."),
     col("image_credit", "Photo credit", false, "text", "", "Optional: who took the photo and its licence, shown on it."),
@@ -615,8 +622,8 @@ const tripDaysDataset: Dataset = {
     col("maps_url", "Map link", false, "url", "", "Optional: a Google Maps or Apple Maps link for the day (https)."),
   ],
   collect: ["One row per day. A picture per day makes the card: use your own photos, or ones you have the right to use."],
-};
-const tripItemsDataset: Dataset = {
+});
+const tripItemsDataset = (dmc: boolean): Dataset => ({
   id: "trip_items",
   file: "trip_items.csv",
   title: "Day details",
@@ -624,11 +631,11 @@ const tripItemsDataset: Dataset = {
   required: false,
   maxRows: 5000,
   columns: [
-    col("trip", "Trip id", true, "text", "blue-danube-5", "The id from trips.csv."),
+    col("trip", "Trip id", true, "text", dmc ? "peru-10-days" : "blue-danube-5", "The id from trips.csv."),
     col("day", "Day", true, "number", "1", ""),
     col("time", "Time", false, "text", "15:00", "HH:MM, or Morning, Afternoon, Evening."),
-    col("kind", "Kind", false, "text", "cruise", "One of: flight, hotel, cruise, transfer, train, activity, meal, guide, note."),
-    col("title", "Title", true, "text", "Board the ship", ""),
+    col("kind", "Kind", false, "text", dmc ? "transfer" : "cruise", "One of: flight, hotel, cruise, transfer, train, activity, meal, guide, note."),
+    col("title", "Title", true, "text", dmc ? "Airport pick-up to the hotel" : "Board the ship", ""),
     col("details", "Details", false, "text", "", "What to know, in a sentence or two."),
     col("place", "Place", false, "text", "", ""),
     col("address", "Address", false, "text", "", "For directions."),
@@ -650,7 +657,7 @@ const tripItemsDataset: Dataset = {
     col("room", "Room or cabin", false, "text", "", "Optional."),
   ],
   collect: ["Booking references only on trips with a code, and only what the traveller needs at check-in. Never passport numbers or card details."],
-};
+});
 const tripPricesDataset: Dataset = {
   id: "trip_prices",
   file: "trip_prices.csv",
@@ -903,14 +910,14 @@ export function dataSpec(industry: string): PluginDataSpec | null {
       ...(fn.members ? [fn.memberWords ? wordedMembersDataset(fn.memberWords) : industry === "coworking" ? membersDataset : chamberMembersDataset] : []),
       ...(fn.visits ? [locationsDataset] : []),
       ...(fn.concierge ? [placesDataset, areaDataset, eventsDataset, houseDataset] : []),
-      ...(fn.menuCard ? [menuCardDataset(fn.menuCard)] : []),
-      ...(fn.itinerary ? [tripsDataset(fn.itinerary === "dmc"), tripDaysDataset, tripItemsDataset, ...(fn.itinerary === "dmc" ? [tripPricesDataset] : [])] : []),
+      ...(fn.menuCard ? [menuCardDataset(fn.menuCard, industry)] : []),
+      ...(fn.itinerary ? [tripsDataset(fn.itinerary === "dmc"), tripDaysDataset(fn.itinerary === "dmc"), tripItemsDataset(fn.itinerary === "dmc"), ...(fn.itinerary === "dmc" ? [tripPricesDataset] : [])] : []),
       ...(fn.infoFirst ? [committeesDataset, newsDataset, newsletterDataset] : []),
       ...(fn.software ? [featuresDataset, plansDataset, guidesDataset] : []),
       ...(fn.show ? [sessionsDataset, speakersDataset, exhibitorsDataset, sponsorsDataset] : []),
       // 0.62.0: the collections the industry defines in its file, one data file each.
       ...(fn.collections ?? []).map(collectionDataset),
-      socialDataset,
+      socialDataset(ex),
     ],
     never: [...BASE_NEVER, ...(INDUSTRY_NOTES[industry] ?? []), ...(fn.note ? [`The plug-in's own rule: ${fn.note}`] : [])],
   };

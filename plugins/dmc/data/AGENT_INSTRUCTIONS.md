@@ -80,7 +80,7 @@ Columns (first row of the file, exactly these names):
 - `code`: Trip code, text. Only for one traveller's or group's own trip: at least 8 letters or digits, hard to guess (e.g. DANUBE-7Q4K-2M). Give it to them yourself; it is never shown or listed. Empty for an itinerary anyone may browse. Example: 
 - `kind`: Kind, text. One of: tour, cruise, package, proposal. Example: proposal
 - `start`: First day, date. YYYY-MM-DD. Empty for an itinerary without fixed dates. Example: 2027-05-10
-- `end`: Last day, date. YYYY-MM-DD. Example: 2027-05-14
+- `end`: Last day, date. YYYY-MM-DD. Example: 2027-05-19
 - `travellers`: Who travels, text. Only on a trip with a code, in words: "2 adults", "Lopez family (4)". Never passport or ID numbers. Example: 
 - `people`: Number of travellers, number. For the price per person of a proposal. Example: 
 - `summary`: Summary, text. One or two sentences. Example: 
@@ -109,11 +109,11 @@ How to collect it:
 Each day of a trip as a card with its own picture: the title, the place, what happens, meals and where the night is.
 
 Columns (first row of the file, exactly these names):
-- `trip` (required): Trip id, text. The id from trips.csv. Example: blue-danube-5
+- `trip` (required): Trip id, text. The id from trips.csv. Example: peru-10-days
 - `day` (required): Day, number. 1 for the first day. Example: 1
 - `date`: Date, date. YYYY-MM-DD; worked out from the trip's first day when empty. Example: 
-- `title` (required): Title, text.  Example: Embark in Passau
-- `place`: Place, text. Where the day is; the card offers directions to it. Example: Passau, Germany
+- `title` (required): Title, text.  Example: Arrive in Lima
+- `place`: Place, text. Where the day is; the card offers directions to it. Example: Lima, Peru
 - `summary`: What happens, text. A short paragraph. Example: 
 - `image`: Picture, url. An https photo of the day. Example: 
 - `image_credit`: Photo credit, text. Optional: who took the photo and its licence, shown on it. Example: 
@@ -129,11 +129,11 @@ How to collect it:
 What happens on a day, by the hour: flights, hotels, the ship, transfers, trains, activities and meals, each with its own buttons for the website and directions.
 
 Columns (first row of the file, exactly these names):
-- `trip` (required): Trip id, text. The id from trips.csv. Example: blue-danube-5
+- `trip` (required): Trip id, text. The id from trips.csv. Example: peru-10-days
 - `day` (required): Day, number.  Example: 1
 - `time`: Time, text. HH:MM, or Morning, Afternoon, Evening. Example: 15:00
-- `kind`: Kind, text. One of: flight, hotel, cruise, transfer, train, activity, meal, guide, note. Example: cruise
-- `title` (required): Title, text.  Example: Board the ship
+- `kind`: Kind, text. One of: flight, hotel, cruise, transfer, train, activity, meal, guide, note. Example: transfer
+- `title` (required): Title, text.  Example: Airport pick-up to the hotel
 - `details`: Details, text. What to know, in a sentence or two. Example: 
 - `place`: Place, text.  Example: 
 - `address`: Address, text. For directions. Example: 
@@ -181,7 +181,7 @@ Columns (first row of the file, exactly these names):
 - `network`: Network, text. instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address. Example: instagram
 - `url` (required): Address, url. The profile, the feed or the post, as an https address. Example: https://www.instagram.com/yourbusiness/
 - `image`: Picture, url. For a pinned post: its picture, an https PNG, JPEG or WebP image. Example: https://example.com/post.jpg
-- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: Our new menu is here.
+- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: What's new at Andes Path DMC this month.
 - `date`: Date, text. For a pinned post: YYYY-MM-DD. Example: 2026-11-20
 
 How to collect it:

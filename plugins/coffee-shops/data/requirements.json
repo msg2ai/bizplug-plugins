@@ -277,7 +277,7 @@
           "label": "Section",
           "required": false,
           "type": "text",
-          "example": "Main courses",
+          "example": "Pastries",
           "help": "The part of the menu it is under, in your own words: Breakfast, Starters, Main courses, Desserts, Drinks."
         },
         {
@@ -285,7 +285,7 @@
           "label": "Dish or drink",
           "required": true,
           "type": "text",
-          "example": "Grilled sea bass",
+          "example": "Almond croissant",
           "help": "Its name, as on your menu."
         },
         {
@@ -293,7 +293,7 @@
           "label": "Description",
           "required": false,
           "type": "text",
-          "example": "With lemon, olive oil and a green salad.",
+          "example": "Baked every morning, with toasted almonds.",
           "help": "One sentence, in your own words."
         },
         {
@@ -301,7 +301,7 @@
           "label": "Price",
           "required": false,
           "type": "number",
-          "example": "680",
+          "example": "3.95",
           "help": "Optional: a number in your currency, without a symbol. Leave it empty when you publish no price."
         },
         {
@@ -362,7 +362,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Harbor Street Coffee this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {

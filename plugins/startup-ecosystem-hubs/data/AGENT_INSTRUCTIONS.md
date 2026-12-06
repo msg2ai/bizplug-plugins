@@ -73,7 +73,7 @@ Columns (first row of the file, exactly these names):
 - `name` (required): Partner, text. The partner's name. Example: Northside Design Studio
 - `industry`: Type, text. A short label people can filter by. Use the same label for similar partners. Example: Design
 - `description`: What it does, text. One sentence. Example: Brand and web design for small businesses.
-- `location`: Location, text. The location, so people can filter by it. Example: 2nd floor
+- `location`: Location, text. The location, so people can filter by it. Example: South End, Charlotte
 - `website`: Website, url. Full URL of the company's website. Example: https://example.com
 - `email`: General email, email. The company's general mailbox, never a named person's private address. Example: hello@example.com
 - `phone`: General phone, text. The company's switchboard, with country code. Never a personal mobile number. Example: +1 704 555 0142
@@ -186,7 +186,7 @@ Columns (first row of the file, exactly these names):
 - `network`: Network, text. instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address. Example: instagram
 - `url` (required): Address, url. The profile, the feed or the post, as an https address. Example: https://www.instagram.com/yourbusiness/
 - `image`: Picture, url. For a pinned post: its picture, an https PNG, JPEG or WebP image. Example: https://example.com/post.jpg
-- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: Our new menu is here.
+- `text`: Text, text. For a pinned post: its caption, or the first lines of it. Example: What's new at Riverside Founders Hub this month.
 - `date`: Date, text. For a pinned post: YYYY-MM-DD. Example: 2026-11-20
 
 How to collect it:

@@ -588,7 +588,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Lakeview Business Chamber this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {

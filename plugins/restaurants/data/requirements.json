@@ -301,7 +301,7 @@
           "label": "Price",
           "required": false,
           "type": "number",
-          "example": "680",
+          "example": "24",
           "help": "Optional: a number in your currency, without a symbol. Leave it empty when you publish no price."
         },
         {
@@ -362,7 +362,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Magnolia Kitchen this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {

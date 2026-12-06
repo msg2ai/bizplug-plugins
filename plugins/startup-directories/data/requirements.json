@@ -266,7 +266,7 @@
           "label": "Cohort",
           "required": false,
           "type": "text",
-          "example": "2nd floor",
+          "example": "South End, Charlotte",
           "help": "The cohort, so people can filter by it."
         },
         {
@@ -424,7 +424,7 @@
           "label": "Text",
           "required": false,
           "type": "text",
-          "example": "Our new menu is here.",
+          "example": "What's new at Riverside Startup Showcase this month.",
           "help": "For a pinned post: its caption, or the first lines of it."
         },
         {
