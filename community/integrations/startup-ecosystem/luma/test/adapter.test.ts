@@ -47,7 +47,7 @@ test("organization: one calendar, no levels, one kind of request, events but no 
   assert.equal(r.status, 200, r.text);
   assert.equal(r.json.name, "Riverside Founders Hub");
   assert.deepEqual(r.json.levels, []);
-  assert.deepEqual(r.json.request_kinds, [{ id: "event_seat", label: "Ask for a seat at an event", needs_level: false }]);
+  assert.deepEqual(r.json.request_kinds, [{ id: "event_seat", label: "Ask for a seat at an event", needs_level: false, needs_reference: true, reference_label: "Luma event link or ID", reference_from: "events" }]);
   assert.deepEqual(r.json.lookup.verifiers, ["email"]);
   assert.equal(r.json.directory, false);
   assert.equal(r.json.events, true);

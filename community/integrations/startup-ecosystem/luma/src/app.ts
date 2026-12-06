@@ -168,7 +168,7 @@ export function createAdapter(env: Env, deps: Deps = {}) {
       timezone: null,
       currency: null,
       levels: [],
-      request_kinds: [{ id: SEAT, label: "Ask for a seat at an event", needs_level: false }],
+      request_kinds: [{ id: SEAT, label: "Ask for a seat at an event", needs_level: false, needs_reference: true, reference_label: "Luma event link or ID", reference_from: "events" }],
       lookup: { reference_label: "Luma event link or ID", verifiers: ["email"] },
       directory: false,
       events: true,

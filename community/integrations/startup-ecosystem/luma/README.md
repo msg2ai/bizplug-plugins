@@ -42,7 +42,7 @@ On connect the adapter calls `GET /v1/api-keys/get-self` and keeps the calendar'
 | track/1 | Luma | Notes |
 | --- | --- | --- |
 | `GET /v1/status` | `GET /v1/api-keys/get-self` | A key Luma stops accepting answers 401: connect again. |
-| `GET /v1/organization` | (the calendar, cached) | No levels and no dues. One request kind, `event_seat`. `directory: false`, `events: true`. |
+| `GET /v1/organization` | (the calendar, cached) | No levels and no dues. One request kind, `event_seat`, which needs a reference from `GET /v1/events`. `directory: false`, `events: true`. |
 | `GET /v1/directory` | | 404: a Luma calendar has no member directory. |
 | `GET /v1/events` | `GET /v1/calendars/events/list` | Events the calendar manages, `visibility: public`, not yet ended, soonest first, at most 10. External (listed, not managed) events are left out. Location: the full address, else the city, else "Online". |
 | `POST /v1/lookup` | `GET /v1/events/guests/get?event_id&id=<email>` | `reference` = the event's ID (`evt-...`), its link without `https://` (`luma.com/pitch-night`) or its slug. Answers `kind: registration`, the guest's `approval_status` as `state` and the event's date as `due`. Anything else is the kit's `NOT_FOUND`. |
@@ -70,11 +70,10 @@ On connect the adapter calls `GET /v1/api-keys/get-self` and keeps the calendar'
 
 ## Conformance
 
-`kit/bin/conform.ts --contract track/1 --write` passes every check except `POST /v1/request`: the runner sends a
-request without a `reference`, and this adapter needs one to know which event the seat is for. `track/1` has no way
-yet for a request kind to say it needs a reference. A proposed addition, in a pull request of its own: a
-`needs_reference` flag on `request_kinds` (with a `reference_label`), which the runner would fill from
-`GET /v1/events` when the flag is set.
+The seat request kind sets `needs_reference: true` with `reference_from: "events"` (track/1 §3, added in #89), so
+BizPlug and the conformance runner know a request must name one of `GET /v1/events`' events. With #89's runner,
+`kit/bin/conform.ts --contract track/1 --write` passes 19 of 19 checks, with one warning: withdrawing answers
+`409 unavailable` (allowed by §6.2).
 
 ## To verify with a Luma Plus calendar
 
