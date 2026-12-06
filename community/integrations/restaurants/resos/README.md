@@ -1,11 +1,11 @@
 # resOS adapter (DRAFT reference for `table/1`)
 
-**Status: DRAFT reference, not connectable.** This adapter serves a restaurant's [resOS](https://resos.com) table
+**Status: DRAFT reference; deployed and listed, not yet tested on a real account.** This adapter serves a restaurant's [resOS](https://resos.com) table
 reservations to its BizPlug plug-in by the [`table/1`](../../kit/contracts/table-1.md) DRAFT contract, built on the
-[adapter kit](../../kit/README.md). BizPlug's listing check accepts `table/1`, but `table/1` cannot be
-connected in the BizPlug portal (a restaurant connects `order/1` there), so no plug-in calls this adapter. It is deployed but
-not listed, and nothing here has run against a real resOS restaurant: every test runs against a stand-in built from resOS's published
-OpenAPI file. See [Verify against a real account](#verify-against-a-real-account).
+[adapter kit](../../kit/README.md). From plug-in version 0.102.0 a restaurant connects `table/1` in the BizPlug portal
+as a second partner integration beside its `order/1` one (Integrations, Table reservation systems), and its plug-in then
+takes reservation requests through it. Nothing here has run against a real resOS restaurant yet: every test runs against a stand-in built from resOS's published
+OpenAPI file, so connect it on a test plug-in first. See [Verify against a real account](#verify-against-a-real-account).
 
 resOS is a table reservation system for restaurants, cafés and bars. Its REST API is documented in one OpenAPI file,
 https://resos.com/openapi.json ("Resos REST API" 1.2, base `https://api.resos.com/v1`), read for this adapter in
@@ -15,9 +15,8 @@ December 2026.
 | --- | --- | --- | --- |
 | [`resos.json`](listing/resos.json) | `table/1` | `<ADAPTER_BASE_URL>/resos` | Open times worked out from its resOS opening hours and bookings, a signed offer for one time, and reservations sent to resOS as requests it confirms (or confirmed at once, if it chooses) |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/resos`. The listing still waits in this folder (`listing/`)
-until the adapter has been tested on a real resOS restaurant; a separate pull request then publishes it as
-`community/integrations/resos.json`.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/resos`. Its listing is published as
+`community/integrations/resos.json` (from the draft in `listing/`), so a restaurant can connect it.
 
 ## Try it
 

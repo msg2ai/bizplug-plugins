@@ -1,0 +1,29 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "tilby-tables",
+  "kind": "open",
+  "name": "Tilby table reservations",
+  "summary": "Open times from your Tilby booking shifts, and reservation requests sent to Tilby for you to confirm.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "table/1",
+  "systems": ["Tilby"],
+  "spans": ["tables"],
+  "capabilities": ["location", "availability", "quote", "reserve"],
+  "base_url": "https://adapters.bizplug.ai/tilby-tables",
+  "jwks_url": "https://adapters.bizplug.ai/tilby-tables/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_token", "label": "Tilby API token", "type": "secret", "help": "The static token for your shop, from Tilby for this integration.", "required": true },
+      { "key": "lead_minutes", "label": "Minutes of notice (optional)", "type": "text", "help": "The shortest time from now a table can be asked for. Default 60.", "required": false },
+      { "key": "time_zone", "label": "Time zone (optional)", "type": "text", "help": "Default Europe/Rome.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/restaurants/tilby",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/restaurants/tilby/README.md",
+  "countries": ["IT"],
+  "added": "2026-12-04"
+}

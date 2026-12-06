@@ -7,7 +7,7 @@
 
 An open-source adapter that serves a restaurant's Starter Tables open times to its BizPlug plug-in and sends the
 reservation requests a customer makes in the chat to Starter Tables, by BizPlug's
-[`table/1` contract](../../contracts/table-1.md) (a DRAFT: BizPlug does not call it yet). It is built on the
+[`table/1` contract](../../contracts/table-1.md) (a DRAFT: BizPlug calls it from plug-in version 0.102.0). It is built on the
 [adapter kit](../../README.md): no database, no dependencies, nothing to build.
 
 ## Try it
