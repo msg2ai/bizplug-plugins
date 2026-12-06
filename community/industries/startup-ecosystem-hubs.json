@@ -133,7 +133,8 @@
     "valueProps": [
       "Your programs, matched to the founder::Founders describe their stage and needs; the plug-in answers with your own programs, events and guides, each with its link.",
       "Your events and news, as you publish them::Dates, places and registration links from your own list, never invented.",
-      "Your ecosystem's partners, contacted directly::Funds, accelerators and support organizations you list, with their own details; founders reach them themselves."
+      "Your ecosystem's partners, contacted directly::Funds, accelerators and support organizations you list, with their own details; founders reach them themselves.",
+      "Works with the tools founders and investors already use::A founder who uses Carta can fill your application from their own figures, and an investor with PitchBook or Crunchbase connected can look up your startups there, in the same chat. You still decide on every application and introduction."
     ],
     "moments": [
       "A founder with only an idea::They ask where to begin, and get your discovery program and the next founder meetup.",
