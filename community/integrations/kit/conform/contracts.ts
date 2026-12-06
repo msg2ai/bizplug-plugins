@@ -510,7 +510,7 @@ async function track(run: Run) {
     run.errorShape("GET /v1/directory answers 404 (the organization publishes none)", d, 404, "not_found", "/v1/directory");
   } else await run.read("GET /v1/directory", "GET", "/v1/directory", "/v1/directory", { detail: (j) => `${j.total} listings, page ${j.page} of ${j.pages}` });
   if (org?.events === false) run.skip("GET /v1/events", "the organization says it publishes no events");
-  else await run.read("GET /v1/events", "GET", "/v1/events", "/v1/events", { detail: (j) => `${list(j.events).length} events` });
+  const events = org?.events === false ? undefined : await run.read("GET /v1/events", "GET", "/v1/events", "/v1/events", { detail: (j) => `${list(j.events).length} events` });
 
   const verifier = (Array.isArray(org?.lookup?.verifiers) ? org.lookup.verifiers : ["email"]).find((v: string) => v in SAMPLE_VERIFIER) ?? "email";
   const lk = await run.read("POST /v1/lookup (an unknown reference)", "POST", "/v1/lookup", "/v1/lookup", { body: { reference: "CONFORM-0000", verifier: { [verifier]: SAMPLE_VERIFIER[verifier] } }, detail: (j) => `found ${j.found}` });
@@ -522,6 +522,14 @@ async function track(run: Run) {
   if (!kind) return run.skip(`POST ${m.write}`, "not called: /v1/organization names no request_kinds");
   const level = kind.needs_level === true ? list(org?.levels).find((l) => l.open_to_applications !== false) : undefined;
   if (kind.needs_level === true && !level) return run.skip(`POST ${m.write}`, `not called: ${kind.id} needs a level and none is open to applications`);
+  // A kind that needs a reference names where it comes from: `reference_from: "events"` is the id of one of
+  // GET /v1/events' events whose registration is open (track/1 §3).
+  let reference: string | undefined;
+  if (kind.needs_reference === true) {
+    if (kind.reference_from !== "events") return run.skip(`POST ${m.write}`, `not called: ${kind.id} needs a reference and names no reference_from the runner can fill`);
+    reference = list(events?.events).find((e) => e.registration_open === true && typeof e.id === "string")?.id;
+    if (!reference) return run.skip(`POST ${m.write}`, `not called: ${kind.id} needs one of /v1/events' events and none has registration open`);
+  }
   const body = {
     request_id: `conform_${randomBytes(9).toString("base64url")}`,
     method: "host_confirms",
@@ -530,6 +538,7 @@ async function track(run: Run) {
     topic: "Conformance test",
     message: "A conformance test request from kit/bin/conform.ts: please ignore.",
     customer: CUSTOMER,
+    ...(reference ? { reference } : {}),
   };
   await run.place({
     noun: m.noun,
