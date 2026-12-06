@@ -16,8 +16,10 @@
   "rule": "Share only what the hub has published about its programs, events, resources and partners. Never promise a place in a program, an introduction to an investor, funding or a grant, and never give investment advice.",
   "rules": [
     "When a founder describes their startup, ask its stage and what they need most, then suggest up to three programs, events or resources from the hub's own lists, each with its link.",
-    "A partner organization, fund or investor is contacted directly by the founder, with the details the hub lists. Never offer to introduce or vouch for a founder.",
-    "For an event, give its date and place as published, with its own registration link."
+    "Founders contact partners and investors directly, with the details the hub lists. Never introduce or vouch for a founder yourself; a founder may ask the hub for an intro (intro form), and the hub decides.",
+    "For an event, give its date and place as published, with its own registration link.",
+    "If the founder has Carta connected, you may fill total raised, last round and team size in an application from their own Carta: show the values and send only once they confirm.",
+    "Pass a startup's website, legal name and Crunchbase link to PitchBook, Crunchbase or Carta if connected. Name the tool behind each fact; this plug-in's facts are the hub's."
   ],
   "who": "Entrepreneur support organizations, innovation hubs and startup communities that run programs and events for founders.",
   "options": ["infoFirst", "members"],
@@ -87,23 +89,42 @@
         { "key": "program", "label": "Program", "type": "choice", "filter": true, "example": "gBETA Charlotte" },
         { "key": "cohort", "label": "Cohort", "type": "text", "example": "Spring 2025" },
         { "key": "city", "label": "City", "type": "text", "example": "Charlotte, NC" },
+        { "key": "legal_name", "label": "Legal name", "type": "text", "search": true, "example": "Graphio AI, Inc." },
         { "key": "website", "label": "Website", "type": "link", "example": "https://example.org" },
-        { "key": "linkedin", "label": "LinkedIn", "type": "link", "example": "https://linkedin.com/company/x" }
+        { "key": "linkedin", "label": "LinkedIn", "type": "link", "example": "https://linkedin.com/company/x" },
+        { "key": "crunchbase", "label": "Crunchbase", "type": "link", "example": "https://www.crunchbase.com/organization/x" }
       ]
     }
   ],
   "forms": [
     {
-      "key": "share_startup_needs",
-      "title": "Tell us about your startup",
-      "when": "A founder wants the team to know about their startup and what help they are looking for.",
+      "key": "apply_to_program",
+      "title": "Apply or introduce your startup",
+      "when": "A founder applies to a program or tells the team about their startup. With Carta connected, fill the figures from their Carta, show them, and send once they confirm.",
       "fields": [
         { "key": "company_name", "label": "Startup name", "type": "text", "required": true },
+        { "key": "program_name", "label": "Program (if applying)", "type": "text" },
         { "key": "stage", "label": "Stage", "type": "select", "required": true, "options": ["Idea", "Building a product", "First customers", "Growing revenue"] },
         { "key": "need", "label": "What you need most", "type": "select", "required": true, "options": ["Customers", "Mentors", "Funding", "Team", "Workspace", "Something else"] },
-        { "key": "about", "label": "What you are building", "type": "textarea", "required": true }
+        { "key": "about", "label": "What you are building", "type": "textarea", "required": true },
+        { "key": "website", "label": "Website", "type": "text" },
+        { "key": "total_raised_usd", "label": "Total raised (USD)", "type": "number" },
+        { "key": "last_round", "label": "Last round", "type": "select", "options": ["None", "Grant", "Pre-seed", "Seed", "Series A", "Series B+"] },
+        { "key": "team_size", "label": "Team size", "type": "number" },
+        { "key": "figures_from", "label": "Figures from", "type": "select", "options": ["Founder", "Founder's Carta"] }
       ],
-      "done": "The team reads it and replies by email."
+      "done": "The team replies by email. Applying does not mean a place."
+    },
+    {
+      "key": "request_intro",
+      "title": "Ask for an introduction",
+      "when": "A founder asks the hub for an intro to a partner, investor or mentor it lists. Draft why it fits with them, naming the tool behind any fact (such as PitchBook).",
+      "fields": [
+        { "key": "contact_name", "label": "Who you'd like to meet", "type": "text", "required": true },
+        { "key": "company_name", "label": "Your startup", "type": "text", "required": true },
+        { "key": "why_fit", "label": "Why this is a fit", "type": "textarea", "required": true }
+      ],
+      "done": "The team decides on the introduction and replies by email."
     }
   ],
   "page": {
@@ -118,7 +139,7 @@
       "A founder with only an idea::They ask where to begin, and get your discovery program and the next founder meetup.",
       "Preparing to raise::They ask how a first round works, and get your capital guide and the funds and angel groups you list.",
       "New to the city::They ask where founders meet, and get your community guide and this month's events.",
-      "Ready to talk to your team::They send what they are building and what they need, and your team gets it by email."
+      "Ready to talk to your team::They send what they are building and need, with funding figures from their own Carta if they use it, and your team gets it by email."
     ],
     "journeys": [
       "Ask what fits my startup",
@@ -127,7 +148,7 @@
       "Contact a partner or the team"
     ],
     "faqs": [
-      "Can the plug-in introduce founders to investors?::No. It shows the funds and investors you list with their own details, and founders contact them directly. It never promises funding or an introduction.",
+      "Can the plug-in introduce founders to investors?::Not itself. A founder can ask your team for an introduction, saying why it fits, and your team decides. It never promises funding or an introduction.",
       "Can our information stay in Obsidian?::Yes. Keep your programs, events and guides as notes in an Obsidian vault on GitHub, and fill the plug-in's lists from the folders you choose. Customers see changes after you publish them."
     ]
   },
