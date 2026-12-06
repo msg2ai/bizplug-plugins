@@ -84,6 +84,271 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "coworking",
+      "engine": "stay",
+      "functionTitle": "Desk and office availability and rates",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "check_space_availability",
+          "title": "Desks, rooms and rates",
+          "description": "Check which desks, meeting rooms and offices are free for the customer's days and team size, with the published day rate and total price. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "guests",
+            "adults",
+            "children",
+            "month"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_space_booking",
+          "title": "Request a space",
+          "description": "Send a booking request for the chosen desk, room or office and days to the coworking space. The space confirms; nothing is held or charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "option",
+            "start",
+            "end",
+            "guests",
+            "name",
+            "email",
+            "phone",
+            "notes",
+            "adults",
+            "children"
+          ],
+          "required": [
+            "business",
+            "option",
+            "start",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_booking_status",
+          "title": "Booking status",
+          "description": "Look up the status of a booking request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this coworking & offices business using only its published profile: memberships, amenities and tour requests. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this coworking & offices business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "find_members",
+          "title": "Members",
+          "description": "Find the member businesses of this coworking & offices business, from the member list it published. Search by a name, a kind of business, or what the person needs or offers, optionally narrowed to an industry or a location; with no query it lists the members by industry. Returns each match with its description, what it is looking for, what it offers and its published contact details. Creates nothing and sends nothing. Contact is direct: the person writes or calls the member themselves, and neither the coworking business nor BizPlug introduces, forwards or vouches.",
+          "readOnly": true,
+          "when": "Only when the business published its member businesses (members.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "industry",
+            "location"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "write_to_member",
+          "title": "Write to a member",
+          "description": "Draft a first message from the person to one member business, in their own words and signed with their own name, and return the member's own published ways to receive it: an email link with the draft filled in, WhatsApp on the member's number, its website. Nothing is sent: the person reads the draft and sends it themselves. Contact is direct: the person writes or calls the member themselves, and neither the coworking business nor BizPlug introduces, forwards or vouches.",
+          "readOnly": true,
+          "when": "Only when the business published its member businesses (members.csv).",
+          "inputs": [
+            "business",
+            "member",
+            "name",
+            "company",
+            "email",
+            "message"
+          ],
+          "required": [
+            "business",
+            "member",
+            "name",
+            "message"
+          ]
+        },
+        {
+          "name": "get_visit_options",
+          "title": "Tours and day passes",
+          "description": "List this coworking & offices business's locations from what it published: where tours are given and their tour hours, and where a day pass is sold, with its rate per person per day and what it includes; optionally one location. Creates nothing and sends nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its locations (locations.csv).",
+          "inputs": [
+            "business",
+            "location"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "book_tour",
+          "title": "Book a tour",
+          "description": "Ask for a tour of one of the business's published locations on a date. Where the business takes these on WhatsApp, it returns the WhatsApp link and the exact message for the customer to send there, and sends nothing itself; otherwise it sends the request to the business with the customer's name and email and returns a reference. The business confirms the tour; nothing is booked here.",
+          "readOnly": false,
+          "when": "Only when the business published its locations (locations.csv).",
+          "inputs": [
+            "business",
+            "location",
+            "date",
+            "time",
+            "people",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "date"
+          ]
+        },
+        {
+          "name": "request_day_pass",
+          "title": "Day pass",
+          "description": "Ask for a day pass at one of the business's published locations that sells one, for a date and a number of people. For the price alone use the tours and day passes look-up. It returns the published rate times the people, or says the business confirms the price when no rate is published. Where the business takes these on WhatsApp, it returns the WhatsApp link and the exact message to send there, and sends nothing itself; otherwise it sends the request to the business with the customer's name and email and returns a reference. The business confirms; nothing is booked or paid here.",
+          "readOnly": false,
+          "when": "Only when the business published its locations (locations.csv).",
+          "inputs": [
+            "business",
+            "location",
+            "date",
+            "people",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "date"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "span": "days",
+          "members": true,
+          "visits": true
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

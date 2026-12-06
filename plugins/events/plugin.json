@@ -64,6 +64,343 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "events",
+      "engine": "stay",
+      "functionTitle": "Venue availability, pricing and date holds",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "check_venue_availability",
+          "title": "Venue availability",
+          "description": "Check which venue spaces are free on the customer's dates for their headcount, with the published rate and total. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "guests",
+            "adults",
+            "children",
+            "month"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_venue_hold",
+          "title": "Request a date hold",
+          "description": "Send a hold request for the chosen venue space and dates to the business. The business confirms the hold; nothing is charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "option",
+            "start",
+            "end",
+            "guests",
+            "name",
+            "email",
+            "phone",
+            "notes",
+            "adults",
+            "children"
+          ],
+          "required": [
+            "business",
+            "option",
+            "start",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_hold_status",
+          "title": "Hold status",
+          "description": "Look up the status of a hold request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this events & conferences business using only its published profile: schedule, venue, tickets and parking. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this events & conferences business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "get_agenda",
+          "title": "Agenda",
+          "description": "List the sessions of this show or conference from the agenda it published, by day, with times, formats and speakers; optionally one day or sessions matching words (a topic, a speaker, a format). Says when the event is over. Creates nothing.",
+          "readOnly": true,
+          "when": "Only for a show or conference that published its programme (sessions.csv and the others); it then replaces the venue's three tools.",
+          "inputs": [
+            "business",
+            "date",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_speakers",
+          "title": "Speakers",
+          "description": "Find the speakers the event published, by name, company or topic, each with their role, published bio and the sessions they speak in. Creates nothing.",
+          "readOnly": true,
+          "when": "Only for a show or conference that published its programme (sessions.csv and the others); it then replaces the venue's three tools.",
+          "inputs": [
+            "business",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_exhibitors",
+          "title": "Exhibitors & sponsors",
+          "description": "Find the exhibitors and sponsors the event published, by name, what they do or a category, each with its published website and company contact details. Creates nothing and sends nothing: the customer contacts a company directly, and nobody introduces or forwards.",
+          "readOnly": true,
+          "when": "Only for a show or conference that published its programme (sessions.csv and the others); it then replaces the venue's three tools.",
+          "inputs": [
+            "business",
+            "query",
+            "category"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "who_to_meet",
+          "title": "Who should I meet",
+          "description": "Suggest who the person should meet at this show or conference: the exhibitors and sponsors (default 5) and the speakers (up to 3) whose published entries mention most of what the person looks for, each with the words that matched, its published contact details and, for a speaker, the sessions to catch them in. Fill looking_for from what the person told you about their company, their goals and who they hope to find, and offers from what they sell. This is keyword matching on what the event published, not a recommendation. Creates nothing and sends nothing: the person contacts a company directly, and you may draft a first message for them to send themselves.",
+          "readOnly": true,
+          "when": "Only for a show or conference that published its programme and has not ended, from version 0.84.0. Keyword matching on what the event published; it sends nothing.",
+          "inputs": [
+            "business",
+            "looking_for",
+            "offers",
+            "limit"
+          ],
+          "required": [
+            "business",
+            "looking_for"
+          ]
+        },
+        {
+          "name": "request_meeting",
+          "title": "Request a meeting",
+          "description": "Ask one exhibitor of this event for a meeting, on the person's behalf, through the event's own msg2ai account: the request is saved there, and the event's WhatsApp assistant messages the exhibitor and confirms to the person on WhatsApp. Only where the event connected msg2ai, and only for an exhibitor that published a phone number with its country code. Takes the exhibitor's name as listed, the person's own name and own WhatsApp number with its country code, a short subject, optionally one of the event's free meeting times, and consent: true, given only when the person agreed to be messaged on WhatsApp by the event. The exhibitor answers on WhatsApp; nothing is booked here.",
+          "readOnly": false,
+          "when": "Only where the event connected its msg2ai account under Integrations, from version 0.84.0, and only for an exhibitor listed with a phone number that carries its country code. The request is saved in the event's msg2ai account, which messages both sides on WhatsApp, after the customer agreed and confirmed; not in agent mode.",
+          "inputs": [
+            "business",
+            "company",
+            "name",
+            "phone",
+            "from_company",
+            "subject",
+            "message",
+            "time",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "company",
+            "name",
+            "phone",
+            "subject",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "get_meeting_times",
+          "title": "Meeting times",
+          "description": "List the free meeting times this event set up in its msg2ai account, each with its day, start and end on the event's own clock and its table or room, and the id to pass to the meeting request as time. Returns none when the event set up no times: a request then carries no time, and the person says when they are free in the message. Creates nothing and holds nothing.",
+          "readOnly": true,
+          "when": "Only where the event connected its msg2ai account under Integrations, from version 0.84.0. Lists the free meeting times the event set up in msg2ai; holds nothing. Not in agent mode.",
+          "inputs": [
+            "business",
+            "date"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "my_calendar",
+          "title": "My calendar",
+          "description": "Open the attendee's own calendar for this event from the event's msg2ai account, with their own agenda link from the event's WhatsApp chat: the sessions they saved and their accepted meetings, save or remove a session, and, for an attendee, the other attendees who agreed to meeting requests and a request to one of them. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the event connected its msg2ai account under Integrations, from version 0.84.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "link",
+            "session",
+            "id",
+            "query",
+            "name",
+            "phone",
+            "from_company",
+            "subject",
+            "message",
+            "time",
+            "consent",
+            "sure"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        },
+        {
+          "name": "send_event_enquiry",
+          "title": "Event enquiry",
+          "description": "Send the customer's enquiry about exhibiting, sponsoring, visiting, speaking or anything else to the event's organisers, with a reference. The organisers reply by email; nothing is booked or paid.",
+          "readOnly": false,
+          "when": "Only for a show or conference that published its programme (sessions.csv and the others); it then replaces the venue's three tools.",
+          "inputs": [
+            "business",
+            "topic",
+            "message",
+            "company",
+            "name",
+            "email",
+            "phone"
+          ],
+          "required": [
+            "business",
+            "topic",
+            "message",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        },
+        {
+          "name": "find_tickets",
+          "title": "Tickets",
+          "description": "List this business's upcoming events from its own ticketing account (Ticket Tailor or Humanitix), each with its dates, place, ticket types, prices, whether tickets are on sale and, where the business shows it, how many are left, with the event's own ticketing page to buy them; optionally only events matching words. Read-only: it reads nothing about buyers, and tickets are bought and paid for on that page, not here.",
+          "readOnly": true,
+          "when": "Only on events plug-ins whose business connected its Ticket Tailor box office, from version 0.54.0.",
+          "inputs": [
+            "business",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "span": "days",
+          "show": true
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

@@ -79,6 +79,213 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "dmc",
+      "engine": "quote",
+      "functionTitle": "Tailor-made packages with a price breakdown, and proposals day by day",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "get_package_estimate",
+          "title": "Package estimate",
+          "description": "Work out a price estimate for a travel package from the business's published price list, or list what can be estimated. Creates nothing and is never a final price. A proposal's price holds only until the date it gives, and the company confirms every booking.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "service",
+            "size"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_custom_proposal",
+          "title": "Request a proposal",
+          "description": "Send the customer's travel package request and estimate to the business so it can confirm a price and a time. A proposal's price holds only until the date it gives, and the company confirms every booking.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "service",
+            "size",
+            "location",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "service",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_proposal_status",
+          "title": "Proposal status",
+          "description": "Look up the status of a request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this destination management companies business using only its published profile: tailor-made packages, sample itineraries day by day, each client's proposal by code, and its price breakdown. Creates nothing. A proposal's price holds only until the date it gives, and the company confirms every booking.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this destination management companies business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "find_itineraries",
+          "title": "Sample packages",
+          "description": "List the itineraries this destination management companies business published for anyone to browse, each with its days, route, summary and published \"from\" price. Optional query (a place, a kind of trip). Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published itineraries without a code (trips.csv), from version 0.50.0.",
+          "inputs": [
+            "business",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_itinerary",
+          "title": "Itinerary day by day",
+          "description": "One published itinerary day by day: each day's place, highlights, meals and where the night is, with its flights, hotels, transfers, trains and activities by the hour, their websites and directions, what is included and the price. itinerary is its id or name; optional day for one day. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published itineraries without a code (trips.csv), from version 0.50.0.",
+          "inputs": [
+            "business",
+            "itinerary",
+            "day"
+          ],
+          "required": [
+            "business",
+            "itinerary"
+          ]
+        },
+        {
+          "name": "open_my_trip",
+          "title": "My proposal",
+          "description": "Open a traveller's own trip or proposal with the code the business gave them: the same day-by-day view with their dates, flights, hotels and booking references, and the proposal's price breakdown, and their trip contact. Optional day. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published trips with a code (trips.csv), from version 0.50.0.",
+          "inputs": [
+            "business",
+            "code",
+            "day"
+          ],
+          "required": [
+            "business",
+            "code"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "itinerary": "dmc"
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

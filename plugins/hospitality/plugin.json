@@ -69,6 +69,260 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "hospitality",
+      "engine": "stay",
+      "functionTitle": "Room availability, rates and booking requests",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "check_room_availability",
+          "title": "Rooms and rates",
+          "description": "Check which room types are free for the guest's dates and number of guests, with the published nightly rate and total price. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "guests",
+            "adults",
+            "children",
+            "rooms",
+            "month"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_booking",
+          "title": "Request a room",
+          "description": "Send a booking request for the chosen room type and dates to the hotel. The hotel confirms; nothing is held or charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "option",
+            "start",
+            "end",
+            "guests",
+            "name",
+            "email",
+            "phone",
+            "notes",
+            "adults",
+            "children",
+            "rooms"
+          ],
+          "required": [
+            "business",
+            "option",
+            "start",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_booking_status",
+          "title": "Booking status",
+          "description": "Look up the status of a booking request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this hospitality & hotels business using only its published profile: rooms, amenities, policies and booking enquiries. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this hospitality & hotels business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "check_direct_offer",
+          "title": "Direct offer from the host's website",
+          "description": "Ask this hospitality & hotels business's own website for its signed offer for one stay (Vacation Rental Protocol): whether it is free, the exact total, the price of each night, check-in and check-out times, house rules, the cancellation refund terms and the host's own booking link. BizPlug checks the offer before it is returned: signed with the keys the website publishes, for exactly these dates and guests, and not expired. Only the dates and the number of guests are sent to the website. Creates nothing: the customer books on the returned link.",
+          "readOnly": true,
+          "when": "Only when the business's own website gives signed offers by the Vacation Rental Protocol, and the BizPlug team has set up its domain.",
+          "inputs": [
+            "business",
+            "check_in",
+            "check_out",
+            "guests"
+          ],
+          "required": [
+            "business",
+            "check_in",
+            "check_out",
+            "guests"
+          ]
+        },
+        {
+          "name": "get_food_menu",
+          "title": "Room service menu",
+          "description": "The hotel's room service menu as the hotel publishes it: its sections, dishes and drinks, each with its description and its price where the hotel gives one. Optional section and query. Read-only: nothing is ordered here, and the guest orders from the hotel itself.",
+          "readOnly": true,
+          "when": "Only when the business published its menu to read (menu.csv), from version 0.88.0.",
+          "inputs": [
+            "business",
+            "section",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_house_guide",
+          "title": "Hotel guide",
+          "description": "What a guest needs to know during a stay at the hotel, as the hotel publishes it: arrival and check-in, the pool, spa and gym and their hours, restaurants and bars, parking, the hotel's rules and checkout. Optional home (a room type) and query (\"pool\", \"parking\"). Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published a house guide (house.csv).",
+          "inputs": [
+            "business",
+            "home",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "explore_area",
+          "title": "Explore the area",
+          "description": "The hotel's own picks near it: where to eat, things to do, shopping and day trips, each with why the hotel recommends it and how far it is. Optional category, good_for and query. Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published its local picks (places.csv).",
+          "inputs": [
+            "business",
+            "category",
+            "good_for",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_area_guide",
+          "title": "Area guide and events",
+          "description": "The hotel's area guide (the area, getting there and around, seasons, local rules, essentials, safety) and the events it lists, matched to the guest's dates when start and end are given. Optional topic. Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published an area guide or events (area.csv, events.csv).",
+          "inputs": [
+            "business",
+            "topic",
+            "start",
+            "end"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "span": "nights",
+          "concierge": "guides",
+          "menuCard": "roomService"
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

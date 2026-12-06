@@ -79,6 +79,310 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "vacation-rentals",
+      "engine": "stay",
+      "functionTitle": "Home availability, nightly rates and booking",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "check_rental_availability",
+          "title": "Homes and rates",
+          "description": "Check which homes are free for the guest's dates and number of guests, with the published nightly rate and total price. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "guests",
+            "adults",
+            "children",
+            "rooms",
+            "month"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_booking",
+          "title": "Request a stay",
+          "description": "Send a booking request for the chosen home and dates to the host. The host confirms; nothing is held or charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "option",
+            "start",
+            "end",
+            "guests",
+            "name",
+            "email",
+            "phone",
+            "notes",
+            "adults",
+            "children",
+            "rooms"
+          ],
+          "required": [
+            "business",
+            "option",
+            "start",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_booking_status",
+          "title": "Booking status",
+          "description": "Look up the status of a booking request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this vacation rentals business using only its published profile: homes and who they sleep, nightly rates, house rules, check-in and the local area. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this vacation rentals business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "check_direct_offer",
+          "title": "Direct offer from the host's website",
+          "description": "Ask this vacation rentals business's own website for its signed offer for one stay (Vacation Rental Protocol): whether it is free, the exact total, the price of each night, check-in and check-out times, house rules, the cancellation refund terms and the host's own booking link. BizPlug checks the offer before it is returned: signed with the keys the website publishes, for exactly these dates and guests, and not expired. Only the dates and the number of guests are sent to the website. Creates nothing: the customer books on the returned link.",
+          "readOnly": true,
+          "when": "Only when the business's own website gives signed offers by the Vacation Rental Protocol, and the BizPlug team has set up its domain.",
+          "inputs": [
+            "business",
+            "check_in",
+            "check_out",
+            "guests"
+          ],
+          "required": [
+            "business",
+            "check_in",
+            "check_out",
+            "guests"
+          ]
+        },
+        {
+          "name": "explore_area",
+          "title": "Explore the area",
+          "description": "The host's own local picks near its homes: where to eat, groceries, beaches and pools, things to do, shopping, day trips and services, each with why the host recommends it, how far it is, the best time to go and any partner offer. Optional category, good_for (kids, dogs, rainy, couples, groups, sunset, free) and query. Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published its local picks (places.csv).",
+          "inputs": [
+            "business",
+            "category",
+            "good_for",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_area_guide",
+          "title": "Area guide and events",
+          "description": "The host's area guide (about the area, its history, a map, getting there and around, seasons, local rules, essentials, safety) and the events it lists, matched to the guest's dates when start and end are given. Optional topic. Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published an area guide or events (area.csv, events.csv).",
+          "inputs": [
+            "business",
+            "topic",
+            "start",
+            "end"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_house_guide",
+          "title": "House guide",
+          "description": "How things work in the host's homes, as the host explains them: the stove and oven, grill, washer and dryer, coffee maker, heating and cooling, TV, check-in, house rules and checkout. Optional home and query (\"grill\", \"washing machine\"). Read-only.",
+          "readOnly": true,
+          "when": "Only when the host published a house guide (house.csv).",
+          "inputs": [
+            "business",
+            "home",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "match_home",
+          "title": "Which home fits",
+          "description": "Which of the host's homes fits a group: adults, children, dogs and what they want (needs, e.g. \"pool table, near the beach\"), with the reasons from the published details and, with dates, the price for the stay. Read-only; check_rental_availability confirms the dates.",
+          "readOnly": true,
+          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "inputs": [
+            "business",
+            "adults",
+            "children",
+            "dogs",
+            "needs",
+            "start",
+            "end"
+          ],
+          "required": [
+            "business",
+            "adults"
+          ]
+        },
+        {
+          "name": "plan_stay",
+          "title": "Plan my stay",
+          "description": "A day-by-day plan for the guest's dates (start, end) and group (adults, children, dogs), from the host's own local picks, shaped by interests and pace, with the events on those dates, rainy-day options, partner offers, and the homes that fit priced for the stay. Optional picks (names the guest saved) and home. Read-only: nothing is booked or held. Afterwards offer to check availability and book, or to continue on WhatsApp.",
+          "readOnly": true,
+          "when": "Only on vacation rental plug-ins from version 0.48.0.",
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "adults",
+            "children",
+            "dogs",
+            "interests",
+            "pace",
+            "picks",
+            "home"
+          ],
+          "required": [
+            "business",
+            "start",
+            "end",
+            "adults"
+          ]
+        },
+        {
+          "name": "continue_on_whatsapp",
+          "title": "Continue on WhatsApp",
+          "description": "Hand the guest's trip (dates, group, home, saved picks, a note) to the host's WhatsApp concierge, which also answers during the stay. Returns the WhatsApp link and the exact message to send; sends nothing itself.",
+          "readOnly": true,
+          "when": "Only when the host has a WhatsApp concierge or number.",
+          "inputs": [
+            "business",
+            "start",
+            "end",
+            "adults",
+            "children",
+            "dogs",
+            "home",
+            "picks",
+            "note"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "span": "nights",
+          "concierge": true
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

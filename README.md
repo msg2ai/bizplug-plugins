@@ -79,7 +79,7 @@ assets/              the publisher's logo, and the step-by-step contribution vid
 ```
 plugins/<industry>/
   README.md                    what the plug-in does, its tools and what changed in each version
-  plugin.json                  name, description, starter prompts and review test cases
+  plugin.json                  name, description, starter prompts, review test cases, and under extensions["ai.bizplug"] the industry, its engine, every tool with its inputs, and its settings
   mcp.json                     the plug-in's MCP server URL (streamable HTTP, no sign-in)
   data/requirements.json       the datasets a business provides, column by column
   data/templates/*.csv         a CSV template per dataset, with an example row

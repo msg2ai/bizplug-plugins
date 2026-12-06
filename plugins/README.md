@@ -7,7 +7,7 @@ BizPlug's plug-ins, one folder each: the 94 industry plug-ins and 2 startup dire
 ```
 plugins/<slug>/
   README.md                    what the plug-in does, its tools and what changed in each version
-  plugin.json                  name, description, starter prompts and review test cases
+  plugin.json                  name, description, starter prompts, review test cases, and under extensions["ai.bizplug"] the industry, its engine, every tool with its inputs, and its settings
   mcp.json                     the plug-in's MCP server URL (streamable HTTP, no sign-in)
   assets/icon.png              the plug-in's logo
   data/requirements.json       the datasets a business provides, column by column

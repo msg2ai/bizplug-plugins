@@ -64,6 +64,197 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "estate-planning",
+      "engine": "appt",
+      "functionTitle": "Book an estate planning consultation",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "find_planning_consult_times",
+          "title": "Consultation times",
+          "description": "List bookable planning consultation options and the open times on a day, from the business's published hours. Creates nothing. A plan is in place only once it is signed with the firm.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "service",
+            "date"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_planning_consultation",
+          "title": "Request a consultation",
+          "description": "Send a request for a planning consultation at an open time to the business. The business confirms the appointment. A plan is in place only once it is signed with the firm.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_planning_consult_status",
+          "title": "Consultation status",
+          "description": "Look up the status of a request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this estate planning business using only its published profile: planning packages and flat fees, wills, trusts, powers of attorney and healthcare directives, plan reviews, probate and trust administration help, workshops and consultation requests. Creates nothing. A plan is in place only once it is signed with the firm.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this estate planning business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "find_planning_packages",
+          "title": "Planning packages",
+          "description": "Search the planning packages this estate planning business published: The firm's planning packages: what each includes, who it suits and its published flat fee. Returns each package with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its planning packages (packages.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_planning_workshops",
+          "title": "Workshops",
+          "description": "Search the workshops this estate planning business published: The firm's workshops and seminars, with date, place and how to register. Returns each workshop with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its workshops (workshops.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {},
+        "data": "./data/requirements.json"
+      }
     }
   }
 }

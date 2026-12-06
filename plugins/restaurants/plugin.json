@@ -64,6 +64,208 @@
         ],
         "demo_recording_url": null
       }
+    },
+    "ai.bizplug": {
+      "industry": "restaurants",
+      "engine": "order",
+      "functionTitle": "Order ahead and takeaway",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plug-in's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "browse_menu",
+          "title": "Menu and prices",
+          "description": "List or search the dishes and drinks on this restaurant's published menu, with ids and prices. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "query",
+            "category"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "place_order",
+          "title": "Place an order",
+          "description": "Send the customer's order to the restaurant with a priced summary. The restaurant confirms and takes payment itself; nothing is charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "items",
+            "fulfilment",
+            "when",
+            "address",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "items",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_order_status",
+          "title": "Order status",
+          "description": "Look up the status of an order by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this restaurants & food service business using only its published profile: menu, allergens, hours and reservation requests. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this restaurants & food service business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "get_food_menu",
+          "title": "Menu",
+          "description": "The business's menu as it publishes it: its sections, dishes and drinks, each with its description and its price where the business gives one. Optional section and query. Read-only: nothing is ordered here.",
+          "readOnly": true,
+          "when": "Only when the business published its menu to read (menu.csv), from version 0.88.0.",
+          "inputs": [
+            "business",
+            "section",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "plan_meal",
+          "title": "Plan a meal",
+          "description": "Propose a meal for a group, course by course, from this restaurant's published dishes and prices only: how many of each dish, the price of each, the total and the amount per person. Pass what they said as arguments. Read-only: nothing is ordered or reserved, and the restaurant confirms allergens and diets.",
+          "readOnly": true,
+          "when": "Only on restaurants whose published menu has a few dishes in more than one course, from version 0.97.0.",
+          "inputs": [
+            "business",
+            "guests",
+            "budget_per_person",
+            "courses",
+            "avoid",
+            "diners",
+            "exclude_dishes",
+            "include_dishes",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "guests"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "menuCard": "menu",
+          "mealPlan": true,
+          "reviews": true,
+          "reservations": true
+        },
+        "data": "./data/requirements.json"
+      }
     }
   }
 }
