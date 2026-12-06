@@ -80,7 +80,12 @@ lookup's verifier goes only in `POST /v1/lookup`'s body, never in a URL.
 
 `levels` may be empty (a property manager, a utility). `dues` is `null` when there is none or it cannot be given
 exactly in minor units. `request_kinds[].id` is the adapter's own (`membership_application`, `enquiry`,
-`maintenance_request`, `service_request`, `volunteer_signup`...): BizPlug sends one back. `lookup.verifiers` names
+`maintenance_request`, `service_request`, `volunteer_signup`...): BizPlug sends one back. A kind whose request must
+name what it is about sets `needs_reference: true`, with a `reference_label` (what the person gives, as the
+organization calls it) and, where BizPlug can offer the choices itself, `reference_from: "events"` (the `id` of one of
+`GET /v1/events`' events): a seat at an event (`{ "id": "event_seat", "label": "Ask for a seat at an event",
+"needs_level": false, "needs_reference": true, "reference_label": "Luma event link or ID", "reference_from": "events" }`).
+Absent, `needs_reference` is false. `lookup.verifiers` names
 the verifiers the adapter checks (§5). BizPlug may cache this answer for 10 minutes.
 
 ## 4. Directory: `GET /v1/directory?q=&category=&page=`
@@ -137,8 +142,9 @@ words in snake case (a membership: `active`, `lapsed`, `pending_new`, `pending_r
 request**, however often and on whichever instance it is sent; a repeat answers what the first answered (the kit's
 `placeOnce` with `requestKey`). `method` is `host_confirms` only. `kind` one of `request_kinds`; `level` when the
 kind `needs_level` (a level `open_to_applications`). `topic` at most 120 characters, `message` at most 2,000 (line
-breaks kept), `customer` as order/1 (name 120, email 200, phone 40), `reference` optional (what the request is
-about: a membership number, a unit).
+breaks kept), `customer` as order/1 (name 120, email 200, phone 40), `reference` (what the request is about: a
+membership number, a unit, an event's id): optional, and required when the kind `needs_reference` (`400
+invalid_request` without one, or with one the adapter does not know).
 
 Answer: `{ "state": "received", "id": "...", "kind": "membership_application" }`. Always `received` at first, for
 §2.5. `id` at most 128 characters of `A-Z a-z 0-9 _ -`, opening only on its connection. `409 unavailable` when the
@@ -168,6 +174,8 @@ system gives no time. Registering is not in this draft (see §8).
   `directory`, `events`, `lookup`, `submit`, required `lookup` and `submit`, places `submit`); the track engine's
   look-up, request and status tools and `find_members` reading from the adapter when a plug-in has one connected.
 - How BizPlug's status reference (`BP-XXXXXX`) maps to an adapter's request `id` (BizPlug keeps the pair).
+- BizPlug's side of `needs_reference`: the track engine's request tool asks for the reference by its
+  `reference_label` (offering `GET /v1/events`' open events when `reference_from` is `events`) and sends it.
 - Event registration (a signed offer would be needed where a fee applies) and paying dues (never in chat: a link to
   the organization's own invoice at most).
 - Whether `email` alone is a strong enough verifier for records more sensitive than a membership (a case, a

@@ -773,6 +773,20 @@
                 },
                 "needs_level": {
                   "type": "boolean"
+                },
+                "needs_reference": {
+                  "type": "boolean",
+                  "description": "True when a request of this kind must carry `reference` (track/1 §3). Absent means false."
+                },
+                "reference_label": {
+                  "type": "string",
+                  "description": "What the person gives as `reference`, as the organization calls it (\"Luma event link or ID\"). Given with needs_reference."
+                },
+                "reference_from": {
+                  "enum": [
+                    "events"
+                  ],
+                  "description": "Where BizPlug finds a valid reference: `events`, the id of one of GET /v1/events' events. Absent: the person gives it."
                 }
               }
             }
