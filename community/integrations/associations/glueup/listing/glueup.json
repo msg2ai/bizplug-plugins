@@ -1,0 +1,87 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "glueup",
+  "kind": "open",
+  "name": "Glue Up (open-source adapter, DRAFT contract)",
+  "summary": "DRAFT, not connectable yet: your Glue Up directory (company names), member look-ups, public events, and enquiries added to a list you choose.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "track/1",
+  "systems": [
+    "Glue Up"
+  ],
+  "spans": [
+    "records"
+  ],
+  "capabilities": [
+    "directory",
+    "events",
+    "lookup",
+    "submit"
+  ],
+  "base_url": "https://adapters.bizplug.ai/glueup",
+  "jwks_url": "https://adapters.bizplug.ai/glueup/.well-known/jwks.json",
+  "checkout": [
+    "host_confirms"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "public_key",
+        "label": "Glue Up API public key",
+        "type": "text",
+        "help": "The public key of your Glue Up API account. APIs must be enabled on your Glue Up account; ask Glue Up support if they are not.",
+        "required": true
+      },
+      {
+        "key": "private_key",
+        "label": "Glue Up API private key",
+        "type": "secret",
+        "help": "The private key that goes with it. It signs every call and never leaves the sealed connection token.",
+        "required": true
+      },
+      {
+        "key": "organization_id",
+        "label": "Glue Up organization number",
+        "type": "text",
+        "help": "Your organization's number in Glue Up.",
+        "required": true
+      },
+      {
+        "key": "organization_name",
+        "label": "Organization name",
+        "type": "text",
+        "help": "The name the plug-in shows (Glue Up's API does not give it).",
+        "required": true
+      },
+      {
+        "key": "region",
+        "label": "Glue Up server (optional)",
+        "type": "text",
+        "help": "global (default), cn for glueup.cn, or ru for glueup.ru: where your organization is.",
+        "required": false
+      },
+      {
+        "key": "enquiry_list_id",
+        "label": "Enquiry list number (optional)",
+        "type": "text",
+        "help": "A Glue Up subscriber list enquiries are added to, with the message as a note. Empty: no enquiries are taken.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/associations/glueup",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/associations/glueup/README.md",
+  "added": "2026-12-06"
+}
