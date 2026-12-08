@@ -519,6 +519,24 @@ const CHECKOUT_COM: Addon = {
   link: { label: "How checkout works", href: "/how-to/requests/stripe-checkout" },
 };
 
+const XENDIT: Addon = {
+  id: "xendit", name: "Xendit", group: "payments", status: "included",
+  what: "Customers pay for an order or booking on a Xendit payment page, on your own Xendit account. For businesses in Indonesia, the Philippines, Vietnam, Thailand, Singapore and Malaysia.",
+  needs: ["A Xendit account in your business's name.", "A test secret key (xnd_development_) with Write permission for money-in products."],
+  steps: [
+    "In the Xendit dashboard, switch to test mode, open Settings, Developers, API keys, and generate a secret key with Write permission for money-in products.",
+    "Paste it and press Save. If your prices are in US dollars, add your country too (ID, PH, VN, TH, SG or MY); for the other currencies it follows from the currency. The key is stored encrypted and not shown again; save the fields empty to disconnect.",
+    "If another provider is connected too, choose Xendit as your payment provider when you add or open the plug-in.",
+    CHECKOUT_COMMON[0],
+    "Your plug-in confirms the payment with Xendit: on the page the customer returns to, and when the customer asks for the status with their reference. You get an email when an order is paid. You still confirm the request itself.",
+    "Paid orders are listed under Payments on your plug-in page, where you can refund one. Xendit decides which payment methods can be refunded, and whether in part; a refund it cannot make there is made in your Xendit dashboard.",
+    "Keep your published prices in a currency Xendit takes: IDR, PHP, VND, THB, SGD, MYR or USD. A stay held in a connected booking system is not paid with Xendit yet.",
+    CHECKOUT_COMMON[3],
+    CHECKOUT_COMMON[4],
+  ],
+  link: { label: "How checkout works", href: "/how-to/requests/stripe-checkout" },
+};
+
 const SKIPCASH: Addon = {
   id: "skipcash", name: "SkipCash", group: "payments", status: "included",
   what: "Customers pay for an order or booking on a SkipCash payment page, on your own SkipCash account. For businesses in Qatar, with prices in Qatari riyals. Sandbox only for now.",
@@ -810,7 +828,7 @@ const TICKET_TAILOR: Addon = {
   link: { label: "How Ticket Tailor works with your plug-in", href: "/how-to/plug-in/ticket-tailor" },
 };
 
-export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, skipcash: SKIPCASH, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
+export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, skipcash: SKIPCASH, xendit: XENDIT, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
 
 /** The add-ons offered for a plug-in, by what its engine does. */
 export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservations?: boolean): Addon[] {
@@ -819,7 +837,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservati
   const concierge = engine === "order" || (engine === "stay" && span === "nights") ? WHATSAPP_READY : MSG2AI_ASSISTANT;
   // Checkout where a request carries a firm price: an order, a booked service, or a stay (stripe-checkout.ts).
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
-  const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, SKIPCASH] : [];
+  const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, SKIPCASH, XENDIT] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
   const direct = [...(engine === "stay" && span === "nights" ? [DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
