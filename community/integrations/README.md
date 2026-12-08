@@ -18,7 +18,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | --- | --- |
 | [kit/](kit/README.md) | What every adapter shares: BizPlug's signature, sealed connection tokens, signed offers, the routes, a server. Every adapter here is built on it. |
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -305,6 +305,37 @@ Not listed yet: it cannot be connected in the portal. Code and details: [hospita
 - Channex holds a rate for each night, not the total of a stay. No total is quoted unless you chose `nightly_rates`, and even then none is quoted when Channex shows a tax or fee on top of the rate, or a fee for a child in the stay.
 - Rate plans sold per person, rate plans a channel made, and dorms are not offered. A room type with several rate plans of its own is left out unless you name one.
 - Not listed yet: the adapter is not deployed and has not been run against a live Channex account.
+
+#### OwnerRez
+
+Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md).
+
+**You need**
+
+- An OwnerRez account with active properties that have a name and a number of guests, priced in one currency.
+- A page where guests book: your own booking page, or each property's public website as set in OwnerRez.
+
+**In OwnerRez**
+
+1. In OwnerRez, open **Settings**, **Advanced Tools**, **Developer/API Settings** and create a personal access token. It starts with `pt_`.
+2. Copy the token. OwnerRez shows it once.
+
+**In the BizPlug portal**
+
+1. **OwnerRez account email** (required): the email address you sign in to OwnerRez with.
+2. **OwnerRez personal access token** (required).
+3. **Your booking page** (optional): where guests book and pay on your own site. It may use `{unit}` (the OwnerRez property ID), `{check_in}`, `{check_out}`, `{adults}`, `{children}` and `{guests}`. Empty sends guests to each property's public website as set in OwnerRez; a property without one is then not offered.
+4. **OwnerRez property IDs** (optional): only these properties, separated by commas, at most 50. Empty offers your active properties (the first 50).
+5. Press **Connect**. The adapter checks the email and token and lists the properties with OwnerRez before it answers.
+
+**How guests book:** On your booking page, or on the property's public website, through a link that works for 24 hours after the quote. The adapter offers no request to the host and no BizPlug checkout, and makes no booking in OwnerRez.
+
+**Good to know**
+
+- The quoted total is the sum of the charges of OwnerRez's own quote for the stay (rent, fees and taxes); OwnerRez's quote names no total. The adapter asks for a test quote, which OwnerRez prices and does not save. That your booking page shows the same total is yours to make sure of.
+- A personal access token is for an account's own use: OwnerRez lets one address use the tokens of two accounts in 24 hours. An adapter that many businesses share needs OwnerRez's OAuth sign-in, which is not built.
+- Disconnecting does not end the personal access token: delete it in OwnerRez.
+- Not listed yet: the adapter is not deployed and has not been run against a live OwnerRez account.
 
 ### Orders: `order/1`
 
