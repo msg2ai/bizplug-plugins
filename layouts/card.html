@@ -23,6 +23,12 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 @keyframes fx-rise{from{opacity:0;transform:translateY(14px)}}@keyframes fx-fade{from{opacity:0}}@keyframes fx-pop{from{opacity:0;transform:scale(.93)}}
 #app.fx-in .fxi{animation:fx-rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 45ms)}
 [data-enter=fade] #app.fx-in .fxi{animation-name:fx-fade;animation-duration:.45s}[data-enter=pop] #app.fx-in .fxi{animation-name:fx-pop;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+#busy{position:fixed;inset:0 0 auto 0;z-index:60;pointer-events:none}#busy[hidden]{display:none}
+#busy i{display:block;height:3px;overflow:hidden;background:color-mix(in srgb,var(--a1) 18%,transparent)}#busy i::after{content:"";display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,var(--a1),var(--a2));animation:busybar 1.1s ease-in-out infinite}
+#busy span{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:9px 13px;border-radius:999px;background:var(--card2,var(--card));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#busy b{width:7px;height:7px;border-radius:50%;background:var(--a1);animation:busydot 1s ease-in-out infinite}#busy b:nth-child(2){animation-delay:.15s}#busy b:nth-child(3){animation-delay:.3s;background:var(--a2)}
+@keyframes busybar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}@keyframes busydot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#busy i::after{animation:none;width:100%}#busy b{animation:none}}
 #fxi,#fxb{position:fixed;pointer-events:none;z-index:50}#fxi{inset:0;background:var(--bg)}
 #fxi.paint{-webkit-mask:linear-gradient(90deg,transparent 0 38%,#000 62%) 100% 0/260% 100% no-repeat;mask:linear-gradient(90deg,transparent 0 38%,#000 62%) 100% 0/260% 100% no-repeat;animation:fx-wipe 1s cubic-bezier(.6,0,.3,1) .1s forwards}
 #fxb{top:38%;height:24%;width:70%;left:-75%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--a1) 35%,var(--a2));filter:blur(3px);opacity:.9;animation:fx-brush 1s cubic-bezier(.6,0,.3,1) .1s forwards}
@@ -58,6 +64,18 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 .etags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.ecat,.estat,.efree{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px}
 .ecat{background:linear-gradient(110deg,var(--a1),var(--a2));color:var(--ink)}.estat,.efree{border:1px solid var(--line);color:var(--fg)}
 .ev .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.edetail .ev{grid-template-columns:1fr}
+.egrid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:10px}@media (min-width:600px){.egrid{grid-template-columns:1fr 1fr}}@media (min-width:980px){.egrid{grid-template-columns:1fr 1fr 1fr}}
+.evc{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.evc .epic{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 45%,var(--card2,var(--card))),color-mix(in srgb,var(--a2) 45%,var(--card2,var(--card))))}
+.evc .epic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+:root[data-theme=light] .evc{background:#fff}
+.ebadge{position:absolute;inset-inline-start:0;bottom:0;min-width:52px;padding:16px 8px 8px;text-align:center;background:var(--a2);color:var(--ink);clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)}
+.ebadge b{display:block;font-size:18px;line-height:1.05}.ebadge small{display:block;font-size:10px;font-weight:700}.ebadge i{display:block;font-style:normal;font-size:10px;opacity:.8;margin:2px 0}
+.ecal{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}.ecal:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.ecal svg{width:17px;height:17px}
+.evc .ebody{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 14px 14px}.evc .eplace{font-size:12px;color:var(--muted)}.evc .enm{font-size:16px;font-weight:700;line-height:1.25}
+.evc .ebl{font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.evc .etags{margin:2px 0 0}.evc .epr{font-size:12.5px;font-weight:600}
+.evc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.eflyimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:10px}
+[data-style=sport] .evc{border-radius:10px}[data-style=sport] .evc .enm{font-style:italic;font-weight:800;text-transform:uppercase}
 [data-style=sport] .head .t,[data-style=sport] .bar-top h3,[data-style=sport] .ev .enm,[data-style=sport] .emon b{font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 [data-style=sport] .etab{border-radius:6px;transform:skewX(-10deg);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:0 2px}
 [data-style=sport] .ecat,[data-style=sport] .estat,[data-style=sport] .efree{border-radius:4px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}[data-style=sport] .ecat{transform:skewX(-10deg)}
@@ -1039,7 +1057,7 @@ function receive(sc) {
     if (sc.view === "dishes" && sc.dishes) state.f.dq = sc.dishes.query || "";
     // 0.74.0: the customer's number is not kept in the card's saved state once the survey was sent.
     if (sc.view === "surveySent") { state.f.svphone = ""; state.f.svok = false; save(); }
-    if (sc.view === "events") { state.ev = ""; state.efly = ""; if (sc.events && !sc.events.open) { state.f.ecat = sc.events.category || ""; state.f.eq = sc.events.query || ""; } }
+    if (sc.view === "events") { state.ev = ""; state.efly = ""; state.emore = 0; if (sc.events && !sc.events.open) { state.f.ecat = sc.events.category || ""; state.f.eq = sc.events.query || ""; } }
     if (sc.view === "speakers" && sc.speakers) { (sc.speakers.items || []).forEach((x) => { state.spk[x.id] = x; }); state.f.pq = sc.speakers.query || ""; }
     if (sc.view === "exhibitors" && sc.exhibitors) { (sc.exhibitors.items || []).forEach((x) => { state.exh[x.id] = x; }); state.f.xq = sc.exhibitors.query || ""; }
     if (sc.view === "agenda" && sc.agenda) { state.ses = ""; state.f.aq = sc.agenda.query || ""; }
@@ -1880,7 +1898,7 @@ function evFly(e) {
   const biz = p().businessName || p().title || "the business";
   const prompt = evPrompt(e), ask = listMode() === "panel";
   return '<div class="fly" data-act="eflyx"><div class="sheet" role="dialog" aria-label="' + esc(e.name) + '">' +
-    '<div class="bar-top"><span class="kd">Event</span><button class="link" data-act="eflyx">Close ✕</button></div>' +
+    '<div class="bar-top"><span class="kd">Event</span><button class="link" data-act="eflyx">Close ✕</button></div>' + evImg(e) +
     '<div style="margin-top:10px">' + evTags(e) + '<div class="enm" style="font-size:18px;font-weight:700;line-height:1.25">' + esc(e.name) + "</div></div>" +
     '<div class="qlabel" style="margin-top:12px">When</div><div class="bl" style="margin-top:3px">' + esc(e.when) + "</div>" +
     (e.place ? '<div class="qlabel" style="margin-top:12px">Where</div><div class="bl" style="margin-top:3px">' + esc(e.place) + "</div>" : "") +
@@ -1906,6 +1924,24 @@ function evDate(e) {
   const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()];
   return '<div class="edate"><b>' + d.getUTCDate() + (same ? "" : "+") + "</b><small>" + mon + "</small></div>";
 }
+// 0.103.0 (eventPictures): an event's own picture, and a calendar with pictures as one scrolling list of picture cards
+// (events-list.ts, all): the picture with the dates on it and an add-to-calendar button, then the place, the name,
+// the description, the tags and the event's buttons.
+const EV_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const evPic = (e) => (e.image && /^https:\/\//.test(e.image) ? e.image : "");
+const evImg = (e) => (evPic(e) ? '<img class="eflyimg" src="' + esc(evPic(e)) + '" alt="" loading="lazy" data-ev-img>' : "");
+function evBadge(e) {
+  // The year shows only on an event that runs into another year.
+  const a = new Date(e.start + "T00:00:00Z"), b = new Date(e.end + "T00:00:00Z"), yr = a.getUTCFullYear() !== b.getUTCFullYear();
+  const mon = (d) => EV_MON[d.getUTCMonth()] + (yr ? " " + d.getUTCFullYear() : "");
+  return '<div class="ebadge"><b>' + a.getUTCDate() + "</b><small>" + mon(a) + "</small>" + (e.end === e.start ? "" : "<i>to</i><b>" + b.getUTCDate() + "</b><small>" + mon(b) + "</small>") + "</div>";
+}
+function evPicCard(e) {
+  return '<div class="evc"><div class="epic">' + (evPic(e) ? '<img src="' + esc(evPic(e)) + '" alt="" loading="lazy" data-ev-img>' : "") + evBadge(e) +
+    (e.calendar ? '<button class="ecal" data-href="' + esc(e.calendar) + '" aria-label="Add to calendar" title="Add to calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.500 15.500h5"/></svg></button>' : "") + "</div>" +
+    '<div class="ebody">' + (e.place ? '<div class="eplace">' + esc(e.place) + "</div>" : "") + '<div class="enm">' + esc(e.name) + "</div>" + (e.blurb ? '<div class="ebl">' + esc(e.blurb) + "</div>" : "") +
+    evTags(e) + (e.price ? '<div class="epr">' + esc(e.price) + " per person</div>" : "") + evButtons(e, false) + "</div></div>";
+}
 // 0.44.0: the events the business features, as a row of large cards to swipe or click through.
 function evFeatured(d) {
   const list = d.featured || [];
@@ -1919,7 +1955,7 @@ function eventsScreen() {
   const d = state.data.events || { events: [], categories: [] }, lookup = opt("lookup");
   const one = evAll(d).filter((e) => e.id === (state.ev || d.open))[0];
   if (one) {
-    return top(lookup ? lookup.title : "Events") + '<div class="edetail"><div class="ev"><div>' + evTags(one) + '<div class="enm">' + esc(one.name) + '</div><div class="ewh">' + esc(one.when) + (one.place ? " · " + esc(one.place) : "") + (one.price ? " · " + esc(one.price) + " per person" : "") + "</div>" +
+    return top(lookup ? lookup.title : "Events") + '<div class="edetail"><div class="ev"><div>' + evImg(one) + (evPic(one) ? '<div style="height:10px"></div>' : "") + evTags(one) + '<div class="enm">' + esc(one.name) + '</div><div class="ewh">' + esc(one.when) + (one.place ? " · " + esc(one.place) : "") + (one.price ? " · " + esc(one.price) + " per person" : "") + "</div>" +
       (one.blurb ? '<div class="ebl">' + esc(one.blurb) + "</div>" : "") + evButtons(one, true) + '</div></div></div><div class="actions"><button class="btn" data-ev="">← All events</button></div>';
   }
   const cat = state.f.ecat || "", q = (state.f.eq || "").toLowerCase();
@@ -1931,6 +1967,14 @@ function eventsScreen() {
   const rows = list.length ? list.map((e) => '<div class="ev">' + evDate(e) + "<div>" + evTags(e) + '<div class="enm">' + esc(e.name) + '</div><div class="ewh">' + esc(e.when) + (e.place ? " · " + esc(e.place) : "") + (e.price ? " · " + esc(e.price) : "") + "</div>" + evButtons(e, false) + "</div></div>").join("")
     : '<div class="empty">' + ((d.events || []).length ? "No event matches. Try another category or search." : "No events listed in " + esc(d.monthLabel || "this month") + ".") + "</div>";
   const flown = state.efly ? evAll(d).filter((e) => e.id === state.efly)[0] : null;
+  if (d.all) {
+    // One scrolling list: the first cards, and More for the rest. A month that was asked for shows with a way back.
+    const shown = list.slice(0, state.emore || 24);
+    const back = d.monthLabel ? '<div class="emon"><b>' + esc(d.monthLabel) + '</b><button class="btn" data-eall="1">All</button></div>' : "";
+    const cards = list.length ? '<div class="egrid">' + shown.map(evPicCard).join("") + "</div>" + (list.length > shown.length ? '<div class="actions"><button class="btn" data-emore="1">More</button></div>' : "")
+      : '<div class="empty">' + ((d.events || []).length ? "No event matches. Try another category or search." : "No events listed.") + "</div>";
+    return top(lookup ? lookup.title : "Events") + back + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + (flown ? evFly(flown) : "");
+  }
   return top(lookup ? lookup.title : "Events") + evFeatured(d) + month + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + rows + (flown ? evFly(flown) : "");
 }
 function decorTop() {
@@ -4069,7 +4113,23 @@ function lightColour(c) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6;
 }
+// While the card waits for an answer (state.busy): a moving bar along the top and three dots next to where the
+// customer tapped, since inline the card's frame is as tall as the card and its top may be out of sight.
+let tapY = 0;
+document.addEventListener("click", (e) => { tapY = e.clientY || 0; }, true);
+function busyMark() {
+  let el = document.getElementById("busy");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "busy"; el.hidden = true; el.setAttribute("role", "status"); el.setAttribute("aria-label", "Loading…");
+    el.innerHTML = "<i></i><span><b></b><b></b><b></b></span>";
+    document.body.appendChild(el);
+  }
+  el.hidden = !state.busy;
+  if (state.busy) el.querySelector("span").style.top = Math.max(14, Math.min((window.innerHeight || 600) - 50, tapY - 58)) + "px";
+}
 function render() {
+  busyMark();
   const t0 = p() && p().theme;
   const theme = t0 && lightColour(t0.bg) ? "light" : (oa() && oa().theme) || "dark";
   document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
@@ -4110,6 +4170,7 @@ function render() {
   if (pic) pic.addEventListener("error", () => pic.remove(), { once: true });
   // 0.25.0: a logo that does not load gives way to the store icon (the header) or the initials (a member).
   app.querySelectorAll("img[data-fit]").forEach(fitLogo);
+  app.querySelectorAll("img[data-ev-img]").forEach((img) => img.addEventListener("error", () => img.remove(), { once: true }));
   app.querySelectorAll("img[data-fallback]").forEach((img) => img.addEventListener("error", () => {
     const box = img.parentElement, f = img.dataset.fallback;
     if (!box) return;
@@ -4125,7 +4186,9 @@ function render() {
   // 0.93.0 (formSlots): the fallback from an assigned form back to the built-in request form (state.rf holds the option).
   on("[data-gform]", () => { if (state.rf != null && state.options[state.rf]) { state.open = state.rf; state.view = "form"; render(); } });
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
-  on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; render(); });
+  on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; state.emore = 0; render(); });
+  on("[data-emore]", () => { state.emore = (state.emore || 24) + 24; render(); });
+  on("[data-eall]", () => { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, {}, "Show me all the upcoming events."); });
   on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });
   // 0.88.0: the menu of dishes' section chips and search; the tool is the menu option's own (they used to look in the
   // rental concierge's tools, which has none, so neither did anything on a restaurant or a hotel).

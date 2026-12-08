@@ -1,6 +1,6 @@
 # BizPlug Bars & Nightlife
 
-Version 0.102.0. Table and guest-list requests for bars & nightlife businesses.
+Version 0.103.0. Table and guest-list requests for bars & nightlife businesses.
 
 - Main function: Table and guest-list requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/bars-nightlife` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.102.0. Table and guest-list requests for bars & nightlife businesses.
 
 ## Changes
 
+- **0.103.0** (8 December 2026): Events with pictures: give your events their own pictures and your events calendar becomes one scrolling list of picture cards.
 - **0.102.0** (8 December 2026): Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.
 - **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.
 - **0.100.0** (6 December 2026): Partner integrations for appointments: an appointment plug-in reads its services and real open times from the business's own scheduling system and makes the appointment there.

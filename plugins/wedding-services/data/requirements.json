@@ -269,6 +269,14 @@
           "help": "Optional: a directions link (https)."
         },
         {
+          "key": "image",
+          "label": "Event: picture",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional, from plug-in version 0.103.0: the event's own picture, as an https address of a PNG, JPEG or WebP. When your events have pictures, the events calendar is one scrolling list of picture cards instead of a month at a time."
+        },
+        {
           "key": "amenities",
           "label": "Features",
           "required": false,

@@ -122,6 +122,13 @@ export const CARD_THEMES: CardTheme[] = [
     author: "BizPlug",
     colors: { a1: "#f0abfc", a2: "#a78bfa", ink: "#1a1030", bg: "#140f24", glow: "rgba(240,171,252,.14)" },
   },
+  {
+    id: "cream",
+    name: "Cream",
+    description: "Burgundy and slate blue on warm cream. Light and editorial: event calendars, tourism, culture and venues.",
+    author: "BizPlug",
+    colors: { a1: "#8a1538", a2: "#3f6b88", ink: "#ffffff", bg: "#f8f6f1", glow: "rgba(138,21,56,.08)" },
+  },
 ];
 
 /** The shape of a theme id, built-in or from the public repository's themes/ (card-themes-remote.ts). */

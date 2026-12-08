@@ -1,0 +1,13 @@
+{
+  "id": "cream",
+  "name": "Cream",
+  "description": "Burgundy and slate blue on warm cream. Light and editorial: event calendars, tourism, culture and venues.",
+  "author": "BizPlug",
+  "colors": {
+    "a1": "#8a1538",
+    "a2": "#3f6b88",
+    "ink": "#ffffff",
+    "bg": "#f8f6f1",
+    "glow": "rgba(138,21,56,.08)"
+  }
+}
