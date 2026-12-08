@@ -50,6 +50,8 @@ COPY vacation-rentals/hostaway/package.json vacation-rentals/hostaway/
 COPY vacation-rentals/hostaway/src vacation-rentals/hostaway/src
 COPY hospitality/cloudbeds/package.json hospitality/cloudbeds/
 COPY hospitality/cloudbeds/src hospitality/cloudbeds/src
+COPY hospitality/channex/package.json hospitality/channex/
+COPY hospitality/channex/src hospitality/channex/src
 COPY restaurants/foodics/package.json restaurants/foodics/
 COPY restaurants/foodics/src restaurants/foodics/src
 COPY restaurants/loyverse/package.json restaurants/loyverse/
