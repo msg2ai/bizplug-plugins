@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "channex",
+  "kind": "open",
+  "name": "Channex (open-source adapter)",
+  "summary": "Your Channex room types, open nights and nightly rates in your plug-in. A stay's total only if you say your rates are the whole price. Guests book on your site.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Channex"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote"],
+  "base_url": "https://adapters.bizplug.ai/channex",
+  "jwks_url": "https://adapters.bizplug.ai/channex/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_key", "label": "Channex API key", "type": "secret", "help": "In Channex: your organisation's page > API Keys > Create new API Key, with access to the property to offer. It is shown once. Channex gives API keys to accounts with an active subscription.", "required": true },
+      { "key": "property_id", "label": "Channex property ID (optional)", "type": "text", "help": "Only when your key opens several properties: the ID of the one to offer.", "required": false },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where guests book and pay on your own site. May use {room_type_id}, {rate_plan_id}, {check_in}, {check_out}, {adults}, {children}, {guests}. Needed to quote totals.", "required": false },
+      { "key": "totals", "label": "Quote the total of a stay", "type": "select", "options": ["none", "nightly_rates"], "help": "none (default): open nights and nightly rates only. nightly_rates: the total is the sum of your Channex nightly rates; only when nothing is charged on top (no cleaning fee, no added tax).", "required": false },
+      { "key": "rate_plan_ids", "label": "Channex rate plan IDs (optional)", "type": "text", "help": "The rate plan to offer for each room type, separated by commas, at most 25, sold per room and in one currency. Empty offers each room type that has one rate plan of its own.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/hospitality/channex",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/hospitality/channex/README.md",
+  "added": "2026-12-08"
+}
