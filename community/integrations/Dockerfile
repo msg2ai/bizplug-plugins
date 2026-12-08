@@ -52,6 +52,8 @@ COPY hospitality/cloudbeds/package.json hospitality/cloudbeds/
 COPY hospitality/cloudbeds/src hospitality/cloudbeds/src
 COPY hospitality/channex/package.json hospitality/channex/
 COPY hospitality/channex/src hospitality/channex/src
+COPY vacation-rentals/ownerrez/package.json vacation-rentals/ownerrez/
+COPY vacation-rentals/ownerrez/src vacation-rentals/ownerrez/src
 COPY restaurants/foodics/package.json restaurants/foodics/
 COPY restaurants/foodics/src restaurants/foodics/src
 COPY restaurants/loyverse/package.json restaurants/loyverse/
