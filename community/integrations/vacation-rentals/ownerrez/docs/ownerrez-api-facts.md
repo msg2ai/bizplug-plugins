@@ -9,7 +9,7 @@ Sources, all read on 2026-12-08:
 - [V] means the fact is stated there.
 - [?] means it is not confirmed. Do not rely on it without testing.
 
-No call was made to OwnerRez with credentials.
+The OAuth pages were read on 2026-12-09. No call was made to OwnerRez with credentials.
 
 ## General
 
@@ -32,13 +32,33 @@ No call was made to OwnerRez with credentials.
 - [V] **Personal access token** (`pt_...`): HTTP Basic, the account's email as the user name and the token as the
   password. Made at https://app.ownerrez.com/settings/api (Settings > Advanced Tools > Developer/API Settings) and
   shown once. It reaches only its own account, and **only two accounts for each IP address in 24 hours**.
-- [V] **OAuth app**: `Authorization: Bearer at_...`. Authorize at `https://app.ownerrez.com/oauth/authorize`, token
-  and refresh at `POST https://api.ownerrez.com/oauth/token`, where the app itself signs in with HTTP Basic (client
-  id and secret). Scopes `read` (write verbs answer 403) and `full`.
-- [?] From the earlier notes, not re-read here: access tokens last 30 days and are renewed with a refresh token
-  (`rt_...`); client ids look like `c_...`; a bearer call's User-Agent is `<App>/<version> (c_<client id>)`; an app
-  for other people's accounts is asked for at partnerhelp@ownerrez.com.
-- [?] Whether a `read` token may make a test quote: `POST /v2/quotes` is a write verb, and a test quote writes nothing.
+- [V] **OAuth app** (https://www.ownerrez.com/support/articles/api-oauth-app and
+  https://api.ownerrez.com/help/v2/oauth/PostOAuthToken, read 2026-12-09): `Authorization: Bearer at_...`.
+  - Made under Developer/API Settings, after writing to partnerhelp@ownerrez.com; "Partnership agreements are
+    required for apps accessing other OwnerRez users' accounts". The app has a redirect URL and a webhook URL (both
+    https), a scope and a token expiration policy. The client id starts with `c_`, the secret with `s_` (shown once).
+  - Authorize at `https://app.ownerrez.com/oauth/authorize`: `response_type=code`, `client_id`, optional
+    `redirect_uri` (scheme, host and path must match the app's), `state`, optional `code_challenge` with
+    `code_challenge_method=S256`. No scope parameter: the scope is the app's.
+  - Back with `code` (good for 10 minutes) and `state`, or with `error` (`access_denied`, `redirect_uri_mismatch`)
+    and an optional `error_description`.
+  - Token: `POST https://api.ownerrez.com/oauth/access_token` (`/oauth/token` works the same), a form, the app in
+    HTTP Basic (client id and secret). `grant_type=authorization_code` with `code`, `redirect_uri` (exactly as sent)
+    and `code_verifier`; `grant_type=refresh_token` with `refresh_token`. The answer has `access_token`,
+    `token_type`, `scope`, `user_id`; on the "Standard" policy also `refresh_token` and `expires_in` (2592000, 30
+    days). A refused grant is 400 `{ error, error_description }`; refused app credentials are 401.
+  - "a refresh rotates both the access and refresh tokens"; an expired access token can still be refreshed.
+    "Issuing a token revokes any token this app already held for the same user".
+  - An expired token answers 401 with `WWW-Authenticate: Bearer error="token_expired"`.
+  - Revoke: `DELETE https://api.ownerrez.com/oauth/access_token/<token>`, the app in HTTP Basic; its refresh token
+    ends with it. When the user revokes, the app's webhook URL gets a POST with the webhook's user name and password
+    in HTTP Basic: `{ id, action: "application_authorization_revoked", user_id }`.
+  - Scope "Read" is "GET requests only"; "Full" is every endpoint.
+  - User-Agent "should contain your app name and client id": `My Awesome App/1.0 (c_51234234)`.
+  - The limit of two accounts for each IP address is stated for personal access tokens only.
+- [?] Whether a "Read" token may make a test quote (`POST /v2/quotes` with `test: true` writes nothing). The adapter's
+  README asks for "Full".
+- [?] How long a replaced refresh token still works, and what the revoke call answers.
 
 ## Properties: `GET /v2/properties`
 

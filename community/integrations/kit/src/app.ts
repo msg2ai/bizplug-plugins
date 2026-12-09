@@ -62,6 +62,11 @@ export type StayAdapter<T extends object> = {
   release?: (conn: Conn<T>, id: string) => Promise<Response>;
   /** Pages of the adapter's own under base_url, outside /v1 (a sign-in's start and return). Null: not one of them. */
   pages?: (req: Request, url: URL, path: string) => Promise<Response | null>;
+  /**
+   * What the booking system itself posts to the adapter, outside /v1 (a notice that a business removed the app).
+   * Nothing checks the caller before it: the adapter must, with what the booking system gives for that. Null: not one of them.
+   */
+  hooks?: (req: Request, url: URL, path: string) => Promise<Response | null>;
   /** A last look at where a /go link forwards to, when the guest opens it. Absent: any https address the adapter sealed. */
   mayForward?: (target: URL) => boolean;
   /** How long an answer may take (ms). Defaults: 7.5 s for reads, 18 s for connect and book. */
@@ -82,6 +87,7 @@ export type ContractRoutes<T extends object> = {
   connectToken?: (body: Record<string, unknown>) => Promise<Response>;
   disconnected?: (conn: Conn<T>) => void | Promise<void>;
   pages?: (req: Request, url: URL, path: string) => Promise<Response | null>;
+  hooks?: (req: Request, url: URL, path: string) => Promise<Response | null>;
   mayForward?: (target: URL) => boolean;
   deadlines?: { read: number; write: number };
   /** One of the contract's calls with a connection, or null when the method and path are none of its calls. */
@@ -138,6 +144,10 @@ export function createContractApp<T extends object>(kit: Kit<T>, routes: Contrac
         const own = await routes.pages(req, url, path);
         if (own) return own;
       }
+      if (m === "POST" && routes.hooks && !path.startsWith("/v1/")) {
+        const own = await routes.hooks(req, url, path);
+        if (own) return own;
+      }
       if (!path.startsWith("/v1/")) throw notFound();
 
       const raw = m === "GET" || m === "DELETE" ? Buffer.alloc(0) : Buffer.from(await req.arrayBuffer());
@@ -189,6 +199,7 @@ export function createStayApp<T extends object>(kit: Kit<T>, adapter: StayAdapte
     connectToken: adapter.connectToken,
     disconnected: adapter.disconnected,
     pages: adapter.pages,
+    hooks: adapter.hooks,
     mayForward: adapter.mayForward,
     deadlines: adapter.deadlines,
     route(conn, m, path, url, body, d) {

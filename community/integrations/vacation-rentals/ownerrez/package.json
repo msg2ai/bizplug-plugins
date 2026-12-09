@@ -1,6 +1,6 @@
 {
   "name": "bizplug-ownerrez",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An open-source adapter that serves a host's OwnerRez properties, calendar and quotes to BizPlug plug-ins, by BizPlug's stay/1 contract.",
   "license": "MIT",
   "private": true,

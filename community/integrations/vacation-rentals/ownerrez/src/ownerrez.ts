@@ -13,11 +13,17 @@
  * is left out. An error is { messages[], code, status, status_code }: `code` is stable, `messages` is prose and may
  * name a guest, so only the code is ever read.
  *
- * Authentication. Today a personal access token (`pt_...`), sent as HTTP Basic with the account's email as the user
- * name. OwnerRez means it for an account's own use and lets one address use the tokens of two accounts in 24 hours,
- * so an adapter that serves many businesses needs OwnerRez's OAuth (a bearer `at_...` token for 30 days, renewed
- * with a refresh token, for a registered app). `Auth` is a union so that `{ kind: "oauth" }` can be added beside
- * `pat` without changing a reader: only `authorization` and the renewal are different.
+ * Authentication, one of two ways (config.ts decides which a deployment offers):
+ *
+ *   - A personal access token (`pt_...`), sent as HTTP Basic with the account's email as the user name. OwnerRez
+ *     means it for an account's own use and lets one address use the tokens of two accounts in 24 hours.
+ *   - OwnerRez's OAuth, for a registered app (https://www.ownerrez.com/support/articles/api-oauth-app, read
+ *     9 December 2026): a bearer `at_...` token. On the app's "Standard" policy it ends after 30 days and comes with
+ *     a refresh token; a renewal replaces both. OwnerRez keeps one token for each app and account: a new sign-in
+ *     ends the one before. So the tokens are kept for the OwnerRez account (`user_id`), not for a connection, and
+ *     every connection of that account uses the same ones (app.ts keeps them sealed in the store).
+ *
+ * One caller renews at a time: one in this process, and one among the instances that share the store.
  */
 import { AdapterError, type FetchLike } from "../../../kit/src/index.ts";
 
@@ -29,12 +35,30 @@ const READ_TIMEOUT_MS = 2_400;
 /** Pages of 100 properties: an account with more than this many active ones offers its first. */
 const MAX_PAGES = 5;
 const RECONNECT = "OwnerRez refused this email and personal access token; connect the account again.";
+const RECONNECT_OAUTH = "OwnerRez refused the saved access; connect the OwnerRez account again.";
+/** A token is renewed this long before it ends. */
+const RENEW_EARLY_MS = 24 * 3600_000;
+/** After OwnerRez refused a token that was not due, a renewal is tried once, and not again for this long. */
+const MIN_FORCED_RENEW_MS = 10 * 60_000;
+/** OwnerRez documents 30 days; used only when a token answer with a refresh token leaves `expires_in` out. */
+const ACCESS_SECONDS = 30 * 86_400;
+const TOKEN_TIMEOUT_MS = 5_000;
+/** A claim to renew ends by itself after this long. */
+const CLAIM_MS = 15_000;
+const CLAIM_WAIT_MS = 5_000;
+const CLAIM_POLL_MS = 250;
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** The store has nothing for the account: every connection of it was disconnected, or the store lost it. */
+const forgotten = () => new AdapterError("unauthorized", "OwnerRez's access for this connection is no longer kept; connect the OwnerRez account again.");
 
-/** How the adapter signs in to one OwnerRez account. */
-export type Auth = { kind: "pat"; email: string; token: string };
+/** How the adapter signs in to one OwnerRez account: its email and token, or the tokens kept for its OwnerRez user id. */
+export type Auth = { kind: "pat"; email: string; token: string } | { kind: "oauth"; user: number };
+
+/** The operator's OAuth app at OwnerRez, and where OwnerRez's sign-in lives. */
+export type OAuthClient = { clientId: string; clientSecret: string; authorizeUrl: string; tokenUrl: string; userAgent: string };
 
 /** The Authorization header of a call. A personal access token is HTTP Basic: the account's email, then the token. */
-export const authorization = (auth: Auth) => `Basic ${Buffer.from(`${auth.email}:${auth.token}`, "utf8").toString("base64")}`;
+export const authorization = (auth: Extract<Auth, { kind: "pat" }>) => `Basic ${Buffer.from(`${auth.email}:${auth.token}`, "utf8").toString("base64")}`;
 
 /** OwnerRez answered and said no (a 4xx): it did nothing. `code` is OwnerRez's own stable code, never its prose. */
 export class Refused extends AdapterError {
@@ -54,10 +78,107 @@ export class RateLimited extends AdapterError {
   }
 }
 
-/** OwnerRez does not take this email and token (401). */
+/** OwnerRez does not take this email and token, or the saved access (401). */
 export class CredentialsRefused extends AdapterError {
-  constructor() {
-    super("unauthorized", RECONNECT);
+  constructor(message = RECONNECT) {
+    super("unauthorized", message);
+  }
+}
+
+/** OwnerRez's sign-in refused a code or a refresh token (400): `reason` is its `error`, never its description. */
+export class GrantRefused extends Error {
+  readonly reason: string;
+  constructor(reason: string) {
+    super(`OwnerRez refused the grant${reason ? ` (${reason})` : ""}`);
+    this.reason = reason;
+  }
+}
+
+export type OAuthTokens = { access: string; refresh?: string; expiresIn?: number; user: number };
+
+const basic = (o: OAuthClient) => `Basic ${Buffer.from(`${o.clientId}:${o.clientSecret}`, "utf8").toString("base64")}`;
+
+/**
+ * OwnerRez's token call: an authorization code, or a refresh token, for an access token. A form, and the app signs
+ * in with HTTP Basic (its client id and secret). A token on the "Standard" policy carries `refresh_token` and
+ * `expires_in`; one without them does not end.
+ */
+export async function requestTokens(fetchImpl: FetchLike, oauth: OAuthClient, grant: { code: string; verifier: string; redirectUri: string } | { refreshToken: string }): Promise<OAuthTokens> {
+  const form = new URLSearchParams("code" in grant ? { grant_type: "authorization_code", code: grant.code, redirect_uri: grant.redirectUri, code_verifier: grant.verifier } : { grant_type: "refresh_token", refresh_token: grant.refreshToken });
+  let res: Response;
+  try {
+    res = await fetchImpl(oauth.tokenUrl, {
+      method: "POST",
+      headers: { authorization: basic(oauth), accept: "application/json", "content-type": "application/x-www-form-urlencoded", "user-agent": oauth.userAgent },
+      body: form.toString(),
+      signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
+      redirect: "manual",
+    });
+  } catch {
+    throw new AdapterError("upstream_unavailable", "OwnerRez's sign-in service did not answer.");
+  }
+  // The app's own id and secret refused: this adapter's fault, not the business's.
+  if (res.status === 401 || res.status === 403) throw new AdapterError("upstream_unavailable", "OwnerRez refused this adapter's app credentials.");
+  if (res.status === 400) {
+    const e = (await res.json().catch(() => null)) as unknown;
+    throw new GrantRefused(record(e) && typeof e.error === "string" && /^[a-z_]{1,40}$/.test(e.error) ? e.error : "");
+  }
+  if (res.status === 429) throw new RateLimited(retryAfterOf(res));
+  if (!res.ok) throw new AdapterError("upstream_unavailable", `OwnerRez's sign-in service answered ${res.status}.`);
+  const j = (await res.json().catch(() => null)) as unknown;
+  if (!record(j) || typeof j.access_token !== "string" || !j.access_token || !Number.isSafeInteger(j.user_id) || (j.user_id as number) <= 0)
+    throw new AdapterError("upstream_unavailable", "OwnerRez's token answer had no access token and account.");
+  return {
+    access: j.access_token,
+    user: j.user_id as number,
+    ...(typeof j.refresh_token === "string" && j.refresh_token ? { refresh: j.refresh_token } : {}),
+    ...(typeof j.expires_in === "number" && j.expires_in > 0 ? { expiresIn: j.expires_in } : {}),
+  };
+}
+
+/** Ends an access token at OwnerRez, and its refresh token with it. True when OwnerRez said it did. */
+export async function revokeToken(fetchImpl: FetchLike, oauth: OAuthClient, access: string): Promise<boolean> {
+  try {
+    const res = await fetchImpl(`${oauth.tokenUrl}/${encodeURIComponent(access)}`, { method: "DELETE", headers: { authorization: basic(oauth), accept: "application/json", "user-agent": oauth.userAgent }, signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS), redirect: "manual" });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * An OwnerRez account's tokens as they are kept. `accessExpiresAt` 0: the token does not end (no refresh token).
+ * `connections`: the connections that use them; the tokens go when the last one is disconnected.
+ */
+export type SavedTokens = { access: string; accessExpiresAt: number; refresh?: string; previousRefresh?: string; lastForcedRenewAt?: number; connections: string[] };
+
+export const savedTokens = (t: OAuthTokens, now: number, connections: string[], previousRefresh?: string): SavedTokens => ({
+  access: t.access,
+  accessExpiresAt: t.refresh ? now + (t.expiresIn ?? ACCESS_SECONDS) * 1000 : 0,
+  ...(t.refresh ? { refresh: t.refresh } : {}),
+  ...(previousRefresh ? { previousRefresh } : {}),
+  connections,
+});
+
+/** Where the tokens are kept, and who may change them (app.ts: sealed in the store, one entry for each OwnerRez account). */
+export type TokenShelf = {
+  read(user: number): Promise<SavedTokens | null>;
+  write(user: number, tokens: SavedTokens): Promise<void>;
+  /** True for one caller at a time, on any instance that shares the store. Ends by itself after `ms`. */
+  claim(user: number, ms: number): Promise<boolean>;
+  release(user: number): Promise<void>;
+};
+
+/** Runs `work` as the one caller that may change an account's tokens, waiting a little for another's turn to end. */
+export async function claimed<V>(shelf: TokenShelf, user: number, sleep: (ms: number) => Promise<void>, work: () => Promise<V>): Promise<V> {
+  for (let waited = 0; !(await shelf.claim(user, CLAIM_MS)); waited += CLAIM_POLL_MS) {
+    if (waited >= CLAIM_WAIT_MS) throw new AdapterError("upstream_unavailable", "OwnerRez's access for this account is being renewed; try again shortly.", 5);
+    await sleep(CLAIM_POLL_MS);
+  }
+  try {
+    return await work();
+  } finally {
+    await shelf.release(user).catch(() => undefined);
   }
 }
 
@@ -107,7 +228,18 @@ export type OwnerRezCalendar = { currency: string; nights: OwnerRezNight[] };
 /** A line of a quote (QuoteChargeModel). `type`: rent, surcharge, tax, tax_other, surcharge_other. */
 export type OwnerRezCharge = { type: string; description: string; amount: unknown };
 
-export type OwnerRezDeps = { api: string; userAgent: string; fetch: FetchLike; now: () => number };
+export type OwnerRezDeps = {
+  api: string;
+  userAgent: string;
+  fetch: FetchLike;
+  now: () => number;
+  /** The operator's OAuth app, when this deployment has one. */
+  oauth?: OAuthClient | null;
+  tokens?: TokenShelf;
+  /** The renewals under way in this process, by OwnerRez user id. */
+  renewing?: Map<number, Promise<SavedTokens>>;
+  sleep?: (ms: number) => Promise<void>;
+};
 
 /** One connection's calls. */
 export class OwnerRezClient {
@@ -118,6 +250,62 @@ export class OwnerRezClient {
     this.auth = auth;
   }
 
+  /** The Authorization header and User-Agent of a call. `force`: OwnerRez refused the kept token, so renew it first. */
+  private async credentials(force: boolean): Promise<{ authorization: string; userAgent: string }> {
+    const a = this.auth;
+    if (a.kind === "pat") return { authorization: authorization(a), userAgent: this.deps.userAgent };
+    const { oauth, tokens, renewing } = this.deps;
+    if (!oauth || !tokens || !renewing) throw new AdapterError("unauthorized", "This adapter no longer signs in to OwnerRez with an app; connect the OwnerRez account again.");
+    const saved = await tokens.read(a.user);
+    if (!saved) throw forgotten();
+    const due = saved.accessExpiresAt > 0 && saved.accessExpiresAt - RENEW_EARLY_MS <= this.deps.now();
+    if (!force && !due) return { authorization: `Bearer ${saved.access}`, userAgent: oauth.userAgent };
+    // Nothing to renew with, or OwnerRez keeps refusing: the business signs in again.
+    if (!saved.refresh || (force && saved.lastForcedRenewAt && this.deps.now() - saved.lastForcedRenewAt < MIN_FORCED_RENEW_MS)) {
+      if (force) throw new CredentialsRefused(RECONNECT_OAUTH);
+      return { authorization: `Bearer ${saved.access}`, userAgent: oauth.userAgent };
+    }
+    let running = renewing.get(a.user);
+    if (!running) {
+      running = this.renew(a.user, oauth, tokens, force, saved.access).finally(() => renewing.delete(a.user));
+      renewing.set(a.user, running);
+    }
+    try {
+      return { authorization: `Bearer ${(await running).access}`, userAgent: oauth.userAgent };
+    } catch (e) {
+      // A token that is due but still good is used when the renewal could not be made now.
+      if (!force && saved.accessExpiresAt > this.deps.now() && e instanceof AdapterError && e.code === "upstream_unavailable") return { authorization: `Bearer ${saved.access}`, userAgent: oauth.userAgent };
+      throw e;
+    }
+  }
+
+  /** New tokens for the account's refresh token (or the one before it), saved before they are used. */
+  private renew(user: number, oauth: OAuthClient, shelf: TokenShelf, force: boolean, had: string): Promise<SavedTokens> {
+    const { deps } = this;
+    return claimed(shelf, user, deps.sleep ?? pause, async () => {
+      // Another instance may have renewed meanwhile.
+      const fresh = await shelf.read(user);
+      if (!fresh) throw forgotten();
+      if (fresh.access !== had) return fresh;
+      let next: OAuthTokens | null = null;
+      let used = "";
+      for (const refresh of [fresh.refresh, fresh.previousRefresh].filter((x): x is string => Boolean(x))) {
+        try {
+          next = await requestTokens(deps.fetch, oauth, { refreshToken: refresh });
+          used = refresh;
+          break;
+        } catch (e) {
+          if (!(e instanceof GrantRefused)) throw e;
+        }
+      }
+      if (!next || next.user !== user) throw new CredentialsRefused(RECONNECT_OAUTH);
+      const saved: SavedTokens = { ...savedTokens(next, deps.now(), fresh.connections, used), ...(force ? { lastForcedRenewAt: deps.now() } : fresh.lastForcedRenewAt ? { lastForcedRenewAt: fresh.lastForcedRenewAt } : {}) };
+      // The new refresh token replaced the one just used: losing it would end the connection, so the write is tried twice.
+      await shelf.write(user, saved).catch(() => shelf.write(user, saved));
+      return saved;
+    });
+  }
+
   /**
    * One call. It ends in one of three ways, kept apart:
    *   - the answer;
@@ -126,19 +314,25 @@ export class OwnerRezClient {
    */
   private async call(method: "GET" | "POST", pathAndQuery: string, body?: unknown): Promise<unknown> {
     let res: Response;
-    try {
-      res = await this.deps.fetch(`${this.deps.api}${pathAndQuery}`, {
-        method,
-        headers: { authorization: authorization(this.auth), accept: "application/json", "content-type": "application/json", "user-agent": this.deps.userAgent },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        signal: AbortSignal.timeout(READ_TIMEOUT_MS),
-        // Never followed: the email and token must not travel to another address.
-        redirect: "manual",
-      });
-    } catch {
-      throw new AdapterError("upstream_unavailable", "OwnerRez did not answer in time.");
+    for (let again = false; ; again = true) {
+      const who = await this.credentials(again);
+      try {
+        res = await this.deps.fetch(`${this.deps.api}${pathAndQuery}`, {
+          method,
+          headers: { authorization: who.authorization, accept: "application/json", "content-type": "application/json", "user-agent": who.userAgent },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+          signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+          // Never followed: the email and token must not travel to another address.
+          redirect: "manual",
+        });
+      } catch {
+        throw new AdapterError("upstream_unavailable", "OwnerRez did not answer in time.");
+      }
+      // A refused app token is renewed once and the call made again; a personal access token cannot be renewed.
+      if (res.status === 401 && this.auth.kind === "oauth" && !again) continue;
+      break;
     }
-    if (res.status === 401) throw new CredentialsRefused();
+    if (res.status === 401) throw new CredentialsRefused(this.auth.kind === "oauth" ? RECONNECT_OAUTH : RECONNECT);
     if (res.status === 429) throw new RateLimited(retryAfterOf(res));
     if (res.status >= 400 && res.status < 500) {
       // Only the code, and only when it looks like one: the messages are OwnerRez's prose.
