@@ -55,7 +55,7 @@ Columns (first row of the file, exactly these names):
 - `url`: Event: its own page, url. Optional: the event's own page for tickets or details (https). With one, the plug-in sends people there and takes no request. Example: 
 - `url_label`: Event: what the page is, text. Optional: Tickets or Website. Example: 
 - `maps_url`: Event: directions, url. Optional: a directions link (https). Example: 
-- `image`: Event: picture, url. Optional, from plug-in version 0.103.0: the event's own picture, as an https address of a PNG, JPEG or WebP. When your events have pictures, the events calendar is one scrolling list of picture cards instead of a month at a time. Example: 
+- `image`: Picture, url. Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plug-in version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time. Example: 
 - `amenities`: Features, text. Optional, from plug-in version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs. Example: 
 
 How to collect it:
