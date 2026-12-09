@@ -401,6 +401,9 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .guest{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
 .guest:first-of-type{border-top:0}
 .guest .qty{margin:0}
+.room.pic{padding:0;overflow:hidden}
+.room.pic .rpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.room.pic .rbody{padding:13px 14px}
 .room .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .room .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .room .chip.left{color:#f5b942;border-color:#f5b94266}
@@ -1383,8 +1386,10 @@ function stayScreen() {
       const chips = [r.view ? r.view + " view" : "", r.bed, r.max ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
         (r.left != null && r.left <= 3 ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
       const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
-      return '<div class="it room"><div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
-        (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div></div>";
+      // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
+      const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
+      return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
+        (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>";
     const out = [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : ""].filter(Boolean).join(" ");
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
@@ -3305,6 +3310,7 @@ function render() {
   // 0.25.0: a logo that does not load gives way to the store icon (the header) or the initials (a member).
   app.querySelectorAll("img[data-fit]").forEach(fitLogo);
   app.querySelectorAll("img[data-ev-img]").forEach((img) => img.addEventListener("error", () => img.remove(), { once: true }));
+  app.querySelectorAll("img[data-room-img]").forEach((img) => img.addEventListener("error", () => { const c = img.closest(".room"); img.remove(); if (c) c.classList.remove("pic"); }, { once: true }));
   app.querySelectorAll("img[data-fallback]").forEach((img) => img.addEventListener("error", () => {
     const box = img.parentElement, f = img.dataset.fallback;
     if (!box) return;

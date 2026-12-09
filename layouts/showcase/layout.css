@@ -70,3 +70,5 @@
 .lay-showcase-inner .note{margin-top:16px;text-align:center;font-family:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;font-style:italic;font-size:13.5px}
 .lay-showcase-inner .sent p,.lay-showcase-inner .sum span{font-size:14px}
 .lay-showcase-inner .drow img{border-radius:2px}
+.lay-showcase-inner .room.pic .rpic{aspect-ratio:3/2}
+.lay-showcase-inner .room.pic .rbody{padding:16px 18px 18px}
