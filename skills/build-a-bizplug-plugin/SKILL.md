@@ -63,10 +63,18 @@ Run the CLI as `npx @bizplug/cli <command>` (written `bizplug` below), or instal
    - For a rejected file, read its errors, fix the file, show the person what changed, and upload it again.
    - Warnings and review notes never block. Fix what is wrong, and tell the person why you left the rest.
 
-9. **Ask about the deploy.** Ask the person before you run `bizplug request <industry>/<slug> test`. This tells the BizPlug team, who publish the plug-in to the test address and email the person. Production comes later, with `bizplug request <industry>/<slug> prod`, once they have tried it in ChatGPT or Claude.
+9. **Set the look, when the person asked for one.** The person may name a menu layout, a card theme, their brand colours or a banner picture. Leave the standard look when they named none.
+   - **Find the id.** The person usually gives a name ("the Pictures layout", "the Ocean theme"); the command takes an id. Layouts are in `LAYOUTS.md` of the public repository: the id is the layout's folder name under `layouts/` (Pictures is `gallery`). Themes are in `THEMES.md`, in the id column (Ocean is `ocean`). If the name matches none, show the person the list and ask. Never pick one for them.
+   - **Set it.** `bizplug card <industry>/<slug> --layout <id>` and `--theme <id>`, together or apart. `--layout tiles` and `--theme standard` go back to the standard look.
+   - **Brand colours instead of a theme:** `--colors <main>,<second>,<background>`, three hex colours from the business's own site, with a dark background. A theme and own colours replace each other. If the colours are refused as hard to read, tell the person what was refused and ask. Do not adjust a brand colour yourself.
+   - **Banner:** `--banner <https address>`, a wide picture from the business's own site.
+   - The look is saved on the plug-in and needs no upload and no deploy of its own. Once the plug-in is on test, the card shows it the next time its menu opens.
 
-10. **Report.** Give the person:
+10. **Ask about the deploy.** Ask the person before you run `bizplug request <industry>/<slug> test`. This tells the BizPlug team, who publish the plug-in to the test address and email the person. Production comes later, with `bizplug request <industry>/<slug> prod`, once they have tried it in ChatGPT or Claude.
+
+11. **Report.** Give the person:
     - the files sent and accepted;
+    - the layout, theme, colours or banner you set, if any;
     - what is still missing, and the questions only the business can answer;
     - the next step: the test deploy, or the answers you are waiting for;
     - the plug-in's page in the portal, shown by `bizplug status`.
@@ -74,7 +82,7 @@ Run the CLI as `npx @bizplug/cli <command>` (written `bizplug` below), or instal
 ## After it is live
 
 These apply to test and production at once, with no deploy:
-- `bizplug card <plugin> --theme <id>` or `--colors <main>,<second>,<background>`, and `--banner <https address>`: how the card looks.
+- `bizplug card <plugin>` with `--layout`, `--theme`, `--colors` or `--banner`: how the card looks, as in step 9.
 - `bizplug integrations <plugin>`: where requests go (email, Slack, a webhook and more), and the customer buttons (WhatsApp, booking and payment pages, reviews). `set`, `remove` and `test` act on one at a time. A secret is passed as `-` and read from stdin.
 
 Run `bizplug --help` for every command. The full guide is https://www.bizplug.ai/how-to/developers/bizplug-cli.
