@@ -409,6 +409,7 @@ Some booking systems sign a business in on their own pages (OAuth) and give no k
 - In `createStayApp`, leave `connect` out. Give `pages`, which serves the start and the return of the sign-in outside `/v1`, and `connectToken`, which hands BizPlug the connection token for a one-time code.
 - BizPlug's `state` is checked for you: `kit.signatures.connectState(state, returnUrl)` answers when it ends, or null when it is not BizPlug's, not for your listing, expired, or names a return address that is not BizPlug's own.
 - What a sign-in leaves you with (a refresh token) changes at every renewal, so it cannot travel in the connection token. Keep it in the store with `kit.secrets.set`, sealed under a name of its own, and remove it in `disconnected`.
+- If the booking system tells the app when a business removes it (a webhook), give `hooks`: it serves a POST outside `/v1`. Nothing checks that caller for you, so check it with what the booking system gives for that (a user name and password, a signature) before anything else.
 - That needs a store that survives a restart. Refuse to start on a server without one, as `kit.store.durable` says.
 
 The [Hospitable adapter](../vacation-rentals/hospitable/src/app.ts) does all of this: one attempt for each state, a return accepted only from the browser that started, a code that works once.

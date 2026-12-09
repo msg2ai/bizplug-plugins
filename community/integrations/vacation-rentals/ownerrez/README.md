@@ -11,8 +11,9 @@ Everything here is built from OwnerRez's published documentation (https://api.ow
 document, read 8 December 2026; the facts are in [docs/ownerrez-api-facts.md](docs/ownerrez-api-facts.md)) and tested
 against a stand-in made from it. Read "Not verified against a live OwnerRez account" before a business relies on it.
 
-MIT licence. No database, no dependencies, no call to an AI. No guest data is kept or sent anywhere, and nothing is
-written to the OwnerRez account.
+MIT licence. No dependencies, no call to an AI. No guest data is kept or sent anywhere, and nothing is written to the
+OwnerRez account. With a personal access token it needs no database; with OwnerRez's sign-in it keeps one thing, the
+account's tokens, sealed in a store ("Sign in to OwnerRez instead").
 
 ## Try it
 
@@ -129,7 +130,46 @@ stores the token and cannot read it.
 **A personal access token is for a few accounts, not for many.** OwnerRez means it for an account's own use, and
 lets one IP address use the tokens of **two accounts in 24 hours**. An adapter that many businesses share reaches
 that limit with its third account. So this adapter, as it is, serves a deployment of one's own or the first one or
-two businesses of a shared one. Serving more needs OwnerRez's OAuth: see "Not built, and why".
+two businesses of a shared one. Serving more needs OwnerRez's sign-in, below.
+
+### Sign in to OwnerRez instead (an OAuth app)
+
+Built, and tested against a stand-in made from OwnerRez's documentation
+(https://www.ownerrez.com/support/articles/api-oauth-app, read 9 December 2026). **Not yet run against OwnerRez
+itself: that needs an app at OwnerRez**, which the operator of the adapter makes:
+
+1. Write to partnerhelp@ownerrez.com about what the app does. OwnerRez asks for this first, and requires a
+   partnership agreement for an app that reaches other people's accounts.
+2. In OwnerRez, under Developer/API Settings, create an app with:
+   - OAuth Redirect URL `<base_url>/oauth/callback` (for BizPlug's own: `https://adapters.bizplug.ai/ownerrez/oauth/callback`);
+   - Webhook URL `<base_url>/webhook`, with a user name and a password of your choosing (16 characters or more);
+   - OAuth API scope "Full". A test quote is a POST, and OwnerRez's "Read" scope is "GET requests only". The adapter
+     still writes nothing: its only POST is the test quote, which OwnerRez prices and does not save;
+   - Token expiration policy "Standard".
+3. Set `OWNERREZ_CLIENT_ID` (`c_...`), `OWNERREZ_CLIENT_SECRET` (`s_...`, shown once), `OWNERREZ_WEBHOOK_USER` and
+   `OWNERREZ_WEBHOOK_PASSWORD`, and a `STORE_URL` that survives a restart. The adapter refuses to start without one.
+4. Change the listing's `connect` to `{ "kind": "redirect", "url": "<base_url>/connect" }`.
+
+A deployment connects one way: with the client id set, the form with the email and token is closed.
+
+What then happens when a business presses Connect:
+
+- BizPlug sends its browser to `<base_url>/connect` with a signed `state`. The adapter checks it, and sends the
+  browser on to `https://app.ownerrez.com/oauth/authorize` with a state of its own and a PKCE challenge.
+- OwnerRez sends the browser back to `/oauth/callback` with a code. Only the browser that started is accepted, once.
+  The adapter exchanges the code (the app's id and secret in HTTP Basic, the PKCE verifier), lists the account's
+  properties, and sends the browser back to BizPlug with a one-time code of its own, which BizPlug exchanges for the
+  connection token.
+- No booking page or property ids are asked: every active property with a public website in OwnerRez is offered, in
+  the one currency most of them are priced in, and a guest books on that public website.
+- OwnerRez keeps one token for each app and account, and a new sign-in ends the one before. So the tokens are kept
+  for the OwnerRez account, and a test plug-in and a live plug-in on the same account share them. They are ended at
+  OwnerRez (`DELETE /oauth/access_token/<token>`) when the last of those connections is disconnected.
+- A token lasts 30 days. It is renewed with its refresh token a day before it ends, or once when OwnerRez refuses
+  it; a renewal replaces both. When the renewal is refused too, calls answer 401 and the business connects again.
+- When the business removes the app in OwnerRez, OwnerRez posts `application_authorization_revoked` to `/webhook`
+  with the webhook's user name and password. The adapter then drops the account's tokens. Every other notice is
+  answered 204 and not read.
 
 ## Deploy
 
@@ -140,7 +180,10 @@ As every adapter on the kit ([Deploy](../../kit/README.md#deploy)): `ADAPTER_BAS
 | --- | --- |
 | `OWNERREZ_API_BASE` | Default `https://api.ownerrez.com` (the paths add `/v2`) |
 | `OWNERREZ_USER_AGENT` | Default `BizPlug-OwnerRez-Adapter/0.1 (+https://www.bizplug.ai)`. OwnerRez refuses a call without a User-Agent |
-| `STORE_URL` | Not required. See "What it keeps" |
+| `OWNERREZ_CLIENT_ID`, `OWNERREZ_CLIENT_SECRET` | Both or neither. The OAuth app's client id (`c_...`) and secret: businesses then connect by signing in to OwnerRez. The User-Agent then ends in the client id, as OwnerRez asks |
+| `OWNERREZ_WEBHOOK_USER`, `OWNERREZ_WEBHOOK_PASSWORD` | Both or neither. What OwnerRez sends with its notices to `<base_url>/webhook`, as set in the app. Unset, notices are refused (401) |
+| `OWNERREZ_APP_BASE` | Default `https://app.ownerrez.com`, where a business signs in |
+| `STORE_URL` | Not required with personal access tokens; required with `OWNERREZ_CLIENT_ID`. See "What it keeps" |
 
 OwnerRez allows 300 requests in 5 minutes for each IP address and 1,000 for each token. A 429 is passed on as 503
 with the wait OwnerRez gives in `Retry-After`. A quote makes two calls (calendar, test quote), a calendar one; the
@@ -155,6 +198,11 @@ properties are read at most once a minute per connection.
 - **In memory only**, per connection: its properties, for a minute.
 - Disconnecting does not end the personal access token: it is the business's own, and the business deletes it in
   OwnerRez.
+- **With OwnerRez's sign-in**, also in the store: `oauth:<OwnerRez user id>`, the account's access and refresh token
+  and the ids of the connections that use them, sealed with the adapter's key for that entry, for 100 days after the
+  last renewal (11 minutes for a sign-in nobody finished); and for the minutes of a sign-in, `state:`, `attempt:`,
+  `returned:`, `code:`, `exchanged:` and `renewing:`. The connection token then carries the OwnerRez user id and the
+  currency, and no token of OwnerRez's.
 
 ## Tests
 
@@ -190,15 +238,17 @@ Both conformance tests were run on 8 December 2026 against `npm run demo -- --ke
 - [ ] How the limit of two accounts for each IP address shows (which status and code), so that the adapter can say
       so at connect.
 - [ ] Rate limits: that a 429 carries `Retry-After` in seconds.
+- [ ] The sign-in, none of it run against OwnerRez: that the authorize page takes `redirect_uri` and PKCE as sent,
+      that the token answer carries `user_id`, `refresh_token` and `expires_in`, that a "Full" token may make a test
+      quote, how long a replaced refresh token still works, what `DELETE /oauth/access_token/<token>` answers, and
+      that the revocation notice arrives as documented.
 
 ## Not built, and why
 
-- **OAuth.** What a shared deployment needs beyond two accounts: OwnerRez's authorization-code flow (bearer tokens
-  renewed with a refresh token), for which the operator registers an app with OwnerRez. The adapter is written for
-  it: `Auth` in `src/ownerrez.ts` is a union with one member, `pat`, and only `authorization` reads it. Adding it
-  means the contract's `redirect` connect ([the kit's guide](../../kit/GUIDE.md#a-sign-in-instead-of-a-key)), the
-  renewed tokens sealed in a durable store, and the app's User-Agent. Whether a `read` scope is enough for a test
-  quote (a POST) is not known.
+- **A booking page and chosen properties with the sign-in.** A `redirect` connection has no form, so a business
+  that signs in cannot give its own booking page or a list of property ids: it gets every active property with a
+  public website, in one currency.
+- **OwnerRez's device sign-in and its `token_upgrade` grant.** Not needed for a business that connects in a browser.
 - **`host_confirms`.** `POST /v2/guests` and `POST /v2/bookings` make a real booking that takes the nights at once.
   OwnerRez documents no request that the host accepts or declines, and it is not known which status such a booking
   gets or whether OwnerRez then emails the guest an agreement or a deposit request. A request made this way would
@@ -218,7 +268,8 @@ This code is meant for the public repository [msg2ai/bizplug-plugins](https://gi
 `community/integrations/vacation-rentals/ownerrez/`. BizPlug runs it at `https://adapters.bizplug.ai/ownerrez`, and
 its listing is published as `community/integrations/ownerrez.json` (from the draft in `listing/`), so a business can
 connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. A personal access
-token limits a shared address to two OwnerRez accounts in 24 hours (see "OAuth" above). BizPlug is not affiliated
+token limits a shared address to two OwnerRez accounts in 24 hours; the sign-in that lifts this is built and waits
+for BizPlug's app at OwnerRez ("Sign in to OwnerRez instead"). BizPlug is not affiliated
 with OwnerRez.
 
 ## Licence
