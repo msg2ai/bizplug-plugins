@@ -11,7 +11,7 @@ import { MENU_CARD_TOOL, menuCardWords } from "@/lib/menu-card";
 import { MEAL_PLAN_OPTION, MEAL_PLAN_TOOL, MEAL_PLAN_TOOL_DESCRIPTION, MEAL_PLAN_TOOL_TITLE } from "@/lib/meal-plan";
 import { RESERVATION_FORM, RESERVE_OPTION } from "@/lib/reservations";
 
-export const PLUGIN_VERSION = "0.106.0"; // versions and their notes: plugin-versions.ts
+export const PLUGIN_VERSION = "0.107.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
 export const MCP_HOST = "https://mcp.bizplug.ai";
@@ -48,7 +48,7 @@ export type MenuKind = "mealplan" | "reserve" | "dishes" | "lookup" | "request" 
  * published its programme (from 0.18.0), and "venue" options the menu of a venue; plugin-mcp.ts shows one of the two.
  * `hidden`: the card needs the option (a demo request is sent from the open times) but draws no button for it.
  */
-export type MenuOption = { tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string } };
+export type MenuOption = { tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string; /** The version flag that brings the option's own words, when it is not `contactWords` (0.107.0). */ flag?: "managerContact" } };
 
 export type IndustryPlugin = {
   slug: string;
@@ -336,7 +336,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
     // 0.30.0, every industry: the business's social media, shown only for a business that published it.
     { tool: "get_business_info", kind: "social", title: "Social media", description: "The latest posts from the business's social media, with their pictures, and where to follow it.", example: "What has the business posted lately?" },
     // 0.83.0: the industry's own words for it (hotels: Contact the concierge), keeping these for an older version.
-    fn.contactWords ? { ...contact, ...fn.contactWords, contactBefore: { title: contact.title, example: contact.example } } : contact,
+    fn.contactWords ? { ...contact, title: fn.contactWords.title, example: fn.contactWords.example, contactBefore: { title: contact.title, example: contact.example, ...(fn.contactWords.flag ? { flag: fn.contactWords.flag } : {}) } } : contact,
   ];
 }
 

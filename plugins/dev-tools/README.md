@@ -1,6 +1,6 @@
 # BizPlug Developer Tools
 
-Version 0.106.0. Book a technical demo or onboarding for developer tools businesses.
+Version 0.107.0. Book a technical demo or onboarding for developer tools businesses.
 
 - Main function: Book a technical demo or onboarding
 - MCP server URL: `https://mcp.bizplug.ai/plugin/dev-tools` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.106.0. Book a technical demo or onboarding for developer tools busines
 
 ## Changes
 
+- **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.
 - **0.105.0** (9 December 2026): Your own booking site: guests who choose a home and dates in your plug-in book and pay on the site where you already take bookings.
 - **0.104.0** (9 December 2026): Booking codes for the house guide: give each booking a code, and the guide opens only with it, on the home that guest booked.
