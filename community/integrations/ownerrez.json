@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "ownerrez",
+  "kind": "open",
+  "name": "OwnerRez (open-source adapter)",
+  "summary": "Your OwnerRez properties, open nights and nightly prices in your plug-in, with quotes priced by OwnerRez. Guests book on your own booking page.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["OwnerRez"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote"],
+  "base_url": "https://adapters.bizplug.ai/ownerrez",
+  "jwks_url": "https://adapters.bizplug.ai/ownerrez/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "email", "label": "OwnerRez account email", "type": "text", "help": "The email address you sign in to OwnerRez with.", "required": true },
+      { "key": "token", "label": "OwnerRez personal access token", "type": "secret", "help": "A personal access token (it starts with pt_) made in OwnerRez under Settings, Advanced Tools, Developer/API Settings. OwnerRez shows it once.", "required": true },
+      { "key": "booking_url", "label": "Your booking page (optional)", "type": "url", "help": "Where guests book and pay on your site. May use {unit} (the OwnerRez property ID), {check_in}, {check_out}, {adults}, {children}, {guests}. Empty: each property's public website in OwnerRez.", "required": false },
+      { "key": "property_ids", "label": "OwnerRez property IDs (optional)", "type": "text", "help": "Only these properties, separated by commas, at most 50. Empty offers your active properties (the first 50). All of them must be priced in one currency.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/ownerrez",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/ownerrez/README.md",
+  "added": "2026-12-09"
+}

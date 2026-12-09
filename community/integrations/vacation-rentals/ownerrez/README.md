@@ -1,6 +1,6 @@
 # bizplug-ownerrez
 
-**DRAFT: not listed, not deployed, not tested against a live OwnerRez account.**
+**Listed and running at `https://adapters.bizplug.ai/ownerrez`. Not yet tested against a live OwnerRez account: connect it on a test plug-in first.**
 
 An open-source adapter that serves a host's [OwnerRez](https://www.ownerrez.com) properties, open nights, nightly
 prices and stay totals to their [BizPlug](https://www.bizplug.ai) plug-in in ChatGPT and Claude. It speaks BizPlug's
@@ -215,9 +215,11 @@ Both conformance tests were run on 8 December 2026 against `npm run demo -- --ke
 ## Publishing
 
 This code is meant for the public repository [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins), in
-`community/integrations/vacation-rentals/ownerrez/`. It is not deployed, and its listing is a draft in `listing/`:
-it is not published as `community/integrations/ownerrez.json`, so no business can connect it yet. BizPlug is not
-affiliated with OwnerRez.
+`community/integrations/vacation-rentals/ownerrez/`. BizPlug runs it at `https://adapters.bizplug.ai/ownerrez`, and
+its listing is published as `community/integrations/ownerrez.json` (from the draft in `listing/`), so a business can
+connect it; it has not yet been tested on a real account, so connect it on a test plug-in first. A personal access
+token limits a shared address to two OwnerRez accounts in 24 hours (see "OAuth" above). BizPlug is not affiliated
+with OwnerRez.
 
 ## Licence
 
