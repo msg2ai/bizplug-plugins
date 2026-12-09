@@ -200,6 +200,12 @@ How to collect it:
 - Never ask for, enter or store a password, an API key or a database key for any of the business's systems. If the owner wants its plug-in to read a system directly, tell them to ask the BizPlug team from the Data tab of their plug-in.
 - On a plug-in with a member list, the business can name people on the Data tab who keep one entry up to date themselves (picture, contact details and, with a calendar, events). That is the business's choice to make in the portal: do not collect those people's email addresses into a file.
 
+## Pictures
+- A column that takes a picture (a logo, a photo) takes its https address, never a file.
+- When the business has a picture only as a file, BizPlug stores it and gives its address. In the portal: the plug-in's Look tab, under "7. Your photos". With the BizPlug CLI: `bizplug photos <plugin> --upload <file>` (`npm i -g @bizplug/cli@latest` first: older versions do not have it). With an API key: `POST https://www.bizplug.ai/api/portal/v1/plugins/<plugin-id>/photos` with the picture's bytes as the body. PNG, JPEG or WebP, up to 4 MB each. An uploaded picture is public by its address.
+- Never copy a picture's address from a social network: those addresses stop working after a while. Never put the business's pictures in a GitHub repository or on a free image host to get an address.
+- Only pictures the business owns.
+
 ## Format
 - UTF-8 CSV with a header row; comma separated; quote cells that contain commas, quotes or line breaks.
 - Numbers without currency signs or thousands separators (4.75, not $4.75).
