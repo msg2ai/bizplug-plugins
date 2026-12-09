@@ -1,6 +1,6 @@
 # BizPlug Childcare & Daycare
 
-Version 0.108.0. Schedule tours and enrollment calls for childcare & daycare businesses.
+Version 0.109.0. Schedule tours and enrollment calls for childcare & daycare businesses.
 
 - Main function: Schedule tours and enrollment calls
 - MCP server URL: `https://mcp.bizplug.ai/plugin/childcare` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.108.0. Schedule tours and enrollment calls for childcare & daycare bus
 
 ## Changes
 
+- **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.

@@ -1,6 +1,6 @@
 # BizPlug Grocery & Supermarkets
 
-Version 0.108.0. Build a pickup or delivery list for grocery & supermarkets businesses.
+Version 0.109.0. Build a pickup or delivery list for grocery & supermarkets businesses.
 
 - Main function: Build a pickup or delivery list
 - MCP server URL: `https://mcp.bizplug.ai/plugin/grocery` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.108.0. Build a pickup or delivery list for grocery & supermarkets busi
 
 ## Changes
 
+- **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.
