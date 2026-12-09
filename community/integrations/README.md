@@ -308,7 +308,7 @@ Not listed yet: it cannot be connected in the portal. Code and details: [hospita
 
 #### OwnerRez
 
-Not listed yet: it cannot be connected in the portal. Code and details: [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md).
+Listed: it can be connected in the portal. Code and details: [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md).
 
 **You need**
 
@@ -333,9 +333,9 @@ Not listed yet: it cannot be connected in the portal. Code and details: [vacatio
 **Good to know**
 
 - The quoted total is the sum of the charges of OwnerRez's own quote for the stay (rent, fees and taxes); OwnerRez's quote names no total. The adapter asks for a test quote, which OwnerRez prices and does not save. That your booking page shows the same total is yours to make sure of.
-- A personal access token is for an account's own use: OwnerRez lets one address use the tokens of two accounts in 24 hours. An adapter that many businesses share needs OwnerRez's OAuth sign-in, which is not built.
+- A personal access token is for an account's own use: OwnerRez lets one address use the tokens of two accounts in 24 hours. An adapter that many businesses share needs OwnerRez's own sign-in for apps: it is written (msg2ai/bizplug-plugins#95), not yet run against OwnerRez, and waits for an app of the adapter's operator at OwnerRez.
 - Disconnecting does not end the personal access token: delete it in OwnerRez.
-- Not listed yet: the adapter is not deployed and has not been run against a live OwnerRez account.
+- The adapter has not yet been run against a live OwnerRez account: connect it on a test plug-in first and check its homes, open nights and prices against OwnerRez.
 
 ### Orders: `order/1`
 
