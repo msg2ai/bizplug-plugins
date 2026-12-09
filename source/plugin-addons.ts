@@ -57,7 +57,7 @@ export const ADDON_STATUS_NOTE: Record<AddonStatus, string> = {
 export const ADDON_GROUP_HINT: Partial<Record<string, string>> = {
   "Where your customers' requests are sent": "When a customer sends a request from your plug-in, a copy goes to every tool you switch on here. These tools receive requests only: they do not bring your own information into the plug-in. That is done on the Data tab.",
   "Pass requests on with Zapier, Make or n8n": "Each of these three carries the same Webhook URL box: make the webhook in the tool you use, paste its URL there, and it is saved once for all three. They are separate products with their own plans, and some charge for webhooks or for the number of runs.",
-  "Property management systems (PMS)": "Your rooms or homes, open nights and prices read from your own booking system, through an integration a partner built for it. Each system that has one is listed in the tile below.",
+  "Property management systems (PMS)": "Your rooms or homes, open nights and prices read from your own booking system, through an integration a partner built for it. Each system that has one has its own tile below.",
 };
 
 export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
@@ -590,6 +590,22 @@ const PASSWORD_SIGN_IN: Addon = {
   link: { label: "How password sign-in works", href: "/how-to/plug-in/password-sign-in" },
 };
 
+// The business's own booking site (plug-in 0.105.0, booking-site.ts): booked by the night only.
+const BOOKING_SITE: Addon = {
+  id: "booking-site", name: "Your booking site", group: "website", status: "included",
+  what: "A guest who chose a home and dates in your plug-in opens the site where you already take bookings, with the dates filled in, and books and pays there.",
+  needs: ["The address of the page on your own booking site where a guest books: your booking engine's page, or each home's own page."],
+  steps: [
+    "Enter the address of your booking page and press Save. It must start with https://.",
+    "To open your site on the guest's dates, put placeholders where your site expects them: {check_in} and {check_out} (as 2027-01-10), {adults}, {children}, {guests} and {unit} (the home's id in your inventory.csv). For example https://book.example.com/rooms?startdate={check_in}&enddate={check_out}&adults={adults}. Your booking software's help says which names its links take.",
+    "Where each home has its own page, add one line per home under Addresses per home: the home's id, then its address. A home without a line uses the address above.",
+    "Your card then shows Book online for each home, and the assistant gives the same link. Nothing is booked, held or paid in your plug-in, it asks the guest for no name or email, and no request is sent to you: the booking arrives in your booking system as any direct booking does. The rates in your plug-in are a guide; the price on your site is the price.",
+    "It applies to your test and live plug-in at once, from plug-in version 0.105.0. If your plug-in runs an older version, press Upgrade on its Overview tab. It is not used while a booking system is connected under Property management systems.",
+    "To switch it off, clear both fields and save.",
+  ],
+  link: { label: "How your booking site works", href: "/how-to/plug-in/booking-site" },
+};
+
 // Direct offers by the Vacation Rental Protocol (plug-in 0.46.0, vrp.ts): booked by the night only.
 const DIRECT_OFFERS: Addon = {
   id: "vrp", name: "Vacation Rental Protocol", group: "website", status: "included",
@@ -839,7 +855,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservati
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
   const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, SKIPCASH, XENDIT] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
-  const direct = [...(engine === "stay" && span === "nights" ? [DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
+  const direct = [...(engine === "stay" && span === "nights" ? [BOOKING_SITE, DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
   const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
