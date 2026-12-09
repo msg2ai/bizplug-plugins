@@ -1544,6 +1544,7 @@ const RULES: IndustryFileRules = {
     "exhibitors",
     "faqs",
     "features",
+    "guest_codes",
     "guides",
     "hours",
     "house",

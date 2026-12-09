@@ -530,6 +530,22 @@ const houseDataset: Dataset = {
   collect: ["Never put door codes, Wi-Fi passwords or alarm codes here: they are sent to the guest privately before arrival."],
 };
 
+// 0.104.0 (concierge.ts `openHouseGuide`): the booking codes that open the house guide on the guest's own home.
+const guestCodesDataset: Dataset = {
+  id: "guest_codes",
+  file: "guest_codes.csv",
+  title: "Booking codes",
+  why: "From plug-in version 0.104.0: give each booking a code and your house guide opens only with it, on the home that guest booked. Without this file the guide stays open to everyone.",
+  required: false,
+  maxRows: 500,
+  columns: [
+    col("code", "Booking code", true, "text", "SEABROOK-4821", "At least 6 letters or digits, hard to guess, one per booking. Give it to the guest yourself, for example in your confirmation; it is never listed or shown."),
+    col("home", "Home id", true, "text", "beach-house", "The id of the home they booked, from your homes file."),
+    col("until", "Works until", false, "date", "", "Optional: the last day the code works (YYYY-MM-DD), such as the checkout date. Empty means it works until you remove it."),
+  ],
+  collect: ["Only the code and the home. Never a guest's name, phone or email, and never a door code or Wi-Fi password: a booking code is not one."],
+};
+
 // 0.88.0 (menu-card.ts): the dishes and drinks to read: a hotel's room service menu, a restaurant's menu without ordering.
 /** The example row of menu.csv, per industry, so a coffee shop's template shows a coffee shop's menu (section, name, description, price). */
 const MENU_EXAMPLES: Record<string, [string, string, string, string]> = {
@@ -910,7 +926,7 @@ export function dataSpec(industry: string): PluginDataSpec | null {
       // A member list is spread over a city or region, except in one building of a coworking business (as membersSchemaFor in plugin-mcp.ts).
       ...(fn.members ? [fn.memberWords ? wordedMembersDataset(fn.memberWords) : industry === "coworking" ? membersDataset : chamberMembersDataset] : []),
       ...(fn.visits ? [locationsDataset] : []),
-      ...(fn.concierge ? [placesDataset, areaDataset, eventsDataset, houseDataset] : []),
+      ...(fn.concierge ? [placesDataset, areaDataset, eventsDataset, houseDataset, ...(fn.concierge === "guides" ? [] : [guestCodesDataset])] : []),
       ...(fn.menuCard ? [menuCardDataset(fn.menuCard, industry)] : []),
       ...(fn.itinerary ? [tripsDataset(fn.itinerary === "dmc"), tripDaysDataset(fn.itinerary === "dmc"), tripItemsDataset(fn.itinerary === "dmc"), ...(fn.itinerary === "dmc" ? [tripPricesDataset] : [])] : []),
       ...(fn.infoFirst ? [committeesDataset, newsDataset, newsletterDataset] : []),

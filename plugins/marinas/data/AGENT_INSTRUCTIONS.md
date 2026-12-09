@@ -174,6 +174,17 @@ Columns (first row of the file, exactly these names):
 How to collect it:
 1. Never put door codes, Wi-Fi passwords or alarm codes here: they are sent to the guest privately before arrival.
 
+### guest_codes.csv (optional, up to 500 rows)
+From plug-in version 0.104.0: give each booking a code and your house guide opens only with it, on the home that guest booked. Without this file the guide stays open to everyone.
+
+Columns (first row of the file, exactly these names):
+- `code` (required): Booking code, text. At least 6 letters or digits, hard to guess, one per booking. Give it to the guest yourself, for example in your confirmation; it is never listed or shown. Example: SEABROOK-4821
+- `home` (required): Home id, text. The id of the home they booked, from your homes file. Example: beach-house
+- `until`: Works until, date. Optional: the last day the code works (YYYY-MM-DD), such as the checkout date. Empty means it works until you remove it. Example: 
+
+How to collect it:
+1. Only the code and the home. Never a guest's name, phone or email, and never a door code or Wi-Fi password: a booking code is not one.
+
 ### harbour.csv (optional, up to 500 rows)
 What the marina offers boats and crews: fuel, water, shore power, showers, laundry, repairs and haul-out, with where and when. One row per service; people search them in the plug-in.
 

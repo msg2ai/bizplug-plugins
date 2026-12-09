@@ -769,6 +769,43 @@
       ]
     },
     {
+      "id": "guest_codes",
+      "file": "guest_codes.csv",
+      "title": "Booking codes",
+      "why": "From plug-in version 0.104.0: give each booking a code and your house guide opens only with it, on the home that guest booked. Without this file the guide stays open to everyone.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "code",
+          "label": "Booking code",
+          "required": true,
+          "type": "text",
+          "example": "SEABROOK-4821",
+          "help": "At least 6 letters or digits, hard to guess, one per booking. Give it to the guest yourself, for example in your confirmation; it is never listed or shown."
+        },
+        {
+          "key": "home",
+          "label": "Home id",
+          "required": true,
+          "type": "text",
+          "example": "beach-house",
+          "help": "The id of the home they booked, from your homes file."
+        },
+        {
+          "key": "until",
+          "label": "Works until",
+          "required": false,
+          "type": "date",
+          "example": "",
+          "help": "Optional: the last day the code works (YYYY-MM-DD), such as the checkout date. Empty means it works until you remove it."
+        }
+      ],
+      "collect": [
+        "Only the code and the home. Never a guest's name, phone or email, and never a door code or Wi-Fi password: a booking code is not one."
+      ]
+    },
+    {
       "id": "social",
       "file": "social.csv",
       "title": "Social media",

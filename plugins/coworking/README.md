@@ -1,6 +1,6 @@
 # BizPlug Coworking & Offices
 
-Version 0.103.0. Desk and office availability and rates for coworking & offices businesses.
+Version 0.104.0. Desk and office availability and rates for coworking & offices businesses.
 
 - Main function: Desk and office availability and rates
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coworking` (streamable HTTP, no sign-in)
@@ -41,6 +41,7 @@ Version 0.103.0. Desk and office availability and rates for coworking & offices 
 
 ## Changes
 
+- **0.104.0** (9 December 2026): Booking codes for the house guide: give each booking a code, and the guide opens only with it, on the home that guest booked.
 - **0.103.0** (8 December 2026): Events with pictures: give your events their own pictures and your events calendar becomes one scrolling list of picture cards.
 - **0.102.0** (8 December 2026): Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.
 - **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.

@@ -2061,9 +2061,20 @@ function mealPlanView() {
     courses + totals + notes + acts +
     '<div class="note">A suggestion from the restaurant&rsquo;s published menu. Nothing is ordered or reserved; the restaurant confirms allergens and diets.</div>';
 }
+// 0.104.0: the guest's booking code, for the searches after the guide opened. Kept here only: never in the card's saved state.
+let houseCode = "";
+const houseArgs = (a) => clean(Object.assign(a, { code: houseCode || undefined }));
 function houseView() {
   const d = state.data.house || { items: [], homes: [] }, o = opt("house");
-  const homes = (d.homes || []).length > 1 ? '<div class="qlabel">Your ' + esc(cw().home) + '</div><div class="qs" style="margin-top:0">' + chip("All " + esc(cw().homes), "data-chome", "", !d.home) + d.homes.map((h) => chip(esc(h.name), "data-chome", h.id, d.home === h.id)).join("") + "</div>" : "";
+  // 0.104.0: where the host gives booking codes, the guide opens with the guest's code, on the home they booked.
+  if (d.locked) {
+    const said = d.problem === "wrong" ? "That code was not found. Check it and try again." : d.problem === "later" ? "Codes cannot be checked just now. Try again later." : "";
+    return '<div class="form">' + top(o ? o.title : capw(cw().houseGuide)) + '<div class="hint">Enter the booking code you were given. The guide opens for the place you booked.</div>' +
+      field("hcode", "Your booking code", { placeholder: "e.g. SEABROOK-4821" }) + (state.error || !said ? errLine() : '<div class="err">' + said + "</div>") +
+      '<div class="actions">' + primary("Open the guide", "hcode") + "</div>" +
+      '<div class="note">Your code is in the confirmation you received. It opens only the guide of your own booking.</div></div>';
+  }
+  const homes = d.opened && (d.homes || []).length === 1 ? '<div class="qlabel">' + esc(d.homes[0].name) + "</div>" : (d.homes || []).length > 1 ? '<div class="qlabel">Your ' + esc(cw().home) + '</div><div class="qs" style="margin-top:0">' + chip("All " + esc(cw().homes), "data-chome", "", !d.home) + d.homes.map((h) => chip(esc(h.name), "data-chome", h.id, d.home === h.id)).join("") + "</div>" : "";
   const find = '<div class="find"><input type="search" data-f="hq" data-enter="hfind" value="' + esc(state.f.hq || "") + '" placeholder="' + esc(d.placeholder || "Grill, washer, oven, Wi-Fi…") + '"><button class="btn" data-act="hfind">Search</button></div>';
   const groups = [];
   (d.items || []).forEach((x) => { let g = groups.find((y) => y.label === x.topicLabel); if (!g) groups.push(g = { label: x.topicLabel, items: [] }); g.items.push(x); });
@@ -2142,8 +2153,15 @@ function conciergeHandlers(on, app, guard) {
   app.querySelectorAll('[data-act="cflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.cpick = ""; state.ctopic = ""; render(); } }));
   on("[data-ccat]", (b) => { const d = state.data.places || {}; state.cpick = ""; run(tool("explore"), clean({ category: b.dataset.ccat, good_for: d.goodFor }), ""); });
   on("[data-cgf]", (b) => { const d = state.data.places || {}; state.cpick = ""; run(tool("explore"), clean({ category: d.category, good_for: d.goodFor === b.dataset.cgf ? "" : b.dataset.cgf }), ""); });
-  on("[data-chome]", (b) => run(tool("house"), clean({ home: b.dataset.chome, query: v("hq") }), ""));
-  on('[data-act="hfind"]', () => run(tool("house"), clean({ home: (state.data.house || {}).home, query: v("hq") }), ""));
+  on("[data-chome]", (b) => run(tool("house"), houseArgs({ home: b.dataset.chome, query: v("hq") }), ""));
+  on('[data-act="hfind"]', () => run(tool("house"), houseArgs({ home: (state.data.house || {}).home, query: v("hq") }), ""));
+  on('[data-act="hcode"]', () => {
+    const code = v("hcode");
+    if (!code) { state.error = "Enter the code you were given."; render(); return; }
+    // The code is not kept in the card's saved state.
+    houseCode = code; state.f.hcode = ""; state.f.hq = "";
+    run(tool("house"), houseArgs({}), "");
+  });
   on('[data-act="cevents"]', () => run(tool("area"), clean({ start: v("cstart"), end: v("cend") }), ""));
   on("[data-cint]", (b) => { const s = (state.f.cints || "").split(",").filter(Boolean), i = s.indexOf(b.dataset.cint); if (i >= 0) s.splice(i, 1); else s.push(b.dataset.cint); state.f.cints = s.join(","); render(); });
   on("[data-cpace]", (b) => { state.f.cpace = b.dataset.cpace; render(); });

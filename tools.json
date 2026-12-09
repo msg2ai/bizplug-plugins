@@ -1,5 +1,5 @@
 {
-  "version": "0.103.0",
+  "version": "0.104.0",
   "note": "Inputs of the industry-wide plug-in (https://mcp.bizplug.ai/plugin/<industry>). A business's own plug-in (https://mcp.bizplug.ai/plugin/<industry>/<business>) takes the same inputs without \"business\". Generated from the BizPlug plug-in server; see TOOLS.md.",
   "industries": {
     "events": {
@@ -1094,7 +1094,7 @@
             "Never guess hours or rules the hotel has not published."
           ],
           "readOnly": true,
-          "when": "Only when the host published a house guide (house.csv).",
+          "when": "Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -23879,7 +23879,7 @@
             "Never guess how an appliance works."
           ],
           "readOnly": true,
-          "when": "Only when the host published a house guide (house.csv).",
+          "when": "Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -33205,7 +33205,7 @@
             "Never guess how an appliance works."
           ],
           "readOnly": true,
-          "when": "Only when the host published a house guide (house.csv).",
+          "when": "Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked.",
           "inputSchema": {
             "type": "object",
             "properties": {

@@ -1,6 +1,6 @@
 # Tools
 
-Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.103.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
+Every tool a BizPlug plug-in can offer, with its inputs. It is generated from the plug-in server's own code with the rest of this repository (plug-in version 0.104.0), so it always matches what the server answers. Please do not edit it by hand. The same list for every industry, machine readable, is [tools.json](tools.json).
 
 ## How a plug-in is called
 
@@ -484,7 +484,7 @@ How the plug-in's instructions tell the assistant to use it: An offer that canno
 
 ### `get_house_guide` (Hotel guide)
 
-Read-only. Only when the host published a house guide (house.csv). Industries: Hospitality & Hotels, Vacation Rentals, Marinas & Boat Slips.
+Read-only. Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked. Industries: Hospitality & Hotels, Vacation Rentals, Marinas & Boat Slips.
 
 How the plug-in's instructions tell the assistant to use it: Never guess hours or rules the hotel has not published.
 

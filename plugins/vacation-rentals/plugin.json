@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-vacation-rentals",
-  "version": "0.103.0",
+  "version": "0.104.0",
   "description": "The vacation rentals plug-in from BizPlug. Main function: home availability, nightly rates and booking. It works from the business's own published profile, covering homes and who they sleep, nightly rates, house rules, check-in and the local area, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
@@ -254,7 +254,7 @@
           "title": "House guide",
           "description": "How things work in the host's homes, as the host explains them: the stove and oven, grill, washer and dryer, coffee maker, heating and cooling, TV, check-in, house rules and checkout. Optional home and query (\"grill\", \"washing machine\"). Read-only.",
           "readOnly": true,
-          "when": "Only when the host published a house guide (house.csv).",
+          "when": "Only when the host published a house guide (house.csv). From version 0.104.0, where the host also published booking codes (guest_codes.csv), it opens only with a guest's code, on the home they booked.",
           "inputs": [
             "business",
             "home",

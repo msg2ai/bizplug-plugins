@@ -1,6 +1,6 @@
 # BizPlug Activity Calendar
 
-Version 0.103.0. Activities by date, with places per person for activity calendar businesses.
+Version 0.104.0. Activities by date, with places per person for activity calendar businesses.
 
 - Main function: Activities by date, with places per person
 - MCP server URL: `https://mcp.bizplug.ai/plugin/activity-calendar` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.103.0. Activities by date, with places per person for activity calenda
 
 ## Changes
 
+- **0.104.0** (9 December 2026): Booking codes for the house guide: give each booking a code, and the guide opens only with it, on the home that guest booked.
 - **0.103.0** (8 December 2026): Events with pictures: give your events their own pictures and your events calendar becomes one scrolling list of picture cards.
 - **0.102.0** (8 December 2026): Partner integrations for table reservations: a restaurant's reservation request checks the open times in its own reservation system and is sent there.
 - **0.101.0** (7 December 2026): Partner integrations for quotes, tours and tickets, rentals and memberships: the plug-in reads the business's own system and sends requests and bookings there.
