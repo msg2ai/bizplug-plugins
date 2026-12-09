@@ -1,6 +1,6 @@
 # BizPlug Travel & Tourism
 
-Version 0.107.0. Tour and trip availability with price per traveller for travel & tourism businesses.
+Version 0.108.0. Tour and trip availability with price per traveller for travel & tourism businesses.
 
 - Main function: Tour and trip availability with price per traveller
 - MCP server URL: `https://mcp.bizplug.ai/plugin/travel` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.107.0. Tour and trip availability with price per traveller for travel 
 
 ## Changes
 
+- **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.
 - **0.105.0** (9 December 2026): Your own booking site: guests who choose a home and dates in your plug-in book and pay on the site where you already take bookings.

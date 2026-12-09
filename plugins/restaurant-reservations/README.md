@@ -1,6 +1,6 @@
 # BizPlug Restaurant Reservations
 
-Version 0.107.0. Table reservations for restaurant reservations businesses.
+Version 0.108.0. Table reservations for restaurant reservations businesses.
 
 - Main function: Table reservations
 - MCP server URL: `https://mcp.bizplug.ai/plugin/restaurant-reservations` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.107.0. Table reservations for restaurant reservations businesses.
 
 ## Changes
 
+- **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
 - **0.106.0** (9 December 2026): Pictures on the booking screen: each home or room shows its own photo once a guest has chosen dates.
 - **0.105.0** (9 December 2026): Your own booking site: guests who choose a home and dates in your plug-in book and pay on the site where you already take bookings.
