@@ -1,6 +1,6 @@
 # BizPlug Retail & E-commerce
 
-Version 0.109.0. Product search and reserve in store for retail & e-commerce businesses.
+Version 0.110.0. Product search and reserve in store for retail & e-commerce businesses.
 
 - Main function: Product search and reserve in store
 - MCP server URL: `https://mcp.bizplug.ai/plugin/retail` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.109.0. Product search and reserve in store for retail & e-commerce bus
 
 ## Changes
 
+- **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.

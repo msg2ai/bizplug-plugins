@@ -4651,16 +4651,24 @@ function render() {
   if (h !== state.toldH) { state.toldH = h; try { oa() && oa().notifyIntrinsicHeight && oa().notifyIntrinsicHeight(h); } catch (e) {} }
 }
 
+// 0.110.0 (eventsFirst): a plug-in that lists events opens on that list: once, when the card first shows its menu.
+function firstScreen() {
+  const l = opt("lookup");
+  if (state.firstDone || !p().eventsFirst || state.view !== "menu" || !inCard() || !l || !l.tool) return;
+  state.firstDone = true;
+  run(l.tool, {}, "", () => {});
+}
 if (window.openai) {
   load();
   receive(oa().toolOutput);
+  firstScreen();
   // ChatGPT sends this whenever any of its globals changes, many times while a card is open (its height, its
   // safe area, the card's own saved state). The card is drawn again only for what it reads: new tool output, the
   // theme, the language or full screen. Drawing it again for each of them made an open side panel repaint itself
   // about once a second while the chat had the focus.
   window.addEventListener("openai:set_globals", (e) => {
     const gl = (e && e.detail && e.detail.globals) || {};
-    if (gl.toolOutput) receive(gl.toolOutput);
+    if (gl.toolOutput) { receive(gl.toolOutput); firstScreen(); }
     else if ("theme" in gl || "locale" in gl || "displayMode" in gl) render();
   }, { passive: true });
 }
@@ -4707,7 +4715,7 @@ function placeSheet(sh) {
 window.addEventListener("message", (e) => {
   const m = e.data;
   if (e.source !== window.parent || !m || m.jsonrpc !== "2.0") return;
-  if (m.method === "ui/notifications/tool-result") { receive(m.params && m.params.structuredContent); return; }
+  if (m.method === "ui/notifications/tool-result") { receive(m.params && m.params.structuredContent); firstScreen(); return; }
   if (window.openai) return;
   // An MCP Apps host: answers to the card's own requests, then what the host asks or tells.
   if (!m.method) {

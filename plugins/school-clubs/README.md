@@ -1,6 +1,6 @@
 # BizPlug School Clubs
 
-Version 0.109.0. Find a club and see what is on for school clubs businesses.
+Version 0.110.0. Find a club and see what is on for school clubs businesses.
 
 - Main function: Find a club and see what is on
 - MCP server URL: `https://mcp.bizplug.ai/plugin/school-clubs` (streamable HTTP, no sign-in)
@@ -36,6 +36,7 @@ Version 0.109.0. Find a club and see what is on for school clubs businesses.
 
 ## Changes
 
+- **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.
 - **0.107.0** (9 December 2026): A vacation rental's plug-in names its contact option Contact the property manager.
