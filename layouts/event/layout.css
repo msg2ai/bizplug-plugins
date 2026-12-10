@@ -4,7 +4,7 @@
 .lay-event button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .lay-event h1{margin:0}
 .lay-event .lay-event-hero{background:#1a1719;border-bottom:3px solid var(--a1)}
-.lay-event .lay-event-img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover}
+.lay-event .lay-event-img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
 .lay-event .lay-event-art{aspect-ratio:3.2/1;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--a1),var(--a2))}
 .lay-event .lay-event-art span{font-size:72px;font-weight:800;letter-spacing:-.04em;color:var(--ink);opacity:.4}
 .lay-event .lay-event-strip{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;color:#fff;background:linear-gradient(100deg,#1a1719,color-mix(in srgb,var(--a2) 28%,#1a1719))}
