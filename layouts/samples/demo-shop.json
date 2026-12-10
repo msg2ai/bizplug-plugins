@@ -61,6 +61,7 @@
     "inCard": true,
     "nav": true,
     "stayCal": false,
+    "countBase": "https://www.bizplug.ai/go/retail/demo-shop",
     "listing": "panel",
     "listingGrid": true,
     "eventPanels": true,

@@ -162,10 +162,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plug-in. Questions: info@bizplug.ai.
 
-## Version 0.118.0
+## Version 0.119.0
 
 All 94 plug-ins share one version. What changed in each:
 
+- **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.

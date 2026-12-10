@@ -1,6 +1,6 @@
 # BizPlug HVAC & Heating/Cooling
 
-Version 0.118.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
+Version 0.119.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
 
 - Main function: Instant estimate and service visit request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hvac` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.118.0. Instant estimate and service visit request for hvac & heating/c
 
 ## Changes
 
+- **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.

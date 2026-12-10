@@ -1,6 +1,6 @@
 # BizPlug Senior Care & Communities
 
-Version 0.118.0. Schedule community tours for senior care & communities businesses.
+Version 0.119.0. Schedule community tours for senior care & communities businesses.
 
 - Main function: Schedule community tours
 - MCP server URL: `https://mcp.bizplug.ai/plugin/senior-care` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.118.0. Schedule community tours for senior care & communities business
 
 ## Changes
 
+- **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.

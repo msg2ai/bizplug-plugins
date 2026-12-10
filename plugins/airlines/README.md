@@ -1,6 +1,6 @@
 # BizPlug Airlines
 
-Version 0.118.0. Flight status and support requests for airlines businesses.
+Version 0.119.0. Flight status and support requests for airlines businesses.
 
 - Main function: Flight status and support requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/airlines` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.118.0. Flight status and support requests for airlines businesses.
 
 ## Changes
 
+- **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.

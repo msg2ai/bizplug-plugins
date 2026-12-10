@@ -1979,6 +1979,11 @@ function homeChips() {
   const l = opt("lookup"), others = state.options.filter((o) => !o.hidden && o !== l);
   return others.length ? '<div class="hchips">' + others.map((o) => '<button class="btn" data-open="' + state.options.indexOf(o) + '">' + esc(o.title) + "</button>").join("") + "</div>" : "";
 }
+// 0.119.0 (cardCounts): an event's links open through BizPlug's counting link (app/go), which forwards to the event's
+// own link; Details and menu taps are counted with a request for a tiny picture. Nothing about the customer is sent.
+const cq = () => (p().countTest ? "&stage=test" : "");
+const evL = (e, k) => { const raw = k === "url" ? e.url : k === "maps" ? e.mapsUrl : e.calendar; return p().countBase && raw && e.id ? p().countBase + "/ev?e=" + encodeURIComponent(e.id) + "&k=" + k + cq() : raw; };
+function tap(kind, v) { if (!p().countBase || !v) return; try { new Image().src = p().countBase + "/tap?k=" + kind + "&" + (kind === "details" ? "e" : "t") + "=" + encodeURIComponent(String(v).slice(0, 60)) + cq() + "&r=" + Date.now(); } catch (e) {} }
 function evFly(e) {
   return '<div class="fly" data-act="eflyx"><div class="sheet" role="dialog" aria-label="' + esc(e.name) + '">' + evSheet(e) + "</div></div>";
 }
@@ -1992,17 +1997,17 @@ function evSheet(e) {
     (e.place ? '<div class="qlabel" style="margin-top:12px">Where</div><div class="bl" style="margin-top:3px">' + esc(e.place) + "</div>" : "") +
     (e.free || e.price ? '<div class="qlabel" style="margin-top:12px">Price</div><div class="bl" style="margin-top:3px">' + (e.free ? "Free entry" : esc(e.price) + " per person") + "</div>" : "") +
     (e.blurb ? '<p class="about">' + esc(e.blurb) + "</p>" : "") +
-    '<div class="actions" style="margin-top:14px">' + (e.url ? '<button class="btn go" data-href="' + esc(e.url) + '">' + esc(e.urlLabel || "Open its page") + "</button>" : "") +
-    (e.mapsUrl ? '<button class="btn" data-href="' + esc(e.mapsUrl) + '">Directions</button>' : "") + (e.calendar ? '<button class="btn" data-href="' + esc(e.calendar) + '">Add to calendar</button>' : "") + "</div>" +
+    '<div class="actions" style="margin-top:14px">' + (e.url ? '<button class="btn go" data-href="' + esc(evL(e, "url")) + '">' + esc(e.urlLabel || "Open its page") + "</button>" : "") +
+    (e.mapsUrl ? '<button class="btn" data-href="' + esc(evL(e, "maps")) + '">Directions</button>' : "") + (e.calendar ? '<button class="btn" data-href="' + esc(evL(e, "cal")) + '">Add to calendar</button>' : "") + "</div>" +
     (ask ? '<button class="primary morebtn" data-own="1" data-ask="' + esc(prompt) + '">Ask ' + esc(AI()) + " for more</button>" +
       '<div class="note">Ask ' + esc(AI()) + " for more continues in the chat, where " + esc(AI()) + " may add what it knows or finds on the web. That part does not come from " + esc(biz) + "&rsquo;s calendar; check anything important on the event&rsquo;s own page.</div>"
       : '<div class="note">As listed by ' + esc(biz) + ". Check anything important on the event&rsquo;s own page.</div>");
 }
 function evButtons(e, detail) {
   const fly = !detail && listPanel(), chat = !detail && listWide() && listMode() === "chat";
-  return '<div class="acts">' + (e.url ? '<button class="btn go" ' + (fly ? 'data-efly="' + esc(e.id) + '"' : 'data-href="' + esc(e.url) + '"') + ">" + esc(e.urlLabel || "Open its page") + "</button>" : (opt("request") ? '<button class="btn go" data-pick-stay="' + esc(e.id) + '" data-name="' + esc(e.name) + '" data-total="' + esc(e.price || "") + '">' + esc(opt("request").title) + "</button>" : "")) +
-    (e.mapsUrl ? '<button class="btn" data-href="' + esc(e.mapsUrl) + '">Directions</button>' : "") +
-    (detail ? (e.calendar ? '<button class="btn" data-href="' + esc(e.calendar) + '">Add to calendar</button>' : "") : (chat ? '<button class="btn" data-own="1" data-ask="' + esc(evPrompt(e)) + '">Details</button>' : '<button class="btn" ' + (fly ? "data-efly" : "data-ev") + '="' + esc(e.id) + '">Details</button>')) + "</div>";
+  return '<div class="acts">' + (e.url ? '<button class="btn go" ' + (fly ? 'data-efly="' + esc(e.id) + '"' : 'data-href="' + esc(evL(e, "url")) + '"') + ">" + esc(e.urlLabel || "Open its page") + "</button>" : (opt("request") ? '<button class="btn go" data-pick-stay="' + esc(e.id) + '" data-name="' + esc(e.name) + '" data-total="' + esc(e.price || "") + '">' + esc(opt("request").title) + "</button>" : "")) +
+    (e.mapsUrl ? '<button class="btn" data-href="' + esc(evL(e, "maps")) + '">Directions</button>' : "") +
+    (detail ? (e.calendar ? '<button class="btn" data-href="' + esc(evL(e, "cal")) + '">Add to calendar</button>' : "") : (chat ? '<button class="btn" data-own="1" data-ask="' + esc(evPrompt(e)) + '">Details</button>' : '<button class="btn" ' + (fly ? "data-efly" : "data-ev") + '="' + esc(e.id) + '">Details</button>')) + "</div>";
 }
 function evTags(e) {
   return '<div class="etags">' + (e.category ? '<span class="ecat">' + esc(e.category) + "</span>" : "") + (e.status ? '<span class="estat">' + esc(e.status) + "</span>" : "") + (e.free ? '<span class="efree">Free</span>' : "") + "</div>";
@@ -2026,7 +2031,7 @@ function evBadge(e) {
 }
 function evPicCard(e) {
   return '<div class="evc"><div class="epic">' + (evPic(e) ? '<img src="' + esc(evPic(e)) + '" alt="" loading="lazy" data-ev-img>' : "") + evBadge(e) +
-    (e.calendar ? '<button class="ecal" data-href="' + esc(e.calendar) + '" aria-label="Add to calendar" title="Add to calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.500 15.500h5"/></svg></button>' : "") + "</div>" +
+    (e.calendar ? '<button class="ecal" data-href="' + esc(evL(e, "cal")) + '" aria-label="Add to calendar" title="Add to calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.500 15.500h5"/></svg></button>' : "") + "</div>" +
     '<div class="ebody">' + (e.place ? '<div class="eplace">' + esc(e.place) + "</div>" : "") + '<div class="enm">' + esc(e.name) + "</div>" + (e.blurb ? '<div class="ebl">' + esc(e.blurb) + "</div>" : "") +
     evTags(e) + (e.price ? '<div class="epr">' + esc(e.price) + " per person</div>" : "") + evButtons(e, false) + "</div></div>";
 }
@@ -2036,7 +2041,7 @@ function evPicCard(e) {
 const EV_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>', EV_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>';
 function evRow(e) {
   const a = new Date(e.start + "T00:00:00Z");
-  const acts = evButtons(e, false).replace(/<\/div>$/, "") + (e.calendar ? '<button class="btn" data-href="' + esc(e.calendar) + '">' + EV_CAL + "Add to calendar</button>" : "") + "</div>";
+  const acts = evButtons(e, false).replace(/<\/div>$/, "") + (e.calendar ? '<button class="btn" data-href="' + esc(evL(e, "cal")) + '">' + EV_CAL + "Add to calendar</button>" : "") + "</div>";
   return '<div class="evr"><div class="epic">' + (evPic(e) ? '<img src="' + esc(evPic(e)) + '" alt="" loading="lazy" data-ev-img>' : "") +
     '<div class="eday"><b>' + a.getUTCDate() + "</b><small>" + EV_MON[a.getUTCMonth()] + "</small>" + (e.end === e.start ? "" : "<i>→</i>") + "</div></div>" +
     '<div class="ebody">' + evTags(e) + '<div class="enm">' + esc(e.name) + '</div><div class="emeta"><span>' + EV_CAL + esc(e.when) + "</span>" + (e.place ? "<span>" + EV_PIN + esc(e.place) + "</span>" : "") + (e.price ? "<span>" + esc(e.price) + " per person</span>" : "") + "</div>" +
@@ -4335,7 +4340,7 @@ function render() {
   const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => el.addEventListener("click", () => fn(el)));
   const lookup = opt("lookup"), request = opt("request"), status = opt("status");
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
-  on("[data-open]", (b) => openOption(Number(b.dataset.open)));
+  on("[data-open]", (b) => { const o = state.options[Number(b.dataset.open)]; if (o) tap("menu", o.title); openOption(Number(b.dataset.open)); });
   // 0.92.0: a form offered on a request screen opens the form screen the menu option opens.
   on("[data-cform]", (b) => { const f = cform(b.dataset.cform || ""); if (!inCard() || !f) return; state.cf = f.key; state.rf = null; state.view = "cform"; render(); });
   // 0.93.0 (formSlots): the fallback from an assigned form back to the built-in request form (state.rf holds the option).
@@ -4384,11 +4389,12 @@ function render() {
   on("[data-dsec]", (b) => run(dishTool(), clean({ section: b.dataset.dsec, query: v("dq") }), ""));
   on('[data-act="dfind"]', () => run(dishTool(), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
   // A row on the menu (0.112.0) opens its panel on the events screen.
-  on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; if (state.view === "menu") { if (!state.data.events && state.menuEv) state.data.events = state.menuEv; state.view = "events"; } render(); });
+  on("[data-efly]", (b) => { if (b.dataset.efly) tap("details", b.dataset.efly); state.efly = b.dataset.efly || ""; if (state.view === "menu") { if (!state.data.events && state.menuEv) state.data.events = state.menuEv; state.view = "events"; } render(); });
   // 0.117.0 (eventPaneClose): in full screen the right side shows the event opened either way (efly or ev), so Close
   // clears both, and the event a result asked to open; before, an event opened by ev stayed after Close.
   app.querySelectorAll('[data-act="eflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.efly = ""; if (p().eventPaneClose) { state.ev = ""; if (state.data.events) state.data.events.open = ""; } render(); } }));
   on("[data-ev]", (b) => {
+    if (b.dataset.ev) tap("details", b.dataset.ev);
     state.ev = b.dataset.ev || "";
     if (!state.ev && state.data.events) state.data.events.open = "";
     // 0.112.0: an event from the menu's list opens from the events the menu was sent; back from it is the menu.
