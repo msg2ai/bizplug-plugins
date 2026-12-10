@@ -246,7 +246,9 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 .nx{all:unset;cursor:pointer;flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;color:var(--muted);font-size:13px}.nx:hover,.nx:focus-visible{background:var(--card2);color:var(--fg)}
 .cfoot{margin-top:14px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--card)}.cfimg{display:block;width:100%;max-height:150px;object-fit:cover}
 .cftext{padding:12px 14px 0;font-size:13px;color:var(--fg);white-space:pre-line}.cflinks{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 14px 12px}.cftext:last-child{padding-bottom:12px}.cfimg+.cflinks{padding-top:12px}
-.fsbar{display:flex;justify-content:flex-end;margin:-8px 0 8px}.fsbar .link{font-size:12.5px}
+.fsbar{display:flex;justify-content:flex-end;margin:-8px 0 8px}
+/* With a layout that draws its own header nothing sits above the link, so it keeps its full height at the top. */
+#app>.fsbar:first-child,.pane.l>.fsbar:first-child{margin-top:0}.fsbar .link{font-size:12.5px}
 #app.is-split{height:100vh;box-sizing:border-box;display:flex;flex-direction:column}
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .split .pane{min-height:0;overflow:auto;padding-bottom:18px}.split .pane.r{border-left:1px solid var(--line);padding-left:20px}
