@@ -1,6 +1,6 @@
 # BizPlug Crypto & Fintech
 
-Version 0.115.0. Fee estimate and onboarding request for crypto & fintech businesses.
+Version 0.117.0. Fee estimate and onboarding request for crypto & fintech businesses.
 
 - Main function: Fee estimate and onboarding request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/crypto` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.115.0. Fee estimate and onboarding request for crypto & fintech busine
 
 ## Changes
 
+- **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.
 - **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
 - **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.

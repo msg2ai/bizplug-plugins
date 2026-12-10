@@ -4332,12 +4332,13 @@ function render() {
   // 0.93.0 (formSlots): the fallback from an assigned form back to the built-in request form (state.rf holds the option).
   on("[data-gform]", () => { if (state.rf != null && state.options[state.rf]) { state.open = state.rf; state.view = "form"; render(); } });
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
-  on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; state.emore = 0; render(); });
+  // 0.117.0 (filtersReset): a category clears the search words, and a new search clears the category.
+  on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; if (p().filtersReset) state.f.eq = ""; state.emore = 0; render(); });
   on("[data-emore]", () => { state.emore = (state.emore || 24) + 24; render(); });
   // 0.115.0: Next 30 days or All, from the events the card already has (a month asked for is put back first).
   on("[data-ewin]", (b) => { state.ewin = b.dataset.ewin; state.emore = 0; if (state.menuEv && state.data.events && state.data.events.monthLabel) state.data.events = state.menuEv; render(); });
   on("[data-eall]", () => { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, {}, "Show me all the upcoming events."); });
-  on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });
+  on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; if (p().filtersReset && state.f.eq) state.f.ecat = ""; state.emore = 0; render(); });
   // 0.88.0: the menu of dishes' section chips and search; the tool is the menu option's own (they used to look in the
   // rental concierge's tools, which has none, so neither did anything on a restaurant or a hotel).
   const dishTool = () => ((opt("dishes") || {}).tool);
@@ -4375,7 +4376,9 @@ function render() {
   on('[data-act="dfind"]', () => run(dishTool(), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
   // A row on the menu (0.112.0) opens its panel on the events screen.
   on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; if (state.view === "menu") { if (!state.data.events && state.menuEv) state.data.events = state.menuEv; state.view = "events"; } render(); });
-  app.querySelectorAll('[data-act="eflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.efly = ""; render(); } }));
+  // 0.117.0 (eventPaneClose): in full screen the right side shows the event opened either way (efly or ev), so Close
+  // clears both, and the event a result asked to open; before, an event opened by ev stayed after Close.
+  app.querySelectorAll('[data-act="eflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.efly = ""; if (p().eventPaneClose) { state.ev = ""; if (state.data.events) state.data.events.open = ""; } render(); } }));
   on("[data-ev]", (b) => {
     state.ev = b.dataset.ev || "";
     if (!state.ev && state.data.events) state.data.events.open = "";

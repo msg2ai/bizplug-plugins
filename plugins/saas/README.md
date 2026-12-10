@@ -1,6 +1,6 @@
 # BizPlug SaaS & Software
 
-Version 0.115.0. Book a product demo for saas & software businesses.
+Version 0.117.0. Book a product demo for saas & software businesses.
 
 - Main function: Book a product demo
 - MCP server URL: `https://mcp.bizplug.ai/plugin/saas` (streamable HTTP, no sign-in)
@@ -37,6 +37,7 @@ Version 0.115.0. Book a product demo for saas & software businesses.
 
 ## Changes
 
+- **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.
 - **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
 - **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
