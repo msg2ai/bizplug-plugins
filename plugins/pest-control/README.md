@@ -1,6 +1,6 @@
 # BizPlug Pest Control
 
-Version 0.111.0. Estimate treatment and request a visit for pest control businesses.
+Version 0.112.0. Estimate treatment and request a visit for pest control businesses.
 
 - Main function: Estimate treatment and request a visit
 - MCP server URL: `https://mcp.bizplug.ai/plugin/pest-control` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.111.0. Estimate treatment and request a visit for pest control busines
 
 ## Changes
 
+- **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
 - **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
 - **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.

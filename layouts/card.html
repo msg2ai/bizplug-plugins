@@ -75,7 +75,7 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 .evc .ebody{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 14px 14px}.evc .eplace{font-size:12px;color:var(--muted)}.evc .enm{font-size:16px;font-weight:700;line-height:1.25}
 .evc .ebl{font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.evc .etags{margin:2px 0 0}.evc .epr{font-size:12.5px;font-weight:600}
 .evc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.eflyimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:10px}
-.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}
+.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}.menuev{margin:16px 0 6px}.menuev .qlabel{margin-bottom:8px}
 .evr{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}:root[data-theme=light] .evr{background:#fff}
 .evr .epic{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 45%,var(--card2,var(--card))),color-mix(in srgb,var(--a2) 45%,var(--card2,var(--card))))}
 .evr .epic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -4241,7 +4241,7 @@ function render() {
   if (splitOn() && state.view !== "loading") {
     // 0.49.0, full screen on a computer: the menu stays on the left, and what the customer opened shows on the right.
     const menuHead = p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
-    const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + menuView() + cardFooter() + contactBar();
+    const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + menuView() + menuEvents() + cardFooter() + contactBar();
     const right = state.view === "menu"
       ? '<div class="splithint"><b>Choose something on the left</b><span>It opens here, with its details. Questions you send to ' + esc(AI()) + " are answered in the chat beside the card.</span></div>"
       : body;
@@ -4249,7 +4249,7 @@ function render() {
     app.classList.add("is-split");
   } else {
     app.classList.remove("is-split");
-    app.innerHTML = decorTop() + (ownHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus + body + (state.view === "menu" ? cardFooter() + contactBar() : "") + decorBottom();
+    app.innerHTML = decorTop() + (ownHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus + body + (state.view === "menu" ? menuEvents() + cardFooter() + contactBar() : "") + decorBottom();
   }
   // A side panel opens level with what was tapped when the card is taller than the screen (inline in ChatGPT the
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).
@@ -4315,7 +4315,8 @@ function render() {
   });
   on("[data-dsec]", (b) => run(dishTool(), clean({ section: b.dataset.dsec, query: v("dq") }), ""));
   on('[data-act="dfind"]', () => run(dishTool(), clean({ section: (state.data.dishes || {}).section, query: v("dq") }), ""));
-  on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; render(); });
+  // A row on the menu (0.112.0) opens its panel on the events screen.
+  on("[data-efly]", (b) => { state.efly = b.dataset.efly || ""; if (state.view === "menu") state.view = "events"; render(); });
   app.querySelectorAll('[data-act="eflyx"]').forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) { state.efly = ""; render(); } }));
   on("[data-ev]", (b) => { state.ev = b.dataset.ev || ""; if (!state.ev && state.data.events) state.data.events.open = ""; state.view = "events"; render(); });
   on("[data-lang]", (b) => { if (b.dataset.lang !== curLang()) setLang(b.dataset.lang); });
@@ -4680,7 +4681,25 @@ function render() {
 }
 
 // 0.110.0 (eventsFirst): a plug-in that lists events opens on that list: once, when the card first shows its menu.
+// 0.112.0 (eventsMenu): the upcoming events on the menu itself, under its options: loaded once, the menu stays.
+function menuEventsLoad() {
+  const l = opt("lookup");
+  if (state.menuEvDone || !p().eventsMenu || !inCard() || !l || !l.tool) return;
+  state.menuEvDone = true;
+  callFirst(l.tool, withLang(Object.assign({}, biz()))).then((res) => {
+    const sc = pickStructured(res);
+    if (sc && sc.events && !state.data.events) { state.data.events = sc.events; render(); }
+  }).catch(() => {});
+}
+function menuEvents() {
+  const d = p().eventsMenu && state.data.events;
+  if (!d || !(d.events || []).length || d.monthLabel) return "";
+  const l = opt("lookup"), shown = d.events.slice(0, 8);
+  return '<div class="menuev"><div class="qlabel">' + esc(l ? l.title : "") + '</div><div class="erows">' + shown.map(evRow).join("") + "</div>" +
+    (d.events.length > shown.length ? '<div class="actions"><button class="btn" data-ev="">' + esc(tr("More")) + "</button></div>" : "") + "</div>";
+}
 function firstScreen() {
+  menuEventsLoad();
   const l = opt("lookup");
   if (state.firstDone || !p().eventsFirst || state.view !== "menu" || !inCard() || !l || !l.tool) return;
   state.firstDone = true;
