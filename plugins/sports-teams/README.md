@@ -1,6 +1,6 @@
 # BizPlug Sports Teams & Venues
 
-Version 0.110.0. Seat availability and ticket requests for sports teams & venues businesses.
+Version 0.111.0. Seat availability and ticket requests for sports teams & venues businesses.
 
 - Main function: Seat availability and ticket requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/sports-teams` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.110.0. Seat availability and ticket requests for sports teams & venues
 
 ## Changes
 
+- **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
 - **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.

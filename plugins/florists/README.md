@@ -1,6 +1,6 @@
 # BizPlug Florists & Flower Delivery
 
-Version 0.110.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
+Version 0.111.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
 
 - Main function: Bouquets for pickup or delivery
 - MCP server URL: `https://mcp.bizplug.ai/plugin/florists` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.110.0. Bouquets for pickup or delivery for florists & flower delivery 
 
 ## Changes
 
+- **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
 - **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
 - **0.109.0** (9 December 2026): An events calendar with pictures shows each event as a wide row, with the months to step through.
 - **0.108.0** (9 December 2026): A plug-in that lists events with fixed dates names its contact option Contact the organiser.

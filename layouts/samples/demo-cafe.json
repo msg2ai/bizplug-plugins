@@ -62,6 +62,7 @@
     "askMore": true,
     "askHint": true,
     "menuAsk": true,
+    "layoutAsk": true,
     "slug": "demo-cafe",
     "quick": {
       "categories": [

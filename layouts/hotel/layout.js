@@ -37,5 +37,11 @@ function render(ctx) {
       (f.links.length ? '<div class="lay-hotel-links">' + f.links.map((l) => '<button data-href="' + h(l.url) + '">' + h(l.label) + "</button>").join("") + "</div>" : "") + "</div>"
     : "";
 
-  return opening + name + lead + (rest.length ? '<div class="lay-hotel-grid">' + rest.map(frame).join("") + "</div>" : "") + close;
+  // 0.111.0 (ctx.ask): a question typed here is sent to the chat, where the assistant answers it with the plug-in's tools.
+  const askBar = ctx.ask
+    ? '<div class="lay-hotel-ask"><b>Have a question?</b><div class="lay-hotel-askrow"><input data-lay-filter type="search" autocomplete="off" aria-label="Ask a question" placeholder="Ask a question">' +
+      '<button data-lay-askbtn>Ask</button></div><small>The answer appears in the chat below this card.</small></div>'
+    : "";
+
+  return opening + name + lead + (rest.length ? '<div class="lay-hotel-grid">' + rest.map(frame).join("") + "</div>" : "") + askBar + close;
 }

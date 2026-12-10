@@ -1195,6 +1195,8 @@ function layoutCtx() {
     // 0.75.0: the business's footer (its picture at BizPlug's route, a line, links), for a layout that draws it itself (ownFooter).
     footer: d.footer && (d.footer.text || d.footer.image || (d.footer.links || []).length) ? { text: d.footer.text || "", image: d.footer.image || null, links: (d.footer.links || []).filter((l) => l && l.label && /^https:\/\//.test(l.url)).slice(0, 4).map((l) => ({ label: l.label, url: l.url })) } : null,
     event: d.event ? { when: d.event.when || "", past: Boolean(d.event.past), hours: d.event.hours || "", venue: d.event.venue || "", days: (d.event.days || []).map((x) => ({ date: x.date, label: x.label })) } : null,
+    // 0.111.0 (layoutAsk): the layout may draw an ask bar: an input with data-lay-filter and a button with data-lay-askbtn.
+    ask: Boolean(d.layoutAsk),
     ui: Object.assign({}, state.lay || {}),
     mode: document.documentElement.dataset.theme === "light" ? "light" : "dark",
     h: esc,

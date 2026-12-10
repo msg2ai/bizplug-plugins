@@ -67,6 +67,7 @@
     "askMore": true,
     "askHint": true,
     "menuAsk": true,
+    "layoutAsk": true,
     "slug": "demo-shop",
     "quick": {
       "categories": [
