@@ -211,7 +211,10 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 .evc .ebody{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 14px 14px}.evc .eplace{font-size:12px;color:var(--muted)}.evc .enm{font-size:16px;font-weight:700;line-height:1.25}
 .evc .ebl{font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.evc .etags{margin:2px 0 0}.evc .epr{font-size:12.5px;font-weight:600}
 .evc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.eflyimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:10px}
-.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.epane{padding:4px 2px}.menuev{margin:16px 0 6px}.menuev .qlabel{margin-bottom:8px}
+.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.ehero{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:18px 20px;border-radius:18px;color:var(--ink);background:linear-gradient(120deg,var(--a1),var(--a2))}
+.ehero small{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}.ehero b{font-size:21px;line-height:1.25}.ehero span{font-size:13.5px;opacity:.9}
+.ewins{display:inline-flex;gap:6px}.epane{padding:4px 2px}.menuev{margin:16px 0 6px}.menuev .qlabel{margin-bottom:8px}
 .evr{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}:root[data-theme=light] .evr{background:#fff}
 .evr .epic{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 45%,var(--card2,var(--card))),color-mix(in srgb,var(--a2) 45%,var(--card2,var(--card))))}
 .evr .epic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -1036,6 +1039,18 @@ const listWide = () => Boolean(listMode()) && window.innerWidth >= 640 && !split
 const listPanel = () => listWide() && listMode() !== "chat";
 const evPrompt = (e) => "Tell me more about " + e.name + (e.url ? " (" + e.url + ")" : "") + ", " + e.when + (e.place ? " at " + e.place : "") + ": what to expect, how to get tickets or take part, how to get there, and anything else worth knowing before going. You may use what you know and search the web; tell me which parts are not from " + (p().businessName || p().title || "the business") + "'s calendar.";
 // 0.113.0 (eventsHome): the card opens on the events list; the other options are small buttons above it.
+// 0.115.0 (eventsWindow): the next 30 days from today, and the header over the home list.
+function evWindow() {
+  if ((state.ewin || "30") !== "30") return null;
+  const t = new Date(), iso = (d) => d.toISOString().slice(0, 10);
+  const from = new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())), to = new Date(from.getTime() + 29 * 86400000);
+  return { from: iso(from), to: iso(to), label: from.getUTCDate() + " " + EV_MON[from.getUTCMonth()] + " " + from.getUTCFullYear() + " \u2013 " + to.getUTCDate() + " " + EV_MON[to.getUTCMonth()] + " " + to.getUTCFullYear() };
+}
+function evHero(d, win, n) {
+  const name = p().businessName || p().title || "";
+  const what = win ? tr("Next 30 days") + " (" + win.label + ")" : d.monthLabel || tr("All");
+  return '<div class="ehero"><small>' + esc(name) + "</small><b>" + esc(what) + "</b><span>" + n + " " + esc(tr("events")) + "</span></div>";
+}
 // In full screen the list stays on the left whatever opens on the right.
 function evHomeLeft() { const v = state.view; if (v !== "menu" && v !== "events") state.view = "events"; const h = eventsScreen(); state.view = v; return h; }
 const evHome = () => Boolean(p().eventsHome && (state.data.events || state.menuEv));
@@ -1128,7 +1143,9 @@ function eventsScreen() {
       (one.blurb ? '<div class="ebl">' + esc(one.blurb) + "</div>" : "") + evButtons(one, true) + '</div></div></div><div class="actions"><button class="btn" data-ev="">' + (p().eventsMenu && !p().eventsHome && state.menuEv ? "← Menu" : "← All events") + '</button></div>';
   }
   const cat = state.f.ecat || "", q = (state.f.eq || "").toLowerCase();
-  const list = (d.events || []).filter((e) => (!cat || e.category === cat) && (!q || (e.name + " " + e.category + " " + e.place + " " + e.blurb).toLowerCase().indexOf(q) >= 0));
+  // 0.115.0 (eventsWindow): the home list opens on the next 30 days; All shows every upcoming event.
+  const win = home && p().eventsWindow && !d.monthLabel ? evWindow() : null;
+  const list = (d.events || []).filter((e) => (!win || (e.end >= win.from && e.start <= win.to)) && (!cat || e.category === cat) && (!q || (e.name + " " + e.category + " " + e.place + " " + e.blurb).toLowerCase().indexOf(q) >= 0));
   const month = '<div class="emon"><button class="calnav" data-emonth="' + esc(d.prev || "") + '"' + (d.prev ? "" : " disabled") + ' aria-label="Previous month">‹</button><b>' + esc(d.monthLabel || "") + '</b><button class="calnav" data-emonth="' + esc(d.next || "") + '"' + (d.next ? "" : " disabled") + ' aria-label="Next month">›</button></div>';
   const cats = (d.categories || []).filter((c) => c.count > 0);
   const tabs = cats.length > 1 ? '<div class="etabs"><button class="etab' + (cat ? "" : " on") + '" data-ecat="">All</button>' + cats.map((c) => '<button class="etab' + (cat === c.name ? " on" : "") + '" data-ecat="' + esc(c.name) + '">' + esc(c.name) + "</button>").join("") + "</div>" : "";
@@ -1144,8 +1161,12 @@ function eventsScreen() {
       : '<div class="empty">' + ((d.events || []).length ? "No event matches. Try another category or search." : "No events listed.") + "</div>";
     if (d.rows) {
       // The count, the months to step through (the whole list in the middle) and a search box that is always there.
-      const nav = '<div class="enav"><button class="btn" data-emonth="' + esc(d.prev || "") + '"' + (d.prev ? "" : " disabled") + ">‹ " + esc(evMonthName(d.prev)) + '</button><button class="btn' + (d.monthLabel ? "" : " on") + '" data-eall="1">' + (d.monthLabel ? "All" : "All · " + list.length) + '</button><button class="btn" data-emonth="' + esc(d.next || "") + '"' + (d.next ? "" : " disabled") + ">" + esc(evMonthName(d.next)) + " ›</button></div>";
-      const head = d.monthLabel ? '<div class="ehead"><b>' + esc(d.monthLabel) + "</b><span>" + list.length + "</span></div>" : "";
+      // 0.115.0: Next 30 days and All side by side between the month buttons.
+      const mid = home && p().eventsWindow
+        ? '<span class="ewins"><button class="btn' + (win ? " on" : "") + '" data-ewin="30">' + esc(tr("Next 30 days")) + '</button><button class="btn' + (!win && !d.monthLabel ? " on" : "") + '" data-ewin="all">' + esc(tr("All")) + (!win && !d.monthLabel ? " · " + list.length : "") + "</button></span>"
+        : '<button class="btn' + (d.monthLabel ? "" : " on") + '" data-eall="1">' + (d.monthLabel ? "All" : "All · " + list.length) + "</button>";
+      const nav = '<div class="enav"><button class="btn" data-emonth="' + esc(d.prev || "") + '"' + (d.prev ? "" : " disabled") + ">‹ " + esc(evMonthName(d.prev)) + "</button>" + mid + '<button class="btn" data-emonth="' + esc(d.next || "") + '"' + (d.next ? "" : " disabled") + ">" + esc(evMonthName(d.next)) + " ›</button></div>";
+      const head = home && p().eventsWindow ? evHero(d, win, list.length) : d.monthLabel ? '<div class="ehead"><b>' + esc(d.monthLabel) + "</b><span>" + list.length + "</span></div>" : "";
       const find = '<div class="esearch"><input id="f-eq" placeholder="Search events" value="' + esc(state.f.eq || "") + '"><button class="btn" data-esearch="1">Search</button></div>';
       return top0 + head + nav + find + tabs + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + (flown ? evFly(flown) : "");
     }
@@ -3398,6 +3419,8 @@ function render() {
   on("[data-emonth]", (b) => { if (b.dataset.emonth) { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, { month: b.dataset.emonth }, "Show me the events in " + b.dataset.emonth + "."); } });
   on("[data-ecat]", (b) => { state.f.ecat = b.dataset.ecat || ""; state.emore = 0; render(); });
   on("[data-emore]", () => { state.emore = (state.emore || 24) + 24; render(); });
+  // 0.115.0: Next 30 days or All, from the events the card already has (a month asked for is put back first).
+  on("[data-ewin]", (b) => { state.ewin = b.dataset.ewin; state.emore = 0; if (state.menuEv && state.data.events && state.data.events.monthLabel) state.data.events = state.menuEv; render(); });
   on("[data-eall]", () => { state.f.ecat = ""; state.f.eq = ""; run(lookup && lookup.tool, {}, "Show me all the upcoming events."); });
   on("[data-esearch]", () => { const i = document.getElementById("f-eq"); state.f.eq = i ? i.value.trim() : ""; render(); });
   // 0.88.0: the menu of dishes' section chips and search; the tool is the menu option's own (they used to look in the

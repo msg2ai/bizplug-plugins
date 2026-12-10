@@ -1,6 +1,6 @@
 # BizPlug Coffee Shops & Cafes
 
-Version 0.114.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
+Version 0.115.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
 
 - Main function: Mobile order-ahead for pickup
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coffee-shops` (streamable HTTP, no sign-in)
@@ -35,6 +35,7 @@ Version 0.114.0. Mobile order-ahead for pickup for coffee shops & cafes business
 
 ## Changes
 
+- **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.
 - **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
 - **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
 - **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
