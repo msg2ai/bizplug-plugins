@@ -173,6 +173,7 @@ A published plug-in keeps the version it was published with until you press Upgr
 | 0.111.0 | 2026-12-09 | For plug-ins that use the Showcase or Grand Hotel layout: under the pictures there is now a box to type a question in, with an Ask button. The question is sent to the chat as the customer's own message. ChatGPT or Claude answers it there, using your plug-in's information. Nothing else on the page changes, and the other layouts stay as they are. |
 | 0.112.0 | 2026-12-09 | For a plug-in whose calendar lists events with fixed dates: the menu shows the upcoming events under its options, as rows with their pictures, dates, place and buttons. The menu opens as before, with the events beneath it; it no longer jumps straight to the events screen. Nothing changes for a plug-in without dated events. |
 | 0.113.0 | 2026-12-10 | For a plug-in whose calendar lists events with fixed dates: the card opens straight on the events list, with the month buttons, the search and the categories, and the other options (Ask a question, Contact and so on) as small buttons at the top. Details opens the event in its side panel: beside the list in full screen, over it in the chat. Nothing changes for a plug-in without dated events. |
+| 0.114.0 | 2026-12-10 | When a customer presses Ask for more in an event's panel, in the chat (not full screen), the button becomes a note: the answer appears in the chat below the card, with an arrow to scroll down to it. Nothing else changes. |
 
 ## Testing
 

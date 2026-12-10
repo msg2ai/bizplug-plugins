@@ -66,6 +66,7 @@
     "eventPanels": true,
     "askMore": true,
     "askHint": true,
+    "askMoreHint": true,
     "menuAsk": true,
     "layoutAsk": true,
     "slug": "demo-shop",

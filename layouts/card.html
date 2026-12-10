@@ -1153,6 +1153,14 @@ function askOwn(prompt, b) {
   else window.parent.postMessage({ jsonrpc: "2.0", id: Date.now(), method: "ui/message", params: { role: "user", content: [{ type: "text", text }] } }, "*");
   if (window.innerWidth >= 640 && curMode() === "inline" && canMode()) displayMode("pip");
   if (curMode() === "fullscreen") { b.textContent = "Asked \u2713 " + AI() + "\u2019s answer is in the chat on the left"; b.disabled = true; return; }
+  // 0.114.0 (askMoreHint): in the chat the answer arrives below the card, so the button becomes the note that points down to it.
+  if (p().askMoreHint) {
+    const n = document.createElement("div");
+    n.className = "sent askhint";
+    n.innerHTML = "<b>" + esc(tr("Asked \u2713")) + "</b><p>" + esc(tr("The answer appears in the chat below this card.")) + '</p><p class="askdown"><span class="arrow" aria-hidden="true">\u2193</span> <span>' + esc(tr("Scroll down to read it.")) + "</span></p>";
+    b.replaceWith(n);
+    return;
+  }
   b.textContent = "Asked \u2713 " + AI() + "\u2019s answer is in the chat"; b.disabled = true;
 }
 // In full screen on a computer the card splits in two: the menu on the left, what was opened on the right.

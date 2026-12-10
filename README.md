@@ -162,10 +162,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plug-in. Questions: info@bizplug.ai.
 
-## Version 0.113.0
+## Version 0.114.0
 
 All 94 plug-ins share one version. What changed in each:
 
+- **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
 - **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
 - **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
 - **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.

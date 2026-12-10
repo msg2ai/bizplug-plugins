@@ -67,6 +67,7 @@
     },
     "askMore": true,
     "askHint": true,
+    "askMoreHint": true,
     "menuAsk": true,
     "layoutAsk": true,
     "slug": "demo-hotel",

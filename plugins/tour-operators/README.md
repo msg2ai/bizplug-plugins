@@ -1,6 +1,6 @@
 # BizPlug Tour Operators
 
-Version 0.113.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
+Version 0.114.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
 
 - Main function: Tour departures, price per traveller and trips day by day
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tour-operators` (streamable HTTP, no sign-in)
@@ -38,6 +38,7 @@ Version 0.113.0. Tour departures, price per traveller and trips day by day for t
 
 ## Changes
 
+- **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.
 - **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
 - **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
 - **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
