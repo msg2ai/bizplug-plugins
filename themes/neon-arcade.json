@@ -1,0 +1,33 @@
+{
+  "id": "neon-arcade",
+  "name": "Neon Arcade",
+  "description": "Electric cyan to hot pink on near-black violet, with a game pad and pixel sparks. Bright and playful: gaming cafés, esports, LAN centres and game stores.",
+  "author": "Simran Duggal",
+  "github": "simranduggal75",
+  "colors": {
+    "a1": "#22d3ee",
+    "a2": "#f472b6",
+    "ink": "#0a0614",
+    "bg": "#0b0816",
+    "glow": "rgba(34,211,238,.16)"
+  },
+  "decor": {
+    "header": { "pattern": "slant", "colors": ["#22d3ee", "#a78bfa", "#f472b6"], "motion": "shimmer" },
+    "divider": { "pattern": "dots", "colors": ["#22d3ee", "#f472b6", "#fde047"], "motion": "twinkle" },
+    "footer": { "pattern": "lines", "colors": ["#f472b6", "#22d3ee"], "motion": "shimmer" },
+    "stickers": [
+      {
+        "path": "M7 7h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.5l-1-1.5h-4l-1 1.5A4 4 0 0 1 2 14v-2a5 5 0 0 1 5-5zM6 10v1.5H4.5v1H6V14h1v-1.5h1.5v-1H7V10zM16 10.5a1 1 0 1 0 0 .01zM18 12.5a1 1 0 1 0 0 .01z",
+        "color": "#22d3ee",
+        "motion": "float"
+      },
+      { "shape": "diamond", "color": "#f472b6", "motion": "twinkle" },
+      { "shape": "star", "color": "#fde047", "motion": "spin" }
+    ],
+    "background": "mesh",
+    "surface": "outline",
+    "enter": "pop",
+    "hover": "tilt",
+    "intro": "bloom"
+  }
+}
