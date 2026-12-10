@@ -1,6 +1,6 @@
 # BizPlug Hospitality & Hotels
 
-Version 0.117.0. Room availability, rates and booking requests for hospitality & hotels businesses.
+Version 0.118.0. Room availability, rates and booking requests for hospitality & hotels businesses.
 
 - Main function: Room availability, rates and booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hospitality` (streamable HTTP, no sign-in)
@@ -42,6 +42,7 @@ Version 0.117.0. Room availability, rates and booking requests for hospitality &
 
 ## Changes
 
+- **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.
 - **0.115.0** (10 December 2026): An events calendar opens on the next 30 days, under a header with the dates and how many events.
 - **0.114.0** (10 December 2026): After Ask for more on an event, the card says to scroll down to the answer in the chat.

@@ -211,7 +211,7 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 .evc .ebody{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px 14px 14px}.evc .eplace{font-size:12px;color:var(--muted)}.evc .enm{font-size:16px;font-weight:700;line-height:1.25}
 .evc .ebl{font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.evc .etags{margin:2px 0 0}.evc .epr{font-size:12.5px;font-weight:600}
 .evc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.eflyimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:10px}
-.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.erows{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.homelist{margin-top:18px}
 .ehero{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:18px 20px;border-radius:18px;color:var(--ink);background:linear-gradient(120deg,var(--a1),var(--a2))}
 .ehero small{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}.ehero b{font-size:21px;line-height:1.25}.ehero span{font-size:13.5px;opacity:.9}
 .ewins{display:inline-flex;gap:6px}.epane{padding:4px 2px}.menuev{margin:16px 0 6px}.menuev .qlabel{margin-bottom:8px}
@@ -1052,7 +1052,13 @@ function evHero(d, win, n) {
   return '<div class="ehero"><small>' + esc(name) + "</small><b>" + esc(what) + "</b><span>" + n + " " + esc(tr("events")) + "</span></div>";
 }
 // In full screen the list stays on the left whatever opens on the right.
-function evHomeLeft() { const v = state.view; if (v !== "menu" && v !== "events") state.view = "events"; const h = eventsScreen(); state.view = v; return h; }
+function evHomeLeft() { const v = state.view; if (v !== "menu" && v !== "events") state.view = "events"; const h = homeBody(); state.view = v; return h; }
+// 0.118.0 (layoutHome): with a menu layout chosen, the layout on top and the events list under it; with Standard
+// (tiles), the small option buttons and the list (homeChips).
+const layHome = () => Boolean(p().layoutHome && p().bound && activeLayout() && !picker());
+const homeBody = () => (layHome() ? menuView() + '<div class="homelist">' + eventsScreen() + "</div>" : eventsScreen());
+// Whether the layout draws the card's header itself: on the home screen only when it is drawn there (layHome).
+const layoutOwnHead = (homeNow) => (p().layoutHome && homeNow ? layHome() && Boolean(LAYOUTS[activeLayout()].own) : Boolean(state.view === "menu" && p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker()));
 const evHome = () => Boolean(p().eventsHome && (state.data.events || state.menuEv));
 function homeChips() {
   const l = opt("lookup"), others = state.options.filter((o) => !o.hidden && o !== l);
@@ -1136,7 +1142,7 @@ function eventsScreen() {
   // 0.113.0: the card's home: the other options above the list instead of a heading with Menu; in full screen an
   // event's details show on the right (render), not over the list.
   const home = evHome() && (state.view === "menu" || state.view === "events");
-  const top0 = home ? homeChips() : top(lookup ? lookup.title : "Events");
+  const top0 = home ? (layHome() ? "" : homeChips()) : top(lookup ? lookup.title : "Events");
   const one = home && splitOn() ? null : evAll(d).filter((e) => e.id === (state.ev || d.open))[0];
   if (one) {
     return top0 + '<div class="edetail"><div class="ev"><div>' + evImg(one) + (evPic(one) ? '<div style="height:10px"></div>' : "") + evTags(one) + '<div class="enm">' + esc(one.name) + '</div><div class="ewh">' + esc(one.when) + (one.place ? " · " + esc(one.place) : "") + (one.price ? " · " + esc(one.price) + " per person" : "") + "</div>" +
@@ -3183,6 +3189,9 @@ function openOption(i) {
   if (!o) return;
   // 0.112.0, full screen: the events are already listed on the left under the menu; the option goes to them there
   // instead of listing them again on the right.
+  // 0.118.0: under a layout, the layout's Events calendar button goes to the list beneath it.
+  const hl = p().layoutHome && evHome() && o === opt("lookup") && document.querySelector(".homelist");
+  if (hl) { hl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const ml = p().eventsMenu && splitOn() && o === opt("lookup") && document.querySelector(".pane.l .menuev");
   if (ml) { ml.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   state.error = ""; state.hint = "";
@@ -3368,8 +3377,8 @@ function render() {
   const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
-  const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? eventsScreen() : (views[state.view] || menuView)();
-  const ownHead = state.view === "menu" && p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
+  const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
+  const ownHead = layoutOwnHead(homeNow);
   // 0.87.0 (layoutInner): a layout that styles the screens behind the menu gets each of them inside its own class.
   const inner = state.plugin && state.view !== "menu" && state.view !== "loading" && views[state.view] && p().layoutInner && p().bound && activeLayout() && LAYOUTS[activeLayout()].inner;
   const body = inner ? '<div class="lay-' + activeLayout() + '-inner">' + body0 + "</div>" : body0;
@@ -3379,7 +3388,7 @@ function render() {
   const menuStatus = state.view === "menu" && state.plugin ? (nav() && state.busy ? '<div class="note">Working…</div>' : "") + (picker() ? "" : errLine()) : "";
   if (splitOn() && state.view !== "loading") {
     // 0.49.0, full screen on a computer: the menu stays on the left, and what the customer opened shows on the right.
-    const menuHead = p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
+    const menuHead = p().layoutHome && evHome() ? layHome() && Boolean(LAYOUTS[activeLayout()].own) : p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
     const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + (evHome() ? evHomeLeft() : menuView() + menuEvents()) + cardFooter() + contactBar();
     // 0.113.0: beside the events list, the event that was opened, or the hint.
     const opened = evHome() && (state.view === "menu" || state.view === "events") ? evAll(state.data.events || state.menuEv).filter((e) => e.id === (state.efly || state.ev))[0] : null;

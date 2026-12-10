@@ -176,6 +176,7 @@ A published plug-in keeps the version it was published with until you press Upgr
 | 0.114.0 | 2026-12-10 | When a customer presses Ask for more in an event's panel, in the chat (not full screen), the button becomes a note: the answer appears in the chat below the card, with an arrow to scroll down to it. Nothing else changes. |
 | 0.115.0 | 2026-12-10 | For a plug-in that opens on its events list: a coloured header names the calendar and shows Next 30 days with the dates and the number of events. The list shows the next 30 days first; a button shows all upcoming events, and the month buttons stay. The two new texts are in every card language. Nothing changes for a plug-in without dated events. |
 | 0.117.0 | 2026-12-10 | Choosing a category clears the search words, and a new search starts from all categories, so a search followed by a category shows that category's events instead of No event matches. Close on an event's panel now always closes it, also in full screen. Nothing else changes. |
+| 0.118.0 | 2026-12-10 | For a plug-in that opens on its events list and has a menu layout chosen (Story, Showcase, Sports and the others): the card shows that layout first, with its cover, name, picture and option buttons, and the events list under it. The layout's Events calendar button goes to the list. With Standard (tiles), nothing changes: the small option buttons, then the list. The card's name and logo no longer disappear when a layout that draws its own header is chosen. |
 
 ## Testing
 

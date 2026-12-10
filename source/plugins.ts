@@ -11,7 +11,7 @@ import { MENU_CARD_TOOL, menuCardWords } from "@/lib/menu-card";
 import { MEAL_PLAN_OPTION, MEAL_PLAN_TOOL, MEAL_PLAN_TOOL_DESCRIPTION, MEAL_PLAN_TOOL_TITLE } from "@/lib/meal-plan";
 import { RESERVATION_FORM, RESERVE_OPTION } from "@/lib/reservations";
 
-export const PLUGIN_VERSION = "0.117.0"; // versions and their notes: plugin-versions.ts
+export const PLUGIN_VERSION = "0.118.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
 export const MCP_HOST = "https://mcp.bizplug.ai";
