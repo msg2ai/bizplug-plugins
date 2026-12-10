@@ -1,6 +1,6 @@
 # BizPlug Insurance
 
-Version 0.112.0. Quote request intake for insurance businesses.
+Version 0.113.0. Quote request intake for insurance businesses.
 
 - Main function: Quote request intake
 - MCP server URL: `https://mcp.bizplug.ai/plugin/insurance` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.112.0. Quote request intake for insurance businesses.
 
 ## Changes
 
+- **0.113.0** (10 December 2026): A plug-in that lists events with fixed dates opens on its events list, with the other options as small buttons above it.
 - **0.112.0** (9 December 2026): A plug-in that lists events with fixed dates shows its events on the menu.
 - **0.111.0** (9 December 2026): An ask bar on the Showcase and Grand Hotel layouts: a question typed under the pictures is sent to the chat.
 - **0.110.0** (9 December 2026): A plug-in that lists events with fixed dates opens on its events list.
