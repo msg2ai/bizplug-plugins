@@ -4,7 +4,7 @@
   "name": "Build mine",
   "summary": "The 30-second challenge: paste your website, watch the clock, and see your own business as a BizPlug card, with a page to share.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.120.0",
+  "needs": "0.122.0",
   "uses": ["job", "share"],
   "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plug-in for my website?" },
   "tools": [

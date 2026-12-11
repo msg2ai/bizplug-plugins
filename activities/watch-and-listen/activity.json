@@ -4,7 +4,7 @@
   "name": "Watch and listen",
   "summary": "The business's own video and audio clips, played inside the card on a tap, with chapters to jump to.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.120.0",
+  "needs": "0.122.0",
   "uses": ["media"],
   "menu": { "title": "Watch and listen", "description": "Our demo and a word from the team.", "ask": "Do you have a demo video I can watch?" },
   "data": [

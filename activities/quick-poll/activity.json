@@ -4,7 +4,7 @@
   "name": "Quick poll",
   "summary": "One question with up to 6 choices. The result shows as bars after voting, and one button turns the answer into a request.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.120.0",
+  "needs": "0.122.0",
   "uses": ["tally", "handoff"],
   "menu": { "title": "Quick poll", "description": "One question, and what everyone else answered.", "ask": "Is there a poll I can answer?" },
   "data": [

@@ -4,7 +4,7 @@ A BizPlug plug-in shows a card in ChatGPT and Claude. An **activity** is somethi
 
 Activities are open source. An activity is a folder of plain files: no server, no hosting, no keys. This page is how to build one and try it on your own computer.
 
-> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins do not show activities yet. The `needs` version in each example is a placeholder until the plug-in version that carries them is set.
+> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
 
 ## The examples
 
@@ -14,6 +14,7 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Readiness check](activities/readiness-check/)   | Rates a few statements, gets a score out of 100 with a band and where to start, and can share it or send it.           | score, share, handoff | none       | [computer](activities/readiness-check/preview-desktop.png), [phone](activities/readiness-check/preview-mobile.png)   |
 | [Watch and listen](activities/watch-and-listen/) | Picks a clip from a shelf and plays it in the card, with chapters. Video, audio or YouTube. Nothing plays until a tap. | media                 | one screen | [computer](activities/watch-and-listen/preview-desktop.png), [phone](activities/watch-and-listen/preview-mobile.png) |
 | [Build mine](activities/build-mine/)             | Gives a website address and watches a preview of their own card being built against a clock.                           | job, share            | one screen | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
+| [Step by step](activities/step-by-step/)         | Ticks off the business's steps, each with what to do, a link and its minutes, and sees how many are left.             | data                  | one screen | [computer](activities/step-by-step/preview-desktop.png), [phone](activities/step-by-step/preview-mobile.png)         |
 
 Try one:
 

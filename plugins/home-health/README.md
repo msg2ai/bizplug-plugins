@@ -1,6 +1,6 @@
 # BizPlug Home Health & Hospice
 
-Version 0.121.0. Request a care assessment for home health & hospice businesses.
+Version 0.122.0. Request a care assessment for home health & hospice businesses.
 
 - Main function: Request a care assessment
 - MCP server URL: `https://mcp.bizplug.ai/plugin/home-health` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.121.0. Request a care assessment for home health & hospice businesses.
 
 ## Changes
 
+- **0.122.0** (11 December 2026): Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.
 - **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.

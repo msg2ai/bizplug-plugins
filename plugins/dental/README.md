@@ -1,6 +1,6 @@
 # BizPlug Dental Practices
 
-Version 0.121.0. Book cleanings, exams and consults for dental practices businesses.
+Version 0.122.0. Book cleanings, exams and consults for dental practices businesses.
 
 - Main function: Book cleanings, exams and consults
 - MCP server URL: `https://mcp.bizplug.ai/plugin/dental` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.121.0. Book cleanings, exams and consults for dental practices busines
 
 ## Changes
 
+- **0.122.0** (11 December 2026): Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.
 - **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.

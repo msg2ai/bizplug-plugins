@@ -54,12 +54,15 @@ import { brand } from "@/lib/brand";
 import { siteConfig, siteOrigins } from "@/lib/seo";
 import { CARD_IMAGE_ORIGINS } from "@/lib/profile-store";
 import { LAYOUT_PACKAGES, type LayoutPackage } from "@/lib/layouts.generated";
+import { ACTIVITY_RUNTIME_CSS, ACTIVITY_RUNTIME_JS, BUILT_ACTIVITIES } from "@/lib/activities.generated";
 
 export const PLUGIN_WIDGET_MIME = "text/html+skybridge";
 /** The same card for an MCP Apps host (Claude), from plug-in version 0.23.0. */
 export const PLUGIN_APP_MIME = "text/html;profile=mcp-app";
 
 const ICONS: Record<string, string> = {
+  // 0.122.0: an activity (activities.ts): a poll, a check, clips, a build, steps.
+  activity: '<path d="M5 12h3l2-6 4 12 2-6h3"/>',
   // 0.31.0: icons the menu layouts use (card-layouts.ts, layouts/<id>/).
   spark: '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>',
   enter: '<path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="m9 10-4 4 4 4"/>',
@@ -678,6 +681,8 @@ function receive(sc) {
     if (sc.view === "catalog") { if (!nav()) state.cart = {}; ((sc.catalog || {}).items || []).forEach((x) => { state.items[x.id] = x; }); }
     if (nav() && (sc.view === "sent" || sc.view === "whatsapp")) state.cart = {};
     if (sc.view === "info") state.faq = -1;
+    // 0.122.0: each opening of an activity starts it afresh.
+    if (sc.view === "activity" && sc.activity) state.data.activity = Object.assign({}, sc.activity, { key: sc.activity.id + ":" + Date.now() });
     if (sc.view === "dishes" && sc.dishes) state.f.dq = sc.dishes.query || "";
     // 0.74.0: the customer's number is not kept in the card's saved state once the survey was sent.
     if (sc.view === "surveySent") { state.f.svphone = ""; state.f.svok = false; save(); }
@@ -760,6 +765,45 @@ const MAIL_PAGE = __MAIL__;
 // ---- 0.31.0: menu layouts (card-layouts.ts). Each package's render(ctx) is a pure function to HTML (layouts/<id>/). ----
 const LAYOUTS = {};
 __LAYOUTS__
+// ---- 0.122.0: activities (activities.ts, the open-source kit's runtime.js). Each activity's own screen.js is one pure
+// function, wrapped here like a layout; the runtime draws the ready-made screens and handles taps. ----
+const ACT_SCREENS = {};
+__ACTIVITIES__
+let actMount = null;
+function activityView() {
+  const a = state.data.activity;
+  if (!a || !a.def) return '<div class="empty">This activity is not available.</div>';
+  return '<div class="actwrap">' + back(tr("Menu")) + '<div id="act-host"></div></div>';
+}
+// The activity keeps its own element across the card's redraws, so its screen, answers, timer and playing clip stay.
+function mountActivity() {
+  const host = document.getElementById("act-host");
+  const a = state.data.activity;
+  if (!host || !a || !a.def || !window.BizPlugActivity) return;
+  if (!actMount || actMount.key !== a.key) {
+    const el = document.createElement("div");
+    el.className = "actbox";
+    const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    window.BizPlugActivity.mount(el, {
+      activity: a.def,
+      business: a.business || { name: p().businessName || "" },
+      mode: theme,
+      custom: ACT_SCREENS[a.id] || null,
+      call: async (tool, args) => {
+        try {
+          const sc = pickStructured(await oa().callTool("activity_step", { activity: a.id, tool, input: args || {} }));
+          return (sc && sc.activityStep) || { error: "That did not run." };
+        } catch (e) {
+          return { error: (e && e.message) || "That did not run." };
+        }
+      },
+      open: (href) => openLink(href),
+      ask: (text) => ask(text),
+    });
+    actMount = { key: a.key, el };
+  }
+  if (actMount.el.parentNode !== host) host.appendChild(actMount.el);
+}
 function openLink(href) {
   if (!href) return;
   if (/^mailto:/i.test(href)) {
@@ -3246,6 +3290,8 @@ function openOption(i) {
   if (o.kind === "meet") { if (!inCard()) { ask(o.example); return; } state.view = "meetform"; render(); return; }
   if (o.kind === "meeting") { const x = opt("exhibitors"); if (!inCard() || !x) { ask(o.example); return; } state.pickMtg = true; state.f.xq = ""; run(x.tool, {}, o.example); return; }
   if (o.kind === "mycal") { state.mcAdd = false; state.view = "mycal"; render(); return; }
+  // 0.122.0: an activity opens in the card; where the card cannot run tools, the chat is asked instead.
+  if (o.kind === "activity") { if (!inCard()) { ask(o.example); return; } run(o.tool, { activity: o.key }, o.example); return; }
   // 0.58.0: My registration opens on its own screen; it never goes to the chat.
   if (o.kind === "myreg") { if (!state.mr || state.mr.step === "done") state.mr = { step: "email" }; state.view = "myreg"; render(); return; }
   // 0.42.0: a list of events opens on this month's events.
@@ -3407,7 +3453,7 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView };
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
   const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
@@ -3437,6 +3483,7 @@ function render() {
   // A side panel opens level with what was tapped when the card is taller than the screen (inline in ChatGPT the
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).
   placeSheet(app.querySelector(".fly .sheet"));
+  if (state.view === "activity") mountActivity();
   enterFx(app);
   const pic = app.querySelector(".banner");
   if (pic) pic.addEventListener("error", () => pic.remove(), { once: true });
@@ -3450,7 +3497,8 @@ function render() {
     if (f === "store") { box.className = "ic"; box.innerHTML = icon("store"); return; }
     box.classList.add("mono"); box.innerHTML = esc(f);
   }, { once: true }));
-  const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => el.addEventListener("click", () => fn(el)));
+  // 0.122.0: an activity's own element (.actbox) keeps its taps to itself (the kit's runtime handles them).
+  const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => { if (!el.closest(".actbox")) el.addEventListener("click", () => fn(el)); });
   const lookup = opt("lookup"), request = opt("request"), status = opt("status");
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
   on("[data-open]", (b) => { const o = state.options[Number(b.dataset.open)]; if (o) tap("menu", o.title); openOption(Number(b.dataset.open)); });
@@ -4000,11 +4048,15 @@ if (!window.openai && window.parent !== window) {
  */
 function buildCard(packages: LayoutPackage[]): string {
   const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"} };\n})();`).join("\n");
-  const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI));
+  // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
+  const acts = `${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n");
+  const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI));
   // 0.31.0: the layouts' own styles, each scoped under .lay-<id> (layout-check.ts), after the card's. A style
   // closing tag in a layout's CSS would end the style element, so it is taken out.
   const layoutCss = ".lay [hidden]{display:none!important}\n.lay svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" + packages.map((l) => l.css.replace(/<\/style/gi, "")).join("\n");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}${layoutCss}</style></head><body><div id="app"></div><script type="module">${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
+  // 0.122.0: the activities' styles: the runtime's (.act…), then each activity's own, scoped under .act-<id> by the kit's checker.
+  const activityCss = "\n.actwrap{display:grid;gap:10px}.actbox{padding:2px 0}\n" + [ACTIVITY_RUNTIME_CSS, ...BUILT_ACTIVITIES.map((b) => b.css)].join("\n").replace(/<\/style/gi, "");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}${layoutCss}${activityCss}</style></head><body><div id="app"></div><script type="module">${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 }
 const uriOf = (html: string) => `ui://bizplug/plugin-${createHash("sha256").update(html).digest("hex").slice(0, 12)}.html`;
 

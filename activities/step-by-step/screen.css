@@ -1,0 +1,18 @@
+.act-step-by-step-note{color:var(--muted)}
+.act-step-by-step-sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:2px 0 8px}
+.act-step-by-step-sum span{color:var(--muted);font-size:13px}
+.act-step-by-step-track{height:6px;border-radius:6px;background:var(--card2);overflow:hidden;margin-bottom:14px}
+.act-step-by-step-track i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+.act-step-by-step-list{display:grid;gap:8px}
+.act-step-by-step-row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.act-step-by-step-row.on{opacity:.7}
+.act-step-by-step-row.on b{text-decoration:line-through}
+.act-step-by-step-row b{display:block}
+.act-step-by-step-row small{color:var(--muted);font-size:12px}
+.act-step-by-step-row p{margin-top:4px;color:var(--muted);font-size:14px}
+.act-step-by-step-tick{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--fg);display:grid;place-items:center;cursor:pointer;font:inherit;font-size:13px}
+.act-step-by-step-row.on .act-step-by-step-tick{background:var(--a2);color:var(--ink);border-color:transparent}
+.act-step-by-step-open{border:1px solid var(--line);background:none;color:var(--atext);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:act-step-by-step-in .35s ease both}
+@keyframes act-step-by-step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:none}}

@@ -66,7 +66,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
   if (!a.author || !text(a.author.name)) say("author.name is required.");
   if (a.author?.url && !/^https:\/\//.test(a.author.url)) say("author.url must be an https address.");
   if (a.author?.github !== undefined && !/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(String(a.author.github))) say("author.github must be a GitHub username, without @ or a link.");
-  if (!/^\d+\.\d+\.\d+$/.test(a.needs ?? "")) say('needs must be the plug-in version the activity needs, such as "0.120.0".');
+  if (!/^\d+\.\d+\.\d+$/.test(a.needs ?? "")) say('needs must be the plug-in version the activity needs, such as "0.122.0".');
   if (!a.menu || !text(a.menu.title) || !text(a.menu.ask)) say("menu.title and menu.ask (a question a customer might ask) are required.");
   else if (a.menu.title.length > LIMITS.menuTitle) say(`menu.title is ${a.menu.title.length} characters; at most ${LIMITS.menuTitle}.`);
 

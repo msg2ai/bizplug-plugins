@@ -4,7 +4,7 @@
   "name": "Readiness check",
   "summary": "A short self-assessment: a few questions, a score out of 100 with a band, where to start, a page to share and a request to the business.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.120.0",
+  "needs": "0.122.0",
   "uses": ["score", "share", "handoff"],
   "menu": { "title": "Readiness check", "description": "A few questions, and a score with where to start.", "ask": "How ready are we? Can I take the check?" },
   "data": [

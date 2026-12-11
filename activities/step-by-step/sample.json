@@ -1,0 +1,12 @@
+{
+  "business": { "name": "Northline Consulting", "subtitle": "A made-up consulting firm" },
+  "data": {
+    "steps": [
+      { "step": "Create your account", "what": "Sign up with your work email.", "link": "https://www.example.com/start", "minutes": "3" },
+      { "step": "Add your services", "what": "Name each service and its price.", "link": "https://www.example.com/services", "minutes": "12" },
+      { "step": "Choose your look", "what": "Pick a theme and add your logo.", "link": "", "minutes": "5" },
+      { "step": "Try it", "what": "Open it in the chat and ask it a question.", "link": "", "minutes": "10" }
+    ]
+  },
+  "walk": [["get_steps", {}]]
+}
