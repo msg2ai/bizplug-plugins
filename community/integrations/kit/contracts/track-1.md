@@ -1,6 +1,8 @@
 # Look-up and membership contract `track/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug does not call `track/1` yet and the listing check does not accept it. This is
+**Status: DRAFT, served from plug-in version 0.101.0.** The listing check accepts `track/1`, and a plug-in of that version
+or later whose business connected an adapter calls it ([which plug-in version calls which contract](../COMPATIBILITY.md)).
+This is
 the reference the first adapters are built against ([Wild Apricot](../../associations/wildapricot/README.md)); it
 may change in any way until it is published.
 

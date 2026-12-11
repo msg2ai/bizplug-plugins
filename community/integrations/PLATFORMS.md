@@ -206,6 +206,12 @@ No `track` contract exists yet; these are status lookups (case, request, members
 
 Chambers, associations, nonprofits and political-campaign tools are where Qatar (Glue Up is the likely Gulf platform, not verified), Italy and US clients overlap; a second research pass on the [?] row is the highest-value follow-up for track.
 
+## Systems reached by MCP
+
+Some systems offer an MCP server of their own, and many of them belong to no industry: support desks, CRMs, parcel
+trackers, form builders. They are listed apart, with their addresses and how sure each is, in
+[mcp-servers/README.md](mcp-servers/README.md), the folder for adapters whose other side is an MCP server.
+
 ## Contract gaps
 
 As researched. Since then the kit has drafted `activity/1` (dated activities and tickets), `rental/1` (time-range rentals) and `track/1` (look-ups, directories and applications), with reference adapters ([kit/contracts/](kit/contracts/README.md)).

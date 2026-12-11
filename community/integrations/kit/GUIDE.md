@@ -76,7 +76,7 @@ deployed and has run against a real account: the listing check knows every contr
 
 ## What you are building
 
-![A stay/1 adapter between BizPlug and a booking system: BizPlug calls the adapter with a connection token and a signature, the adapter calls the booking system's API with the business's own credentials and answers; a quote is a signed offer. A connection lives in its token, a quote in its offer, a booking in its id.](architecture.svg)
+![An adapter between BizPlug and a business's system: BizPlug calls the adapter by one contract with a connection token and a signature; the adapter, which is the kit and three files of your own, reaches the business's system by its own API or by its MCP server with the business's own credentials, and answers; a price is a signed offer. A connection lives in its token, a price in its offer, a booking in its id.](architecture.svg)
 
 An adapter is a small HTTPS service that you host. When a guest asks a business's plug-in about a stay, BizPlug calls your adapter, your adapter asks the booking system, and it answers in the form the contract fixes. BizPlug has no code for any one booking system, and nothing in BizPlug changes when your adapter appears.
 
@@ -418,6 +418,18 @@ The [Hospitable adapter](../vacation-rentals/hospitable/src/app.ts) does all of 
 
 Some APIs want an access token bought with a client id and a secret, and give only a few (Guesty: five a day for each client id). Keep the access token in the store, sealed, under `kit.secrets.name(clientId, clientSecret)`. Every connection and every instance of that account then shares one token, and a copy of the store shows neither the id nor the secret. Require a store that survives a restart. The [Guesty adapter](../vacation-rentals/guesty/src/app.ts) is the model.
 
+### The system is an MCP server
+
+Some systems are reached by the Model Context Protocol instead of a REST API: a support desk, a CRM, a parcel tracker, a shop's own MCP endpoint. The adapter is the same in every other way: it answers BizPlug by a contract, and only `src/system.ts` changes, asking the system's MCP server with `McpClient` (`src/mcp.ts`) where it would have called `fetch`.
+
+- `new McpClient({ url, fetch, system, authorization })`, then `mcp.call("<tool>", args)` for a read and `mcp.call("<tool>", args, { write: true })` for a write. It speaks both shapes of Streamable HTTP (2026-07-28 without a handshake, and the earlier revisions with `initialize` and a session), reads an answer as JSON or as an event stream, follows no redirect and keeps BizPlug's deadlines.
+- At connect, `mcp.missing([...])` says which of your tools the server does not list. Refuse to connect when one is missing.
+- Keep what the client learned with `resume` and `remember` in the kit's store, so an answer to BizPlug costs no handshake. It is a protocol version and a session id, never a credential.
+- Most of these servers sign a business in by OAuth: that part is yours, as in [A sign-in instead of a key](#a-sign-in-instead-of-a-key).
+- A tool's description and the text of a result are the other system's words. Call only the tools your code names, and pass results on as plain text in the contract's own fields.
+
+Such adapters go in [`mcp-servers/`](../mcp-servers/README.md) (`--industry mcp-servers`), whatever the industry: that page has the rules, which contract fits which kind of system, and the MCP servers worth an adapter.
+
 ### Your own repository
 
 An open listing needs public source under an open-source licence, and it may live in a repository of your own: only the listing file has to be in BizPlug's. Copy the `kit` folder into your repository (MIT, no dependencies), and run the same command: `node kit/bin/new.ts <id>` makes `vacation-rentals/<id>/` next to it (or `<industry>/<id>/` with `--industry`). `--dir <folder>` puts the adapter elsewhere on the same drive. Its files name the kit by a relative path, so keep the two where they are, or correct the imports when you move one. The kit is not on npm.
@@ -500,6 +512,7 @@ Everything is imported from `kit/src/index.ts`.
 | `plain`, `cap`, `publicHttps`, `isoSeconds`, `isoDay`, `dayNumber` | Plain text, a public https address, the contract's dates. |
 | `MAX_UNITS`, `UNIT_ID`, `CALENDAR_DAYS`, `MAX_TOKEN`, `MAX_BOOKING_ID` | The contract's limits. |
 | `AdapterError`, `bad`, `json`, `page` | Errors and answers. |
+| `McpClient`, `McpRefused`, `McpToolError` | For a system that is an MCP server: its tools listed and called. |
 | `createCaller`, `MemoryKv` | For tests: BizPlug's side, and a store in memory. |
 
 The variables an adapter reads, the stores and development mode are in the [kit's README](README.md). The contract itself is [stay-1.md](../../../integrations/stay-1.md), and it wins wherever this guide and it disagree.

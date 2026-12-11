@@ -20,11 +20,15 @@
  *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
  *   contractOffers   signed offers of every contract after stay/1 (OFFER_CONTRACTS); placeOnce: one offer makes one
  *                    order (offers.ts, once.ts); local times across daylight-saving changes (zone.ts)
+ *   McpClient        for an adapter whose business system is an MCP server: tools listed and called over Streamable
+ *                    HTTP, with or without the handshake, no redirect followed, answers capped (mcp.ts)
+ *   KIT_VERSION      which kit this copy is (CHANGELOG.md)
  *   run, main        node:http, one adapter or several in one process; `--dev` for a try-out with nothing to set
  *
  * No dependencies: node:crypto, node:http and, only when STORE_URL asks for it, node:sqlite, node:net or the
  * `mongodb` package.
  */
+export { KIT_VERSION } from "./version.ts";
 export { b64u, fromB64u } from "./b64.ts";
 export { AdapterError, bad, type ErrorCode } from "./errors.ts";
 export { loadPrivateKey, publicJwk, signJws, thumbprint, verifyJws, type Jwk, type Jwks, type JwsResult } from "./jws.ts";
@@ -52,6 +56,7 @@ export { DIRECTORY_MAX_PAGE, DIRECTORY_PAGE, LOOKUPS_PER_CONNECTION, LOOKUPS_PER
 export { ACTION_NAME, CHALLENGE_MS, CLAIM_NAME, CREDENTIAL_TYP, DELEGATION_TYP, MAX_CLAIMS, MAX_DELEGATION_S, MAX_ISSUERS, PRESENTATION_TYP, RESULT_MS, checkPresentation, createIdentityApp, hashOf, readChallenge, readIssuers, type Action, type Challenge, type IdentityAdapter, type IdentityConnection, type Outcome, type Refusal, type TrustedIssuer, type Verified } from "./identity.ts";
 export { MAX_REFERENCE, ORDER_REF, PAYMENT_MODES, PAYMENT_STATES, REFUND_ID, createPaymentApp, readCheckout, readRefund, receiptState, type Checkout, type CheckoutRequest, type PaymentAdapter, type PaymentMode, type PaymentState, type Reported } from "./payment.ts";
 export { delegate, issueCredential, present } from "./identity-holder.ts";
+export { MCP_LEGACY, MCP_MAX_BYTES, MCP_MAX_PAGES, MCP_MAX_TOOLS, MCP_MODERN, MCP_READ_MS, MCP_TOOL_NAME, MCP_WRITE_MS, McpClient, McpRefused, McpToolError, type McpOptions, type McpResult, type McpState, type McpTool } from "./mcp.ts";
 export { listener, main, missingNeeds, mount, run, type AdapterModule, type Running } from "./server.ts";
 export { DEV_DIR, DEV_KEYS_FILE, devEnv, devKeys, type DevKeys } from "./dev.ts";
 export { demo } from "./demo.ts";

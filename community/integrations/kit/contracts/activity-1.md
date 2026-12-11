@@ -1,7 +1,8 @@
 # Dated activities contract `activity/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug's plug-ins do not call `activity/1` yet: no listing with
-`contract: "activity/1"` is accepted by the listing check, and nothing in BizPlug reads these answers. This page is
+**Status: DRAFT, served from plug-in version 0.101.0.** The listing check accepts `activity/1`, and a plug-in of that version
+or later whose business connected an adapter calls it ([which plug-in version calls which contract](../COMPATIBILITY.md)).
+This page is
 the reference the first adapters are built against ([Bókun](../../tours-activities/bokun/README.md)), so that
 BizPlug's side can be written against something that already runs. It may still change in any way until it is
 published.
