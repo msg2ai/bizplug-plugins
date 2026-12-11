@@ -3,7 +3,7 @@
  * code sits in its industry's folder, <industry>/<id>; each answers under its own id, so one address serves them all:
  *
  *   under <ADAPTER_BASE_URL>/<id>, by contract:
- *   stay/1      /guesty, /hospitable, /lodgify, /smoobu, /beds24, /hostaway, /cloudbeds, /channex, /ownerrez
+ *   stay/1      /guesty, /hospitable, /lodgify, /smoobu, /beds24, /hostaway, /cloudbeds, /channex, /ownerrez, /hostfully, /apaleo, /mews
  *   order/1     /tilby, /shopify, /woocommerce, /foodics, /loyverse, /clover, /lightspeed-restaurant, /bigcommerce, /odoo
  *   table/1     /tilby-tables, /resos
  *   appt/1      /calcom, /simplybook, /acuity, /calendly, /zoho-bookings, /hubspot-meetings, /mindbody, /zenoti, /boulevard, /vagaro, /nexhealth, /opendental, /dentally
@@ -44,6 +44,9 @@ import { adapter as hostaway } from "./vacation-rentals/hostaway/src/app.ts";
 import { cloudbeds } from "./hospitality/cloudbeds/src/app.ts";
 import { channex } from "./hospitality/channex/src/app.ts";
 import { adapter as ownerrez } from "./vacation-rentals/ownerrez/src/app.ts";
+import { adapter as hostfully } from "./vacation-rentals/hostfully/src/app.ts";
+import { adapter as apaleo } from "./hospitality/apaleo/src/app.ts";
+import { mews } from "./hospitality/mews/src/app.ts";
 import { foodics } from "./restaurants/foodics/src/orders.ts";
 import { adapter as loyverse } from "./restaurants/loyverse/src/app.ts";
 import { adapter as clover } from "./restaurants/clover/src/app.ts";
@@ -78,6 +81,9 @@ await main([
   cloudbeds,
   channex,
   ownerrez,
+  hostfully,
+  apaleo,
+  mews,
   tilby,
   tilbyTables,
   shopify,
