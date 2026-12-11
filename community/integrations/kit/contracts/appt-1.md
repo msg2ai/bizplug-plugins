@@ -1,7 +1,8 @@
 # Appointment contract `appt/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug's plug-ins do not call `appt/1` yet: the listing check does not accept a listing
-with `contract: "appt/1"`, and nothing in BizPlug reads these answers. This page is the reference the first
+**Status: DRAFT, served from plug-in version 0.100.0.** The listing check accepts `appt/1`, and a plug-in of that version
+or later whose business connected an adapter calls it ([which plug-in version calls which contract](../COMPATIBILITY.md)).
+This page is the reference the first
 appointment adapters are built against ([Cal.com](../../appointments/calcom/README.md)), so that BizPlug's side can be
 written against something that already runs. It may change in any way until it is published.
 

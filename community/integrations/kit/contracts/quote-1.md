@@ -1,7 +1,8 @@
 # Quote contract `quote/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug's plug-ins do not call `quote/1` yet: no listing with `contract: "quote/1"` is
-accepted by the listing check, and nothing in BizPlug reads these answers. This page is the reference the first
+**Status: DRAFT, served from plug-in version 0.101.0.** The listing check accepts `quote/1`, and a plug-in of that version
+or later whose business connected an adapter calls it ([which plug-in version calls which contract](../COMPATIBILITY.md)).
+This page is the reference the first
 adapters for businesses that price jobs are built against ([Jobber](../../home-services/jobber/README.md)), so that
 BizPlug's side can be written against something that already runs. It may still change in any way until it is
 published.

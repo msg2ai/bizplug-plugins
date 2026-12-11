@@ -1,0 +1,63 @@
+# Changelog
+
+The kit is copied, not installed: it is not on npm. This page says what changed between one copy and the next, and
+what an adapter built on an older copy has to do. The version is also `KIT_VERSION` (`src/version.ts`) and
+`package.json`.
+
+- Until 1.0.0, a new **minor** version (0.x.0) may change what an adapter imports; its entry says how to follow under
+  **For your adapter**. A **patch** version (0.x.y) never asks anything of an adapter.
+- A contract has a version of its own (`stay/1`, `order/1`) and does not follow the kit's. A published contract never
+  changes in a way an existing adapter would fail; a DRAFT one may, and its entry here says so.
+- Every change to the kit adds to the newest entry, or starts a new one, in the same pull request.
+
+## 0.2.0 (2026-12-11)
+
+The first version with a number of its own to follow.
+
+**Added**
+
+- `McpClient` (`src/mcp.ts`), for an adapter whose business system is an MCP server instead of a REST API: its tools
+  listed (`tools`, `missing`) and called (`call`) over Streamable HTTP, in the 2026-07-28 shape without a handshake and
+  in the earlier one with `initialize` and a session; answers as JSON or as an event stream; no redirect followed, a
+  public https address only, an answer of at most 1 MB, BizPlug's deadlines. `McpRefused` and `McpToolError` for what
+  the other side refuses. What it learned about a server is kept with `state`, `resume` and `remember`.
+  Run once against a real public server (2026-07-28 shape): tools listed, one called.
+- A folder for those adapters, [`mcp-servers/`](../mcp-servers/README.md), which is not an industry:
+  `node kit/bin/new.ts <id> --industry mcp-servers`. Its page has the rules for such an adapter, which contract fits
+  which kind of system, and the MCP servers worth an adapter.
+- `KIT_VERSION`, this page, and a test that they and `package.json` agree.
+- [COMPATIBILITY.md](COMPATIBILITY.md): which plug-in version calls which contract, and so which plug-ins an adapter
+  on each kit version works with.
+- [GUIDE.md](GUIDE.md#the-system-is-an-mcp-server): The system is an MCP server.
+
+**Changed**
+
+- [architecture.svg](architecture.svg) shows every contract the kit serves and both ways to reach a business's
+  system (its API, or its MCP server), where it showed `stay/1` and a booking system's API only.
+
+- The pages of `order/1`, `appt/1`, `quote/1`, `activity/1`, `rental/1` and `track/1` said "not served"; each now names
+  the plug-in version that calls it.
+
+**For your adapter:** nothing. No export was removed or changed.
+
+**Plug-ins:** works with every plug-in version 0.1.0 did ([COMPATIBILITY.md](COMPATIBILITY.md)).
+
+## 0.1.0 (2026-12-04 to 2026-12-10)
+
+Everything before the kit had versions, in the order it came:
+
+- What three `stay/1` adapters shared (Guesty, Hospitable, Lodgify), without a database each: BizPlug's signature,
+  sealed connection tokens, signed offers, booking links and ids, the routes (`createStayApp`), the error format, a
+  server (`run`, `main`), development mode with its own keys, a demo, and a store in memory, a file, Redis or MongoDB.
+- `stay/1`'s money and stay checks (`money.ts`, `stay.ts`), a starter adapter and `bin/new.ts`.
+- Adapters by industry: `community/integrations/<industry>/<id>`, and `--industry`.
+- The DRAFT contracts and their apps: `order/1` and `table/1` (`createOrderApp`, `createTableApp`, pickup hours),
+  `track/1` (`createTrackApp`), `quote/1` (`createQuoteApp`, `priceEstimate`), `rental/1` (`createRentalApp`),
+  `appt/1` (`createApptApp`), `activity/1` (`createActivityApp`).
+- One offer machinery for every contract after `stay/1` (`contractOffers`, `placeOnce`) and one local-time module
+  (`zone.ts`).
+- A starter for every contract (`starters/<contract>/`), and `bin/conform.ts`, which checks a running adapter as
+  BizPlug would.
+- DRAFT `payment/1` and `identity/1` (`createPaymentApp`, `createIdentityApp`, `issueCredential`, `delegate`,
+  `present`), which BizPlug does not call yet.
+- [GUIDE.md](GUIDE.md), the implementation guide, and the architecture diagram.

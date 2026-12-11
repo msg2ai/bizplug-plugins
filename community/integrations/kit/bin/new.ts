@@ -8,7 +8,8 @@
 //   --contract  stay/1 (the default), order/1, table/1, appt/1, quote/1, activity/1, rental/1 or track/1
 //               (contracts/README.md says which fits which business)
 //   --industry  the industry folder it goes in, next to the kit (default: the starter's own, such as vacation-rentals
-//               for stay/1 or appointments for appt/1). Lower-case letters, digits and single hyphens
+//               for stay/1 or appointments for appt/1). Lower-case letters, digits and single hyphens. An adapter
+//               whose system is an MCP server goes in mcp-servers, whatever its industry (mcp-servers/README.md)
 //   --name      the booking system's name as people write it (default: from the id)
 //   --prefix    what this adapter's connection tokens start with, 2 to 8 letters and digits (default: from the id)
 //   --author    who holds the copyright, for the MIT licence file

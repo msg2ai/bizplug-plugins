@@ -25,8 +25,8 @@ business sells, not by its software: a salon on any scheduling tool is `appt/1`;
 BizPlug's side can be written against something that already runs. The listing check ([check-listing.ts](../../../../integrations/check-listing.ts))
 knows every contract here. From plug-in version 0.100.0 a business connects the one contract its industry's engine
 sells by, under Partner integrations in the portal: `order/1` is used when the plug-in answers customers from plug-in
-version 0.99.0 and `appt/1` from 0.100.0; `quote/1`, `activity/1`, `rental/1` and `track/1` can be connected and
-checked, and the plug-in does not read from them yet; a restaurant connects `table/1` as a second integration beside `order/1`, used from plug-in version 0.102.0. **Live** means BizPlug calls it
+version 0.99.0 and `appt/1` from 0.100.0; `quote/1`, `activity/1`, `rental/1` and `track/1` from 0.101.0
+([every contract and its plug-in version](../COMPATIBILITY.md)); a restaurant connects `table/1` as a second integration beside `order/1`, used from plug-in version 0.102.0. **Live** means BizPlug calls it
 today and accepts listings.
 
 ## What every contract shares
@@ -50,6 +50,11 @@ offer (`placeOnce`, `kit/src/once.ts`). Local times across daylight-saving chang
 | `track/1` | `src/track.ts` | `createTrackApp` | none |
 | `payment/1` | `src/payment.ts` | `createPaymentApp` | none (a signed receipt) |
 | `identity/1` | `src/identity.ts` | `createIdentityApp` | none (a signed result) |
+
+**The other side may be an MCP server.** A contract says how BizPlug calls an adapter, not how the adapter reaches the
+business's system. Where that system offers an MCP server instead of a REST API, the adapter calls its tools with the
+kit's `McpClient` (`kit/src/mcp.ts`) and sits in [mcp-servers/](../../mcp-servers/README.md), a folder for those
+adapters whatever their industry.
 
 ## Build one
 

@@ -7,7 +7,7 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 - **No account needed to develop.** Not with BizPlug, not with a host, not with a database. Development mode makes its own keys, and a script plays BizPlug's part with real signatures.
 - **Secure without choosing to be.** BizPlug's signature is required on every call, a token alone opens nothing, and every secret an adapter touches is sealed with a key derived for that one use.
 
-![A stay/1 adapter between BizPlug and a booking system: BizPlug calls the adapter with a connection token and a signature, the adapter calls the booking system's API with the business's own credentials and answers; a quote is a signed offer. A connection lives in its token, a quote in its offer, a booking in its id.](architecture.svg)
+![An adapter between BizPlug and a business's system: BizPlug calls the adapter by one contract with a connection token and a signature; the adapter, which is the kit and three files of your own, reaches the business's system by its own API or by its MCP server with the business's own credentials, and answers; a price is a signed offer. A connection lives in its token, a price in its offer, a booking in its id.](architecture.svg)
 
 **Restaurants (DRAFT).** Two contracts are drafted beside `stay/1` and served by this kit (BizPlug's order plug-ins call `order/1` from plug-in version 0.99.0, and a restaurant connects `table/1` beside it from 0.102.0): [`order/1`](contracts/order-1.md) (location, menu, a signed price for a basket, an order, its state, cancel) and [`table/1`](contracts/table-1.md) (open times, a signed slot, a reservation request, its state, cancel), each with its OpenAPI file in [contracts/](contracts/). `createOrderApp` and `createTableApp` take the place of `createStayApp`; `contractOffers` signs their offers and `placeOnce` makes one offer place one order. The reference adapters are [Tilby](../restaurants/tilby/) (both), and [Shopify](../retail/shopify/) and [WooCommerce](../retail/woocommerce/) for shops.
 
@@ -20,6 +20,8 @@ Everything a [`stay/1`](../../../integrations/stay-1.md) adapter needs that is n
 **Payments (DRAFT).** [`payment/1`](contracts/payment-1.md) puts a business's own payment system behind one set of calls: a payment page for one order, a signed receipt that is paid only for the amount, currency and mode asked, and a refund. `createPaymentApp` serves it; [`example/payment.ts`](example/payment.ts) is a whole adapter around a stand-in payment system. BizPlug does not call it yet. How to use it and `identity/1`: [HOWTO-payment-identity.md](HOWTO-payment-identity.md).
 
 **Agent identity (DRAFT).** [`identity/1`](contracts/identity-1.md) checks what an agent brings for the person it acts for: a credential from an issuer the business trusts, the person's delegation to the agent (which tools, at which plug-in, until when, up to what amount) and a presentation signed for one challenge. `createIdentityApp` serves it and does the checking; [`example/identity.ts`](example/identity.ts) is a whole adapter. BizPlug does not call it yet, and a withdrawn credential or delegation is not detected before it expires. Try it: `node example/identity-demo.ts`.
+
+**A system that is an MCP server.** Where the business's system is reached by the Model Context Protocol instead of a REST API (a support desk, a CRM, a parcel tracker), `McpClient` ([src/mcp.ts](src/mcp.ts)) lists and calls its tools over Streamable HTTP, with and without the handshake, and the adapter answers BizPlug by a contract as any other does. Those adapters have a folder of their own, [mcp-servers/](../mcp-servers/README.md), which is not an industry.
 
 **Building an adapter for another booking system?** `node bin/new.ts <id> --contract <contract>` makes one that already passes its tests (in the contract's industry folder; `--industry` picks another), `node bin/conform.ts <base_url> --contract <contract>` checks a running one as BizPlug would, and the [implementation guide](GUIDE.md#build-an-adapter-in-an-afternoon) walks through making it yours. Every contract, what it is for and its reference adapters: [contracts/README.md](contracts/README.md).
 
@@ -235,6 +237,14 @@ Put the new key in `CONNECTION_SECRET_KEY` and the old one in `CONNECTION_SECRET
 With several instances, change it in two deployments. First add the new key to every instance as a previous one, so that each can open what it seals; then make it the first. An instance that has not heard of a key cannot open what another sealed with it. What an adapter keeps sealed in the store (a booking system's renewed access token) is sealed with the first key at its next write, so going back to the old key alone would end those connections.
 
 Changing `ADAPTER_SIGNING_KEY` ends the quotes that are out, which last minutes, and nothing else.
+
+## Versions
+
+The kit has a version: `KIT_VERSION`, `package.json` and the first entry of [CHANGELOG.md](CHANGELOG.md) say the same one, and a test keeps them together. The kit is copied, not installed, so the changelog is how you bring a copy up to date: each entry ends with **For your adapter**, which says what an adapter built on the version before has to change, or that it has nothing to do. Until 1.0.0 a new minor version may change what an adapter imports; a patch version never does. Contracts are versioned on their own (`stay/1`, `order/1`).
+
+The kit's version and a plug-in's version are two different things, and they meet only at a contract: [COMPATIBILITY.md](COMPATIBILITY.md) says which plug-in version calls which contract, and so which plug-ins an adapter built on each kit version works with.
+
+A change to the kit adds to the newest entry or starts a new one, and moves the three together, in the same pull request.
 
 ## Tests
 

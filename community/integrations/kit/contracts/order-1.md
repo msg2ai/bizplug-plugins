@@ -1,7 +1,8 @@
 # Order contract `order/1` — DRAFT
 
-**Status: DRAFT, not served.** BizPlug's plug-ins do not call `order/1` yet: no listing with `contract: "order/1"` is
-accepted by the listing check, and nothing in BizPlug reads these answers. This page is the reference the first
+**Status: DRAFT, served from plug-in version 0.99.0.** The listing check accepts `order/1`, and a plug-in of that version
+or later whose business connected an adapter calls it ([which plug-in version calls which contract](../COMPATIBILITY.md)).
+This page is the reference the first
 adapters are built against, a restaurant system ([Tilby](../../restaurants/tilby/README.md)) and two shop systems
 ([Shopify](../../retail/shopify/README.md), [WooCommerce](../../retail/woocommerce/README.md)), so that BizPlug's side
 can be written against something that already runs. It may still change in any way until it is published.
