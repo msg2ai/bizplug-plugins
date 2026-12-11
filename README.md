@@ -164,10 +164,11 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plug-in. Questions: info@bizplug.ai.
 
-## Version 0.123.0
+## Version 0.124.0
 
 All 94 plug-ins share one version. What changed in each:
 
+- **0.124.0** (11 December 2026): Orders through an integration can be finished on the business's own checkout page, with a link the plug-in gives.
 - **0.123.0** (11 December 2026): Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plug-in in the portal.
 - **0.122.0** (11 December 2026): Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.
 - **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.

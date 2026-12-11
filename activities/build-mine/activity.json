@@ -40,13 +40,13 @@
         "lines": [
           "Congratulations! Your BizPlug plug-in preview for {result.business.name} was built in {seconds} seconds, from {result.website}.",
           "It is a preview: nothing is published yet. This is how you get it live, and how your customers add it in ChatGPT and Claude.",
-          "1. Sign up at https://www.bizplug.ai/portal and pick your industry in the Marketplace.",
-          "2. Send your data: your services, prices and open times, with the templates there.",
-          "3. Request a test deploy. BizPlug publishes your plug-in to a test address.",
-          "4. In ChatGPT (OpenAI): open Plugins (https://chatgpt.com/plugins), press Add and add your plug-in with its address.",
-          "5. In Claude (Anthropic): open Plugins in the sidebar, select Add, then Add custom connector, and paste the same address.",
+          "1. Press Make it real at the end of the 30-second challenge for a one-time code. Sign in at https://www.bizplug.ai/portal with your email and password (or create your account) and enter the code.",
+          "2. Your plug-in is published to its own test address at once, and you get the address by email and on your plug-in's page in the portal.",
+          "3. In ChatGPT (OpenAI): open Plugins (https://chatgpt.com/plugins), press Add and add your plug-in with its test address.",
+          "4. In Claude (Anthropic): open Plugins in the sidebar, select Add, then Add custom connector, and paste the same address.",
+          "5. Send your data: your services, prices and open times, with the templates in the portal, and request a test deploy. BizPlug publishes them to your test address, so you can try the whole plug-in.",
           "6. Request production when you are happy with it.",
-          "Every step in detail: https://www.bizplug.ai/how-to/start/first-plug-in",
+          "Every step in detail: https://www.bizplug.ai/how-to/start/thirty-second-challenge-code",
           "Plans and prices: https://www.bizplug.ai/#pricing. Plan details are confirmed with you before any payment.",
           "You get this email because you asked for it in the 30-second challenge. Reply to it with any question."
         ]
@@ -68,7 +68,7 @@
       "id": "start",
       "kind": "form",
       "title": "Your business in ChatGPT, in 30 seconds",
-      "text": "We read your home page only. Nothing is published, and nothing is sent to anyone.",
+      "text": "We read your home page only, and nothing is sent to anyone. Nothing is published until you press Make it real and sign in: then your plug-in goes onto its own test address, so you can try it in ChatGPT and Claude.",
       "fields": [
         { "key": "website", "label": "Your website", "type": "url", "required": true, "placeholder": "www.yourbusiness.com" },
         { "key": "name", "label": "Business name", "type": "text", "placeholder": "Only if your home page does not say it" }

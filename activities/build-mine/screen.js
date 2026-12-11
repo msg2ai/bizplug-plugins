@@ -91,14 +91,14 @@ function real(ctx) {
   if (!c.code) return '<p class="act-build-mine-note">The code is not ready yet.</p>';
   var steps = [
     ["Sign in", "Open the BizPlug portal and sign in with your email and password. New here? Create your account there first."],
-    ["Enter your code", "Your plug-in starts from this preview: its name, description and contact details, and your industry."],
-    ["Send your data", "Your services, prices and open times, with the templates on your plug-in's page."],
-    ["Request a test deploy", "BizPlug publishes your plug-in to a test address."],
-    ["Add it in ChatGPT and Claude", "In ChatGPT open Plugins and press Add; in Claude add a custom connector. Both use your plug-in's address."],
+    ["Enter your code", "Your plug-in starts from this preview, with your name, description, contact details and industry, and is published to its own test address at once."],
+    ["Try it in ChatGPT and Claude", "Copy its test address on your plug-in's page. In ChatGPT open Plugins and press Add; in Claude add a custom connector with the same address."],
+    ["Send your data", "Your services, prices and open times, with the templates on your plug-in's page. Request a test deploy and BizPlug publishes them to your test address."],
+    ["Go live", "Request production when you are happy with it."],
   ];
   return (
     '<div class="act-build-mine-code"><span>Your code</span><b>' + h(c.code) + "</b><small>It works once, for " + h(c.expires_in_days || 7) + " days.</small></div>" +
-    '<p class="act-build-mine-summary">The next challenge takes about 30 minutes: from this preview to a plug-in your customers use.</p>' +
+    '<p class="act-build-mine-summary">The next challenge takes about 30 minutes: from this preview to a plug-in on a test address you try in ChatGPT and Claude, then to one your customers use.</p>' +
     '<ol class="act-build-mine-steps">' +
     steps.map(function (s) { return "<li><b>" + h(s[0]) + "</b><small>" + h(s[1]) + "</small></li>"; }).join("") +
     "</ol>"

@@ -648,6 +648,7 @@ const PARTNER_ORDERS: Addon = {
     "Pick the integration for your system and press Connect. Depending on the partner, you sign in on its own page or fill in the fields it asks for here; either way, what you enter goes to the partner, and BizPlug keeps only the connection token the partner answers.",
     "Press Check the connection: it shows what your system calls the account, the location and the items it gives.",
     "Orders are sent to your system as orders you confirm. You take payment yourself; nothing is charged in the chat.",
+    "Where an integration gives a link to your own checkout page instead, your customer finishes and pays there (from plug-in version 0.124.0). The integration's tile says which of the two it does.",
     "It applies to your test and live plug-in at once, from plug-in version 0.99.0. If your plug-in runs an older version, press Upgrade on its Overview tab.",
     "To stop, press Disconnect: your plug-in uses your published menu or products again.",
   ],
