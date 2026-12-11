@@ -1,6 +1,6 @@
 # BizPlug Sports Teams & Venues
 
-Version 0.119.0. Seat availability and ticket requests for sports teams & venues businesses.
+Version 0.121.0. Seat availability and ticket requests for sports teams & venues businesses.
 
 - Main function: Seat availability and ticket requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/sports-teams` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.119.0. Seat availability and ticket requests for sports teams & venues
 
 ## Changes
 
+- **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.

@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.119.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.121.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)
@@ -10,6 +10,7 @@ Version 0.119.0. Visitor berths by the night and harbour services for marinas & 
 ## What a customer can do
 
 - **Find a berth**: See what is free for your dates and party size, with the total price.
+- **All property listings**: Every home with its price, size and features, each with Find availability & book.
 - **Plan my stay**: A day-by-day plan for your dates and your group from the host's own picks, with the price of the homes that fit and Book.
 - **Ashore**: The host's own picks nearby: where to eat, the beach, groceries and things to do, with why and how far.
 - **Which berth fits?**: Tell us who's coming and what you want: the home that fits best, and why.
@@ -47,6 +48,7 @@ Version 0.119.0. Visitor berths by the night and harbour services for marinas & 
 
 ## Changes
 
+- **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.

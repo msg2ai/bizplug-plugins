@@ -17,7 +17,7 @@ function render(ctx) {
   // Sections, by what an option is for. A kind not listed here goes in More.
   const sections = [
     { id: "start", label: "Get started", kinds: ["lookup", "request", "status", "tickets", "myreg", "daypass", "plan", "trips", "mytrip", "tour"] },
-    { id: "explore", label: "Explore", kinds: ["features", "pricing", "news", "agenda", "speakers", "exhibitors", "members", "committees", "explore", "area", "guides", "match", "house", "social", "directoffer"] },
+    { id: "explore", label: "Explore", kinds: ["features", "pricing", "news", "agenda", "speakers", "exhibitors", "members", "committees", "explore", "area", "guides", "homes", "match", "house", "social", "directoffer"] },
     { id: "help", label: "Help and contact", kinds: ["question", "support", "contact", "enquiry", "survey", "form", "account", "report"] },
   ];
   const placed = [];

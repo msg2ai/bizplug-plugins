@@ -1,6 +1,6 @@
 # BizPlug Casinos & Gaming
 
-Version 0.119.0. Hotel rooms and show tickets (no wagering) for casinos & gaming businesses.
+Version 0.121.0. Hotel rooms and show tickets (no wagering) for casinos & gaming businesses.
 
 - Main function: Hotel rooms and show tickets (no wagering)
 - MCP server URL: `https://mcp.bizplug.ai/plugin/casinos` (streamable HTTP, no sign-in)
@@ -34,6 +34,7 @@ Version 0.119.0. Hotel rooms and show tickets (no wagering) for casinos & gaming
 
 ## Changes
 
+- **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.

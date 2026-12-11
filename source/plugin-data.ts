@@ -535,7 +535,7 @@ const guestCodesDataset: Dataset = {
   id: "guest_codes",
   file: "guest_codes.csv",
   title: "Booking codes",
-  why: "From plug-in version 0.104.0: give each booking a code and your house guide opens only with it, on the home that guest booked. Without this file the guide stays open to everyone.",
+  why: "Your own code for each home or booking: your house guide opens only with it, on the home that guest booked. From plug-in version 0.121.0, publishing makes a code for any home you give none.",
   required: false,
   maxRows: 500,
   columns: [

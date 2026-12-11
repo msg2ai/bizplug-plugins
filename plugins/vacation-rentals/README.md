@@ -1,6 +1,6 @@
 # BizPlug Vacation Rentals
 
-Version 0.119.0. Home availability, nightly rates and booking for vacation rentals businesses.
+Version 0.121.0. Home availability, nightly rates and booking for vacation rentals businesses.
 
 - Main function: Home availability, nightly rates and booking
 - MCP server URL: `https://mcp.bizplug.ai/plugin/vacation-rentals` (streamable HTTP, no sign-in)
@@ -10,6 +10,7 @@ Version 0.119.0. Home availability, nightly rates and booking for vacation renta
 ## What a customer can do
 
 - **Homes and rates**: See which homes are free for your dates, with the nightly rate and total.
+- **All property listings**: Every home with its price, size and features, each with Find availability & book.
 - **Plan my stay**: A day-by-day plan for your dates and your group from the host's own picks, with the price of the homes that fit and Book.
 - **Explore the area**: The host's own picks nearby: where to eat, the beach, groceries and things to do, with why and how far.
 - **Which home fits?**: Tell us who's coming and what you want: the home that fits best, and why.
@@ -45,6 +46,7 @@ Version 0.119.0. Home availability, nightly rates and booking for vacation renta
 
 ## Changes
 
+- **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.

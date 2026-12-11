@@ -114,6 +114,7 @@ const ICONS: Record<string, string> = {
   plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3M8 18h6"/>',
   area: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   house: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  homes: '<path d="M2 11l6-5 6 5"/><path d="M4 10v9h8v-9"/><path d="M14 8l3-2.500 5 4.500"/><path d="M20 10v9h-5"/>',
   match: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/>',
   daypass: '<path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 9v6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -1473,7 +1474,7 @@ function stayScreen() {
   if (q.start && q.end && s.query && s.query.start === q.start && s.query.end === q.end) {
     if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
     else if (!s.rooms.length) rooms = '<div class="empty">' + esc(w.none) + "</div>";
-    else rooms = '<div class="list">' + s.rooms.map((r) => {
+    else rooms = '<div class="list">' + s.rooms.slice().sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick)).map((r) => {
       const label = s.book === "pay" ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
       // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
       const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(r.bookUrl) + '">' + esc(label) + "</button>" : "")
@@ -1496,7 +1497,10 @@ function stayScreen() {
     : (sp === "nights" && !homes ? "The hotel" : (p().businessName || "The business")) + " confirms your request by email; nothing is held or charged here." + (sp !== "nights" ? " Prices can differ by day." : "");
   const policies = '<div class="pol">' + (pol.checkIn ? "Check-in from " + esc(pol.checkIn) + " · check-out by " + esc(pol.checkOut) + ". " : "") + (pol.cancellation ? esc(pol.cancellation) + " " : "") + esc(how) + "</div>";
   const concierge = s.concierge ? '<div class="actions" style="margin-top:12px"><button class="btn wa" data-href="' + esc(s.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button></div>" : "";
-  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + calendar + guests + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + rooms + policies + concierge + "</div>";
+  // 0.121.0: the home chosen in All property listings, named above the calendar.
+  const picked = (p().homeList || []).filter((h) => h.id === state.homePick)[0];
+  const chosen = picked ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
+  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + calendar + guests + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + rooms + policies + concierge + "</div>";
 }
 function availabilityView() {
   const a = state.data.availability || { options: [] };
@@ -2240,6 +2244,19 @@ function matchView() {
   return top(capw(cw().homes) + " for " + ((d.party || {}).text || "your group")) + '<div class="list" style="margin-top:10px">' + rows + "</div>" +
     '<div class="note">From ' + esc(possOf(hostName(d))) + " published details and rates. The availability check confirms the dates and the price.</div>";
 }
+// 0.121.0 (propertyList): every home, each with its way to the booking screen.
+function homesView() {
+  const o = opt("homes");
+  const cards = (p().homeList || []).map((h) => {
+    const pic = h.image && /^https:\/\//.test(h.image) ? h.image : "";
+    const chips = (h.capacity ? ['Sleeps ' + h.capacity] : []).concat(h.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
+    return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") +
+      '<div class="nm"><b>' + esc(h.name) + "</b>" + (h.price ? '<span class="pr">' + esc(h.price) + "</span>" : "") + "</div>" + (h.price ? '<div class="per">a night</div>' : "") +
+      (h.description ? '<div class="bl">' + esc(h.description) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") +
+      '<div class="acts"><button class="btn go" data-hbook="' + esc(h.id) + '">Find availability & book</button></div>' + (pic ? "</div>" : "") + "</div>";
+  }).join("");
+  return top(o ? o.title : "All property listings") + '<div class="stay"><div class="list">' + cards + '</div><div class="note">Published rates. The availability check confirms the dates and the price.</div></div>' + links("");
+}
 function tripView() {
   const d = state.data.trip || {};
   const ok = /^https:\/\//.test(d.link || "");
@@ -2279,6 +2296,11 @@ function conciergeHandlers(on, app, guard) {
     const o = opt("match");
     run(o && o.tool, Object.assign(clean({ needs: v("cneeds"), start: v("start"), end: v("end") }), party()), (o && o.example) || "");
   }));
+  on("[data-hbook]", (b) => {
+    const lk = opt("lookup"), q = state.sq || {};
+    state.homePick = b.dataset.hbook;
+    run(lk && lk.tool, clean({ adults: q.adults || 2, children: q.children || 0, rooms: 1, start: q.start && q.end ? q.start : "", end: q.start && q.end ? q.end : "" }), (lk && lk.example) || "");
+  });
   on("[data-cbook]", (b) => {
     const lk = opt("lookup"), d = state.data.plan || state.data.match || {};
     const pa = (d.party || {});
@@ -3239,6 +3261,10 @@ function openOption(i) {
   // 0.55.0: Tickets opens with the business's upcoming events.
   if (o.kind === "tickets") { run(o.tool, {}, o.example); return; }
   if (o.kind === "enquiry") { if (!inCard()) { state.open = i; state.view = "form"; render(); return; } if (!v("etopic")) state.f.etopic = "Exhibiting"; state.view = "enquiry"; render(); return; }
+  // 0.121.0: All property listings is drawn from the card's own data; without the card, the chat lists the homes.
+  if (o.kind === "homes") { if (!inCard() || !p().homeList) { ask(o.example); return; } state.view = "homes"; render(); return; }
+  // A home chosen in the listing leads the booking screen; opening it from the menu starts without one.
+  if (o.kind === "lookup") state.homePick = "";
   // 0.48.0, the rental concierge: lists open with their results, Plan my stay and Which home fits with their forms.
   if (conc() && inCard()) {
     if (o.kind === "explore") { state.cpick = ""; run(o.tool, {}, o.example); return; }
@@ -3381,7 +3407,7 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView };
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
   const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();

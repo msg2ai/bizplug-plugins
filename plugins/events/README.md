@@ -1,6 +1,6 @@
 # BizPlug Events & Conferences
 
-Version 0.119.0. Venue availability, pricing and date holds for events & conferences businesses.
+Version 0.121.0. Venue availability, pricing and date holds for events & conferences businesses.
 
 - Main function: Venue availability, pricing and date holds
 - MCP server URL: `https://mcp.bizplug.ai/plugin/events` (streamable HTTP, no sign-in)
@@ -40,6 +40,7 @@ Version 0.119.0. Venue availability, pricing and date holds for events & confere
 
 ## Changes
 
+- **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.
 - **0.118.0** (10 December 2026): A calendar that opens on its events list shows its chosen menu layout on top, with the events underneath.
 - **0.117.0** (10 December 2026): In an events list, a category and a search no longer narrow each other into nothing, and Close always closes an event's panel.

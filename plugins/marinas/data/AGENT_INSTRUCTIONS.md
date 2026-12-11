@@ -175,7 +175,7 @@ How to collect it:
 1. Never put door codes, Wi-Fi passwords or alarm codes here: they are sent to the guest privately before arrival.
 
 ### guest_codes.csv (optional, up to 500 rows)
-From plug-in version 0.104.0: give each booking a code and your house guide opens only with it, on the home that guest booked. Without this file the guide stays open to everyone.
+Your own code for each home or booking: your house guide opens only with it, on the home that guest booked. From plug-in version 0.121.0, publishing makes a code for any home you give none.
 
 Columns (first row of the file, exactly these names):
 - `code` (required): Booking code, text. At least 6 letters or digits, hard to guess, one per booking. Give it to the guest yourself, for example in your confirmation; it is never listed or shown. Example: SEABROOK-4821
