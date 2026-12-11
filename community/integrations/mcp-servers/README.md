@@ -13,9 +13,17 @@ with the kit's `McpClient` ([kit/src/mcp.ts](../kit/src/mcp.ts)).
 BizPlug  --  contract (track/1, order/1, ...)  -->  adapter  --  MCP: tools/list, tools/call  -->  the system's MCP server
 ```
 
-**One adapter is here:** [`shopify-storefront/`](shopify-storefront/README.md), over a Shopify store's own MCP
-endpoint, by `order/1`. It ran against Shopify's demo store, and is not ready for a business yet: its page says what
-is missing. BizPlug's plug-ins never
+**Two adapters are here**, and neither is ready for a business yet; each page says what is missing:
+
+- [`shopify-storefront/`](shopify-storefront/README.md), over a Shopify store's own MCP endpoint, by `order/1`. It
+  ran against Shopify's demo store.
+- [`twenty/`](twenty/README.md), over a Twenty CRM workspace's own MCP server, by [`lead/1`](../kit/contracts/lead-1.md),
+  a DRAFT contract BizPlug does not call yet. It ran against a stand-in only, never a Twenty workspace. It is not
+  how a business connects Twenty: BizPlug sends a plug-in's requests to Twenty itself, by a destination the
+  business sets up in the portal. It is the reference adapter for `lead/1`, which is for the CRMs BizPlug has no
+  destination for.
+
+BizPlug's plug-ins never
 connect to another MCP server themselves: an adapter stands between, so a plug-in's own tools stay the ones it was
 reviewed with.
 
@@ -104,6 +112,7 @@ Pick the contract by what the plug-in's customer does, as everywhere else:
 | Support desk | Sends a request, asks how a ticket stands | [`track/1`](../kit/contracts/track-1.md): `POST /v1/request`, `GET /v1/request/{id}`, `POST /v1/lookup` | Only a plug-in on the track engine (chambers, associations, utilities, government...), and only with a server that can open a ticket for a customer. A support desk beside every industry's own contract needs BizPlug's side, which is not built. |
 | Parcel or order tracking | Looks up a shipment by its number and a second detail | `track/1`: `POST /v1/lookup` | As above. |
 | CRM | Sends an enquiry the business follows up | `track/1`: `POST /v1/request` | As above. Businesses already receive requests in their own channels without an adapter. |
+| CRM, for a plug-in of any industry | Agrees to be contacted; the business gets the person and their message in its CRM, once, with nothing read back | [`lead/1`](../kit/contracts/lead-1.md): `POST /v1/lead` | No: BizPlug does not call it yet. For Twenty, HubSpot, Notion, Trello and Airtable BizPlug has destinations of its own, set up in the portal, and no adapter is needed. |
 | A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), from plug-in version 0.124.0 (in review at BizPlug on 11 December 2026, not released). |
 | Scheduling | Books a time | [`appt/1`](../kit/contracts/appt-1.md) | Yes, for the appointment engine's industries. |
 | A booking system for stays | Books nights | [`stay/1`](../../../integrations/stay-1.md) | Yes: hospitality, vacation rentals. |
@@ -145,6 +154,7 @@ said so. Confirm every row on the vendor's page the day you start, and add what 
 
 | System | MCP server | Sign-in | Source | Note |
 | --- | --- | --- | --- | --- |
+| Twenty | `https://{workspace}/mcp`, the same on a self-hosted domain | OAuth, or an API key as `Authorization: Bearer`; a key has its role's permissions | Read ([guide](https://docs.twenty.com/user-guide/ai/capabilities/mcp), [developers](https://docs.twenty.com/developers/extend/mcp)) | Record tools that take the object as `objectName` (`find_records`, `create_records`, `upsert_records`...). The pages give no tool's arguments; the [`twenty/`](twenty/README.md) adapter reads them from Twenty's open source and says which. BizPlug already has a destination for Twenty. |
 | HubSpot | `https://mcp.hubspot.com` | OAuth | Others | Lists differ on the path. |
 | Attio | `https://mcp.attio.com/mcp` | OAuth | Others | |
 | Close | `https://mcp.close.com/mcp` | OAuth | Others | |
@@ -174,4 +184,4 @@ Hostaway (community servers; both have adapters here over their REST APIs), and 
 Trustpilot and Yotpo (no vendor server was found).
 
 **Where to start.** Read [`shopify-storefront/`](shopify-storefront/README.md) for an adapter of this kind from end to
-end. For a support desk, look for one whose MCP server can open a ticket for a customer: Intercom's cannot.
+end, and [`twenty/`](twenty/README.md) for one that signs in with a key and writes. For a support desk, look for one whose MCP server can open a ticket for a customer: Intercom's cannot.
