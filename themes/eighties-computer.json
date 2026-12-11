@@ -1,0 +1,27 @@
+{
+  "id": "eighties-computer",
+  "name": "80's Computer",
+  "description": "Phosphor green on a black CRT, with a glowing plug and a blinking cursor. Retro and playful: tech and IT services, repair, gaming and arcades.",
+  "author": "BizPlug",
+  "colors": {
+    "a1": "#33ff66",
+    "a2": "#a3e635",
+    "ink": "#021a0a",
+    "bg": "#020d05",
+    "glow": "rgba(51,255,102,.16)"
+  },
+  "decor": {
+    "header": { "pattern": "lines", "colors": ["#33ff66", "#14532d"], "motion": "shimmer" },
+    "divider": { "pattern": "dots", "colors": ["#33ff66"], "motion": "twinkle" },
+    "footer": { "pattern": "lines", "colors": ["#14532d", "#33ff66"], "motion": "shimmer" },
+    "stickers": [
+      { "path": "M9 2h2v5H9zM13 2h2v5h-2zM6 7h12v4a6 6 0 0 1-5 5.9V19a3 3 0 0 1-3 3H8v-2h2a1 1 0 0 0 1-1v-2.1A6 6 0 0 1 6 11z", "color": "#33ff66", "large": true, "motion": "float" },
+      { "path": "M4 18h8v3H4z", "color": "#33ff66", "motion": "twinkle" }
+    ],
+    "background": "grain",
+    "surface": "outline",
+    "enter": "fade",
+    "hover": "spotlight",
+    "intro": "curtain"
+  }
+}
