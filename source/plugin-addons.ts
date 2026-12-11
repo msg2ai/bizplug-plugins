@@ -743,14 +743,32 @@ const PARTNER_TABLES: Addon = {
   link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
 };
 
-const PARTNER_TILE: Record<string, Addon> = { "stay/1": PARTNER_STAYS, "order/1": PARTNER_ORDERS, "appt/1": PARTNER_APPOINTMENTS, "quote/1": PARTNER_QUOTES, "activity/1": PARTNER_ACTIVITIES, "rental/1": PARTNER_RENTALS, "track/1": PARTNER_RECORDS, "table/1": PARTNER_TABLES };
+// A payment system behind a partner's adapter (checkout/payment-provider.ts, the payment/1 DRAFT contract): the same
+// panel as the other Partner integrations tiles, under Payments. Test mode only.
+const PARTNER_PAYMENTS: Addon = {
+  id: "partner-payments", name: "Partner integrations", group: "payments", status: "included",
+  what: "Customers pay for an order or booking on your own payment system's page, through an integration a partner built for it. For a payment system BizPlug has no tile for. Test mode only for now: no real money is taken.",
+  needs: ["A partner integration listed for your payment system. Some are free and open source; a paid one is billed to you by its partner, not by BizPlug.", "An account with that payment system in your business's name, in its test mode."],
+  steps: [
+    "Pick the integration for your payment system and press Connect. Depending on the partner, you sign in on its own page or fill in the fields it asks for here; either way, what you enter goes to the partner, and BizPlug keeps only the connection token the partner answers.",
+    "Press Check the connection: it shows what your payment system calls the account, and where its payment pages are.",
+    "It is used when no other payment account (Stripe, Checkout.com, SkipCash, Xendit) is connected on this plug-in.",
+    "After a request with a firm price, your customer gets a Pay now link. They pay on your payment system's own page; nothing is charged in the chat, and none of the customer's details are sent to the integration by BizPlug.",
+    "Your plug-in confirms the payment by asking the integration for a signed receipt: on the page the customer returns to, and when the customer asks for the status with their reference. The integration's own word is what says an order is paid, so check your payment account before you hand anything over.",
+    "Paid orders are listed under Payments on your plug-in page, where you can refund one if the integration offers refunds.",
+    "To stop, press Disconnect. Confirm or refund open orders first: after disconnecting they can only be settled in your payment account.",
+  ],
+  link: { label: "How partner integrations work", href: "/how-to/plug-in/partner-integrations" },
+};
+
+const PARTNER_TILE: Record<string, Addon> = { "stay/1": PARTNER_STAYS, "order/1": PARTNER_ORDERS, "appt/1": PARTNER_APPOINTMENTS, "quote/1": PARTNER_QUOTES, "activity/1": PARTNER_ACTIVITIES, "rental/1": PARTNER_RENTALS, "track/1": PARTNER_RECORDS, "table/1": PARTNER_TABLES, "payment/1": PARTNER_PAYMENTS };
 
 /**
  * The Partner integrations tiles of a plug-in, by its engine and span: the one contract its engine sells by, and from
  * 0.102.0 a second for table reservations where the industry takes them (partner-contracts.ts `contractsFor`).
  */
-function partnerAddon(engine: Engine, span?: Span, reservations?: boolean): Addon[] {
-  return contractsFor(engine, span, { reservations }).map((c) => PARTNER_TILE[c]).filter(Boolean);
+function partnerAddon(engine: Engine, span?: Span, reservations?: boolean, show?: boolean): Addon[] {
+  return contractsFor(engine, span, { reservations, show }).map((c) => PARTNER_TILE[c]).filter(Boolean);
 }
 
 // Ticket Tailor (plug-in 0.54.0, ticket-tailor.ts): events plug-ins only, under Event-specific tools (shown only there).
@@ -915,7 +933,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservati
   // Events take no payment for now (show; client-integrations.ts keeps payments off for them too).
   const checkout = !show && (engine === "order" || engine === "appt" || engine === "stay") ? [STRIPE_CHECKOUT, CHECKOUT_COM, SKIPCASH, XENDIT] : [];
   const links = show ? LINK_ADDONS.filter((a) => a.group !== "payments") : LINK_ADDONS;
-  const direct = [...(engine === "stay" && span === "nights" ? [BOOKING_SITE, DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
+  const direct = [...(engine === "stay" && span === "nights" ? [BOOKING_SITE, DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations, show)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
   const base = [...ALWAYS, ...WORKFLOW_ADDONS, ...ACTIVITY_ADDONS, ...ACTIVITY_IDEAS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
