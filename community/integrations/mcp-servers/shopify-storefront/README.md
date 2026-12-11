@@ -12,9 +12,9 @@ other way: it needs an app's credentials, and it sees stock counts and makes dra
 
 **Not ready for a business yet. Three things are missing:**
 
-- **BizPlug's order plug-ins do not use `partner_link` yet.** They place an order only as `host_confirms`. Until
-  they send a customer to a checkout link, a plug-in connected to this adapter shows the catalog and a signed price,
-  and the order still goes to the shop as a request by email.
+- **BizPlug's order plug-ins use `partner_link` from plug-in version 0.124.0 only** (in review at BizPlug on 11 December 2026, not released). A plug-in on an
+  older version connected to this adapter shows the catalog and a signed price, and the order still goes to the
+  shop as a request by email.
 - **No sign-in is sent to Shopify,** so the adapter has Shopify's lowest limits, shared with everybody who sends
   none. Shopify's page says: "Don't use unauthenticated requests for production traffic." Signed requests
   (HTTP Message Signatures, ECDSA P-256, against a key in the agent profile) are not built here.
@@ -118,7 +118,8 @@ Never run:
 - **From a deployed adapter,** and under Shopify's limits for requests without sign-in.
 - **A checkout finished by a customer,** or a store with prices in several currencies, a store behind a password,
   or a catalog of more than 57 products. More than 500 is tested against the stand-in only.
-- **With a BizPlug plug-in.** BizPlug's side of `partner_link` for orders does not exist yet.
+- **With a BizPlug plug-in.** BizPlug's side of `partner_link` for orders (plug-in version 0.124.0, in review at BizPlug on 11 December 2026, not released) is
+  checked there against a stand-in adapter, not against this one.
 
 ## Licence
 

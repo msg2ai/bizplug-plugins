@@ -35,6 +35,11 @@ The plug-in versions are BizPlug's own (`src/lib/plugin-versions.ts` there, the 
 `orderProvider`, `apptProvider`, `quoteProvider`, `activityProvider`, `rentalProvider`, `trackProvider` and
 `tableProvider`). When this was written, on 11 December 2026, the newest plug-in version was 0.123.0.
 
+Within `order/1`, how an order is placed also depends on the plug-in's version: `host_confirms` from 0.99.0, and
+`partner_link` (the business's own checkout page) from 0.124.0 (flag `orderCheckoutLink`), which was in review at
+BizPlug on that date and not released. Below it, a quote that offers only `partner_link` is sent to the business
+as a request by email. `bizplug_checkout` is not used for orders.
+
 ## Which kit version works with which plug-ins
 
 | Kit | Works with plug-ins | What changed for a plug-in |

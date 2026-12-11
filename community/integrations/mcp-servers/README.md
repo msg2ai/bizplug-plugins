@@ -104,7 +104,7 @@ Pick the contract by what the plug-in's customer does, as everywhere else:
 | Support desk | Sends a request, asks how a ticket stands | [`track/1`](../kit/contracts/track-1.md): `POST /v1/request`, `GET /v1/request/{id}`, `POST /v1/lookup` | Only a plug-in on the track engine (chambers, associations, utilities, government...), and only with a server that can open a ticket for a customer. A support desk beside every industry's own contract needs BizPlug's side, which is not built. |
 | Parcel or order tracking | Looks up a shipment by its number and a second detail | `track/1`: `POST /v1/lookup` | As above. |
 | CRM | Sends an enquiry the business follows up | `track/1`: `POST /v1/request` | As above. Businesses already receive requests in their own channels without an adapter. |
-| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), not yet: BizPlug's order plug-ins place only `host_confirms`. |
+| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), from plug-in version 0.124.0 (in review at BizPlug on 11 December 2026, not released). |
 | Scheduling | Books a time | [`appt/1`](../kit/contracts/appt-1.md) | Yes, for the appointment engine's industries. |
 | A booking system for stays | Books nights | [`stay/1`](../../../integrations/stay-1.md) | Yes: hospitality, vacation rentals. |
 | Knowledge base, help centre search | Asks a question answered from articles | None | No contract covers it. |
@@ -126,8 +126,8 @@ said so. Confirm every row on the vendor's page the day you start, and add what 
   integrations as not permitted, its repository is archived, and its address answered 404 on 11 December 2026.
 - **Shopify's store endpoint** is the one made for a customer in a chat, and fits `order/1`:
   [`shopify-storefront/`](shopify-storefront/README.md). An order is finished on the shop's own checkout page
-  (`partner_link`), which BizPlug's order plug-ins do not use yet: they place an order only as `host_confirms`. Until
-  they do, the adapter shows the catalog and signs a price, and the order still goes to the shop as a request by
+  (`partner_link`), which BizPlug's order plug-ins use from plug-in version 0.124.0 (in review at BizPlug on 11 December 2026, not released). On an older
+  version the adapter shows the catalog and signs a price, and the order still goes to the shop as a request by
   email. Building it showed what only a real store tells: its catalog calls "available" what its cart then refuses,
   so the adapter prices a basket with the store's cart.
 
