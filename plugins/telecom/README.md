@@ -1,6 +1,6 @@
 # BizPlug Telecom & ISPs
 
-Version 0.122.0. Compare plans and request service for telecom & isps businesses.
+Version 0.123.0. Compare plans and request service for telecom & isps businesses.
 
 - Main function: Compare plans and request service
 - MCP server URL: `https://mcp.bizplug.ai/plugin/telecom` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.122.0. Compare plans and request service for telecom & isps businesses
 
 ## Changes
 
+- **0.123.0** (11 December 2026): Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plug-in in the portal.
 - **0.122.0** (11 December 2026): Activities in the card: a poll, a check with a score, your clips, a build against the clock and a list of steps.
 - **0.121.0** (11 December 2026): Vacation rentals get All property listings, and a booking code for every home.
 - **0.119.0** (10 December 2026): The Traction Dashboard counts an events list's buttons, Details and the menu's buttons.

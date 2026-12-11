@@ -4,7 +4,8 @@
  * run on their own layout before proposing it. No imports, so the same file runs in both places.
  *
  * A layout package is a folder `layouts/<id>/` with:
- * - layout.json: { id, name, author: { name, url?, github? }, summary, suits, ownHeader?, ownFooter?, sample? }
+ * - layout.json: { id, name, author: { name, url?, github? }, license?, summary, suits, ownHeader?, ownFooter?, sample? }
+ *   `license`: an SPDX identifier, such as MIT. Every layout in the public repository is under its MIT License.
  *   `ownFooter`: the layout draws the business's footer (ctx.footer: its picture, line and links) itself, so the card leaves its own out.
  *   `inner`: the layout also styles the screens behind the menu (a guide, a list, a form, a calendar). The card wraps
  *   each of them in `.lay-<id>-inner`, and layout.css styles them with selectors that start there. It is styles only:
@@ -18,7 +19,7 @@
  * the attributes the card handles (data-open, data-ask, data-href, data-aday, data-lay, data-lay-filter and friends), and the
  * card removes scripts and inline event handlers from what it returns.
  */
-export type LayoutMeta = { id: string; name: string; author: { name: string; url?: string; github?: string }; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; sample?: string };
+export type LayoutMeta = { id: string; name: string; author: { name: string; url?: string; github?: string }; license?: string; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; sample?: string };
 /** The sample businesses a layout can be shown with (card-layouts.ts PREVIEW_SAMPLES; no imports here). */
 const SAMPLES = ["hospitality/demo-hotel", "coffee-shops/demo-cafe", "retail/demo-shop"];
 
@@ -70,6 +71,7 @@ export function layoutProblems(dir: string, metaText: string, css: string, js: s
   if (!meta.author || typeof meta.author.name !== "string" || !meta.author.name.trim()) out.push("layout.json: author.name is required.");
   if (meta.author?.url && !/^https:\/\//.test(meta.author.url)) out.push("layout.json: author.url must be an https address.");
   if (meta.author?.github !== undefined && !/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(String(meta.author.github))) out.push("layout.json: author.github must be a GitHub username, without @ or a link.");
+  if (meta.license !== undefined && !/^[A-Za-z0-9.+-]{2,40}$/.test(String(meta.license))) out.push("layout.json: license must be an SPDX identifier, such as MIT.");
   if (meta.sample !== undefined && !SAMPLES.includes(String(meta.sample))) out.push(`layout.json: sample must be one of ${SAMPLES.join(", ")}.`);
   if (js.length > LIMITS.js) out.push(`layout.js is ${js.length} characters; at most ${LIMITS.js}.`);
   if (css.length > LIMITS.css) out.push(`layout.css is ${css.length} characters; at most ${LIMITS.css}.`);

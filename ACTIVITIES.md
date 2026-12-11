@@ -4,7 +4,7 @@ A BizPlug plug-in shows a card in ChatGPT and Claude. An **activity** is somethi
 
 Activities are open source. An activity is a folder of plain files: no server, no hosting, no keys. This page is how to build one and try it on your own computer.
 
-> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
+> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names; Build mine, with its email, from 0.123.0. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
 
 ## The examples
 
@@ -13,7 +13,7 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Quick poll](activities/quick-poll/)             | Answers one question, sees the result as bars, and can send the answer to the business.                                | tally, handoff        | none       | [computer](activities/quick-poll/preview-desktop.png), [phone](activities/quick-poll/preview-mobile.png)             |
 | [Readiness check](activities/readiness-check/)   | Rates a few statements, gets a score out of 100 with a band and where to start, and can share it or send it.           | score, share, handoff | none       | [computer](activities/readiness-check/preview-desktop.png), [phone](activities/readiness-check/preview-mobile.png)   |
 | [Watch and listen](activities/watch-and-listen/) | Picks a clip from a shelf and plays it in the card, with chapters. Video, audio or YouTube. Nothing plays until a tap. | media                 | one screen | [computer](activities/watch-and-listen/preview-desktop.png), [phone](activities/watch-and-listen/preview-mobile.png) |
-| [Build mine](activities/build-mine/)             | Gives a website address and watches a preview of their own card being built against a clock.                           | job, share            | one screen | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
+| [Build mine](activities/build-mine/)             | Gives a website address, watches a preview of their own card being built against a clock, can get the next steps by email, and a code that starts their plug-in in the portal.                           | job, share, mail, claim | two screens | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
 | [Step by step](activities/step-by-step/)         | Ticks off the business's steps, each with what to do, a link and its minutes, and sees how many are left.             | data                  | one screen | [computer](activities/step-by-step/preview-desktop.png), [phone](activities/step-by-step/preview-mobile.png)         |
 
 Try one:
@@ -37,6 +37,8 @@ BizPlug runs the server. Your activity never brings server code. It names **capa
 | `job`      | `start`, `status`      | A background task with named steps and a status the card follows.                  |
 | `share`    | `create`               | A page for one result, to pass on. Not indexed, gone after 7 days.                 |
 | `handoff`  | `send`                 | Sends a result to the business, once the person has seen it and said yes.          |
+| `mail`     | `send`                 | Emails the person their own result, once they have seen it and said yes. BizPlug's own activities only, for now. |
+| `claim`    | `create`               | Keeps a result for 7 days under a one-time code the person enters in the BizPlug portal, signed in. BizPlug's own activities only, for now. |
 
 A `job` is done by a **runner**. `webhook` is yours: BizPlug posts `{ activity, job, input }` to an https address the business sets, and what your address answers is the job's result. `page-reader` (the one behind Build mine, in [activities/page-reader.ts](activities/page-reader.ts)) is for BizPlug's own activities for now.
 
@@ -74,6 +76,8 @@ Each tool is one thing the assistant can do in the chat and the card can do on a
 | `job.status`      | `of` (the start tool)                           | `status` (building, ready, failed), `steps`, `elapsed_ms`, and `result` or `reason`                                              |
 | `share.create`    | `of`, optional `shareTitle`                     | `share_url`, `expires_in_days`                                                                                                   |
 | `handoff.send`    | optional `of`, inputs for the person's details  | without `confirmed: true`: `confirm`, `to`, `summary`, and nothing is sent. With it: `sent`, `reference`, `to`                   |
+| `claim.create`    | `of`                                            | `code` (`ABCDE-12345`), `claim_url`, `expires_in_days`. The same result keeps its code                                           |
+| `mail.send`       | `of`, `mail` (`subject`, `lines`), a required `email` input | without `confirmed: true`: `confirm`, `to`, `summary`, and nothing is sent. With it: `sent`, `to`. Once per result; `{seconds}` is how long a job took |
 
 A tool that only reads is marked `"reads": true`. `uses` lists every capability your tools name, except `data`.
 
@@ -88,7 +92,7 @@ At most 6. Most activities need no code: pick a ready-made `kind` and say which 
 | `questions`   | One statement at a time with the answer scale, and a progress line. | `load`, `submit`, `then`                                           |
 | `score`       | The score as a ring, its band and where to start.                   | `use`                                                              |
 | `player`      | One clip with Play, chapters and a way back.                        | `use` (a `media.list` tool)                                        |
-| `form`        | Fields and one button.                                              | `fields`, `submit`, `then`, optional `submitLabel`                 |
+| `form`        | Fields and one button.                                              | `fields`, `submit`, `then`, optional `submitLabel`, `args`                 |
 | `steps-timer` | A running clock and the job's steps, ticked off as they finish.     | `start`, `status`, `then`, `fail`, `every`                         |
 | `note`        | A title, a text and buttons.                                        | `text`                                                             |
 | `custom`      | Your own HTML.                                                      | `screen.js`                                                        |
@@ -145,7 +149,7 @@ The checker reads the files, runs your `walk` and draws every screen, dark and l
 ## The rules
 
 1. **Nothing invented.** An activity shows what the business filled in or what a tool returned. A screen that has no value for something leaves it out.
-2. **Nothing sent without a yes.** Only `handoff.send` sends a person's details, and only after the card has shown them exactly what goes out and they pressed Send.
+2. **Nothing sent without a yes.** Only `handoff.send` sends a person's details, and `mail.send` an email to them, and only after the card has shown them exactly what goes out and they pressed Send.
 3. **Sound and video only on a tap.** Nothing plays by itself.
 4. **No sensitive data.** No passwords, card, bank or ID numbers, in a data file or an input.
 5. **No code on the server, no network in the card.** Tools name capabilities. Screens are pure functions.

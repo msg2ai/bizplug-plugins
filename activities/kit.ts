@@ -49,6 +49,8 @@ export type Tool = {
   of?: string;
   /** share.create: the page's title, with {placeholders} from the result. */
   shareTitle?: string;
+  /** mail.send: the email the person gets, with {placeholders} from the result and {seconds}. Plain text, one paragraph a line. */
+  mail?: { subject: string; lines: string[] };
 };
 export type Button = { label: string; go?: string; call?: string; args?: Record<string, unknown>; then?: string; href?: string; ask?: string; primary?: boolean };
 export type Screen = {
@@ -67,6 +69,8 @@ export type Screen = {
   every?: number;
   fields?: Field[];
   submitLabel?: string;
+  /** form: fixed values sent with what the person typed, with {placeholders} from the results. */
+  args?: Record<string, string>;
   chime?: boolean;
   buttons?: Button[];
 };
@@ -106,6 +110,8 @@ export const CAPABILITIES: Record<string, { ops: Record<string, { reads: boolean
   job: { what: "A background task with named steps and a status the card follows.", ops: { start: { reads: false, needs: ["runner", "steps"] }, status: { reads: true, needs: ["of"] } } },
   share: { what: "A page for one result, to pass on: not indexed, gone after 7 days.", ops: { create: { reads: false, needs: ["of"] } } },
   handoff: { what: "Sends a result to the business, once the person has seen it and said yes.", ops: { send: { reads: false, needs: [] } } },
+  mail: { what: "Emails the person their own result, from the platform, once they have seen what goes out and said yes.", restricted: true, ops: { send: { reads: false, needs: ["of", "mail"] } } },
+  claim: { what: "Keeps a result for 7 days under a one-time code the person enters in the platform's portal, signed in, to start from it.", restricted: true, ops: { create: { reads: false, needs: ["of"] } } },
 };
 /** Runners only BizPlug's own activities may name at first. */
 export const RESTRICTED_RUNNERS = ["page-reader"];
@@ -126,6 +132,26 @@ export const chapters = (text: string) =>
     .filter((m): m is RegExpExecArray => Boolean(m))
     .map((m) => ({ t: Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3]), label: m[4] }));
 
+/** How long a job took, in seconds with one decimal: the card's own clock when it is close to the server's. */
+export function secondsOf(result: Result | undefined, shown: unknown): string {
+  const server = Number(result?.elapsed_ms) / 1000;
+  const card = Number(shown);
+  if (Number.isFinite(card) && card > 0 && card <= 120 && (!Number.isFinite(server) || Math.abs(card - server) <= 3)) return card.toFixed(1);
+  return Number.isFinite(server) && server > 0 ? server.toFixed(1) : "";
+}
+export const EMAIL = /^[^\s@<>"',;]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i;
+/** mail.send: the email for this person, filled from the result it is about, or why there is none. */
+export function mailOf(tool: Tool, of: Result | undefined, args: Record<string, unknown>): { to: string; subject: string; lines: string[]; summary: { label: string; value: string }[] } | { error: string } {
+  if (!tool.mail || !of || (of.status && of.status !== "ready")) return { error: "There is nothing to email yet." };
+  const to = String(args.email ?? "").trim().toLowerCase();
+  if (!EMAIL.test(to)) return { error: "That email address does not look right." };
+  const from = { ...of, seconds: secondsOf(of, args.seconds) };
+  const one = (t: string) => fill(t, from).replace(/[\r\n]+/g, " ").trim();
+  const subject = one(tool.mail.subject).slice(0, 140);
+  const lines = tool.mail.lines.map(one).filter(Boolean).map((l) => l.slice(0, 600));
+  return { to, subject, lines, summary: [{ label: "To", value: to }, { label: "Subject", value: subject }] };
+}
+
 type Session = { votes: Map<string, number>; last: Record<string, Result> };
 type Job = { tool: Tool; started: number; steps: string[]; done?: { at: number; result?: unknown; fail?: string }; replayMs?: number };
 
@@ -136,6 +162,10 @@ export class Kit {
   readonly shares = new Map<string, { title: string; activity: string; result: unknown; at: number }>();
   /** What handoff.send delivered: here, a list the playground shows. On BizPlug it is the business's inbox. */
   readonly outbox: { at: string; reference: string; activity: string; fields: Result }[] = [];
+  /** What mail.send would have emailed: here, a list the playground shows. On BizPlug it goes to the person's inbox. */
+  readonly mailbox: { at: string; to: string; subject: string; text: string }[] = [];
+  /** What claim.create kept: here in memory. On BizPlug the portal's /portal/claim takes the code. */
+  readonly claims = new Map<string, { activity: string; result: unknown; at: number }>();
 
   constructor(
     readonly activity: Activity,
@@ -294,6 +324,22 @@ export class Kit {
         const reference = "REQ-" + code(5).toUpperCase();
         this.outbox.push({ at: new Date().toISOString(), reference, activity: this.activity.id, fields });
         return { sent: true, reference, to: this.sample.business.name };
+      }
+      case "mail.send": {
+        const mail = mailOf(tool, s.last[tool.of ?? ""], args);
+        if ("error" in mail) return mail;
+        // Nothing is emailed until the person has seen it and said yes.
+        if (args.confirmed !== true) return { confirm: true, to: mail.to, summary: mail.summary };
+        this.mailbox.push({ at: new Date().toISOString(), to: mail.to, subject: mail.subject, text: mail.lines.join("\n\n") });
+        return { sent: true, to: mail.to };
+      }
+      case "claim.create": {
+        const of = s.last[tool.of ?? ""];
+        if (!of || (of.status && of.status !== "ready")) return { error: "There is nothing to keep yet." };
+        const raw = code(10).toUpperCase();
+        this.claims.set(raw, { activity: this.activity.id, result: of, at: Date.now() });
+        const shown = `${raw.slice(0, 5)}-${raw.slice(5)}`;
+        return { code: shown, claim_url: `${this.opts.origin ?? "http://localhost:4173"}/claim?code=${shown}`, expires_in_days: 7 };
       }
     }
     return { error: `The kit has no ${key}.` };

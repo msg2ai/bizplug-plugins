@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: MIT
+   80's Computer, a BizPlug card layout. Copyright (c) 2026 msg2ai and the BizPlug contributors.
+   Licensed under the MIT License: see LICENSE in https://github.com/msg2ai/bizplug-plugins. */
+.lay-eighties-computer{display:block;--lay-ec-g:#33ff66;--lay-ec-g2:#a3f7b5;--lay-ec-dim:#1f9e48;--lay-ec-bg:#031208}
+.lay-eighties-computer svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lay-eighties-computer button{all:unset;box-sizing:border-box;cursor:pointer}
+.lay-eighties-computer button:focus-visible{outline:2px dashed var(--lay-ec-g);outline-offset:2px}
+.lay-eighties-computer .lay-eighties-computer-crt{position:relative;overflow:hidden;border-radius:22px;padding:6px;background:linear-gradient(160deg,#2b2f2a,#151714);box-shadow:inset 0 0 0 1px #3c403a,0 10px 30px rgba(0,0,0,.45)}
+.lay-eighties-computer .lay-eighties-computer-screen{position:relative;overflow:hidden;border-radius:18px;padding:18px 16px 16px;color:var(--lay-ec-g);font:500 14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;text-shadow:0 0 6px rgba(51,255,102,.55);background:radial-gradient(120% 100% at 50% 40%,#0a2e14 0%,var(--lay-ec-bg) 62%,#000 100%);animation:lay-eighties-computer-flicker 6s steps(1) infinite}
+.lay-eighties-computer .lay-eighties-computer-screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px)}
+.lay-eighties-computer .lay-eighties-computer-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:18px;box-shadow:inset 0 0 60px rgba(0,0,0,.85),inset 0 0 14px rgba(51,255,102,.18)}
+.lay-eighties-computer .lay-eighties-computer-scan{position:absolute;left:6px;right:6px;top:0;height:70px;pointer-events:none;z-index:3;background:linear-gradient(to bottom,transparent,rgba(51,255,102,.09),transparent);animation:lay-eighties-computer-roll 7s linear infinite}
+.lay-eighties-computer .lay-eighties-computer-head{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.lay-eighties-computer .lay-eighties-computer-bubble{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--lay-ec-g);background:radial-gradient(circle at 35% 30%,rgba(51,255,102,.28),rgba(51,255,102,.04) 70%);box-shadow:0 0 14px rgba(51,255,102,.45),inset 0 0 10px rgba(51,255,102,.3);animation:lay-eighties-computer-pulse 2.6s ease-in-out infinite}
+.lay-eighties-computer .lay-eighties-computer-plug{width:28px;height:28px;fill:var(--lay-ec-g);stroke:none;filter:drop-shadow(0 0 4px rgba(51,255,102,.8));transform-origin:50% 0;animation:lay-eighties-computer-swing 3.2s ease-in-out infinite}
+.lay-eighties-computer .lay-eighties-computer-id{min-width:0;flex:1;display:grid;gap:2px}
+.lay-eighties-computer .lay-eighties-computer-boot{display:block;overflow:hidden;white-space:nowrap;max-width:100%;font-size:11px;letter-spacing:.08em;color:var(--lay-ec-dim);border-right:.6em solid transparent;animation:lay-eighties-computer-type 2.4s steps(32) both}
+.lay-eighties-computer .lay-eighties-computer-id b{font-size:20px;line-height:1.15;letter-spacing:.06em;overflow-wrap:anywhere}
+.lay-eighties-computer .lay-eighties-computer-id small{font-size:12.5px;color:var(--lay-ec-g2);opacity:.85}
+.lay-eighties-computer .lay-eighties-computer-logo{flex:none;width:44px;height:44px;border:1px solid var(--lay-ec-dim);border-radius:6px;overflow:hidden;background:#000}
+.lay-eighties-computer .lay-eighties-computer-logo img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.95)}
+.lay-eighties-computer .lay-eighties-computer-bn{position:relative;z-index:1;display:block;width:100%;margin-top:14px;aspect-ratio:1.91/1;max-height:220px;object-fit:cover;border:1px solid var(--lay-ec-dim);border-radius:6px;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) contrast(1.1) brightness(.85)}
+.lay-eighties-computer .lay-eighties-computer-title{position:relative;z-index:1;margin:16px 0 8px;padding:2px 0;text-align:center;letter-spacing:.3em;font-weight:700;color:var(--lay-ec-bg);background:var(--lay-ec-g);text-shadow:none;box-shadow:0 0 12px rgba(51,255,102,.5)}
+.lay-eighties-computer .lay-eighties-computer-menu{position:relative;z-index:1;display:grid;gap:4px}
+.lay-eighties-computer .lay-eighties-computer-row{display:grid;grid-template-columns:auto auto 1fr;align-items:start;gap:10px;padding:8px 10px;border:1px dashed transparent;border-radius:4px;color:var(--lay-ec-g);animation:lay-eighties-computer-line .5s steps(6) both}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(2){animation-delay:.12s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(3){animation-delay:.24s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(4){animation-delay:.36s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(5){animation-delay:.48s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(n+6){animation-delay:.6s}
+.lay-eighties-computer .lay-eighties-computer-row:hover,.lay-eighties-computer .lay-eighties-computer-row:focus-visible{color:var(--lay-ec-bg);background:var(--lay-ec-g);text-shadow:none;box-shadow:0 0 14px rgba(51,255,102,.55)}
+.lay-eighties-computer .lay-eighties-computer-row:hover small,.lay-eighties-computer .lay-eighties-computer-row:focus-visible small{color:var(--lay-ec-bg)}
+.lay-eighties-computer .lay-eighties-computer-start{border-color:var(--lay-ec-dim)}
+.lay-eighties-computer .lay-eighties-computer-key{font-weight:700}
+.lay-eighties-computer .lay-eighties-computer-ic{display:grid;place-items:center;width:20px;height:20px;margin-top:1px}
+.lay-eighties-computer .lay-eighties-computer-ic svg{width:18px;height:18px}
+.lay-eighties-computer .lay-eighties-computer-tx{min-width:0;display:grid;gap:1px}
+.lay-eighties-computer .lay-eighties-computer-tx b{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lay-eighties-computer .lay-eighties-computer-tx em{font-style:normal;font-size:11px;letter-spacing:.1em;animation:lay-eighties-computer-blink 1.1s steps(1) infinite}
+.lay-eighties-computer .lay-eighties-computer-tx small{font-size:12.5px;color:var(--lay-ec-g2);opacity:.8}
+.lay-eighties-computer .lay-eighties-computer-prompt{position:relative;z-index:1;margin-top:12px;font-size:13px;letter-spacing:.06em}
+.lay-eighties-computer .lay-eighties-computer-cursor{display:inline-block;width:.6em;height:1.05em;margin-left:4px;vertical-align:-2px;background:var(--lay-ec-g);box-shadow:0 0 8px rgba(51,255,102,.8);animation:lay-eighties-computer-blink 1s steps(1) infinite}
+@keyframes lay-eighties-computer-flicker{0%,100%{opacity:1}47%{opacity:.96}48%{opacity:1}83%{opacity:.98}}
+@keyframes lay-eighties-computer-roll{from{transform:translateY(-80px)}to{transform:translateY(900px)}}
+@keyframes lay-eighties-computer-pulse{0%,100%{box-shadow:0 0 10px rgba(51,255,102,.35),inset 0 0 8px rgba(51,255,102,.25)}50%{box-shadow:0 0 22px rgba(51,255,102,.7),inset 0 0 14px rgba(51,255,102,.45)}}
+@keyframes lay-eighties-computer-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes lay-eighties-computer-type{from{max-width:0}to{max-width:100%}}
+@keyframes lay-eighties-computer-line{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes lay-eighties-computer-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lay-eighties-computer .lay-eighties-computer-screen,.lay-eighties-computer .lay-eighties-computer-scan,.lay-eighties-computer .lay-eighties-computer-bubble,.lay-eighties-computer .lay-eighties-computer-plug,.lay-eighties-computer .lay-eighties-computer-boot,.lay-eighties-computer .lay-eighties-computer-row,.lay-eighties-computer .lay-eighties-computer-tx em,.lay-eighties-computer .lay-eighties-computer-cursor{animation:none}.lay-eighties-computer .lay-eighties-computer-scan{display:none}}

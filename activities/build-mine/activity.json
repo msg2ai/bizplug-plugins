@@ -2,10 +2,10 @@
   "$schema": "../activity.schema.json",
   "id": "build-mine",
   "name": "Build mine",
-  "summary": "The 30-second challenge: paste your website, watch the clock, and see your own business as a BizPlug card, with a page to share.",
+  "summary": "The 30-second challenge: paste your website, watch the clock, and see your own business as a BizPlug card, then share it or get the next steps by email.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.122.0",
-  "uses": ["job", "share"],
+  "needs": "0.123.0",
+  "uses": ["job", "share", "mail", "claim"],
   "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plug-in for my website?" },
   "tools": [
     {
@@ -23,7 +23,43 @@
       ]
     },
     { "name": "get_build", "title": "Build status", "does": "Return the build's steps, the time so far and, when it is ready, the preview of the business.", "capability": "job", "op": "status", "of": "start_build", "reads": true, "input": [{ "key": "job", "label": "The build's code", "type": "text" }] },
-    { "name": "share_build", "title": "Share my card", "does": "Make a page with this person's preview to pass on. The page is not indexed and is gone after 7 days.", "capability": "share", "op": "create", "of": "get_build", "shareTitle": "{result.business.name} as a ChatGPT app, built in seconds" }
+    { "name": "share_build", "title": "Share my card", "does": "Make a page with this person's preview to pass on. The page is not indexed and is gone after 7 days.", "capability": "share", "op": "create", "of": "get_build", "shareTitle": "{result.business.name} as a ChatGPT app, built in seconds" },
+    {
+      "name": "mail_build",
+      "title": "Email me my preview",
+      "does": "Email this person how long their preview took and how to get it live in ChatGPT and Claude, once they have seen what is sent and said yes.",
+      "capability": "mail",
+      "op": "send",
+      "of": "get_build",
+      "input": [
+        { "key": "email", "label": "Your email", "type": "email", "required": true },
+        { "key": "seconds", "label": "The time on the clock, in seconds", "type": "number" }
+      ],
+      "mail": {
+        "subject": "Congrats: your plug-in preview for {result.business.name} is ready",
+        "lines": [
+          "Congratulations! Your BizPlug plug-in preview for {result.business.name} was built in {seconds} seconds, from {result.website}.",
+          "It is a preview: nothing is published yet. This is how you get it live, and how your customers add it in ChatGPT and Claude.",
+          "1. Sign up at https://www.bizplug.ai/portal and pick your industry in the Marketplace.",
+          "2. Send your data: your services, prices and open times, with the templates there.",
+          "3. Request a test deploy. BizPlug publishes your plug-in to a test address.",
+          "4. In ChatGPT (OpenAI): open Plugins (https://chatgpt.com/plugins), press Add and add your plug-in with its address.",
+          "5. In Claude (Anthropic): open Plugins in the sidebar, select Add, then Add custom connector, and paste the same address.",
+          "6. Request production when you are happy with it.",
+          "Every step in detail: https://www.bizplug.ai/how-to/start/first-plug-in",
+          "Plans and prices: https://www.bizplug.ai/#pricing. Plan details are confirmed with you before any payment.",
+          "You get this email because you asked for it in the 30-second challenge. Reply to it with any question."
+        ]
+      }
+    },
+    {
+      "name": "claim_build",
+      "title": "Make it real",
+      "does": "Keep this person's preview for 7 days under a one-time code they enter in the BizPlug portal, signed in, to start their plug-in from it.",
+      "capability": "claim",
+      "op": "create",
+      "of": "get_build"
+    }
   ],
   "start": "start",
   "cover": "preview",
@@ -49,10 +85,22 @@
       "use": "get_build",
       "chime": true,
       "buttons": [
-        { "label": "Share my card", "call": "share_build", "then": "shared", "primary": true },
-        { "label": "Make it real", "href": "https://www.bizplug.ai/portal" },
+        { "label": "Email me how to get it live", "go": "mail", "primary": true },
+        { "label": "Share my card", "call": "share_build", "then": "shared" },
+        { "label": "Make it real", "call": "claim_build", "then": "real" },
         { "label": "Try another site", "go": "start" }
       ]
+    },
+    {
+      "id": "mail",
+      "kind": "form",
+      "title": "Get it by email",
+      "text": "We email you how long it took and how to get your plug-in live in ChatGPT and Claude. BizPlug also keeps your email, your business name and website in its customer list, to follow up. Nothing is sent until you press Send.",
+      "fields": [{ "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@yourbusiness.com" }],
+      "args": { "seconds": "{_card.exact}" },
+      "submit": "mail_build",
+      "submitLabel": "Continue",
+      "then": "mailed"
     },
     {
       "id": "shared",
@@ -60,6 +108,20 @@
       "title": "Your page is ready",
       "text": "Anyone with the link sees your card. The page is not listed anywhere and is gone after 7 days.",
       "buttons": [{ "label": "Open the page", "href": "{share_build.share_url}", "primary": true }, { "label": "Back to my card", "go": "preview" }]
+    },
+    {
+      "id": "mailed",
+      "kind": "note",
+      "title": "Sent: check your inbox",
+      "text": "The email comes from BizPlug. If it is not there in a few minutes, look in your spam folder.",
+      "buttons": [{ "label": "Make it real", "call": "claim_build", "then": "real", "primary": true }, { "label": "Back to my card", "go": "preview" }]
+    },
+    {
+      "id": "real",
+      "kind": "custom",
+      "title": "Make it real: the 30-minute challenge",
+      "use": "claim_build",
+      "buttons": [{ "label": "Open the portal", "href": "{claim_build.claim_url}", "primary": true }, { "label": "Back to my card", "go": "preview" }]
     }
   ]
 }

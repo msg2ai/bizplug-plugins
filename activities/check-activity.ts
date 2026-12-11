@@ -12,7 +12,7 @@ import { basename, join, resolve, sep } from "node:path";
 import { CAPABILITIES, Kit, RESTRICTED_RUNNERS, type Activity, type Sample, type Screen } from "./kit";
 import { customScreen, load, runtime } from "./card";
 
-export const LIMITS = { tools: 4, screens: 6, datasets: 2, columns: 10, fields: 10, buttons: 4, steps: 8, js: 24_000, css: 16_000, summary: 160, menuTitle: 30 };
+export const LIMITS = { tools: 6, screens: 8, datasets: 2, columns: 10, fields: 10, buttons: 4, steps: 8, js: 24_000, css: 16_000, summary: 160, menuTitle: 30 };
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
 const TOOL = /^[a-z][a-z0-9_]{2,39}$/;
 const KEY = /^[a-z][a-z0-9_]{0,39}$/;
@@ -114,6 +114,11 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
       if (op.reads && t.reads !== true) say(at + `${t.capability}.${t.op} only reads, so mark the tool "reads": true.`);
       if (!op.reads && t.reads === true) say(at + `${t.capability}.${t.op} changes or sends something, so it may not be marked "reads": true.`);
       for (const k of op.needs) if (t[k] === undefined) say(at + `${t.capability}.${t.op} needs "${k}".`);
+      if (cap.restricted && !own) say(at + `${t.capability} is for BizPlug's own activities for now.`);
+    }
+    if (t.capability === "mail") {
+      if (!(t.input || []).some((f) => f.key === "email" && f.type === "email" && f.required)) say(at + 'mail.send needs a required input "email" of type "email": the person\'s own address.');
+      if (t.mail && (!text(t.mail.subject) || t.mail.subject.length > 140 || !Array.isArray(t.mail.lines) || !t.mail.lines.length || t.mail.lines.length > 20 || !t.mail.lines.every((l) => text(l) && l.length <= 600))) say(at + "mail needs a subject (at most 140 characters) and 1 to 20 lines of at most 600 characters.");
     }
     if (t.dataset !== undefined && !sets.has(t.dataset)) say(at + `dataset "${t.dataset}" is not one of the activity's data files (${[...sets].join(", ") || "none"}).`);
     if (t.runner !== undefined) {

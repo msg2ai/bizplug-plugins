@@ -1,0 +1,9 @@
+{
+  "id": "eighties-computer",
+  "name": "80's Computer",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "license": "MIT",
+  "summary": "Your menu on a 1980s green-screen computer: phosphor text on a curved CRT with scanlines, a rolling scan bar and a soft flicker, a boot line that types itself, a blinking cursor, a glowing plug in its bubble, and the options as a numbered terminal menu. Motion stops for people who turn it off on their device.",
+  "suits": "Tech and software businesses, IT services, repair shops, retro and gaming stores, arcades, makerspaces and anyone who wants a playful, nostalgic card. Pairs with the 80's Computer card theme.",
+  "ownHeader": true
+}
