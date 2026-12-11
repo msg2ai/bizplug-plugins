@@ -14,6 +14,8 @@ business sells, not by its software: a salon on any scheduling tool is `appt/1`;
 | [`activity/1`](activity-1.md) ([OpenAPI](activity-1.openapi.json)) | A product on a date, often at a start time, per ticket category, with limited places | Tour operators, travel, theme parks, museums, sports teams, cruise lines, bars and nightlife, wedding services (stay engine, `span: "single"`) | [Bókun](../../tours-activities/bokun/), [Rezdy](../../tours-activities/rezdy/) | [activity-1](../starters/activity-1/) | DRAFT |
 | [`rental/1`](rental-1.md) ([OpenAPI](rental-1.openapi.json)) | Something for a range of time, by the hour, day or week: resources, availability, a signed rental quote, a booking | Car rental, coworking, events and venues (stay engine, `span: "days"`); equipment, bike or court hire through one of these plug-ins | [Booqable](../../rentals/booqable/), [Checkfront](../../rentals/checkfront/) | [rental-1](../starters/rental-1/) | DRAFT |
 | [`track/1`](track-1.md) ([OpenAPI](track-1.openapi.json)) | Records: a public directory, a verified look-up, a request and its state (no price, no offer) | Chambers of commerce, associations, nonprofits, directories, property management, utilities, government, transit, pharmacies (the track engine) | [Wild Apricot](../../associations/wildapricot/), [Airtable](../../associations/airtable-members/) (`airtable-members`) | [track-1](../starters/track-1/) | DRAFT |
+| [`payment/1`](payment-1.md) ([OpenAPI](payment-1.openapi.json)) | A payment: a page on the business's own payment account, a signed receipt, a refund | None yet: BizPlug does not call it, and the listing check does not accept it | [example/payment.ts](../example/payment.ts) (a stand-in payment system) | none | DRAFT 0.1.0 |
+| [`identity/1`](identity-1.md) ([OpenAPI](identity-1.openapi.json)) | Proof, not a sale: an agent's credential, the person's delegation to it and a fresh presentation, checked against one challenge; a signed result | None yet: BizPlug does not call it, and the listing check does not accept it | [example/identity.ts](../example/identity.ts) | none | DRAFT 0.1.0 |
 
 **Reference adapters** are the ones in this repository, each in its industry's folder, all merged. BizPlug runs them at
 `https://adapters.bizplug.ai/<id>`; a listed one has its listing published as `community/integrations/<id>.json` (see
@@ -46,6 +48,8 @@ offer (`placeOnce`, `kit/src/once.ts`). Local times across daylight-saving chang
 | `activity/1` | `src/activity.ts` | `createActivityApp` | `activity_offer` |
 | `rental/1` | `src/rental.ts` | `createRentalApp` | `rental_offer` |
 | `track/1` | `src/track.ts` | `createTrackApp` | none |
+| `payment/1` | `src/payment.ts` | `createPaymentApp` | none (a signed receipt) |
+| `identity/1` | `src/identity.ts` | `createIdentityApp` | none (a signed result) |
 
 ## Build one
 
