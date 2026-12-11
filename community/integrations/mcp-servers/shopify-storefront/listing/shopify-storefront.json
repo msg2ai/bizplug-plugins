@@ -1,0 +1,31 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "shopify-storefront",
+  "kind": "open",
+  "name": "Shopify store (open-source adapter)",
+  "summary": "Your Shopify store's products and prices in your plug-in, a signed price from your store's own cart, and your own checkout. Connects with your store's address.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "order/1",
+  "systems": ["Shopify"],
+  "spans": ["orders"],
+  "capabilities": ["location", "menu", "quote", "order"],
+  "base_url": "https://shopify-storefront.your-host.example",
+  "jwks_url": "https://shopify-storefront.your-host.example/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["shopify-storefront.your-host.example"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "store", "label": "Shopify store address", "type": "text", "help": "Your store's address, for example your-store.com or your-store.myshopify.com.", "required": true },
+      { "key": "timezone", "label": "Time zone", "type": "text", "help": "For example Europe/Lisbon or America/New_York.", "required": true },
+      { "key": "name", "label": "Store name (optional)", "type": "text", "help": "The name shown for this connection. Empty: your store's address.", "required": false },
+      { "key": "country", "label": "Country (optional)", "type": "text", "help": "Two letters, for example US: where your customers are, for your store's prices there. Empty: your store decides.", "required": false },
+      { "key": "prices_include_tax", "label": "Prices include tax (optional)", "type": "text", "help": "yes when your prices already hold your tax, no when tax is added at checkout. Default no.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/mcp-servers/shopify-storefront",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/mcp-servers/shopify-storefront/README.md",
+  "added": "2026-12-11"
+}
