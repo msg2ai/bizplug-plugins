@@ -28,6 +28,12 @@ The first version with a number of its own to follow.
   `node kit/bin/new.ts <id> --industry mcp-servers`. Its page has the rules for such an adapter, which contract fits
   which kind of system, and the MCP servers worth an adapter.
 - `KIT_VERSION`, this page, and a test that they and `package.json` agree.
+- `identity/1` draft 0.2.0: a sign-in page for a person. `POST /v1/session` and `POST /v1/session/token` in
+  `createIdentityApp` (an adapter gives `session: { open, result }` and its own page), `identitySessions`,
+  `cleanProfile` and `PROFILE_FIELDS` (`src/identity-session.ts`), `profile` in the signed result,
+  [example/identity-signin.ts](example/identity-signin.ts). The first adapter on it,
+  [identity/oidc](../identity/oidc/README.md), ran against a stand-in provider only. `/v1/challenge` and
+  `/v1/verify` are as they were; `IdentityAdapter` gained optional members only. BizPlug does not call `identity/1`.
 - [COMPATIBILITY.md](COMPATIBILITY.md): which plug-in version calls which contract, and so which plug-ins an adapter
   on each kit version works with.
 - [GUIDE.md](GUIDE.md#the-system-is-an-mcp-server): The system is an MCP server.
