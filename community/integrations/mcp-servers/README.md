@@ -13,7 +13,9 @@ with the kit's `McpClient` ([kit/src/mcp.ts](../kit/src/mcp.ts)).
 BizPlug  --  contract (track/1, order/1, ...)  -->  adapter  --  MCP: tools/list, tools/call  -->  the system's MCP server
 ```
 
-**No adapter is in this folder yet.** The client, its tests and this page are what exists. BizPlug's plug-ins never
+**One adapter is here:** [`shopify-storefront/`](shopify-storefront/README.md), over a Shopify store's own MCP
+endpoint, by `order/1`. It ran against Shopify's demo store, and is not ready for a business yet: its page says what
+is missing. BizPlug's plug-ins never
 connect to another MCP server themselves: an adapter stands between, so a plug-in's own tools stay the ones it was
 reviewed with.
 
@@ -66,7 +68,7 @@ Write the stand-in (`test/helpers.ts`) as a `fetch` that answers JSON-RPC the wa
 | Both shapes of Streamable HTTP | The 2026-07-28 revision (no handshake; the version in `_meta` and the `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` headers) and 2025-03-26 to 2025-11-25 (`initialize`, a session id, a new session when the server ends one). It asks `server/discover` first and falls back to the handshake. |
 | Answers as JSON or as an event stream | The answer to its own request is picked out; notices and requests the server sends first are passed over. |
 | The limits an adapter needs | 3.5 seconds for a read and 12 for a write (BizPlug waits 8 and 20), 1 MB an answer, 500 tools, no redirect followed, a public https address only. |
-| Run against a real server | On 11 December 2026 it listed the tools of a public MCP server that asks for no sign-in (DeepWiki's, which speaks 2026-07-28) and called one. The earlier shape is tested against a stand-in only. |
+| Run against real servers | On 11 December 2026, in both shapes: a public MCP server that asks for no sign-in (DeepWiki's, which speaks 2026-07-28: tools listed, one called), and a Shopify store's (the handshake of 2025-11-25, tool calls, a tool's error), through the [Shopify store adapter](shopify-storefront/README.md). |
 | Errors as the contracts give them | `unauthorized` for a 401 or 403, `upstream_unavailable` for the rest; `McpRefused` for a JSON-RPC error and `McpToolError` when a tool reports one, each with a fixed message and the server's own words kept apart. |
 
 | It leaves to you | |
@@ -102,7 +104,7 @@ Pick the contract by what the plug-in's customer does, as everywhere else:
 | Support desk | Sends a request, asks how a ticket stands | [`track/1`](../kit/contracts/track-1.md): `POST /v1/request`, `GET /v1/request/{id}`, `POST /v1/lookup` | Only a plug-in on the track engine (chambers, associations, utilities, government...), and only with a server that can open a ticket for a customer. A support desk beside every industry's own contract needs BizPlug's side, which is not built. |
 | Parcel or order tracking | Looks up a shipment by its number and a second detail | `track/1`: `POST /v1/lookup` | As above. |
 | CRM | Sends an enquiry the business follows up | `track/1`: `POST /v1/request` | As above. Businesses already receive requests in their own channels without an adapter. |
-| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), not yet: BizPlug's order plug-ins place only `host_confirms`. |
+| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), from plug-in version 0.124.0 (in review at BizPlug on 11 December 2026, not released). |
 | Scheduling | Books a time | [`appt/1`](../kit/contracts/appt-1.md) | Yes, for the appointment engine's industries. |
 | A booking system for stays | Books nights | [`stay/1`](../../../integrations/stay-1.md) | Yes: hospitality, vacation rentals. |
 | Knowledge base, help centre search | Asks a question answered from articles | None | No contract covers it. |
@@ -116,16 +118,18 @@ AfterShip's public repository). Every other row comes from search results and th
 address or the claim was on the vendor's own site, **Others** that only directories, comparison posts or a competitor
 said so. Confirm every row on the vendor's page the day you start, and add what you find to your adapter's README.
 
-**Three were looked at closely, and none is an adapter yet.** Each row below says why:
+**Three were looked at closely, and one became an adapter.** Each row below says why:
 
 - **Intercom** cannot take a customer's request: none of its tools opens a conversation or a ticket, or writes to a
   customer. `track/1` requires `submit`, so an adapter cannot be built on its MCP server alone.
 - **AfterShip's free tracking server** is not for this: its terms allow personal, non-commercial use and name
   integrations as not permitted, its repository is archived, and its address answered 404 on 11 December 2026.
-- **Shopify's store endpoint** is the one made for a customer in a chat, and fits `order/1`. An order is finished on
-  the shop's own checkout page (`partner_link`), which BizPlug's order plug-ins do not use yet: they place an order
-  only as `host_confirms`. Until they do, such an adapter would show the catalog and sign a price, and the order
-  would still go to the shop as a request by email.
+- **Shopify's store endpoint** is the one made for a customer in a chat, and fits `order/1`:
+  [`shopify-storefront/`](shopify-storefront/README.md). An order is finished on the shop's own checkout page
+  (`partner_link`), which BizPlug's order plug-ins use from plug-in version 0.124.0 (in review at BizPlug on 11 December 2026, not released). On an older
+  version the adapter shows the catalog and signs a price, and the order still goes to the shop as a request by
+  email. Building it showed what only a real store tells: its catalog calls "available" what its cart then refuses,
+  so the adapter prices a basket with the store's cart.
 
 ### Customer support
 
@@ -169,5 +173,5 @@ said so. Confirm every row on the vendor's page the day you start, and add what 
 Hostaway (community servers; both have adapters here over their REST APIs), and SendGrid, QuickBooks, Xero, Wix,
 Trustpilot and Yotpo (no vendor server was found).
 
-**Where to start.** Shopify's store endpoint, once BizPlug's order plug-ins can send a customer to the shop's own
-checkout page. For a support desk, look for one whose MCP server can open a ticket for a customer: Intercom's cannot.
+**Where to start.** Read [`shopify-storefront/`](shopify-storefront/README.md) for an adapter of this kind from end to
+end. For a support desk, look for one whose MCP server can open a ticket for a customer: Intercom's cannot.

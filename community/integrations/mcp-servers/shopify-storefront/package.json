@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-shopify-storefront",
+  "version": "0.1.0",
+  "description": "An open-source adapter that serves a Shopify store's catalog, a signed basket price from the store's own cart and the way to its checkout to BizPlug plug-ins, by BizPlug's order/1 contract (DRAFT), over the store's own MCP endpoint.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
