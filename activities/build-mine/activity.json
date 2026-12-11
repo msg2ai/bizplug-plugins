@@ -1,0 +1,65 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "build-mine",
+  "name": "Build mine",
+  "summary": "The 30-second challenge: paste your website, watch the clock, and see your own business as a BizPlug card, with a page to share.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.120.0",
+  "uses": ["job", "share"],
+  "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plug-in for my website?" },
+  "tools": [
+    {
+      "name": "start_build",
+      "title": "Start the build",
+      "does": "Start reading the home page of the website this person gave, and return a code to follow the build with.",
+      "capability": "job",
+      "op": "start",
+      "runner": "page-reader",
+      "steps": ["Reading your home page", "Finding your name and logo", "Picking your industry", "Drawing your card"],
+      "limitSeconds": 30,
+      "input": [
+        { "key": "website", "label": "Your website", "type": "url", "required": true },
+        { "key": "name", "label": "Your business name, if the page does not say it", "type": "text" }
+      ]
+    },
+    { "name": "get_build", "title": "Build status", "does": "Return the build's steps, the time so far and, when it is ready, the preview of the business.", "capability": "job", "op": "status", "of": "start_build", "reads": true, "input": [{ "key": "job", "label": "The build's code", "type": "text" }] },
+    { "name": "share_build", "title": "Share my card", "does": "Make a page with this person's preview to pass on. The page is not indexed and is gone after 7 days.", "capability": "share", "op": "create", "of": "get_build", "shareTitle": "{result.business.name} as a ChatGPT app, built in seconds" }
+  ],
+  "start": "start",
+  "cover": "preview",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "form",
+      "title": "Your business in ChatGPT, in 30 seconds",
+      "text": "We read your home page only. Nothing is published, and nothing is sent to anyone.",
+      "fields": [
+        { "key": "website", "label": "Your website", "type": "url", "required": true, "placeholder": "www.yourbusiness.com" },
+        { "key": "name", "label": "Business name", "type": "text", "placeholder": "Only if your home page does not say it" }
+      ],
+      "submit": "start_build",
+      "submitLabel": "Start the clock",
+      "then": "building"
+    },
+    { "id": "building", "kind": "steps-timer", "title": "Building your card", "start": "start_build", "status": "get_build", "every": 700, "then": "preview", "fail": "start" },
+    {
+      "id": "preview",
+      "kind": "custom",
+      "title": "Built in {_card.exact} seconds",
+      "use": "get_build",
+      "chime": true,
+      "buttons": [
+        { "label": "Share my card", "call": "share_build", "then": "shared", "primary": true },
+        { "label": "Make it real", "href": "https://www.bizplug.ai/portal" },
+        { "label": "Try another site", "go": "start" }
+      ]
+    },
+    {
+      "id": "shared",
+      "kind": "note",
+      "title": "Your page is ready",
+      "text": "Anyone with the link sees your card. The page is not listed anywhere and is gone after 7 days.",
+      "buttons": [{ "label": "Open the page", "href": "{share_build.share_url}", "primary": true }, { "label": "Back to my card", "go": "preview" }]
+    }
+  ]
+}

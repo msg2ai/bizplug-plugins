@@ -1,0 +1,167 @@
+# Activities
+
+A BizPlug plug-in shows a card in ChatGPT and Claude. An **activity** is something a customer does in that card beyond reading and asking: answer a poll and see what everyone else said, take a short check and get a score, watch a clip, or have something built while a timer runs.
+
+Activities are open source. An activity is a folder of plain files: no server, no hosting, no keys. This page is how to build one and try it on your own computer.
+
+> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins do not show activities yet. The `needs` version in each example is a placeholder until the plug-in version that carries them is set.
+
+## The examples
+
+| Activity                                         | What a customer does                                                                                                   | Capabilities          | Own code   | Pictures                                                                                                             |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Quick poll](activities/quick-poll/)             | Answers one question, sees the result as bars, and can send the answer to the business.                                | tally, handoff        | none       | [computer](activities/quick-poll/preview-desktop.png), [phone](activities/quick-poll/preview-mobile.png)             |
+| [Readiness check](activities/readiness-check/)   | Rates a few statements, gets a score out of 100 with a band and where to start, and can share it or send it.           | score, share, handoff | none       | [computer](activities/readiness-check/preview-desktop.png), [phone](activities/readiness-check/preview-mobile.png)   |
+| [Watch and listen](activities/watch-and-listen/) | Picks a clip from a shelf and plays it in the card, with chapters. Video, audio or YouTube. Nothing plays until a tap. | media                 | one screen | [computer](activities/watch-and-listen/preview-desktop.png), [phone](activities/watch-and-listen/preview-mobile.png) |
+| [Build mine](activities/build-mine/)             | Gives a website address and watches a preview of their own card being built against a clock.                           | job, share            | one screen | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
+
+Try one:
+
+```
+npx tsx activities/play.ts activities/quick-poll
+```
+
+and open http://localhost:4173. The page shows the card on a made-up business and logs every tool call. `--live` lets Build mine read a real website; without it, a job replays the result in `sample.json`.
+
+## How an activity works
+
+BizPlug runs the server. Your activity never brings server code. It names **capabilities**, the building blocks BizPlug runs for every activity:
+
+| Capability | Operations             | What it does                                                                       |
+| ---------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `data`     | `rows`                 | The rows of one of your data files, as the business filled them in.                |
+| `tally`    | `read`, `vote`         | Counts choices: one per chat session, totals on request.                           |
+| `score`    | `questions`, `compute` | Adds answers up by weight: a score from 0 to 100, its band and the weakest points. |
+| `media`    | `list`                 | The business's own clips: video, audio or a YouTube address, with chapters.        |
+| `job`      | `start`, `status`      | A background task with named steps and a status the card follows.                  |
+| `share`    | `create`               | A page for one result, to pass on. Not indexed, gone after 7 days.                 |
+| `handoff`  | `send`                 | Sends a result to the business, once the person has seen it and said yes.          |
+
+A `job` is done by a **runner**. `webhook` is yours: BizPlug posts `{ activity, job, input }` to an https address the business sets, and what your address answers is the job's result. `page-reader` (the one behind Build mine, in [activities/page-reader.ts](activities/page-reader.ts)) is for BizPlug's own activities for now.
+
+## Build an activity
+
+An activity is a folder: `community/activities/<id>/` for yours, `activities/<id>/` for the ones that come with the website.
+
+| File                                        | What it holds                                                                                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activity.json`                             | The whole activity: who made it, its data files, its tools and its screens. [activity.schema.json](activities/activity.schema.json) gives hints in your editor. |
+| `sample.json`                               | A made-up business, made-up rows for each data file, and `walk`: the tool calls a customer would make, in order. The checker and the pictures run it.           |
+| `screen.js`, `screen.css`                   | Only for a `custom` screen. One function, `render(ctx)`, that returns HTML.                                                                                     |
+| `media/`                                    | Small sample clips for the pictures, when you use `media`.                                                                                                      |
+| `preview-desktop.png`, `preview-mobile.png` | Pictures at 680 and 390 px wide (from `preview.ts`, below).                                                                                                     |
+
+Start from [activities/\_template/](activities/_template/): copy it, rename the folder and the `id`, and change it one step at a time. [activities/quick-poll/](activities/quick-poll/) is a complete one without code; [activities/build-mine/](activities/build-mine/) has a job and a custom screen.
+
+### 1. Data files
+
+Each entry in `data` is a CSV the business fills in on its plug-in's page: `file`, a `title` and `why` in plain words, `maxRows`, and `columns` (`key`, `label`, `type`, `required`, `example`). Types are `text`, `longtext`, `number`, `date`, `url` and `choice`. At most 2 files of 10 columns. No column may hold a password, a card, bank or ID number.
+
+### 2. Tools
+
+Each tool is one thing the assistant can do in the chat and the card can do on a tap. It has a `name` (lower-case, with underscores), a `does` sentence the assistant chooses it by, and one `capability` and `op`. At most 4 tools.
+
+| Operation         | The tool also needs                             | It returns                                                                                                                       |
+| ----------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `data.rows`       | `dataset`                                       | `rows`                                                                                                                           |
+| `tally.read`      | `dataset`                                       | `question`, `choices`, `voted`, `closed`; `totals` and `total` once this person has voted (`"show": "always"` shows them before) |
+| `tally.vote`      | `dataset`, an input `choice`                    | the same, with `voted`                                                                                                           |
+| `score.questions` | `dataset`, `scale`                              | `questions`, `scale`                                                                                                             |
+| `score.compute`   | `dataset`, `scale`, `bands`, an input `answers` | `score`, `band`, `text`, `weakest`, `answered`, `of`, `summary`                                                                  |
+| `media.list`      | `dataset`                                       | `clips`: `title`, `about`, `kind`, `src` (or `youtube` and `url`), `poster`, `chapters`                                          |
+| `job.start`       | `runner`, `steps`, optional `limitSeconds`      | `job`, `status`, `started_at`, `steps`, `limit_seconds`                                                                          |
+| `job.status`      | `of` (the start tool)                           | `status` (building, ready, failed), `steps`, `elapsed_ms`, and `result` or `reason`                                              |
+| `share.create`    | `of`, optional `shareTitle`                     | `share_url`, `expires_in_days`                                                                                                   |
+| `handoff.send`    | optional `of`, inputs for the person's details  | without `confirmed: true`: `confirm`, `to`, `summary`, and nothing is sent. With it: `sent`, `reference`, `to`                   |
+
+A tool that only reads is marked `"reads": true`. `uses` lists every capability your tools name, except `data`.
+
+### 3. Screens
+
+At most 6. Most activities need no code: pick a ready-made `kind` and say which tools it uses.
+
+| Kind          | What it shows                                                       | It needs                                                           |
+| ------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `choices`     | A question and one button per choice.                               | `load` (a `tally.read` tool), `pick` (a `tally.vote` tool), `then` |
+| `bars`        | The totals as bars, with this person's answer marked.               | `use`                                                              |
+| `questions`   | One statement at a time with the answer scale, and a progress line. | `load`, `submit`, `then`                                           |
+| `score`       | The score as a ring, its band and where to start.                   | `use`                                                              |
+| `player`      | One clip with Play, chapters and a way back.                        | `use` (a `media.list` tool)                                        |
+| `form`        | Fields and one button.                                              | `fields`, `submit`, `then`, optional `submitLabel`                 |
+| `steps-timer` | A running clock and the job's steps, ticked off as they finish.     | `start`, `status`, `then`, `fail`, `every`                         |
+| `note`        | A title, a text and buttons.                                        | `text`                                                             |
+| `custom`      | Your own HTML.                                                      | `screen.js`                                                        |
+
+Every screen can have `title`, `text`, `buttons` (at most 4) and `"chime": true` for one short sound when it opens after a tap. A button has a `label` and one of `go` (a screen), `call` (a tool, with `then`), `href` (an https address) or `ask` (a question for the chat). Texts can hold values from a tool's latest result in braces: `{send_poll_answer.reference}`.
+
+### 4. A custom screen
+
+`screen.js` holds one function, under the same rules as a [menu layout](LAYOUTS.md): it is pure, it returns an HTML string, and it has no access to the page, the network, timers or events.
+
+```js
+function render(ctx) {
+  var got = ctx.results.get_clips; // the latest result of each tool, by name
+  if (!got) return "<p>One moment…</p>";
+  return got.clips
+    .map(function (c, i) {
+      return (
+        '<button data-act-ui="clip:' +
+        i +
+        '" data-act-go="play">' +
+        ctx.h(c.title) +
+        "</button>"
+      );
+    })
+    .join("");
+}
+```
+
+`ctx` has `screen`, `results`, `ui` (small values your screen keeps), `business` (`name`, `subtitle`, `logo`), `mode` (dark or light), `h(text)` to escape, `fill(text)` for braces and `icon(name)`. Always pass text through `ctx.h`.
+
+Your HTML asks the card to act with attributes:
+
+| Attribute                   | What a tap does                                                                                                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-act-go="<screen>"`    | Opens another screen.                                                                                                                                                                                |
+| `data-act-call="<tool>"`    | Calls a tool. `data-act-args='{"k":"v"}'` gives fixed inputs, `data-act-form` sends the inputs inside the nearest `data-act-fields`, `data-act-then="<screen>"` opens a screen once it has answered. |
+| `data-act-ui="key:value"`   | Keeps a small value and draws again. Several with `;`. An empty value clears it.                                                                                                                     |
+| `data-act-seek="<seconds>"` | Jumps the playing clip to that time.                                                                                                                                                                 |
+| `data-href="https://..."`   | Opens an address.                                                                                                                                                                                    |
+| `data-ask="<text>"`         | Sends the text to the chat as the customer's question.                                                                                                                                               |
+
+In `screen.css` every selector starts with `.act-<id>`, and keyframes are named `act-<id>-...`. Use the card's colours, never your own: `--a1`, `--a2` (accents), `--atext` (text on an accent), `--bg`, `--fg`, `--muted`, `--card`, `--card2`, `--line`, `--ink`. Then it fits every business's theme, dark and light. Your HTML sits in `<div class="act-<id>">`, which has the attribute `data-act-fresh` only the first time a screen is drawn: hang an entrance animation on it (`.act-<id>[data-act-fresh] ...`), so it does not replay on every tap.
+
+### 5. Check it and take its pictures
+
+```
+npx tsx activities/play.ts community/activities/<id>       # try it in your browser
+npx tsx activities/preview.ts community/activities/<id>    # writes the two pictures (--all: every screen, dark and light)
+npx tsx activities/check-activity.ts community/activities/<id>
+```
+
+The checker reads the files, runs your `walk` and draws every screen, dark and light. It says what is wrong in plain words.
+
+## The rules
+
+1. **Nothing invented.** An activity shows what the business filled in or what a tool returned. A screen that has no value for something leaves it out.
+2. **Nothing sent without a yes.** Only `handoff.send` sends a person's details, and only after the card has shown them exactly what goes out and they pressed Send.
+3. **Sound and video only on a tap.** Nothing plays by itself.
+4. **No sensitive data.** No passwords, card, bank or ID numbers, in a data file or an input.
+5. **No code on the server, no network in the card.** Tools name capabilities. Screens are pure functions.
+6. **Small.** 4 tools, 6 screens, 2 data files, 24,000 characters of `screen.js`, 16,000 of `screen.css`.
+7. **Made-up samples.** `sample.json` holds no real person and no real business's private data.
+
+## Send it in
+
+Open a pull request that adds only `community/activities/<id>/`. The check runs on it automatically. Your work is published under this repository's [MIT License](LICENSE) and credited to the `author` in the file.
+
+## The kit's files
+
+| File                                                                                  | What it is                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [activities/kit.ts](activities/kit.ts)                                                | A local stand-in for the capabilities, in memory. The playground, the pictures and the checker use it.                                                                                                      |
+| [activities/runtime.js](activities/runtime.js), [runtime.css](activities/runtime.css) | The reference for how the card draws the ready-made screens and handles taps.                                                                                                                               |
+| [activities/play.ts](activities/play.ts)                                              | The playground. `--live` reads real websites, `--webhook <address>` sends jobs to yours, `--port` changes the port.                                                                                         |
+| [activities/check-activity.ts](activities/check-activity.ts)                          | Every rule on this page, as code.                                                                                                                                                                           |
+| [activities/preview.ts](activities/preview.ts)                                        | The pictures.                                                                                                                                                                                               |
+| [activities/page-reader.ts](activities/page-reader.ts)                                | The open reference of the reader behind Build mine: what it reads from a home page, what it refuses, and how it shows where each fact came from. Try `npx tsx activities/page-reader.ts https://your-site`. |

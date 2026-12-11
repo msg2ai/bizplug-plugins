@@ -1,0 +1,88 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "readiness-check",
+  "name": "Readiness check",
+  "summary": "A short self-assessment: a few questions, a score out of 100 with a band, where to start, a page to share and a request to the business.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.120.0",
+  "uses": ["score", "share", "handoff"],
+  "menu": { "title": "Readiness check", "description": "A few questions, and a score with where to start.", "ask": "How ready are we? Can I take the check?" },
+  "data": [
+    {
+      "file": "check-questions.csv",
+      "title": "Your questions",
+      "why": "What you ask. Each answer counts by its weight; \"about\" is the short name shown under Where to start.",
+      "maxRows": 12,
+      "columns": [
+        { "key": "id", "label": "Short id", "type": "text", "required": true, "example": "data" },
+        { "key": "question", "label": "Question", "type": "text", "required": true, "example": "Our data is in one place and we trust it." },
+        { "key": "about", "label": "Short name", "type": "text", "required": true, "example": "Data you can trust" },
+        { "key": "weight", "label": "Weight", "type": "number", "example": "2" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_check_questions",
+      "title": "Questions",
+      "does": "Return the questions of the business's readiness check and the answers to choose from.",
+      "capability": "score",
+      "op": "questions",
+      "dataset": "check-questions",
+      "reads": true,
+      "scale": [{ "label": "Not yet", "value": 0 }, { "label": "Started", "value": 1 }, { "label": "Mostly", "value": 2 }, { "label": "Fully", "value": 3 }]
+    },
+    {
+      "name": "get_check_score",
+      "title": "Score",
+      "does": "Work out this person's score from their answers: a number out of 100, its band and the three points to start with.",
+      "capability": "score",
+      "op": "compute",
+      "dataset": "check-questions",
+      "reads": true,
+      "input": [{ "key": "answers", "label": "The answers, as question id and value", "type": "object", "required": true }],
+      "scale": [{ "label": "Not yet", "value": 0 }, { "label": "Started", "value": 1 }, { "label": "Mostly", "value": 2 }, { "label": "Fully", "value": 3 }],
+      "bands": [
+        { "min": 0, "label": "Getting started", "text": "The basics come first. A few well-chosen steps will move you a long way." },
+        { "min": 40, "label": "On the way", "text": "A solid base. The gaps below are what hold the rest back." },
+        { "min": 75, "label": "Ready to scale", "text": "You are ahead of most. The points below are where the next gains are." }
+      ]
+    },
+    { "name": "share_check_score", "title": "Share", "does": "Make a page with this person's score to pass on to a colleague.", "capability": "share", "op": "create", "of": "get_check_score", "shareTitle": "Our readiness score: {summary}" },
+    {
+      "name": "send_check_score",
+      "title": "Talk to us about it",
+      "does": "Send this person's score and contact details to the business, after they have seen what goes out and said yes.",
+      "capability": "handoff",
+      "op": "send",
+      "of": "get_check_score",
+      "input": [{ "key": "name", "label": "Your name", "type": "text", "required": true }, { "key": "email", "label": "Your email", "type": "email", "required": true }]
+    }
+  ],
+  "start": "intro",
+  "cover": "result",
+  "screens": [
+    { "id": "intro", "kind": "note", "title": "How ready are you?", "text": "Eight statements, about two minutes. You get a score out of 100 and the three points to start with.", "buttons": [{ "label": "Start", "go": "questions", "primary": true }] },
+    { "id": "questions", "kind": "questions", "title": "How true is this for you?", "load": "get_check_questions", "submit": "get_check_score", "then": "result" },
+    {
+      "id": "result",
+      "kind": "score",
+      "title": "Your score",
+      "use": "get_check_score",
+      "chime": true,
+      "buttons": [{ "label": "Talk to us about it", "go": "talk", "primary": true }, { "label": "Share with a colleague", "call": "share_check_score", "then": "shared" }]
+    },
+    {
+      "id": "talk",
+      "kind": "form",
+      "title": "Talk to us about it",
+      "text": "We send your score and the points to start with, so the first call is about the right things.",
+      "fields": [{ "key": "name", "label": "Your name", "type": "text", "required": true }, { "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@company.com" }],
+      "submit": "send_check_score",
+      "submitLabel": "Review and send",
+      "then": "sent"
+    },
+    { "id": "sent", "kind": "note", "title": "Sent", "text": "Your score is with {send_check_score.to}. Your reference is {send_check_score.reference}.", "buttons": [{ "label": "Back to my score", "go": "result" }] },
+    { "id": "shared", "kind": "note", "title": "Your page is ready", "text": "Anyone with the link sees your score. The page is not listed anywhere and is gone after 7 days.", "buttons": [{ "label": "Open the page", "href": "{share_check_score.share_url}", "primary": true }, { "label": "Back to my score", "go": "result" }] }
+  ]
+}

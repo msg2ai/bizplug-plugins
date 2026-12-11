@@ -21,6 +21,14 @@
 - [ ] Previewed with `npx tsx layouts/preview.ts community/layouts/<id>` at 680 and 390 px, dark and light
 - [ ] The layout is my own work, and BizPlug may offer it to every business, credited to me
 
+## Activity: `community/activities/<id>/`
+
+- [ ] Only `community/activities/<id>/` is added: `activity.json`, `sample.json`, the two pictures, and `screen.js`, `screen.css` or `media/` only if it needs them ([ACTIVITIES.md](https://github.com/msg2ai/bizplug-plugins/blob/main/ACTIVITIES.md))
+- [ ] `npx tsx activities/check-activity.ts community/activities/<id>` passes (output below)
+- [ ] I clicked through every screen with `npx tsx activities/play.ts community/activities/<id>`
+- [ ] The sample data is made up, and the activity asks for no password, card, bank or ID number
+- [ ] The activity is my own work, and BizPlug may offer it to every business, credited to me
+
 ## New industry: `community/industries/<slug>.json`
 
 - [ ] Only `community/industries/<slug>.json` is added, and the file name matches its `slug`

@@ -1,0 +1,33 @@
+{
+  "business": { "name": "BizPlug", "subtitle": "Sample mode: the result below is made up" },
+  "job": {
+    "ms": 6500,
+    "result": {
+      "website": "https://northline.example",
+      "business": {
+        "name": "Northline Consulting",
+        "tagline": "Strategy you can run on Monday",
+        "summary": "Northline Consulting helps mid-sized companies choose and deliver their first AI projects. We work in six-week sprints with your own team.",
+        "email": "hello@northline.example",
+        "address": "200 Tryon Street, Charlotte, NC",
+        "logo": ""
+      },
+      "sources": { "name": "JSON-LD Organization name", "tagline": "JSON-LD Organization slogan", "summary": "meta description", "email": "mailto link", "address": "JSON-LD Organization address" },
+      "missing": ["phone", "hours", "logo"],
+      "colors": { "main": "#0e7490" },
+      "industry": {
+        "slug": "consulting",
+        "name": "Consulting & Professional Services",
+        "main": "Book a discovery call",
+        "alternatives": [
+          { "slug": "agencies", "name": "Marketing Agencies", "main": "Book a strategy call" },
+          { "slug": "saas", "name": "SaaS & Software", "main": "Book a product demo" },
+          { "slug": "accounting", "name": "Tax & Accounting", "main": "Book a tax or bookkeeping consult" }
+        ]
+      },
+      "read_ms": 1480,
+      "built_in_ms": 6500
+    }
+  },
+  "walk": [["start_build", { "website": "https://northline.example" }], ["get_build", {}], ["share_build", {}]]
+}

@@ -1,0 +1,26 @@
+{
+  "business": {
+    "name": "Sample Business",
+    "subtitle": "A made-up business"
+  },
+  "data": {
+    "my-questions": [
+      {
+        "question": "Which topic should our next guide cover?",
+        "choices": "Pricing | Getting started | Security"
+      }
+    ]
+  },
+  "tallies": {
+    "my-questions": [12, 20, 7]
+  },
+  "walk": [
+    ["get_my_question", {}],
+    [
+      "answer_my_question",
+      {
+        "choice": 1
+      }
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+.act-build-mine{display:grid;gap:10px}
+.act-build-mine .act-build-mine-label{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--atext)}
+.act-build-mine .act-build-mine-frame{--act-build-mine-tint:var(--a2);display:grid;gap:12px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--act-build-mine-tint) 16%,transparent),transparent 55%),var(--card)}
+.act-build-mine[data-act-fresh] .act-build-mine-frame{animation:act-build-mine-in .5s cubic-bezier(.2,.8,.2,1) both}
+.act-build-mine .act-build-mine-head{display:flex;align-items:center;gap:12px}
+.act-build-mine .act-build-mine-head b{display:block;font-size:18px;line-height:1.2}
+.act-build-mine .act-build-mine-head small{display:block;color:var(--muted);font-size:13px}
+.act-build-mine .act-build-mine-logo{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#fff;flex:none;padding:4px}
+.act-build-mine .act-build-mine-initial{display:grid;place-items:center;padding:0;font-size:24px;font-weight:800;color:#fff;background:var(--act-build-mine-tint)}
+.act-build-mine .act-build-mine-summary{font-size:14px;color:var(--fg)}
+.act-build-mine .act-build-mine-menu{display:grid;gap:8px}
+.act-build-mine .act-build-mine-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.act-build-mine .act-build-mine-row:hover,.act-build-mine .act-build-mine-row:focus-visible,.act-build-mine .act-build-mine-row.on{border-color:var(--act-build-mine-tint)}
+.act-build-mine .act-build-mine-row b{display:block;font-size:14.5px}
+.act-build-mine .act-build-mine-row small{display:block;font-size:12.5px;color:var(--muted)}
+.act-build-mine .act-build-mine-row em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);flex:none}
+.act-build-mine .act-build-mine-panel{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card2);font-size:14px}
+.act-build-mine .act-build-mine-panel span{display:block;font-size:11.5px;color:var(--muted)}
+.act-build-mine .act-build-mine-panel p{font-size:13px;color:var(--muted)}
+.act-build-mine .act-build-mine-link{all:unset;cursor:pointer;min-height:40px;font-size:13px;color:var(--muted);text-decoration:underline}
+.act-build-mine .act-build-mine-alts{display:flex;flex-wrap:wrap;gap:8px}
+.act-build-mine .act-build-mine-alts button{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--fg);display:inline-flex;align-items:center}
+.act-build-mine .act-build-mine-alts button:hover,.act-build-mine .act-build-mine-alts button:focus-visible{background:var(--card2)}
+.act-build-mine .act-build-mine-note{color:var(--muted)}
+@keyframes act-build-mine-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.act-build-mine[data-act-fresh] .act-build-mine-frame{animation:none}}

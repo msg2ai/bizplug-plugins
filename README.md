@@ -41,6 +41,7 @@ Prefer not to write the file? Describe the industry in the [Propose a new indust
 - Every tool with its inputs, and how to call a plug-in yourself: [TOOLS.md](TOOLS.md) ([tools.json](tools.json))
 - Card themes, and how to propose one: [THEMES.md](THEMES.md)
 - Menu layouts, with desktop and mobile pictures, and how to code one: [LAYOUTS.md](LAYOUTS.md)
+- Activities (a poll, a scored check, clips, a timed build) and the kit to build one, not yet in hosted plug-ins: [ACTIVITIES.md](ACTIVITIES.md)
 - Contribute a plug-in, a theme, a layout or an industry: [Contribute](#contribute-plug-ins-themes-layouts-and-industries)
 - Skills for AI agents, such as building a business's plug-in from its website: [Skills](#skills-for-ai-agents)
 
@@ -55,6 +56,7 @@ INDUSTRIES.md        what an industry plug-in is made of, and how to add a new i
 TOOLS.md             every tool with its inputs, and how to call a plug-in yourself; tools.json, the same as data
 THEMES.md            the card's colour themes, and how to add one
 LAYOUTS.md           the card's menu layouts, with pictures, and how to build one
+ACTIVITIES.md        things a customer does in the card (a poll, a check, clips), and the kit to build one
 plugins/             BizPlug's plug-in packages, one folder each (plugins/README.md)
 themes/              one JSON file per card theme, check-theme.ts and preview.ts (themes/README.md)
 industries/          check-industry.ts, test-industry.ts and an example, for writing and testing a new industry (INDUSTRIES.md)

@@ -1,0 +1,76 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "quick-poll",
+  "name": "Quick poll",
+  "summary": "One question with up to 6 choices. The result shows as bars after voting, and one button turns the answer into a request.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.120.0",
+  "uses": ["tally", "handoff"],
+  "menu": { "title": "Quick poll", "description": "One question, and what everyone else answered.", "ask": "Is there a poll I can answer?" },
+  "data": [
+    {
+      "file": "polls.csv",
+      "title": "Your poll",
+      "why": "The question your customers answer. The first row that is still open is the one shown.",
+      "maxRows": 12,
+      "columns": [
+        { "key": "question", "label": "Question", "type": "text", "required": true, "example": "What is your biggest challenge with AI this year?" },
+        { "key": "choices", "label": "Choices, separated by |", "type": "text", "required": true, "example": "Finding use cases | Data quality | Skills | Budget" },
+        { "key": "closes", "label": "Closes on", "type": "date", "example": "2027-03-31" }
+      ]
+    }
+  ],
+  "tools": [
+    { "name": "get_poll", "title": "Poll", "does": "Return the business's open poll and, once this person has voted, its result.", "capability": "tally", "op": "read", "dataset": "polls", "reads": true },
+    {
+      "name": "vote_in_poll",
+      "title": "Vote",
+      "does": "Record this person's choice in the poll, once, and return the result.",
+      "capability": "tally",
+      "op": "vote",
+      "dataset": "polls",
+      "input": [{ "key": "choice", "label": "The number of the choice, counted from 0", "type": "number", "required": true }]
+    },
+    {
+      "name": "send_poll_answer",
+      "title": "Talk to us about it",
+      "does": "Send this person's poll answer and contact details to the business, after they have seen what goes out and said yes.",
+      "capability": "handoff",
+      "op": "send",
+      "of": "vote_in_poll",
+      "input": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true },
+        { "key": "message", "label": "Anything to add", "type": "longtext" }
+      ]
+    }
+  ],
+  "start": "ask",
+  "cover": "result",
+  "screens": [
+    { "id": "ask", "kind": "choices", "load": "get_poll", "pick": "vote_in_poll", "then": "result" },
+    {
+      "id": "result",
+      "kind": "bars",
+      "title": "What everyone answered",
+      "use": ["vote_in_poll", "get_poll"],
+      "chime": true,
+      "buttons": [{ "label": "Talk to us about it", "go": "talk", "primary": true }]
+    },
+    {
+      "id": "talk",
+      "kind": "form",
+      "title": "Talk to us about it",
+      "text": "We send your answer with your details, so the conversation starts where you are.",
+      "fields": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@company.com" },
+        { "key": "message", "label": "Anything to add", "type": "longtext" }
+      ],
+      "submit": "send_poll_answer",
+      "submitLabel": "Review and send",
+      "then": "sent"
+    },
+    { "id": "sent", "kind": "note", "title": "Sent", "text": "Your answer is with {send_poll_answer.to}. Your reference is {send_poll_answer.reference}.", "buttons": [{ "label": "Back to the result", "go": "result" }] }
+  ]
+}

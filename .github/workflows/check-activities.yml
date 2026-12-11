@@ -1,0 +1,36 @@
+name: Check activities
+
+on:
+  pull_request:
+    paths: ["community/activities/**", "activities/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every activity the pull request adds or changes
+        run: |
+          base="origin/${{ github.base_ref }}"
+          changed=$(git diff --name-only --diff-filter=AM "$base...HEAD")
+          # A change to the kit itself is checked against every activity.
+          if echo "$changed" | grep -qE '^activities/[^/]+\.(ts|js|css|json)$'; then
+            dirs=$(ls -d activities/*/ community/activities/*/ 2>/dev/null)
+          else
+            dirs=$(echo "$changed" | grep -E '^(community/)?activities/[^/]+/' | sed -E 's#^((community/)?activities/[^/]+)/.*#\1#' | sort -u)
+          fi
+          fail=0
+          for d in $dirs; do
+            d=${d%/}
+            [ -f "$d/activity.json" ] || continue
+            echo "Activity $d"; npx --yes tsx activities/check-activity.ts "$d" || fail=1
+          done
+          exit $fail

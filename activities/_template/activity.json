@@ -1,0 +1,85 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "my-activity",
+  "name": "My activity",
+  "summary": "One sentence: what a customer does here and what they get.",
+  "author": {
+    "name": "Your name",
+    "github": "your-github-username"
+  },
+  "needs": "0.120.0",
+  "uses": ["tally"],
+  "menu": {
+    "title": "My activity",
+    "description": "What a customer sees under the title.",
+    "ask": "Is there a question I can answer?"
+  },
+  "data": [
+    {
+      "file": "my-questions.csv",
+      "title": "Your question",
+      "why": "What the business fills in, in its own words.",
+      "maxRows": 12,
+      "columns": [
+        {
+          "key": "question",
+          "label": "Question",
+          "type": "text",
+          "required": true,
+          "example": "Which topic should our next guide cover?"
+        },
+        {
+          "key": "choices",
+          "label": "Choices, separated by |",
+          "type": "text",
+          "required": true,
+          "example": "Pricing | Getting started | Security"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_my_question",
+      "title": "Question",
+      "does": "Return the business's open question and, once this person has answered, the totals.",
+      "capability": "tally",
+      "op": "read",
+      "dataset": "my-questions",
+      "reads": true
+    },
+    {
+      "name": "answer_my_question",
+      "title": "Answer",
+      "does": "Record this person's choice, once, and return the totals.",
+      "capability": "tally",
+      "op": "vote",
+      "dataset": "my-questions",
+      "input": [
+        {
+          "key": "choice",
+          "label": "The number of the choice, counted from 0",
+          "type": "number",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "start": "ask",
+  "cover": "result",
+  "screens": [
+    {
+      "id": "ask",
+      "kind": "choices",
+      "load": "get_my_question",
+      "pick": "answer_my_question",
+      "then": "result"
+    },
+    {
+      "id": "result",
+      "kind": "bars",
+      "title": "What everyone answered",
+      "use": ["answer_my_question", "get_my_question"]
+    }
+  ]
+}

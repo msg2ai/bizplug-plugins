@@ -1,0 +1,10 @@
+{
+  "business": { "name": "Northline Consulting", "subtitle": "A made-up consulting firm" },
+  "data": {
+    "clips": [
+      { "title": "Add a new industry, step by step", "about": "BizPlug's own how-to video, 1:31, no sound", "kind": "video", "address": "media/add-a-new-industry.mp4", "poster": "media/add-a-new-industry-poster.jpg", "chapters": "0:00 From the beginning | 0:45 Halfway" },
+      { "title": "Three notes", "about": "A sample tone, 2 seconds", "kind": "audio", "address": "media/three-notes.wav", "poster": "", "chapters": "" }
+    ]
+  },
+  "walk": [["get_clips", {}]]
+}

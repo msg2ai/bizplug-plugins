@@ -1,0 +1,33 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "watch-and-listen",
+  "name": "Watch and listen",
+  "summary": "The business's own video and audio clips, played inside the card on a tap, with chapters to jump to.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.120.0",
+  "uses": ["media"],
+  "menu": { "title": "Watch and listen", "description": "Our demo and a word from the team.", "ask": "Do you have a demo video I can watch?" },
+  "data": [
+    {
+      "file": "clips.csv",
+      "title": "Your clips",
+      "why": "The videos and audio your customers can play. Upload a file in the portal, or give a YouTube address.",
+      "maxRows": 8,
+      "columns": [
+        { "key": "title", "label": "Title", "type": "text", "required": true, "example": "The product in 90 seconds" },
+        { "key": "about", "label": "One line about it", "type": "text", "example": "A tour of the three things people use most" },
+        { "key": "kind", "label": "Kind", "type": "choice", "options": ["video", "audio"], "example": "video" },
+        { "key": "address", "label": "The clip", "type": "url", "required": true, "example": "https://www.youtube.com/watch?v=..." },
+        { "key": "poster", "label": "Picture shown before it plays", "type": "url" },
+        { "key": "chapters", "label": "Chapters, as time and title, separated by |", "type": "text", "example": "0:00 Welcome | 0:40 Pricing" }
+      ]
+    }
+  ],
+  "tools": [{ "name": "get_clips", "title": "Clips", "does": "List the business's video and audio clips, each with its chapters.", "capability": "media", "op": "list", "dataset": "clips", "reads": true }],
+  "start": "shelf",
+  "cover": "shelf",
+  "screens": [
+    { "id": "shelf", "kind": "custom", "title": "Watch and listen", "load": "get_clips" },
+    { "id": "play", "kind": "player", "title": "Now playing", "use": "get_clips" }
+  ]
+}

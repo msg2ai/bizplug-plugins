@@ -1,0 +1,21 @@
+{
+  "business": { "name": "Northline Consulting", "subtitle": "A made-up consulting firm" },
+  "data": {
+    "check-questions": [
+      { "id": "goal", "question": "We have named the business results we want from AI.", "about": "Clear goals", "weight": "2" },
+      { "id": "owner", "question": "One person owns our AI work and has time for it.", "about": "An owner", "weight": "2" },
+      { "id": "data", "question": "Our data is in one place and we trust it.", "about": "Data you can trust", "weight": "3" },
+      { "id": "usecase", "question": "We have picked two or three use cases and ranked them.", "about": "Ranked use cases", "weight": "2" },
+      { "id": "skills", "question": "Our team has used AI tools in their daily work.", "about": "Skills in the team", "weight": "1" },
+      { "id": "rules", "question": "We have written rules for what may go into an AI tool.", "about": "Rules for safe use", "weight": "2" },
+      { "id": "budget", "question": "There is budget set aside for the next 12 months.", "about": "Budget", "weight": "1" },
+      { "id": "measure", "question": "We know how we will measure whether it worked.", "about": "A way to measure", "weight": "2" }
+    ]
+  },
+  "walk": [
+    ["get_check_questions", {}],
+    ["get_check_score", { "answers": { "goal": 3, "owner": 2, "data": 1, "usecase": 2, "skills": 3, "rules": 0, "budget": 2, "measure": 1 } }],
+    ["share_check_score", {}],
+    ["send_check_score", { "name": "Sam Rivera", "email": "sam@example.com", "confirmed": true }]
+  ]
+}

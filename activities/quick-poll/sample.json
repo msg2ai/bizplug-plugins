@@ -1,0 +1,14 @@
+{
+  "business": { "name": "Northline Consulting", "subtitle": "A made-up consulting firm" },
+  "data": {
+    "polls": [
+      { "question": "What is your biggest challenge with AI this year?", "choices": "Finding the right use cases | Data quality | Skills in the team | Budget and buy-in", "closes": "" }
+    ]
+  },
+  "tallies": { "polls": [14, 31, 9, 22] },
+  "walk": [
+    ["get_poll", {}],
+    ["vote_in_poll", { "choice": 1 }],
+    ["send_poll_answer", { "name": "Sam Rivera", "email": "sam@example.com", "message": "We have data in five systems.", "confirmed": true }]
+  ]
+}
