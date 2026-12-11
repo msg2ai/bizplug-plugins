@@ -30,10 +30,16 @@ published and sends requests by email, as before.
 | [`table/1`](contracts/table-1.md) | 0.102.0 | 0.1.0 | DRAFT |
 | [`payment/1`](contracts/payment-1.md) | Not called | 0.1.0 | DRAFT 0.1.0 |
 | [`identity/1`](contracts/identity-1.md) | Not called | 0.1.0 | DRAFT 0.1.0 |
+| [`lead/1`](contracts/lead-1.md) | Not called | 0.2.0 | DRAFT 0.1.0 |
 
 The plug-in versions are BizPlug's own (`src/lib/plugin-versions.ts` there, the flags `stayProvider`,
 `orderProvider`, `apptProvider`, `quoteProvider`, `activityProvider`, `rentalProvider`, `trackProvider` and
 `tableProvider`). When this was written, on 11 December 2026, the newest plug-in version was 0.123.0.
+
+Within `order/1`, how an order is placed also depends on the plug-in's version: `host_confirms` from 0.99.0, and
+`partner_link` (the business's own checkout page) from 0.124.0 (flag `orderCheckoutLink`), which was in review at
+BizPlug on that date and not released. Below it, a quote that offers only `partner_link` is sent to the business
+as a request by email. `bizplug_checkout` is not used for orders.
 
 ## Which kit version works with which plug-ins
 

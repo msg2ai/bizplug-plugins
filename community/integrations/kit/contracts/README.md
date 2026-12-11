@@ -16,6 +16,7 @@ business sells, not by its software: a salon on any scheduling tool is `appt/1`;
 | [`track/1`](track-1.md) ([OpenAPI](track-1.openapi.json)) | Records: a public directory, a verified look-up, a request and its state (no price, no offer) | Chambers of commerce, associations, nonprofits, directories, property management, utilities, government, transit, pharmacies (the track engine) | [Wild Apricot](../../associations/wildapricot/), [Airtable](../../associations/airtable-members/) (`airtable-members`) | [track-1](../starters/track-1/) | DRAFT |
 | [`payment/1`](payment-1.md) ([OpenAPI](payment-1.openapi.json)) | A payment: a page on the business's own payment account, a signed receipt, a refund | None yet: BizPlug does not call it, and the listing check does not accept it | [example/payment.ts](../example/payment.ts) (a stand-in payment system) | none | DRAFT 0.1.0 |
 | [`identity/1`](identity-1.md) ([OpenAPI](identity-1.openapi.json)) | Proof, not a sale: an agent's credential, the person's delegation to it and a fresh presentation, checked against one challenge; a signed result | None yet: BizPlug does not call it, and the listing check does not accept it | [example/identity.ts](../example/identity.ts) | none | DRAFT 0.1.0 |
+| [`lead/1`](lead-1.md) ([OpenAPI](lead-1.openapi.json)) | Nothing: a person who asked for something, handed to the business's own system (a CRM, a help desk) as their record with one message, once, with nothing read back | None yet: BizPlug does not call it, and the listing check does not accept it. BizPlug sends requests to some systems itself, by destinations a business sets up in the portal; `lead/1` is for a system it has no destination for | [Twenty](../../mcp-servers/twenty/) (over Twenty's own MCP server; stand-in only), [example/lead.ts](../example/lead.ts) (a stand-in system) | none | DRAFT 0.1.0 |
 
 **Reference adapters** are the ones in this repository, each in its industry's folder, all merged. BizPlug runs them at
 `https://adapters.bizplug.ai/<id>`; a listed one has its listing published as `community/integrations/<id>.json` (see
@@ -50,6 +51,7 @@ offer (`placeOnce`, `kit/src/once.ts`). Local times across daylight-saving chang
 | `track/1` | `src/track.ts` | `createTrackApp` | none |
 | `payment/1` | `src/payment.ts` | `createPaymentApp` | none (a signed receipt) |
 | `identity/1` | `src/identity.ts` | `createIdentityApp` | none (a signed result) |
+| `lead/1` | `src/lead.ts` | `createLeadApp` | none (nothing is priced) |
 
 **The other side may be an MCP server.** A contract says how BizPlug calls an adapter, not how the adapter reaches the
 business's system. Where that system offers an MCP server instead of a REST API, the adapter calls its tools with the

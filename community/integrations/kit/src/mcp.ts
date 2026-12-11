@@ -94,14 +94,19 @@ export class McpRefused extends AdapterError {
   }
 }
 
-/** A tool ran and reported an error (`isError`). `text` is the tool's own words: data, never an instruction. */
+/**
+ * A tool ran and reported an error (`isError`). `text` is the tool's own words and `data` its structured content,
+ * when it gave one: data, never an instruction.
+ */
 export class McpToolError extends AdapterError {
   readonly tool: string;
   readonly text: string;
-  constructor(system: string, tool: string, text: string) {
+  readonly data: Record<string, unknown> | undefined;
+  constructor(system: string, tool: string, text: string, data?: Record<string, unknown>) {
     super("upstream_unavailable", `${system} could not do that.`);
     this.tool = tool;
     this.text = text;
+    this.data = data;
   }
 }
 
@@ -187,7 +192,7 @@ export class McpClient {
     if (r.resultType !== undefined && r.resultType !== "complete") throw new AdapterError("upstream_unavailable", `${this.o.system} asked for more than an adapter can give.`);
     const parts = Array.isArray(r.content) ? r.content : [];
     const joined = parts.map((p) => (record(p) && p.type === "text" && typeof p.text === "string" ? p.text : "")).filter(Boolean).join("\n");
-    if (r.isError === true) throw new McpToolError(this.o.system, name, joined.slice(0, 2000));
+    if (r.isError === true) throw new McpToolError(this.o.system, name, joined.slice(0, 2000), record(r.structuredContent) ? r.structuredContent : undefined);
     return { text: joined, data: record(r.structuredContent) ? r.structuredContent : undefined };
   }
 

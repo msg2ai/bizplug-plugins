@@ -21,7 +21,9 @@ The first version with a number of its own to follow.
   in the earlier one with `initialize` and a session; answers as JSON or as an event stream; no redirect followed, a
   public https address only, an answer of at most 1 MB, BizPlug's deadlines. `McpRefused` and `McpToolError` for what
   the other side refuses. What it learned about a server is kept with `state`, `resume` and `remember`.
-  Run once against a real public server (2026-07-28 shape): tools listed, one called.
+  `McpToolError` carries the failed tool's structured answer (`data`) beside its words.
+  Run against real servers in both shapes: a public one (2026-07-28: tools listed, one called) and a Shopify store's
+  (the handshake, calls, a tool's error).
 - A folder for those adapters, [`mcp-servers/`](../mcp-servers/README.md), which is not an industry:
   `node kit/bin/new.ts <id> --industry mcp-servers`. Its page has the rules for such an adapter, which contract fits
   which kind of system, and the MCP servers worth an adapter.
@@ -29,6 +31,9 @@ The first version with a number of its own to follow.
 - [COMPATIBILITY.md](COMPATIBILITY.md): which plug-in version calls which contract, and so which plug-ins an adapter
   on each kit version works with.
 - [GUIDE.md](GUIDE.md#the-system-is-an-mcp-server): The system is an MCP server.
+- DRAFT [`lead/1`](contracts/lead-1.md) (`createLeadApp`, `readLead`, `src/lead.ts`, `example/lead.ts`): a person
+  who asked for something, handed to the business's own system once per lead id, nothing read back. BizPlug does
+  not call it yet. A first adapter over Twenty's own MCP server: [`mcp-servers/twenty/`](../mcp-servers/twenty/README.md).
 
 **Changed**
 

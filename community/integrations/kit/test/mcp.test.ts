@@ -90,7 +90,14 @@ test("mcp: 2026-07-28, no handshake: tools listed and called with the version in
 
 test("mcp: a tool that reports an error throws, with its words kept as data", async () => {
   const mcp = client(modern().fetch);
-  await assert.rejects(mcp.call("search_tickets", { id: "T-0" }), (e) => e instanceof McpToolError && e.tool === "search_tickets" && e.text === "No such ticket" && e.message === "Acme Desk could not do that.");
+  await assert.rejects(mcp.call("search_tickets", { id: "T-0" }), (e) => e instanceof McpToolError && e.tool === "search_tickets" && e.text === "No such ticket" && e.message === "Acme Desk could not do that." && e.data === undefined);
+  // What the tool says in structured form (which line, which code) is handed to the adapter with it.
+  const structured = client(async (_u, init) => {
+    const m = JSON.parse(init.body ?? "{}");
+    const result = m.method === "server/discover" ? { supportedVersions: ["2026-07-28"], capabilities: { tools: {} }, serverInfo: { name: "s", version: "1" } } : { resultType: "complete", isError: true, content: [{ type: "text", text: "no" }], structuredContent: { messages: [{ code: "item_unavailable", path: "$.add_items[1]" }] } };
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: m.id, result }), { status: 200, headers: { "content-type": "application/json" } });
+  });
+  await assert.rejects(structured.call("create_cart", {}), (e) => e instanceof McpToolError && JSON.stringify(e.data) === '{"messages":[{"code":"item_unavailable","path":"$.add_items[1]"}]}');
 });
 
 test("mcp: an older server: the handshake, its session on every request, answers read from a stream", async () => {
