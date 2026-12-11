@@ -21,6 +21,7 @@ The first version with a number of its own to follow.
   in the earlier one with `initialize` and a session; answers as JSON or as an event stream; no redirect followed, a
   public https address only, an answer of at most 1 MB, BizPlug's deadlines. `McpRefused` and `McpToolError` for what
   the other side refuses. What it learned about a server is kept with `state`, `resume` and `remember`.
+  Run once against a real public server (2026-07-28 shape): tools listed, one called.
 - A folder for those adapters, [`mcp-servers/`](../mcp-servers/README.md), which is not an industry:
   `node kit/bin/new.ts <id> --industry mcp-servers`. Its page has the rules for such an adapter, which contract fits
   which kind of system, and the MCP servers worth an adapter.

@@ -66,6 +66,7 @@ Write the stand-in (`test/helpers.ts`) as a `fetch` that answers JSON-RPC the wa
 | Both shapes of Streamable HTTP | The 2026-07-28 revision (no handshake; the version in `_meta` and the `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` headers) and 2025-03-26 to 2025-11-25 (`initialize`, a session id, a new session when the server ends one). It asks `server/discover` first and falls back to the handshake. |
 | Answers as JSON or as an event stream | The answer to its own request is picked out; notices and requests the server sends first are passed over. |
 | The limits an adapter needs | 3.5 seconds for a read and 12 for a write (BizPlug waits 8 and 20), 1 MB an answer, 500 tools, no redirect followed, a public https address only. |
+| Run against a real server | On 11 December 2026 it listed the tools of a public MCP server that asks for no sign-in (DeepWiki's, which speaks 2026-07-28) and called one. The earlier shape is tested against a stand-in only. |
 | Errors as the contracts give them | `unauthorized` for a 401 or 403, `upstream_unavailable` for the rest; `McpRefused` for a JSON-RPC error and `McpToolError` when a tool reports one, each with a fixed message and the server's own words kept apart. |
 
 | It leaves to you | |
@@ -98,10 +99,10 @@ Pick the contract by what the plug-in's customer does, as everywhere else:
 
 | The system | What a customer does | Contract | Can a business connect it today |
 | --- | --- | --- | --- |
-| Support desk | Sends a request, asks how a ticket stands | [`track/1`](../kit/contracts/track-1.md): `POST /v1/request`, `GET /v1/request/{id}`, `POST /v1/lookup` | Only a plug-in on the track engine (chambers, associations, utilities, government...). A support desk beside every industry's own contract needs BizPlug's side, which is not built. |
+| Support desk | Sends a request, asks how a ticket stands | [`track/1`](../kit/contracts/track-1.md): `POST /v1/request`, `GET /v1/request/{id}`, `POST /v1/lookup` | Only a plug-in on the track engine (chambers, associations, utilities, government...), and only with a server that can open a ticket for a customer. A support desk beside every industry's own contract needs BizPlug's side, which is not built. |
 | Parcel or order tracking | Looks up a shipment by its number and a second detail | `track/1`: `POST /v1/lookup` | As above. |
 | CRM | Sends an enquiry the business follows up | `track/1`: `POST /v1/request` | As above. Businesses already receive requests in their own channels without an adapter. |
-| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | Yes, for the order engine's industries. |
+| A shop's own MCP endpoint | Browses, gets a price, orders | [`order/1`](../kit/contracts/order-1.md) | For the order engine's industries: the catalog and a signed price, yes. An order finished on the shop's own checkout page (`partner_link`), not yet: BizPlug's order plug-ins place only `host_confirms`. |
 | Scheduling | Books a time | [`appt/1`](../kit/contracts/appt-1.md) | Yes, for the appointment engine's industries. |
 | A booking system for stays | Books nights | [`stay/1`](../../../integrations/stay-1.md) | Yes: hospitality, vacation rentals. |
 | Knowledge base, help centre search | Asks a question answered from articles | None | No contract covers it. |
@@ -110,16 +111,27 @@ Pick the contract by what the plug-in's customer does, as everywhere else:
 
 ## MCP servers worth an adapter
 
-Researched 11 December 2026, from search results and their summaries: no page below was read in full, and no server
-was called. **Vendor** means the address or the claim was on the vendor's own site; **Others** means only directories,
-comparison posts or a competitor said so. Confirm every row on the vendor's page the day you start, and add what you
-find to your adapter's README.
+Researched 11 December 2026. **Read** means the vendor's own page was read in full that day (Intercom, Shopify,
+AfterShip's public repository). Every other row comes from search results and their summaries: **Vendor** means the
+address or the claim was on the vendor's own site, **Others** that only directories, comparison posts or a competitor
+said so. Confirm every row on the vendor's page the day you start, and add what you find to your adapter's README.
+
+**Three were looked at closely, and none is an adapter yet.** Each row below says why:
+
+- **Intercom** cannot take a customer's request: none of its tools opens a conversation or a ticket, or writes to a
+  customer. `track/1` requires `submit`, so an adapter cannot be built on its MCP server alone.
+- **AfterShip's free tracking server** is not for this: its terms allow personal, non-commercial use and name
+  integrations as not permitted, its repository is archived, and its address answered 404 on 11 December 2026.
+- **Shopify's store endpoint** is the one made for a customer in a chat, and fits `order/1`. An order is finished on
+  the shop's own checkout page (`partner_link`), which BizPlug's order plug-ins do not use yet: they place an order
+  only as `host_confirms`. Until they do, such an adapter would show the catalog and sign a price, and the order
+  would still go to the shop as a request by email.
 
 ### Customer support
 
 | System | MCP server | Sign-in | Source | Note |
 | --- | --- | --- | --- | --- |
-| Intercom | `https://mcp.intercom.com/mcp` | OAuth | Vendor ([guide](https://developers.intercom.com/docs/guides/mcp)) | Streamable HTTP. |
+| Intercom | `https://mcp.intercom.com/mcp` (US), `https://mcp.eu.intercom.com/mcp` (EU); Australian workspaces not yet | OAuth, or the workspace's access token as `Authorization: Bearer` | Read ([guide](https://developers.intercom.com/docs/guides/mcp)) | 19 tools. It reads conversations, contacts, companies and help-centre articles (`get_conversation`, `search_articles`...) and writes only for teammates (`add_internal_note`, `update_conversation`, articles). **No tool opens a conversation or a ticket or replies to a customer**, so it cannot be `track/1`'s `submit`. A custom OAuth return address needs Intercom's allowlist. |
 | Plain | `https://mcp.plain.com/mcp` | OAuth | Vendor ([post](https://plain.com/blog/mcp-customer-support-2026)) | |
 | Pylon | `https://mcp.usepylon.com`, `https://mcp.eu.usepylon.com` | OAuth | Vendor ([post](https://www.usepylon.com/blog/customer-support-platforms-mcp)) | A US and an EU address. |
 | Zendesk, Freshdesk, Front, Help Scout | Not confirmed | | Others | Sources disagree on whether each has a server of its own. |
@@ -139,7 +151,8 @@ find to your adapter's README.
 
 | System | MCP server | Sign-in | Source | Note |
 | --- | --- | --- | --- | --- |
-| AfterShip (tracking) | `https://mcp.aftership.com/tracking/public` | None, by its listing | Others | Read-only tracking. A separate server covers an organization's own shipments and returns ([docs](https://www.aftership.com/docs/post-purchase-mcp/overview)). |
+| AfterShip (free tracking) | `https://mcp.aftership.com/tracking/public` | None | Read ([repository](https://github.com/AfterShip/tracking-and-returns-mcp), archived) | **Not for an adapter.** Its fair-use policy allows personal and non-commercial use and says integrations are not permitted. The address answered 404 on 11 December 2026. |
+| AfterShip (a merchant's own shipments) | `https://mcp.aftership.com/post-purchase` | The merchant's AfterShip account | Vendor ([docs](https://www.aftership.com/docs/post-purchase-mcp/overview)), not read | Listed with tools such as `list_shipments` and `get_shipment`: where a customer's order is, as `track/1`'s look-up. Its tools and sign-in were not read. |
 | Shippo | `https://mcp.shippo.com` | OAuth | Vendor ([docs](https://docs.goshippo.com/guides/mcp-server)) | Rates, labels, tracking. Labels cost money: reads only. |
 | Typeform | `https://api.typeform.com/mcp` | OAuth | Vendor ([page](https://www.typeform.com/developers/mcp/)) | A directory lists separate EU addresses. |
 | Jotform | `https://mcp.jotform.com` | OAuth | Vendor ([page](https://www.jotform.com/developers/mcp)) | |
@@ -148,7 +161,7 @@ find to your adapter's README.
 | Notion | `https://mcp.notion.com/mcp` | OAuth | Others | A knowledge base: no contract covers it. |
 | Twilio | Not confirmed | | Others | A hosted address is listed; whether it is for messaging or for documentation is unclear. |
 | Square | `https://mcp.squareup.com/mcp` | OAuth | Vendor ([docs](https://developer.squareup.com/docs/mcp)) | Beta. `order/1`, `appt/1`. Not in Italy or Qatar ([PLATFORMS.md](../PLATFORMS.md)). |
-| Shopify | `https://{store}/api/ucp/mcp` | An agent profile address on every request | Vendor ([docs](https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront)) | Catalog and cart for one store. A [Shopify adapter](../retail/shopify/) over its Admin API exists. |
+| Shopify (one store) | `https://{store}/api/ucp/mcp` | None for catalog, cart and checkout, at the lowest limits, which Shopify says are not for production; signed requests or a token for more. Every request names an agent profile, a JSON file at a public address (`meta.ucp-agent.profile`) | Read ([catalog](https://shopify.dev/docs/agents/catalog/storefront-catalog), [cart](https://shopify.dev/docs/agents/carts-and-checkout/cart-mcp), [limits](https://shopify.dev/docs/agents/profiles/auth-and-rate-limiting)) | `search_catalog`, `lookup_catalog`, `get_product` (prices in minor units, available or not, no stock count); `create_cart`, `get_cart`, `update_cart`, `cancel_cart` (totals, and a `continue_url` to the shop's checkout). Finishing an order in the chat needs a token and Shopify's permission; otherwise the customer finishes at `continue_url`. The business would connect with its store's address alone, where the [Shopify adapter](../retail/shopify/) over the Admin API needs an app's credentials. |
 | Hospitable | Vendor's own | The host's account | Vendor ([page](https://hospitable.com/airbnb-mcp)) | A [Hospitable adapter](../vacation-rentals/hospitable/) over its REST API exists. |
 | Stripe, PayPal | `https://mcp.stripe.com`, `https://mcp.paypal.com/mcp` | OAuth | Others | `payment/1` is not called by BizPlug yet. |
 
@@ -156,5 +169,5 @@ find to your adapter's README.
 Hostaway (community servers; both have adapters here over their REST APIs), and SendGrid, QuickBooks, Xero, Wix,
 Trustpilot and Yotpo (no vendor server was found).
 
-**Where to start.** AfterShip's public tracking server asks for no sign-in and only reads, so it is the shortest
-path to a working adapter here. Intercom is the support desk with the clearest documentation of its own.
+**Where to start.** Shopify's store endpoint, once BizPlug's order plug-ins can send a customer to the shop's own
+checkout page. For a support desk, look for one whose MCP server can open a ticket for a customer: Intercom's cannot.
