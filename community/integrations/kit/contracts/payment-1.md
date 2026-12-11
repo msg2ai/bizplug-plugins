@@ -106,7 +106,23 @@ receipt (§4) after the refund.
 - **One refund id, one refund**, for 24 hours: a repeat answers the receipt and refunds nothing more; the same id
   with another amount is `400`.
 
-## 7. Not in this draft
+## 7. Listing
+
+As a stay/1 listing with `"contract": "payment/1"`, `"spans": ["payments"]`, `"capabilities"` from `checkout`
+(required) and `refund`, and **`payment_hosts`**: one to five host names a payment page may be on. A caller uses the
+`url` of §3 only when it is https on one of them. A payment listing has no `checkout` and no `booking_hosts`: it books
+nothing.
+
+```json
+{ "contract": "payment/1", "spans": ["payments"], "capabilities": ["checkout", "refund"],
+  "payment_hosts": ["pay.example"] }
+```
+
+BizPlug's side of this (the listing check, and a checkout provider that calls §3, §4 and §6 in `test` mode only,
+used when the business has connected no other payment account) was in review at BizPlug on 11 December 2026 and is
+not released. Until it is, the listing check in this repository refuses a `payment/1` listing.
+
+## 8. Not in this draft
 
 - **A notice when a payment is made.** Nothing is pushed to BizPlug: a receipt is asked for.
 - **Proof from the payment system itself.** See §5.
