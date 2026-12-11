@@ -14,6 +14,7 @@ A card theme is five colours for a plug-in's card in ChatGPT. A business picks o
 | [`bakery.json`](bakery.json) | Bakery | Bart Cant - Rethink Labs |
 | [`belgium.json`](belgium.json) | Belgium | Bart Cant - Rethink Labs |
 | [`christmas.json`](christmas.json) | Christmas | Bart Cant - Rethink Labs |
+| [`eighties-computer.json`](eighties-computer.json) | 80's Computer | BizPlug |
 | [`italy.json`](italy.json) | Italy | Bart Cant - Rethink Labs |
 | [`jamaica.json`](jamaica.json) | Jamaica | Bart Cant - Rethink Labs |
 | [`mexico.json`](mexico.json) | Mexico | Bart Cant - Rethink Labs |
