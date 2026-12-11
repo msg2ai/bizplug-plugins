@@ -10,7 +10,7 @@ import { CONVEX_PATH, CONVEX_SECRET_ENV, CONVEX_TABLE } from "@/lib/convex-table
 import { SUPABASE_SQL, SUPABASE_TABLE } from "@/lib/supabase-table";
 
 export type AddonStatus = "included" | "setup" | "custom";
-export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "tables" | "scheduling" | "jobs" | "activities" | "rentals" | "records" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access";
+export type AddonGroup = "requests" | "workflow" | "chat" | "website" | "pms" | "pos" | "tables" | "scheduling" | "jobs" | "activities" | "rentals" | "records" | "ticketing" | "forms" | "payments" | "calendars" | "reviews" | "social" | "access" | "card";
 
 export type Addon = {
   id: string;
@@ -57,6 +57,7 @@ export const ADDON_STATUS_NOTE: Record<AddonStatus, string> = {
 export const ADDON_GROUP_HINT: Partial<Record<string, string>> = {
   "Where your customers' requests are sent": "When a customer sends a request from your plug-in, a copy goes to every tool you switch on here. These tools receive requests only: they do not bring your own information into the plug-in. That is done on the Data tab.",
   "Pass requests on with Zapier, Make or n8n": "Each of these three carries the same Webhook URL box: make the webhook in the tool you use, paste its URL there, and it is saved once for all three. They are separate products with their own plans, and some charge for webhooks or for the number of runs.",
+  "Activities in your card": "Things your customers do in your card beyond asking: answer a poll, take a short check, watch your clips, tick off your steps. They come from BizPlug's open-source activities kit (ACTIVITIES.md in the public plug-in repository). The ones marked Set up with you are ready; the ones marked Custom integration are ideas built for you on request.",
   "Property management systems (PMS)": "Your rooms or homes, open nights and prices read from your own booking system, through an integration a partner built for it. Each system that has one has its own tile below.",
 };
 
@@ -80,6 +81,7 @@ export const ADDON_GROUP_LABEL: Record<AddonGroup, string> = {
   reviews: "Directions and reviews",
   social: "Social media",
   access: "Who can use your plug-in",
+  card: "Activities in your card",
 };
 
 // Offered on every plug-in.
@@ -846,6 +848,63 @@ const TICKET_TAILOR: Addon = {
 
 export const GUIDED_ADDONS = { eventMeetings: EVENT_MEETINGS, passwordSignIn: PASSWORD_SIGN_IN, clerkSignIn: CLERK_SIGN_IN, stripeCheckout: STRIPE_CHECKOUT, checkoutCom: CHECKOUT_COM, skipcash: SKIPCASH, xendit: XENDIT, slack: SLACK, whatsapp: WHATSAPP, whatsappReady: WHATSAPP_READY, msg2aiAssistant: MSG2AI_ASSISTANT, googleCalendar: CALENDARS[0], teams: TEAMS, hubspot: HUBSPOT, twenty: TWENTY, notion: NOTION, trello: TRELLO, airtable: AIRTABLE, convex: CONVEX, supabase: SUPABASE, obsidian: OBSIDIAN, twilio: TWILIO, vonage: VONAGE, whatsappDirect: WHATSAPP_DIRECT, calendarLimit };
 
+// 0.122.0 (activities.ts): BizPlug's own activities in the card, from the open-source activities kit. The team turns
+// them on with the client's content (a team push keeps a profile's `activities`, published with the next publish).
+// Build mine is left out: it builds previews of BizPlug plug-ins, so it belongs to BizPlug's own.
+const ACTIVITIES_KIT = { label: "How activities work (ACTIVITIES.md)", href: "https://github.com/msg2ai/bizplug-plugins/blob/main/ACTIVITIES.md" };
+const activitySteps = (content: string, extra: string) => [
+  "Press Request, then request your deploy: your choice goes to BizPlug with it.",
+  `BizPlug asks you for its content (${content}) and sets it up with you. It is added to your card's menu with the next publish.`,
+  extra,
+  "It shows from plug-in version 0.122.0. If your plug-in runs an older version, press Upgrade on its Overview tab.",
+];
+const ACTIVITY_ADDONS: Addon[] = [
+  {
+    id: "activity-quick-poll", name: "Quick poll", group: "card", status: "setup",
+    what: "One question with a few answers in your card's menu. A customer answers and sees what everyone else said, as bars.",
+    needs: ["Your question and two to six answers."],
+    value: "Customers tell you what they think in one tap, and see they are not alone.",
+    steps: activitySteps("your question and its answers", "One answer counts per chat. A customer's answer reaches you only if they choose to send it and press Send."),
+    link: ACTIVITIES_KIT,
+  },
+  {
+    id: "activity-readiness-check", name: "Readiness check", group: "card", status: "setup",
+    what: "A few statements a customer rates, a score out of 100 with a band, and the three points to start with. They can share the score or send it to you.",
+    needs: ["Three to twelve statements about your field, and how much each one counts."],
+    value: "A customer sees where they stand in a few minutes, and you hear from the ones who want help.",
+    steps: activitySteps("your statements and their weights", "The score is worked out from your weights; nothing is made up. A score reaches you only if the customer sends it and presses Send. A shared page is not listed anywhere and is gone after 7 days."),
+    link: ACTIVITIES_KIT,
+  },
+  {
+    id: "activity-watch-and-listen", name: "Watch and listen", group: "card", status: "setup",
+    what: "Your own clips in your card: YouTube videos, or video and audio at your own https address, with chapters.",
+    needs: ["Up to eight clips: YouTube links, or video or audio files at https addresses."],
+    value: "Customers watch your how-tos and tours without leaving the chat.",
+    steps: activitySteps("your clips, a line about each and their chapters", "A clip plays only when the customer taps it. YouTube clips play in YouTube's privacy-enhanced player."),
+    link: ACTIVITIES_KIT,
+  },
+  {
+    id: "activity-step-by-step", name: "Step by step", group: "card", status: "setup",
+    what: "Your steps, with a link and the minutes each takes, that a customer ticks off in your card.",
+    needs: ["Up to twelve steps, each with an optional link and minutes."],
+    value: "Customers get through your sign-up, first visit or setup without calling you.",
+    steps: activitySteps("your steps, their links and minutes", "What a customer ticks stays in their card; BizPlug keeps none of it."),
+    link: ACTIVITIES_KIT,
+  },
+];
+// Ideas for activities (community/ideas_list.md in the public plug-in repository): not built, so each is custom work.
+const ACTIVITY_IDEAS_LINK = { label: "The ideas list (ideas_list.md)", href: "https://github.com/msg2ai/bizplug-plugins/blob/main/community/ideas_list.md" };
+const idea = (id: string, name: string, what: string, prepare: string[]): Addon => ({ id: `activity-idea-${id}`, name, group: "card", status: "custom", what, prepare, steps: CUSTOM_PROCESS, link: ACTIVITY_IDEAS_LINK });
+const ACTIVITY_IDEAS: Addon[] = [
+  idea("visible-to-ai", "Visible to AI check", "A visitor gives their website and gets a score for how well an AI assistant can read it (name, contact details, hours, prices, answers), with what is missing.", ["Who you offer it to, and what you want to hear from the ones who score low."]),
+  idea("build-and-claim", "Build-and-claim for members", "A member gives their website, sees a preview of their own plug-in card, and starts it with a one-time code.", ["Your member list, and where your members sign up."]),
+  idea("finder", "Right for me finder", "A few short questions, and the one of your options that fits best, with why. One tap sends the answers to you.", ["Your options, and the questions and answers that tell them apart."]),
+  idea("saved-checklist", "Saved checklist", "A list of steps a customer ticks off and finds again the next time, with how much is left.", ["Your steps, and whether you want to know where people stop."]),
+  idea("own-system", "Check with your own system", "A customer asks for something only your system knows (a repair status, a trip, a quote) and watches it happen step by step.", ["The system, and an https address of yours that answers a job."]),
+  idea("short-course", "Short course", "A few clips, the steps that go with them, and a short quiz with a score to share.", ["Your clips, steps and quiz questions."]),
+  idea("waitlist", "Tell me when", "A waitlist for something sold out or not open yet. The request reaches you; you confirm each place yourself.", ["What people wait for, and what you tell them when it opens."]),
+];
+
 /** The add-ons offered for a plug-in, by what its engine does. */
 export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservations?: boolean): Addon[] {
   // Slack, the WhatsApp button and the msg2ai assistant's number and join code are set up by the client alone. Ordering and booking on WhatsApp (msg2ai) already
@@ -858,7 +917,7 @@ export function addonsFor(engine: Engine, span?: Span, show?: boolean, reservati
   const direct = [...(engine === "stay" && span === "nights" ? [BOOKING_SITE, DIRECT_OFFERS] : []), ...partnerAddon(engine, span, reservations)];
   // Events (industry-functions.ts \`show\`): their own Ticket Tailor box office.
   const ticketing = show ? [EVENT_MEETINGS, TICKET_TAILOR, HUMANITIX, MY_REGISTRATION, LINKEDIN_APIFY] : [];
-  const base = [...ALWAYS, ...WORKFLOW_ADDONS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
+  const base = [...ALWAYS, ...WORKFLOW_ADDONS, ...ACTIVITY_ADDONS, ...ACTIVITY_IDEAS, SLACK, TEAMS, HUBSPOT, TWENTY, NOTION, TRELLO, AIRTABLE, SUPABASE, CONVEX, OBSIDIAN, TWILIO, VONAGE, WHATSAPP_DIRECT, WHATSAPP, concierge, WA_SURVEYS, ...direct, ...ticketing, FORMS, ...checkout, ...links, PASSWORD_SIGN_IN, CLERK_SIGN_IN];
   return engine === "appt" || engine === "stay" ? [...base, ...CALENDARS] : base;
 }
 
