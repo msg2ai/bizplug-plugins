@@ -1,0 +1,658 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BizPlug identity/1 (DRAFT)",
+    "version": "0.1.0-draft",
+    "description": "DRAFT, not served by BizPlug yet. The text is community/integrations/kit/contracts/identity-1.md, which wins where they disagree. BizPlug's signature is required on every call."
+  },
+  "servers": [
+    {
+      "url": "{base_url}",
+      "variables": {
+        "base_url": {
+          "default": "https://adapter.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "connection": [],
+      "signature": []
+    }
+  ],
+  "paths": {
+    "/v1/connect": {
+      "post": {
+        "summary": "Connect a business: the issuers it trusts",
+        "security": [
+          {
+            "signature": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Disconnect: the token never works again",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "The Test button and billing state",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/challenge": {
+      "post": {
+        "summary": "What a tool needs proven, and a nonce for one try",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenge"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/verify": {
+      "post": {
+        "summary": "An agent's credential, delegation and presentation against one challenge",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified with a signed result, or refused with a reason",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Verified"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Refused"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "connection": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The connection token the adapter issued (stay/1 \u00a72.1)"
+      },
+      "signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "BizPlug-Signature",
+        "description": "Compact JWS by BizPlug (stay/1 \u00a72.2), required on every call"
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "An error (stay/1 \u00a73)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_request",
+                  "unauthorized",
+                  "payment_required",
+                  "not_found",
+                  "unavailable",
+                  "upstream_unavailable"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Issuer": {
+        "type": "object",
+        "properties": {
+          "iss": {
+            "type": "string",
+            "format": "uri"
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "kty": {
+                  "const": "OKP"
+                },
+                "crv": {
+                  "const": "Ed25519"
+                },
+                "x": {
+                  "type": "string"
+                },
+                "kid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kty",
+                "crv",
+                "x"
+              ]
+            }
+          },
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,63}$"
+            }
+          }
+        },
+        "required": [
+          "iss",
+          "keys",
+          "claims"
+        ]
+      },
+      "ConnectRequest": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "properties": {
+              "issuers": {
+                "description": "The list, or the same as JSON text",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "$ref": "#/components/schemas/Issuer"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "issuers"
+            ]
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "ConnectAnswer": {
+        "type": "object",
+        "properties": {
+          "connection_token": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_token",
+          "label"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ChallengeRequest": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          },
+          "audience": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 300
+          },
+          "claims": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,63}$"
+            }
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          }
+        },
+        "required": [
+          "request_id",
+          "audience",
+          "claims",
+          "action"
+        ]
+      },
+      "Challenge": {
+        "type": "object",
+        "properties": {
+          "nonce": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{32}$"
+          },
+          "audience": {
+            "type": "string",
+            "format": "uri"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,63}$"
+            }
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "issuers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "nonce",
+          "audience",
+          "claims",
+          "action",
+          "issuers",
+          "expires_at"
+        ]
+      },
+      "VerifyRequest": {
+        "type": "object",
+        "properties": {
+          "nonce": {
+            "type": "string"
+          },
+          "credential": {
+            "type": "string",
+            "maxLength": 16384,
+            "description": "Compact JWS, EdDSA"
+          },
+          "delegation": {
+            "type": "string",
+            "maxLength": 16384,
+            "description": "Compact JWS, EdDSA"
+          },
+          "presentation": {
+            "type": "string",
+            "maxLength": 16384,
+            "description": "Compact JWS, EdDSA"
+          }
+        },
+        "required": [
+          "nonce",
+          "credential",
+          "delegation",
+          "presentation"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "identity_result"
+          },
+          "contract": {
+            "const": "identity/1"
+          },
+          "node_id": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string",
+            "format": "uri"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "subject": {
+            "type": "string",
+            "description": "One person at one plug-in; another plug-in gets another"
+          },
+          "issuer": {
+            "type": "string",
+            "format": "uri"
+          },
+          "agent": {
+            "type": "string",
+            "description": "Thumbprint of the agent's key"
+          },
+          "claims": {
+            "type": "object",
+            "additionalProperties": {
+              "const": true
+            }
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "kind",
+          "contract",
+          "node_id",
+          "request_id",
+          "audience",
+          "action",
+          "subject",
+          "issuer",
+          "agent",
+          "claims",
+          "verified_at",
+          "valid_until"
+        ]
+      },
+      "Verified": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "const": true
+          },
+          "result": {
+            "$ref": "#/components/schemas/Result"
+          },
+          "signature": {
+            "type": "object",
+            "properties": {
+              "jws": {
+                "type": "string",
+                "maxLength": 16384,
+                "description": "Compact JWS, EdDSA"
+              }
+            },
+            "required": [
+              "jws"
+            ]
+          }
+        },
+        "required": [
+          "verified",
+          "result",
+          "signature"
+        ]
+      },
+      "Refused": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "const": false
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "unknown_challenge",
+              "malformed",
+              "untrusted_issuer",
+              "bad_signature",
+              "expired",
+              "claim_not_proven",
+              "not_delegated",
+              "wrong_audience",
+              "action_not_allowed",
+              "amount_not_allowed"
+            ]
+          }
+        },
+        "required": [
+          "verified",
+          "reason"
+        ]
+      }
+    }
+  }
+}
