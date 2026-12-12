@@ -79,7 +79,7 @@ A theme may also decorate the card with `decor`: a band above the content (`head
 | A band (`header`, `divider`, `footer`) | `pattern`: `stripes`, `lines`, `serrated`, `dots`, `slant` (stripes side by side, lines stacked, a serrated edge of the first colour over the second, a row of dots, or slanted bands like a finish line). `colors`: 1 to 5 lower-case `#rrggbb` colours (exactly 2 for `serrated`). `motion`, optional: `shimmer`, `twinkle` |
 | A sticker | `shape`: `star`, `heart`, `diamond`, `circle`, `leaf`, `sun`; or `path`: your own outline as SVG path data on a 24 by 24 grid (letters, digits, spaces, commas, dots and minus signs, up to 1500 characters). `color`: one `#rrggbb` colour. Optional: `line` (true draws the outline as a line), `large` (true draws it larger) and `motion`: `twinkle`, `float`, `spin`, `flow`, `walk` (`flow` moves along a line; `walk` crosses the top of the card) |
 
-`decor` may also name a `style` for the card's own shapes: `sport` (slanted tabs and tags, titles in upper-case italics, a scoreboard date on events).
+`decor` may also name a `style` for the card's own shapes: `sport`, `terminal` (`sport`: slanted tabs and tags, titles in upper-case italics, a scoreboard date on events; `terminal`: an old green-screen computer, with a monospace font, glowing text, scanlines and square corners, dark in light mode too).
 
 And it may set the card's look, each by one name, drawn in the theme's own colours:
 

@@ -239,6 +239,15 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 [data-style=sport] .edate{border-radius:6px;background:#101317;color:#fff;border-bottom:3px solid var(--a1)}[data-style=sport] .edate small{color:rgba(255,255,255,.7)}
 [data-style=sport] .btn,[data-style=sport] .primary{border-radius:8px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:12.5px}
 [data-style=sport] .tile,[data-style=sport] .it{border-radius:10px}
+:root[data-style=terminal],:root[data-theme=light][data-style=terminal]{--fg:color-mix(in srgb,var(--a1) 30%,#e6ffe9);--muted:color-mix(in srgb,var(--a1) 55%,#6b7d70);--card:color-mix(in srgb,var(--a1) 5%,transparent);--card2:color-mix(in srgb,var(--a1) 10%,transparent);--line:color-mix(in srgb,var(--a1) 32%,transparent);--atext:var(--a1);color-scheme:dark}
+[data-style=terminal],[data-style=terminal] body,[data-style=terminal] button,[data-style=terminal] input,[data-style=terminal] textarea,[data-style=terminal] select{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace!important;letter-spacing:.01em}
+[data-style=terminal] body{text-shadow:0 0 5px color-mix(in srgb,var(--a1) 45%,transparent)}
+[data-style=terminal] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px),radial-gradient(130% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.55) 100%)}
+[data-style=terminal] *:not([class*="lay-"]):not(svg):not(svg *){border-radius:3px!important}
+[data-style=terminal] .head .t,[data-style=terminal] .bar-top h3,[data-style=terminal] h1,[data-style=terminal] h2,[data-style=terminal] h3{text-transform:uppercase;letter-spacing:.06em}
+[data-style=terminal] .btn,[data-style=terminal] .primary{text-transform:uppercase;letter-spacing:.06em;text-shadow:none}
+[data-style=terminal] input::placeholder,[data-style=terminal] textarea::placeholder{color:var(--muted);opacity:.8}
+[data-style=terminal] img:not([class*="lay-"]){filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(2.5) brightness(.9)}
 @keyframes dec-shim{from{background-position:120% 0}to{background-position:-120% 0}}@keyframes dec-tw{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes dec-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes dec-sp{to{transform:rotate(360deg)}}
 @keyframes dec-fw{to{stroke-dashoffset:-5}}@keyframes dec-wk{from{left:-40px}to{left:100%}}@keyframes dec-bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-1px)}}
@@ -1232,10 +1241,12 @@ function eventsScreen() {
   }
   return top0 + evFeatured(d) + month + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + rows + (flown ? evFly(flown) : "");
 }
-function decorTop() {
+// Under a layout that draws its own header the stickers are left out: they sit beside the business's name, which the
+// layout draws itself (often with its own picture), and without the name they would cover the full-screen bar.
+function decorTop(ownHead) {
   const d = decor();
   if (!d) return "";
-  const all = Array.isArray(d.stickers) ? d.stickers.slice(0, 3) : [];
+  const all = Array.isArray(d.stickers) && !ownHead ? d.stickers.slice(0, 3) : [];
   const still = all.filter((s) => s.motion !== "walk").map(decorSvg).join(""), walk = all.filter((s) => s.motion === "walk").map(decorSvg).join("");
   return decorBand(d.header, "top") + (walk ? '<div class="dwalk' + (all.some((s) => s.motion === "walk" && s.large) ? " big" : "") + '" aria-hidden="true">' + walk + "</div>" : "") + (still ? '<div class="stk n' + all.filter((s) => s.motion !== "walk").length + (all.some((s) => s.motion !== "walk" && s.large) ? " big" : "") + '" aria-hidden="true">' + still + "</div>" : "");
 }
@@ -3403,8 +3414,9 @@ function enterFx(app) {
   if (fresh) app.querySelectorAll(FX_ITEMS).forEach((el, i) => { el.classList.add("fxi"); el.style.setProperty("--i", String(Math.min(i, 10))); });
 }
 function applyTheme(mode) {
-  // A picked theme's named style (card-themes.ts): "sport" slants the tabs and tags.
-  if (decor() && decor().style === "sport") document.documentElement.dataset.style = "sport"; else delete document.documentElement.dataset.style;
+  // A picked theme's named style (card-themes.ts): "sport" slants the tabs and tags; "terminal" is a green screen.
+  const style = decor() && decor().style;
+  if (style === "sport" || style === "terminal") document.documentElement.dataset.style = style; else delete document.documentElement.dataset.style;
   applyFx();
   const t = p().theme, root = document.documentElement.style;
   if (!t) return;
@@ -3412,7 +3424,8 @@ function applyTheme(mode) {
   // A theme's own light background (cream, off-white) is the card's background in light mode too, with the tiles
   // tinted from it and the accent; a dark one gives way to white there.
   const own = mode === "light" && lightColour(t.bg);
-  if (mode !== "light" || own) root.setProperty("--bg", t.bg); else root.removeProperty("--bg");
+  // A terminal is a dark screen in light mode too.
+  if (mode !== "light" || own || style === "terminal") root.setProperty("--bg", t.bg); else root.removeProperty("--bg");
   if (own) {
     root.setProperty("--card", "color-mix(in srgb," + t.bg + " 93%," + t.a1 + ")");
     root.setProperty("--card2", "color-mix(in srgb," + t.bg + " 86%," + t.a1 + ")");
@@ -3474,11 +3487,11 @@ function render() {
     const right = opened ? '<div class="epane">' + evSheet(opened) + "</div>" : evHome() && (state.view === "menu" || state.view === "events") ? '<div class="splithint"><b>Choose an event on the left</b><span>Its details open here. Questions you send to ' + esc(AI()) + " are answered in the chat beside the card.</span></div>" : state.view === "menu"
       ? '<div class="splithint"><b>Choose something on the left</b><span>It opens here, with its details. Questions you send to ' + esc(AI()) + " are answered in the chat beside the card.</span></div>"
       : body;
-    app.innerHTML = decorTop() + '<div class="split"><div class="pane l">' + left + '</div><div class="pane r">' + right + "</div></div>" + decorBottom();
+    app.innerHTML = decorTop(menuHead) + '<div class="split"><div class="pane l">' + left + '</div><div class="pane r">' + right + "</div></div>" + decorBottom();
     app.classList.add("is-split");
   } else {
     app.classList.remove("is-split");
-    app.innerHTML = decorTop() + (ownHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus + body + (state.view === "menu" || homeNow ? menuEvents() + cardFooter() + contactBar() : "") + decorBottom();
+    app.innerHTML = decorTop(ownHead) + (ownHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus + body + (state.view === "menu" || homeNow ? menuEvents() + cardFooter() + contactBar() : "") + decorBottom();
   }
   // A side panel opens level with what was tapped when the card is taller than the screen (inline in ChatGPT the
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).

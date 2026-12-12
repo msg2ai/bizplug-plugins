@@ -24,8 +24,12 @@ export type CardThemeColors = { a1: string; a2: string; ink: string; bg: string;
  * one colour. Motion is one of the named ones and stops for people who turn motion off on their device.
  */
 export const DECOR_PATTERNS = ["stripes", "lines", "serrated", "dots", "slant"] as const;
-/** A named look for the card's own shapes: `sport` slants the tabs and tags and sets titles in upper-case italics. */
-export const DECOR_STYLES = ["sport"] as const;
+/**
+ * A named look for the card's own shapes: `sport` slants the tabs and tags and sets titles in upper-case italics;
+ * `terminal` is an old green-screen computer: a monospace font with glowing text, scanlines, square corners and
+ * upper-case titles, on the theme's dark background in light mode too.
+ */
+export const DECOR_STYLES = ["sport", "terminal"] as const;
 export const DECOR_BAND_MOTIONS = ["shimmer", "twinkle"] as const;
 export const DECOR_SHAPES = ["star", "heart", "diamond", "circle", "leaf", "sun"] as const;
 export const DECOR_STICKER_MOTIONS = ["twinkle", "float", "spin", "flow", "walk"] as const;
