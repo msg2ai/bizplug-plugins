@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync, type KeyObject } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { AdapterError, createCaller, delegate, issueCredential, MemoryKv, present, publicJwk, readChallenge, readIssuers, signJws, verifyJws, CREDENTIAL_TYP } from "../src/index.ts";
+import { AdapterError, createCaller, delegate, issueCredential, MemoryKv, present, publicJwk, readChallenge, readIssuers, signJws, verifyJws, ADDRESS_PARTS, CREDENTIAL_TYP, PROFILE_FIELDS, SESSION_REFUSALS } from "../src/index.ts";
 import { identity } from "../example/identity.ts";
 import { bizplugKey, clock, env } from "./helpers.ts";
 
@@ -165,7 +165,7 @@ test("identity/1 routes: every call signed; other calls are none of its", async 
 
 test("identity-1: a DRAFT OpenAPI file whose every reference resolves and whose paths are the kit's routes, named on its page", () => {
   const read = (name: string) => readFileSync(new URL(`../contracts/${name}`, import.meta.url), "utf8");
-  const routes = ["/v1/connect", "/v1/status", "/v1/challenge", "/v1/verify"];
+  const routes = ["/v1/connect", "/v1/status", "/v1/challenge", "/v1/verify", "/v1/session", "/v1/session/token"];
   const spec = JSON.parse(read("identity-1.openapi.json"));
   assert.equal(spec.openapi, "3.1.0");
   assert.match(spec.info.title, /\(DRAFT\)$/);
@@ -179,4 +179,12 @@ test("identity-1: a DRAFT OpenAPI file whose every reference resolves and whose 
   for (const route of routes) assert.ok(page.includes(route), `identity-1.md names ${route}`);
   const reasons = spec.components.schemas.Refused.properties.reason.enum;
   for (const reason of reasons) assert.ok(page.includes(reason), `identity-1.md names ${reason}`);
+  // The sign-in page (§8): its refusals are the kit's and are named on the page, and the profile is the fixed list.
+  assert.deepEqual(spec.components.schemas.SessionRefused.properties.reason.enum, [...SESSION_REFUSALS]);
+  for (const reason of SESSION_REFUSALS) assert.ok(page.includes(`\`${reason}\``), `identity-1.md names ${reason}`);
+  assert.deepEqual(spec.components.schemas.ProfileField.enum, [...PROFILE_FIELDS]);
+  assert.deepEqual(Object.keys(spec.components.schemas.Profile.properties), ["name", "email", "email_verified", "phone", "phone_verified", "address", "locale"]);
+  assert.deepEqual(Object.keys(spec.components.schemas.Profile.properties.address.properties), [...ADDRESS_PARTS]);
+  assert.equal(spec.components.schemas.Profile.additionalProperties, false);
+  assert.ok(page.includes("identity_hosts"));
 });

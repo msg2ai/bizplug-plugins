@@ -7,17 +7,21 @@
  *   presentation  the agent's key signs this one challenge, so nothing it shows can be shown again
  *
  * Everything fails closed: whatever cannot be checked is not verified. Revocation of a credential or a delegation is
- * not checked in this draft; their end times are the only limit (contracts/identity-1.md §8).
+ * not checked in this draft; their end times are the only limit (contracts/identity-1.md §9).
+ *
+ * A person, who carries no such documents, signs in on a page instead (identity-session.ts, contracts/identity-1.md
+ * §8): POST /v1/session, the adapter's own page, POST /v1/session/token. Both ways end in the same signed result.
  *
  * BizPlug does not call identity/1 yet.
  */
 import { createHash, randomBytes } from "node:crypto";
 import { b64u, fromB64u } from "./b64.ts";
-import { bad } from "./errors.ts";
+import { AdapterError, bad } from "./errors.ts";
 import { signJws, thumbprint, verifyJws, type Jwk } from "./jws.ts";
 import { createContractApp, json, within, type Handler } from "./app.ts";
 import { isoSeconds, publicHttps } from "./stay.ts";
 import { getJson, setJson } from "./store.ts";
+import { SESSION_MS, cleanProfile, identitySessions, pageOnHosts, readSession, type SessionRefusal, type SessionRequest, type SignedIn } from "./identity-session.ts";
 import type { Conn, Kit } from "./kit.ts";
 
 export const CREDENTIAL_TYP = "identity-credential+jwt";
@@ -214,34 +218,73 @@ export function checkPresentation(input: {
   return { verified: true, subject: input.subjectName(issuer.iss, cred.payload.sub, ch.audience), issuer: issuer.iss, agent: agent.kid!, claims };
 }
 
-export type IdentityAdapter = {
-  connect: (body: Record<string, unknown>) => Promise<Response>;
-  status: (conn: Conn<IdentityConnection>) => Promise<Response>;
+/** The sign-in page of an adapter (identity/1 §8). `K` is what it keeps for a session, `P` what its page hands over. */
+export type IdentitySessionAdapter<T extends object, K = unknown, P = unknown> = {
+  /** The hosts the page may be on: the listing's `identity_hosts`. Default: the adapter's own host. */
+  hosts?: string[];
+  /**
+   * POST /v1/session. Answers the page's address for this sign-in, and whatever the adapter needs again (`keep`:
+   * sealed in the store until the session ends, never shown). Throw `bad(...)` when this connection cannot prove a
+   * claim that is asked. The page itself is the adapter's own (`pages`); when the person is done there it calls
+   * `identitySessions(kit).finish(id, proof)` and sends them to the address that answers.
+   */
+  open: (conn: Conn<T>, request: SessionRequest, session: { id: string; expiresAt: number }) => Promise<{ url: string; keep?: K }>;
+  /**
+   * POST /v1/session/token. Who signed in, from what the page handed over, asked of the identity provider now; or
+   * why not. Called once per session. The kit makes the result: the subject, only the claims and fields asked.
+   */
+  result: (conn: Conn<T>, request: SessionRequest, keep: K, proof: P) => Promise<SignedIn | { refused: SessionRefusal }>;
+};
+
+export type IdentityAdapter<T extends object = IdentityConnection, K = unknown, P = unknown> = {
+  connect?: (body: Record<string, unknown>) => Promise<Response>;
+  connectToken?: (body: Record<string, unknown>) => Promise<Response>;
+  disconnected?: (conn: Conn<T>) => void | Promise<void>;
+  status: (conn: Conn<T>) => Promise<Response>;
+  /** The issuers a connection trusts for an agent's proof (§2). Default: the connection's own `issuers`, when it has them. */
+  issuers?: (conn: Conn<T>) => TrustedIssuer[];
+  /** A page where a person signs in (§8). Leave out when the adapter only checks what agents bring. */
+  session?: IdentitySessionAdapter<T, K, P>;
+  /** Pages of the adapter's own under base_url, outside /v1: the sign-in page and where the provider sends the person back. */
+  pages?: (req: Request, url: URL, path: string) => Promise<Response | null>;
   deadlines?: { read: number; write: number };
 };
 
 /**
- * identity/1's routes. The kit does the checking itself, so every adapter checks alike: an adapter gives only how a
- * business connects. BizPlug's signature is required on every call.
+ * identity/1's routes. The kit does the checking itself, so every adapter checks alike: an adapter gives how a
+ * business connects, and, for a sign-in page, the page and who signed in on it. BizPlug's signature is required on
+ * every call.
  */
-export function createIdentityApp(kit: Kit<IdentityConnection>, adapter: IdentityAdapter): Handler {
+export function createIdentityApp<T extends object = IdentityConnection, K = unknown, P = unknown>(kit: Kit<T>, adapter: IdentityAdapter<T, K, P>): Handler {
   const subjectName = (issuer: string, sub: string, audience: string) => kit.secrets.name("identity-subject", issuer, sub, audience);
+  const sessions = identitySessions<K, P>(kit);
+  const hosts = adapter.session?.hosts ?? [kit.host];
 
-  async function challenge(conn: Conn<IdentityConnection>, body: Obj): Promise<Response> {
+  /** Whom this connection trusts for an agent's proof. None: it has no challenge to give. */
+  function trusted(conn: Conn<T>): TrustedIssuer[] {
+    const own = (conn as { issuers?: unknown }).issuers;
+    const issuers = adapter.issuers ? adapter.issuers(conn) : Array.isArray(own) ? (own as TrustedIssuer[]) : [];
+    if (!issuers.length) throw new AdapterError("not_found", "This connection checks no agent's proof.");
+    return issuers;
+  }
+
+  async function challenge(conn: Conn<T>, body: Obj): Promise<Response> {
+    const issuers = trusted(conn);
     const ch = readChallenge(body);
-    const unknown = ch.claims.filter((c) => !conn.issuers.some((i) => i.claims.includes(c)));
+    const unknown = ch.claims.filter((c) => !issuers.some((i) => i.claims.includes(c)));
     if (unknown.length) throw bad(`No trusted issuer can prove ${unknown.join(", ")}.`);
     const nonce = b64u(randomBytes(24));
     await setJson(kit.store, `challenge:${nonce}`, { conn: conn.id, ch }, CHALLENGE_MS);
-    return json(200, { nonce, audience: ch.audience, claims: ch.claims, action: ch.action, issuers: conn.issuers.map((i) => i.iss), expires_at: isoSeconds(kit.now() + CHALLENGE_MS) });
+    return json(200, { nonce, audience: ch.audience, claims: ch.claims, action: ch.action, issuers: issuers.map((i) => i.iss), expires_at: isoSeconds(kit.now() + CHALLENGE_MS) });
   }
 
-  async function verify(conn: Conn<IdentityConnection>, body: Obj): Promise<Response> {
+  async function verify(conn: Conn<T>, body: Obj): Promise<Response> {
+    const issuers = trusted(conn);
     const nonce = typeof body.nonce === "string" && /^[A-Za-z0-9_-]{32}$/.test(body.nonce) ? body.nonce : "";
     const kept = nonce ? await getJson<{ conn: string; ch: Challenge }>(kit.store, `challenge:${nonce}`) : null;
     // One try per challenge, right or wrong: `add` is true for exactly one caller.
     if (!kept || kept.conn !== conn.id || !(await kit.store.add(`tried:${nonce}`, "", CHALLENGE_MS))) return json(200, { verified: false, reason: "unknown_challenge" });
-    const outcome = checkPresentation({ issuers: conn.issuers, challenge: kept.ch, nonce, credential: body.credential, delegation: body.delegation, presentation: body.presentation, now: kit.now(), subjectName });
+    const outcome = checkPresentation({ issuers, challenge: kept.ch, nonce, credential: body.credential, delegation: body.delegation, presentation: body.presentation, now: kit.now(), subjectName });
     if (!outcome.verified) return json(200, outcome);
     const result = {
       kind: "identity_result",
@@ -260,15 +303,66 @@ export function createIdentityApp(kit: Kit<IdentityConnection>, adapter: Identit
     return json(200, { verified: true, result, signature: { jws: signJws(result, kit.cfg.signingKey, kit.cfg.publicKey.kid!) } });
   }
 
-  return createContractApp<IdentityConnection>(kit, {
+  /** §8.1: a page for one sign-in. Only ever on a host the adapter names, so a caller can hold it to its listing. */
+  async function session(conn: Conn<T>, body: Obj): Promise<Response> {
+    const page = adapter.session;
+    if (!page) throw new AdapterError("not_found", "This adapter has no sign-in page.");
+    const request = readSession(body, kit.cfg.local);
+    const id = sessions.newId();
+    const expiresAt = kit.now() + SESSION_MS;
+    const made = await page.open(conn, request, { id, expiresAt });
+    if (!pageOnHosts(made.url, hosts) && !(kit.cfg.local && made.url.startsWith(`${kit.base}/`))) throw new AdapterError("upstream_unavailable", "The adapter gave no sign-in page on a host of its own.");
+    await sessions.put(conn, id, request, made.keep as K, expiresAt);
+    return json(200, { id, url: made.url, expires_at: isoSeconds(expiresAt) });
+  }
+
+  /** §8.3: the one-time code for a signed result. One try per code, right or wrong. */
+  async function sessionToken(conn: Conn<T>, body: Obj): Promise<Response> {
+    const page = adapter.session;
+    if (!page) throw new AdapterError("not_found", "This adapter has no sign-in page.");
+    const no = (reason: SessionRefusal) => json(200, { verified: false, reason });
+    const got = await sessions.redeem(conn, body.code);
+    if (!got) return no("unknown_session");
+    const who = await page.result(conn, got.request, got.keep, got.proof);
+    if ("refused" in who) return no(who.refused);
+    if (typeof who.issuer !== "string" || !who.issuer || who.issuer.length > 300 || /[\u0000-\u001f]/.test(who.issuer) || typeof who.sub !== "string" || !who.sub) return no("malformed");
+    // Only what was asked comes back, and a claim only when the provider says yes.
+    const has = isObj(who.claims) ? who.claims : {};
+    const claims: Record<string, true> = {};
+    for (const name of got.request.claims) {
+      if (!Object.hasOwn(has, name) || has[name] !== true) return no("claim_not_proven");
+      claims[name] = true;
+    }
+    const result = {
+      kind: "identity_result",
+      contract: "identity/1",
+      node_id: kit.cfg.listingId,
+      request_id: got.request.request_id,
+      audience: got.request.audience,
+      subject: subjectName(who.issuer, who.sub, got.request.audience),
+      issuer: who.issuer,
+      claims,
+      profile: cleanProfile(who.profile, got.request.profile),
+      verified_at: isoSeconds(kit.now()),
+      valid_until: isoSeconds(kit.now() + RESULT_MS),
+    };
+    return json(200, { verified: true, result, signature: { jws: signJws(result, kit.cfg.signingKey, kit.cfg.publicKey.kid!) } });
+  }
+
+  return createContractApp<T>(kit, {
     contract: "identity/1",
     signed: ["/v1/"],
     connect: adapter.connect,
+    connectToken: adapter.connectToken,
+    disconnected: adapter.disconnected,
+    pages: adapter.pages,
     deadlines: adapter.deadlines,
     route(conn, m, path, _url, body, d) {
       if (path === "/v1/status" && m === "GET") return within(d.read, adapter.status(conn));
       if (path === "/v1/challenge" && m === "POST") return within(d.read, challenge(conn, body));
       if (path === "/v1/verify" && m === "POST") return within(d.read, verify(conn, body));
+      if (path === "/v1/session" && m === "POST") return within(d.write, session(conn, body));
+      if (path === "/v1/session/token" && m === "POST") return within(d.write, sessionToken(conn, body));
       return null;
     },
   });

@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-oidc",
+  "version": "0.1.0",
+  "description": "An open-source adapter that lets a person sign in to a BizPlug plug-in with any identity provider that speaks OpenID Connect, by BizPlug's identity/1 contract (DRAFT): a sign-in page, a one-time code, a signed result with the profile fields asked.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

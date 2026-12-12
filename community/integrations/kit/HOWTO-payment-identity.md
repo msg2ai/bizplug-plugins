@@ -16,6 +16,7 @@ cd bizplug-plugins/community/integrations/kit
 | Connect a payment system to BizPlug plug-ins | [Part 1](#part-1-payment1) |
 | Check what an agent may do for a person | [Part 2](#part-2-identity1), "Write an adapter" |
 | Build an agent that proves something about its user | [Part 2](#part-2-identity1), "Build the agent's side" |
+| Let a person sign in with the identity provider they already use | [Part 2](#part-2-identity1), "A sign-in page for a person" |
 
 ## Part 1: `payment/1`
 
@@ -284,6 +285,54 @@ When a check fails, `reason` says why:
 | `amount_not_allowed` | Over `max_amount`, another currency, or no `max_amount` at all. No limit means no spending. |
 | `expired` | A document is past its `exp`, or the presentation was signed over 5 minutes ago. |
 | `malformed` | A document is missing or is not the kind its place expects. |
+
+### A sign-in page for a person
+
+A person in ChatGPT or Claude carries no documents. They sign in on a page, at the provider where they already have
+an account, and the plug-in is told who it was, with the profile fields it asked for
+([identity-1.md §8](contracts/identity-1.md)). If the provider speaks OpenID Connect there is nothing to write: the
+[OpenID Connect adapter](../identity/oidc/README.md) takes an issuer address, a client id and its secret. For
+anything else (a member system, a wallet), an adapter adds two functions and its own page:
+
+```ts
+import { createIdentityApp, identitySessions } from "../kit/src/index.ts";
+
+type Keep = { state: string };            // what your adapter needs again: sealed in the store until the session ends
+type Proof = { code: string };            // what your page hands over when the person is done
+const sessions = identitySessions<Keep, Proof>(kit);
+
+const handle = createIdentityApp<Connection, Keep, Proof>(kit, {
+  connect, status,
+  session: {
+    // POST /v1/session: where the person goes. The kit refuses a page that is not on your own host
+    // (or the hosts you name in `hosts`, which are your listing's identity_hosts).
+    open: async (conn, request, session) => ({ url: `${kit.base}/signin/${session.id}`, keep: { state: newState() } }),
+    // POST /v1/session/token: ask your provider who it was, now. Return what it holds; the kit passes on only the
+    // claims and the profile fields that were asked, and makes the subject.
+    result: async (conn, request, keep, proof) => {
+      const person = await provider.whoSignedIn(conn, proof.code);
+      if (!person) return { refused: "provider_refused" };
+      return { issuer: "https://members.acme.example", sub: person.id, claims: { member: person.active }, profile: { name: { given: person.first, family: person.last }, email: person.email, email_verified: person.emailChecked } };
+    },
+  },
+  // Your page, and where your provider sends the person back. When they are done:
+  //   const to = await sessions.finish(id, { code });   // or sessions.cancel(id) when they gave up
+  //   redirect the browser to `to`: return_url with the kit's one-time code, or with error=access_denied
+  pages,
+});
+```
+
+[example/identity-signin.ts](example/identity-signin.ts) is a whole one, around a stand-in. What to keep in mind:
+
+- **Keep nothing about the person.** Hand the kit a `proof` your provider can be asked about again (its own
+  one-time code), not the person's details. `keep` and `proof` are sealed in the store for minutes.
+- **The profile is a fixed list**: name, email, phone, address, locale. Whatever else you return is dropped, a field
+  that was not asked is dropped, and only `true` is verified. There is no way to pass a birth date or a photo on.
+- **One session, one code, one try.** `finish` answers once; `POST /v1/session/token` answers once per code.
+
+`reason` at `POST /v1/session/token`: `unknown_session` (no such code, 2 minutes over, or used), and whatever your
+`result` refused with: `provider_refused`, `malformed`, `untrusted_issuer`, `bad_signature`, `wrong_audience`,
+`expired`, `wrong_session`, `claim_not_proven`. [test/identity-session.test.ts](test/identity-session.test.ts) covers the kit's part.
 
 ### Test
 
