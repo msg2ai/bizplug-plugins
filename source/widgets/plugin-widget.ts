@@ -243,6 +243,10 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 [data-style=terminal],[data-style=terminal] body,[data-style=terminal] button,[data-style=terminal] input,[data-style=terminal] textarea,[data-style=terminal] select{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace!important;letter-spacing:.01em}
 [data-style=terminal] body{text-shadow:0 0 5px color-mix(in srgb,var(--a1) 45%,transparent)}
 [data-style=terminal] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px),radial-gradient(130% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.55) 100%)}
+/* While a video plays, nothing is drawn over it and the menu beside it holds still: an overlay across the card, or
+   a layout that keeps animating, makes the browser blend every frame of the video and it stutters. */
+[data-style=terminal] body:has(:is(.player iframe,.act-stage iframe,.act-stage video))::after{display:none}
+body:has(:is(.player iframe,.act-stage iframe,.act-stage video)) [class*="lay-"],body:has(:is(.player iframe,.act-stage iframe,.act-stage video)) [class*="lay-"]::before,body:has(:is(.player iframe,.act-stage iframe,.act-stage video)) [class*="lay-"]::after{animation-play-state:paused!important}
 [data-style=terminal] *:not([class*="lay-"]):not(svg):not(svg *){border-radius:3px!important}
 [data-style=terminal] .head .t,[data-style=terminal] .bar-top h3,[data-style=terminal] h1,[data-style=terminal] h2,[data-style=terminal] h3{text-transform:uppercase;letter-spacing:.06em}
 [data-style=terminal] .btn,[data-style=terminal] .primary{text-transform:uppercase;letter-spacing:.06em;text-shadow:none}
