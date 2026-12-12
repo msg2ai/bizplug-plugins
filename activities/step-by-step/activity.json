@@ -4,8 +4,8 @@
   "name": "Step by step",
   "summary": "A list of steps the business publishes, each with what to do, a link and the minutes it takes. The person ticks them off and sees how far they are.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.122.0",
-  "uses": [],
+  "needs": "0.125.0",
+  "uses": ["claim"],
   "menu": { "title": "Step by step", "description": "Every step, with a link and the time it takes.", "ask": "What are the steps to get started?" },
   "data": [
     {
@@ -17,16 +17,18 @@
         { "key": "step", "label": "Step", "type": "text", "required": true, "example": "Create your account" },
         { "key": "what", "label": "What to do", "type": "longtext", "example": "Sign up with your work email." },
         { "key": "link", "label": "Link", "type": "url", "example": "https://www.example.com/start" },
-        { "key": "minutes", "label": "Minutes", "type": "number", "example": "3" }
+        { "key": "minutes", "label": "Minutes", "type": "number", "example": "3" },
+        { "key": "key", "label": "Ticked by itself when", "type": "text", "example": "" }
       ]
     }
   ],
   "tools": [
-    { "name": "get_steps", "title": "Steps", "does": "Return the business's published steps, in order, each with what to do, a link and its minutes.", "capability": "data", "op": "rows", "dataset": "steps", "reads": true }
+    { "name": "get_steps", "title": "Steps", "does": "Return the business's published steps, in order, each with what to do, a link and its minutes.", "capability": "data", "op": "rows", "dataset": "steps", "reads": true },
+    { "name": "get_progress", "title": "Progress", "does": "Return which steps the person has reached with the code they saved in this chat, by step name, and the address their first step opens. Nothing when no code was saved.", "capability": "claim", "op": "status", "reads": true }
   ],
   "start": "steps",
   "cover": "steps",
   "screens": [
-    { "id": "steps", "kind": "custom", "title": "Step by step", "load": "get_steps" }
+    { "id": "steps", "kind": "custom", "title": "Step by step", "load": "get_steps", "refresh": { "tool": "get_progress", "every": 30000 } }
   ]
 }

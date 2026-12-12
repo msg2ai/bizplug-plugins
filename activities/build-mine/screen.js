@@ -78,7 +78,11 @@ function render(ctx) {
       : '<button class="act-build-mine-link" data-act-ui="alt:1">Not your industry?</button>'
     : "";
 
+  // Saved by the card itself when the build was ready: the code that starts their plug-in in the portal.
+  var kept = ctx.results.claim_build;
+  var savedLine = !ctx.classic && kept && kept.code ? '<div class="act-build-mine-saved">' + ctx.icon("check") + "<span>Saved for " + h(kept.expires_in_days || 7) + " days · your code <b>" + h(kept.code) + "</b></span></div>" : "";
   return (
+    savedLine +
     '<div class="act-build-mine-label">Preview · from ' + h(host) + " · nothing is published</div>" +
     '<div class="act-build-mine-frame"' + tint + ">" + head + chips + menu + panel + "</div>" + switcher
   );

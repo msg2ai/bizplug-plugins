@@ -16,3 +16,10 @@
 .act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:act-step-by-step-in .35s ease both}
 @keyframes act-step-by-step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:none}}
+.act-step-by-step-timer{margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.act-step-by-step-timer .act-btn{width:auto;padding-inline:22px}
+.act-step-by-step-timer b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--fg)}
+.act-step-by-step-timer svg{color:var(--a1);flex:none}
+.act-step-by-step-timer.on{border-color:var(--a1)}
+.act-step-by-step-reset{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.act-step-by-step-tick[role=img]{cursor:default}

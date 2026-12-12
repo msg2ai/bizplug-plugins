@@ -72,6 +72,10 @@ export type Screen = {
   /** form: fixed values sent with what the person typed, with {placeholders} from the results. */
   args?: Record<string, string>;
   chime?: boolean;
+  /** A short mark under the title, with {placeholders} from the results; drawn only when each of them has a value. */
+  badge?: string;
+  /** A tool that reads, called again while the screen is open (at most every 15 seconds) and when the person comes back to the chat. */
+  refresh?: { tool: string; every?: number };
   buttons?: Button[];
 };
 export type Activity = {
@@ -111,7 +115,7 @@ export const CAPABILITIES: Record<string, { ops: Record<string, { reads: boolean
   share: { what: "A page for one result, to pass on: not indexed, gone after 7 days.", ops: { create: { reads: false, needs: ["of"] } } },
   handoff: { what: "Sends a result to the business, once the person has seen it and said yes.", ops: { send: { reads: false, needs: [] } } },
   mail: { what: "Emails the person their own result, from the platform, once they have seen what goes out and said yes.", restricted: true, ops: { send: { reads: false, needs: ["of", "mail"] } } },
-  claim: { what: "Keeps a result for 7 days under a one-time code the person enters in the platform's portal, signed in, to start from it.", restricted: true, ops: { create: { reads: false, needs: ["of"] } } },
+  claim: { what: "Keeps a result for 7 days under a one-time code the person enters in the platform's portal, signed in, to start from it.", restricted: true, ops: { create: { reads: false, needs: ["of"] }, status: { reads: true, needs: [] } } },
 };
 /** Runners only BizPlug's own activities may name at first. */
 export const RESTRICTED_RUNNERS = ["page-reader"];
@@ -340,6 +344,15 @@ export class Kit {
         this.claims.set(raw, { activity: this.activity.id, result: of, at: Date.now() });
         const shown = `${raw.slice(0, 5)}-${raw.slice(5)}`;
         return { code: shown, claim_url: `${this.opts.origin ?? "http://localhost:4173"}/claim?code=${shown}`, expires_in_days: 7 };
+      }
+      // What became of the code this chat saved: here only the code and when the steps were first opened. On BizPlug
+      // `done` also names the steps the portal says are reached (signup, industry, data, requests, test, production).
+      case "claim.status": {
+        const latest = [...this.claims.keys()].pop();
+        if (!latest) return { code: null };
+        const shown = `${latest.slice(0, 5)}-${latest.slice(5)}`;
+        const prior = s.last[tool.name] as Result | undefined;
+        return { code: shown, start_url: `${this.opts.origin ?? "http://localhost:4173"}/claim?code=${shown}`, started_at: prior?.code === shown && Number(prior.started_at) ? Number(prior.started_at) : Date.now(), done: {} };
       }
     }
     return { error: `The kit has no ${key}.` };

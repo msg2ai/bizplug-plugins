@@ -39,3 +39,6 @@
 .act-build-mine .act-build-mine-steps{display:grid;gap:10px;margin:0;padding-left:22px}
 .act-build-mine .act-build-mine-steps b{display:block;font-size:14.5px}
 .act-build-mine .act-build-mine-steps small{display:block;font-size:13px;color:var(--muted)}
+.act-build-mine-saved{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted)}
+.act-build-mine-saved svg{color:var(--a1);flex:none}
+.act-build-mine-saved b{color:var(--fg);letter-spacing:.04em}

@@ -8,5 +8,5 @@
       { "step": "Try it", "what": "Open it in the chat and ask it a question.", "link": "", "minutes": "10" }
     ]
   },
-  "walk": [["get_steps", {}]]
+  "walk": [["get_steps", {}], ["get_progress", {}]]
 }

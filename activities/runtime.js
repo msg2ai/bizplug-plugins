@@ -7,6 +7,9 @@
 //                                inputs, data-act-form to send the inputs of the nearest [data-act-fields],
 //                                and data-act-then="<screen>" to open a screen once it has answered
 //   data-act-ui="key:value"      keep a small value for the screen (a tab, the open clip) and draw again;
+//                                the value {now} keeps the time of the tap, in milliseconds;
+//   data-act-clock="1765432100000"  a running clock: the runtime writes the minutes and seconds since that time
+//                                (a value kept with {now}) into the element, every second;
 //                                several with ";", an empty value clears it
 //   data-act-seek="<seconds>"    jump the clip that is playing to that time
 //   data-href="https://..."      open an address (with the host's permission)
@@ -195,7 +198,7 @@
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
-      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
+      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
     },
   };
   // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
@@ -222,6 +225,18 @@
     }).join("");
   }
 
+  // A screen's badge, e.g. "Challenge completed in {_card.won} seconds": drawn only when every {value} in it is there.
+  function badge(sc, st) {
+    if (!sc.badge || st.activity.classic) return "";
+    var missing = false;
+    String(sc.badge).replace(/\{([a-z0-9_.]+)\}/gi, function (_, p) {
+      var v = at(st.results, p);
+      if (v === undefined || v === null || v === "") missing = true;
+      return "";
+    });
+    return missing ? "" : '<div class="act-badge">' + ICON.check + "<span>" + h(fill(sc.badge, st.results)) + "</span></div>";
+  }
+
   /** The whole activity card for one state, as HTML. */
   function render(st) {
     var a = st.activity;
@@ -242,6 +257,7 @@
       '<div class="act' + (st.busy ? " busy" : "") + '" data-screen="' + h(sc.id) + '">' +
       '<div class="act-head">' + (sc.id !== a.start ? '<button class="act-back" data-act-go="' + h(a.start) + '" aria-label="Back to the start">' + ICON.back + "</button>" : "") +
       '<div><div class="act-kicker">' + h(st.business.name) + "</div><h2>" + h(fill(sc.title || a.menu.title || a.name, st.results)) + "</h2></div></div>" +
+      (st.confirm ? "" : badge(sc, st)) +
       (st.error ? '<p class="act-error" role="alert">' + h(st.error) + "</p>" : "") +
       body +
       "</div>"
@@ -257,6 +273,8 @@
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;
+    var refreshTimer = null;
+    var onShow = null;
     var audio = null;
 
     function draw() {
@@ -275,8 +293,20 @@
         f.src = "https://www.youtube-nocookie.com/embed/" + yt.getAttribute("data-act-youtube") + "?playsinline=1&rel=0&autoplay=1";
         yt.appendChild(f);
       }
+      clocks();
       if (opts.onDraw) opts.onDraw(st);
     }
+    // A stopwatch a screen started with {now}: its element shows the minutes and seconds since then.
+    function clocks() {
+      [].forEach.call(el.querySelectorAll("[data-act-clock]"), function (c) {
+        var from = Number(c.getAttribute("data-act-clock"));
+        if (from > 0) c.textContent = clock((Date.now() - from) / 1000);
+      });
+    }
+    var clockTick = setInterval(function () {
+      if (el.isConnected === false) return clearInterval(clockTick);
+      clocks();
+    }, 1000);
     async function call(tool, args) {
       st.busy = true;
       st.error = "";
@@ -302,7 +332,30 @@
     function stop() {
       if (pollTimer) clearTimeout(pollTimer);
       if (tick) clearInterval(tick);
-      pollTimer = tick = null;
+      if (refreshTimer) clearInterval(refreshTimer);
+      if (onShow) document.removeEventListener("visibilitychange", onShow);
+      pollTimer = tick = refreshTimer = onShow = null;
+    }
+    // A screen's refresh: its tool again, quietly, while the screen is open and the chat is in view, and at once when
+    // the person comes back to it. The screen is drawn again only when the answer changed.
+    function watch(sc) {
+      var name = sc.refresh.tool;
+      var asking = false;
+      var ask = async function () {
+        if (asking || st.screen !== sc.id || document.hidden || el.isConnected === false) return;
+        asking = true;
+        var r = null;
+        try { r = await opts.call(name, {}); } catch (e) { r = null; }
+        asking = false;
+        if (!r || r.error || st.screen !== sc.id) return;
+        var same = JSON.stringify(r) === JSON.stringify(st.results[name]);
+        st.results[name] = r;
+        if (!same && !st.busy && !st.confirm) draw();
+      };
+      ask();
+      refreshTimer = setInterval(ask, Math.max(15000, Number(sc.refresh.every) || 60000));
+      onShow = function () { if (!document.hidden) ask(); };
+      document.addEventListener("visibilitychange", onShow);
     }
     async function go(id, tapped) {
       stop();
@@ -321,6 +374,7 @@
         }
         draw();
       }
+      if (sc.refresh && sc.refresh.tool) watch(sc);
       if (sc.kind === "steps-timer") follow(sc);
       if (sc.chime && tapped) chime();
     }
@@ -342,7 +396,11 @@
         if (!r) { stop(); draw(); return; }
         if (r.status === "ready") {
           // The card's own time is the one the person experienced.
-          st.results._card = { seconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)), exact: ((Date.now() - startedAt) / 1000).toFixed(1) };
+          var took = (Date.now() - startedAt) / 1000;
+          var goal = Number((st.results[sc.start] || {}).limit_seconds || 0);
+          st.results._card = { seconds: Math.max(1, Math.round(took)), exact: took.toFixed(1) };
+          // The goal was met: the time again, under a name only a build inside its limit has (a screen's badge reads it).
+          if (goal && took <= goal) st.results._card.won = took.toFixed(1);
           startedAt = 0;
           return go(sc.then, true);
         }
@@ -407,7 +465,7 @@
           var k = pair.slice(0, i);
           var v = pair.slice(i + 1);
           if (v === "") delete st.ui[k];
-          else st.ui[k] = v;
+          else st.ui[k] = v === "{now}" ? String(Date.now()) : v;
         });
       }
       if (t.hasAttribute("data-href")) { if (opts.open) opts.open(t.getAttribute("data-href")); return; }

@@ -450,6 +450,18 @@
             "type": "boolean",
             "description": "Play one short sound when the screen opens after a tap."
           },
+          "badge": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A short mark under the title, such as a challenge that was completed, with {placeholders} from the results. It is drawn only when every placeholder has a value: {_card.won} is the time of a build that met its limitSeconds."
+          },
+          "refresh": {
+            "type": "object",
+            "required": ["tool"],
+            "additionalProperties": false,
+            "description": "A tool that reads, called again while the screen is open and when the person comes back to the chat, so the screen follows what changed elsewhere.",
+            "properties": { "tool": { "type": "string" }, "every": { "type": "integer", "minimum": 15000, "description": "Milliseconds between calls. 60000 when left out." } }
+          },
           "buttons": {
             "type": "array",
             "maxItems": 4,

@@ -181,6 +181,13 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
       tool(s, "status", true);
       if (!s.then) say(`screen ${s.id}: a steps-timer screen needs "then", the screen to open when the job is ready.`);
     }
+    if (s.refresh !== undefined) {
+      const t = (a.tools || []).find((x) => x.name === s.refresh!.tool);
+      if (!t) say(`screen ${s.id}: refresh names "${s.refresh.tool}", which is not one of the activity's tools.`);
+      else if (!CAPABILITIES[t.capability]?.ops[t.op]?.reads) say(`screen ${s.id}: refresh may only name a tool that reads.`);
+      if (s.refresh.every !== undefined && !(s.refresh.every >= 15000)) say(`screen ${s.id}: refresh.every is at least 15000 milliseconds.`);
+    }
+    if (s.badge !== undefined && (!text(s.badge) || s.badge.length > 80)) say(`screen ${s.id}: a badge is a text of at most 80 characters.`);
     if ((s.buttons || []).length > LIMITS.buttons) say(`screen ${s.id}: ${s.buttons!.length} buttons; at most ${LIMITS.buttons}.`);
     for (const b of s.buttons || []) {
       if (!text(b.label)) say(`screen ${s.id}: every button needs a label.`);
@@ -275,7 +282,7 @@ export async function walkProblems(folder: string, a: Activity, s: Sample, js: s
     for (const mode of ["dark", "light"]) {
       let html = "";
       try {
-        html = rt.render({ activity: a, business: s.business, mode, custom, screen: sc.id, results: { ...results, _card: { seconds: 27, exact: "27.1" } }, ui: {}, seconds: "0.0" });
+        html = rt.render({ activity: a, business: s.business, mode, custom, screen: sc.id, results: { ...results, _card: { seconds: 27, exact: "27.1", won: "27.1" } }, ui: {}, seconds: "0.0" });
       } catch (e) {
         out.push(`screen ${sc.id} (${mode}) does not draw: ${String((e as Error).message || e)}`);
         continue;

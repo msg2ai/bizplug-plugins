@@ -4,7 +4,7 @@
   "name": "Build mine",
   "summary": "The 30-second challenge: paste your website, watch the clock, and see your own business as a BizPlug card, then share it or get the next steps by email.",
   "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
-  "needs": "0.123.0",
+  "needs": "0.125.0",
   "uses": ["job", "share", "mail", "claim"],
   "menu": { "title": "Build mine in 30 seconds", "description": "Your own business as a card, from your home page.", "ask": "Can you build a plug-in for my website?" },
   "tools": [
@@ -54,8 +54,8 @@
     },
     {
       "name": "claim_build",
-      "title": "Make it real",
-      "does": "Keep this person's preview for 7 days under a one-time code they enter in the BizPlug portal, signed in, to start their plug-in from it.",
+      "title": "My saved plug-in",
+      "does": "Keep this person's preview for 7 days under a one-time code they enter in the BizPlug portal, signed in, to start their plug-in from it. The card does this by itself when a build is ready.",
       "capability": "claim",
       "op": "create",
       "of": "get_build"
@@ -82,12 +82,14 @@
       "id": "preview",
       "kind": "custom",
       "title": "Built in {_card.exact} seconds",
-      "use": "get_build",
+      "use": ["get_build", "claim_build"],
+      "load": "claim_build",
       "chime": true,
+      "badge": "30-second challenge completed in {_card.won} seconds",
       "buttons": [
         { "label": "Email me how to get it live", "go": "mail", "primary": true },
         { "label": "Share my card", "call": "share_build", "then": "shared" },
-        { "label": "Make it real", "call": "claim_build", "then": "real" },
+        { "label": "My saved plug-in", "call": "claim_build", "then": "real" },
         { "label": "Try another site", "go": "start" }
       ]
     },
@@ -100,7 +102,9 @@
       "args": { "seconds": "{_card.exact}" },
       "submit": "mail_build",
       "submitLabel": "Continue",
-      "then": "mailed"
+      "then": "mailed",
+      "badge": "30-second challenge completed in {_card.won} seconds",
+      "buttons": [{ "label": "My saved plug-in", "call": "claim_build", "then": "real" }]
     },
     {
       "id": "shared",
@@ -113,13 +117,15 @@
       "id": "mailed",
       "kind": "note",
       "title": "Sent: check your inbox",
+      "badge": "30-second challenge completed in {_card.won} seconds",
       "text": "The email comes from BizPlug. If it is not there in a few minutes, look in your spam folder.",
-      "buttons": [{ "label": "Make it real", "call": "claim_build", "then": "real", "primary": true }, { "label": "Back to my card", "go": "preview" }]
+      "buttons": [{ "label": "My saved plug-in", "call": "claim_build", "then": "real", "primary": true }, { "label": "Back to my card", "go": "preview" }]
     },
     {
       "id": "real",
       "kind": "custom",
       "title": "Make it real: the 30-minute challenge",
+      "badge": "30-second challenge completed in {_card.won} seconds",
       "use": "claim_build",
       "buttons": [{ "label": "Open the portal", "href": "{claim_build.claim_url}", "primary": true }, { "label": "Back to my card", "go": "preview" }]
     }

@@ -5,6 +5,8 @@
 .act-head{display:flex;align-items:center;gap:10px}
 .act-head h2{font-size:18px;line-height:1.25;font-weight:700}
 .act-kicker{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.act-badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:5px 11px 5px 8px;border-radius:999px;border:1px solid var(--a1);color:var(--fg);background:var(--card);font-size:12.5px;font-weight:600}
+.act-badge svg{color:var(--a1);flex:none}
 .act-back{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--fg);flex:none}
 .act-back:hover,.act-back:focus-visible{background:var(--card2)}
 .act-text{color:var(--muted);font-size:14px}

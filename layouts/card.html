@@ -1026,6 +1026,8 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .act-head{display:flex;align-items:center;gap:10px}
 .act-head h2{font-size:18px;line-height:1.25;font-weight:700}
 .act-kicker{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.act-badge{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:5px 11px 5px 8px;border-radius:999px;border:1px solid var(--a1);color:var(--fg);background:var(--card);font-size:12.5px;font-weight:600}
+.act-badge svg{color:var(--a1);flex:none}
 .act-back{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--fg);flex:none}
 .act-back:hover,.act-back:focus-visible{background:var(--card2)}
 .act-text{color:var(--muted);font-size:14px}
@@ -1139,6 +1141,9 @@ button.act-stage{cursor:pointer}
 .act-build-mine .act-build-mine-steps{display:grid;gap:10px;margin:0;padding-left:22px}
 .act-build-mine .act-build-mine-steps b{display:block;font-size:14.5px}
 .act-build-mine .act-build-mine-steps small{display:block;font-size:13px;color:var(--muted)}
+.act-build-mine-saved{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted)}
+.act-build-mine-saved svg{color:var(--a1);flex:none}
+.act-build-mine-saved b{color:var(--fg);letter-spacing:.04em}
 
 
 .act-step-by-step-note{color:var(--muted)}
@@ -1159,6 +1164,13 @@ button.act-stage{cursor:pointer}
 .act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:act-step-by-step-in .35s ease both}
 @keyframes act-step-by-step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.act-step-by-step[data-act-fresh] .act-step-by-step-row{animation:none}}
+.act-step-by-step-timer{margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.act-step-by-step-timer .act-btn{width:auto;padding-inline:22px}
+.act-step-by-step-timer b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--fg)}
+.act-step-by-step-timer svg{color:var(--a1);flex:none}
+.act-step-by-step-timer.on{border-color:var(--a1)}
+.act-step-by-step-reset{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.act-step-by-step-tick[role=img]{cursor:default}
 .act-watch-and-listen .act-watch-and-listen-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .act-watch-and-listen .act-watch-and-listen-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--fg);transition:transform .15s}
 .act-watch-and-listen .act-watch-and-listen-tile:hover,.act-watch-and-listen .act-watch-and-listen-tile:focus-visible{background:var(--card2);transform:translateY(-2px)}
@@ -1961,6 +1973,9 @@ const ACT_SCREENS = {};
 //                                inputs, data-act-form to send the inputs of the nearest [data-act-fields],
 //                                and data-act-then="<screen>" to open a screen once it has answered
 //   data-act-ui="key:value"      keep a small value for the screen (a tab, the open clip) and draw again;
+//                                the value {now} keeps the time of the tap, in milliseconds;
+//   data-act-clock="1765432100000"  a running clock: the runtime writes the minutes and seconds since that time
+//                                (a value kept with {now}) into the element, every second;
 //                                several with ";", an empty value clears it
 //   data-act-seek="<seconds>"    jump the clip that is playing to that time
 //   data-href="https://..."      open an address (with the host's permission)
@@ -2149,7 +2164,7 @@ const ACT_SCREENS = {};
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
-      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
+      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
     },
   };
   // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
@@ -2176,6 +2191,18 @@ const ACT_SCREENS = {};
     }).join("");
   }
 
+  // A screen's badge, e.g. "Challenge completed in {_card.won} seconds": drawn only when every {value} in it is there.
+  function badge(sc, st) {
+    if (!sc.badge || st.activity.classic) return "";
+    var missing = false;
+    String(sc.badge).replace(/\{([a-z0-9_.]+)\}/gi, function (_, p) {
+      var v = at(st.results, p);
+      if (v === undefined || v === null || v === "") missing = true;
+      return "";
+    });
+    return missing ? "" : '<div class="act-badge">' + ICON.check + "<span>" + h(fill(sc.badge, st.results)) + "</span></div>";
+  }
+
   /** The whole activity card for one state, as HTML. */
   function render(st) {
     var a = st.activity;
@@ -2196,6 +2223,7 @@ const ACT_SCREENS = {};
       '<div class="act' + (st.busy ? " busy" : "") + '" data-screen="' + h(sc.id) + '">' +
       '<div class="act-head">' + (sc.id !== a.start ? '<button class="act-back" data-act-go="' + h(a.start) + '" aria-label="Back to the start">' + ICON.back + "</button>" : "") +
       '<div><div class="act-kicker">' + h(st.business.name) + "</div><h2>" + h(fill(sc.title || a.menu.title || a.name, st.results)) + "</h2></div></div>" +
+      (st.confirm ? "" : badge(sc, st)) +
       (st.error ? '<p class="act-error" role="alert">' + h(st.error) + "</p>" : "") +
       body +
       "</div>"
@@ -2211,6 +2239,8 @@ const ACT_SCREENS = {};
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;
+    var refreshTimer = null;
+    var onShow = null;
     var audio = null;
 
     function draw() {
@@ -2229,8 +2259,20 @@ const ACT_SCREENS = {};
         f.src = "https://www.youtube-nocookie.com/embed/" + yt.getAttribute("data-act-youtube") + "?playsinline=1&rel=0&autoplay=1";
         yt.appendChild(f);
       }
+      clocks();
       if (opts.onDraw) opts.onDraw(st);
     }
+    // A stopwatch a screen started with {now}: its element shows the minutes and seconds since then.
+    function clocks() {
+      [].forEach.call(el.querySelectorAll("[data-act-clock]"), function (c) {
+        var from = Number(c.getAttribute("data-act-clock"));
+        if (from > 0) c.textContent = clock((Date.now() - from) / 1000);
+      });
+    }
+    var clockTick = setInterval(function () {
+      if (el.isConnected === false) return clearInterval(clockTick);
+      clocks();
+    }, 1000);
     async function call(tool, args) {
       st.busy = true;
       st.error = "";
@@ -2256,7 +2298,30 @@ const ACT_SCREENS = {};
     function stop() {
       if (pollTimer) clearTimeout(pollTimer);
       if (tick) clearInterval(tick);
-      pollTimer = tick = null;
+      if (refreshTimer) clearInterval(refreshTimer);
+      if (onShow) document.removeEventListener("visibilitychange", onShow);
+      pollTimer = tick = refreshTimer = onShow = null;
+    }
+    // A screen's refresh: its tool again, quietly, while the screen is open and the chat is in view, and at once when
+    // the person comes back to it. The screen is drawn again only when the answer changed.
+    function watch(sc) {
+      var name = sc.refresh.tool;
+      var asking = false;
+      var ask = async function () {
+        if (asking || st.screen !== sc.id || document.hidden || el.isConnected === false) return;
+        asking = true;
+        var r = null;
+        try { r = await opts.call(name, {}); } catch (e) { r = null; }
+        asking = false;
+        if (!r || r.error || st.screen !== sc.id) return;
+        var same = JSON.stringify(r) === JSON.stringify(st.results[name]);
+        st.results[name] = r;
+        if (!same && !st.busy && !st.confirm) draw();
+      };
+      ask();
+      refreshTimer = setInterval(ask, Math.max(15000, Number(sc.refresh.every) || 60000));
+      onShow = function () { if (!document.hidden) ask(); };
+      document.addEventListener("visibilitychange", onShow);
     }
     async function go(id, tapped) {
       stop();
@@ -2275,6 +2340,7 @@ const ACT_SCREENS = {};
         }
         draw();
       }
+      if (sc.refresh && sc.refresh.tool) watch(sc);
       if (sc.kind === "steps-timer") follow(sc);
       if (sc.chime && tapped) chime();
     }
@@ -2296,7 +2362,11 @@ const ACT_SCREENS = {};
         if (!r) { stop(); draw(); return; }
         if (r.status === "ready") {
           // The card's own time is the one the person experienced.
-          st.results._card = { seconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)), exact: ((Date.now() - startedAt) / 1000).toFixed(1) };
+          var took = (Date.now() - startedAt) / 1000;
+          var goal = Number((st.results[sc.start] || {}).limit_seconds || 0);
+          st.results._card = { seconds: Math.max(1, Math.round(took)), exact: took.toFixed(1) };
+          // The goal was met: the time again, under a name only a build inside its limit has (a screen's badge reads it).
+          if (goal && took <= goal) st.results._card.won = took.toFixed(1);
           startedAt = 0;
           return go(sc.then, true);
         }
@@ -2361,7 +2431,7 @@ const ACT_SCREENS = {};
           var k = pair.slice(0, i);
           var v = pair.slice(i + 1);
           if (v === "") delete st.ui[k];
-          else st.ui[k] = v;
+          else st.ui[k] = v === "{now}" ? String(Date.now()) : v;
         });
       }
       if (t.hasAttribute("data-href")) { if (opts.open) opts.open(t.getAttribute("data-href")); return; }
@@ -2484,7 +2554,11 @@ function render(ctx) {
       : '<button class="act-build-mine-link" data-act-ui="alt:1">Not your industry?</button>'
     : "";
 
+  // Saved by the card itself when the build was ready: the code that starts their plug-in in the portal.
+  var kept = ctx.results.claim_build;
+  var savedLine = !ctx.classic && kept && kept.code ? '<div class="act-build-mine-saved">' + ctx.icon("check") + "<span>Saved for " + h(kept.expires_in_days || 7) + " days · your code <b>" + h(kept.code) + "</b></span></div>" : "";
   return (
+    savedLine +
     '<div class="act-build-mine-label">Preview · from ' + h(host) + " · nothing is published</div>" +
     '<div class="act-build-mine-frame"' + tint + ">" + head + chips + menu + panel + "</div>" + switcher
   );
@@ -2516,40 +2590,70 @@ ACT_SCREENS["step-by-step"] = (function () {
 "use strict";
 // Step by step: the business's steps as a list to tick off. Ticks are kept in ctx.ui only (this card, this chat);
 // minutes are the business's own estimates, added up. A step's link opens through the card (data-href).
+// Where the steps have minutes, a stopwatch runs: from Start (t0, kept with the runtime's {now}) to the last tick (t1).
+// With a code saved in this chat (get_progress), nothing is pressed: the stopwatch runs from when the steps were first
+// opened, a step whose "key" the platform reports as reached is ticked by itself, and the first step that is not done
+// opens the address that carries the code.
 function render(ctx) {
   var h = ctx.h;
   var got = ctx.results.get_steps;
   if (!got) return '<p class="act-step-by-step-note">One moment…</p>';
   var rows = got.rows || [];
   if (!rows.length) return '<p class="act-step-by-step-note">No steps are published yet.</p>';
+  var prog = (!ctx.classic && ctx.results.get_progress) || {};
+  var saved = typeof prog.code === "string" && prog.code ? prog : null;
+  var reached = (saved && saved.done) || {};
+  var auto = function (r) { return Boolean(r.key && reached[r.key]); };
+  var isDone = function (r, i) { return auto(r) || ctx.ui["d" + i] === "1"; };
   var total = 0;
   var left = 0;
   var done = 0;
+  var latest = 0;
   rows.forEach(function (r, i) {
     var m = Number(r.minutes) || 0;
     total += m;
-    if (ctx.ui["d" + i] === "1") done++;
+    if (isDone(r, i)) done++;
     else left += m;
+    if (auto(r) && Number(reached[r.key]) > latest) latest = Number(reached[r.key]);
   });
+  var all = done === rows.length;
   var pct = Math.round((done / rows.length) * 100);
+  var t0 = (saved && Number(saved.started_at)) || Number(ctx.ui.t0) || 0;
+  var t1 = Number(ctx.ui.t1) || (all && latest > t0 ? latest : 0);
+  var reset = saved ? "" : '<button class="act-step-by-step-reset" data-act-ui="t0:;t1:">Reset</button>';
+  var timer = "";
+  if (total && !ctx.classic) {
+    if (!t0) timer = '<div class="act-step-by-step-timer"><button class="act-btn primary" data-act-ui="t0:{now}">Start</button><span>Press Start to start the timer.</span></div>';
+    else if (all && t1 > t0) {
+      var s = Math.floor((t1 - t0) / 1000);
+      timer = '<div class="act-step-by-step-timer on">' + ctx.icon("check") + "<b>" + Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + "</b><span>All " + rows.length + " steps done in this time.</span>" + reset + "</div>";
+    } else if (all) timer = '<div class="act-step-by-step-timer on">' + ctx.icon("check") + "<span>All " + rows.length + " steps done.</span>" + reset + "</div>";
+    else timer = '<div class="act-step-by-step-timer on"><b data-act-clock="' + h(t0) + '">0:00</b><span>The steps take about ' + total + " minutes." + (saved ? " Steps you finish in the portal are ticked here by themselves." : "") + "</span>" + reset + "</div>";
+  }
   var head =
     '<div class="act-step-by-step-sum"><b>' + done + " of " + rows.length + " done</b>" +
-    (total ? "<span>" + (done === rows.length ? "All done" : "About " + left + " of " + total + " minutes to go") + "</span>" : "") +
+    (total ? "<span>" + (all ? "All done" : "About " + left + " of " + total + " minutes to go") + "</span>" : "") +
     '</div><div class="act-step-by-step-track"><i style="width:' + pct + '%"></i></div>';
+  var next = -1;
+  rows.forEach(function (r, i) { if (next < 0 && !isDone(r, i)) next = i; });
   var list = rows
     .map(function (r, i) {
-      var on = ctx.ui["d" + i] === "1";
-      var link = /^https:\/\//.test(r.link || "") ? '<button class="act-step-by-step-open" data-href="' + h(r.link) + '">Open</button>' : "";
+      var on = isDone(r, i);
+      // The step to do now opens the address with the code, until the code has started a plug-in.
+      var href = saved && i === next && r.key && !reached.industry && /^https:\/\//.test(saved.start_url || "") ? saved.start_url : r.link || "";
+      var link = /^https:\/\//.test(href) ? '<button class="act-step-by-step-open" data-href="' + h(href) + '">Open</button>' : "";
+      var tick = auto(r)
+        ? '<span class="act-step-by-step-tick" role="img" aria-label="Done: ' + h(r.step) + '">' + ctx.icon("check") + "</span>"
+        : '<button class="act-step-by-step-tick" data-act-ui="d' + i + ":" + (on ? ";t1:" : "1" + (t0 && done === rows.length - 1 ? ";t1:{now}" : "")) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (on ? "Not done: " : "Done: ") + h(r.step) + '">' + (on ? ctx.icon("check") : "<span>" + (i + 1) + "</span>") + "</button>";
       return (
-        '<div class="act-step-by-step-row' + (on ? " on" : "") + '">' +
-        '<button class="act-step-by-step-tick" data-act-ui="d' + i + ":" + (on ? "" : "1") + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (on ? "Not done: " : "Done: ") + h(r.step) + '">' + (on ? ctx.icon("check") : "<span>" + (i + 1) + "</span>") + "</button>" +
+        '<div class="act-step-by-step-row' + (on ? " on" : "") + '">' + tick +
         "<div><b>" + h(r.step) + "</b>" + (Number(r.minutes) ? "<small>" + h(r.minutes) + " min</small>" : "") + (r.what ? "<p>" + h(r.what) + "</p>" : "") + "</div>" +
         link +
         "</div>"
       );
     })
     .join("");
-  return head + '<div class="act-step-by-step-list">' + list + "</div>";
+  return timer + head + '<div class="act-step-by-step-list">' + list + "</div>";
 }
 return render;
 })();
