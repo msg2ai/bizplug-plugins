@@ -1,0 +1,26 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "firefly-maze",
+  "name": "Firefly Maze",
+  "summary": "A maze chase in a hedge garden at night: collect every dew drop, keep clear of the beetles, and catch them while a lantern makes them pale.",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://www.bizplug.ai"
+  },
+  "needs": "0.127.0",
+  "uses": [],
+  "menu": {
+    "title": "Firefly Maze",
+    "description": "Collect the dew, dodge the beetles: a short maze game.",
+    "ask": "Is there a game I can play?"
+  },
+  "tools": [],
+  "screens": [
+    {
+      "id": "play",
+      "kind": "game",
+      "title": "Firefly Maze"
+    }
+  ],
+  "start": "play"
+}

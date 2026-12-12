@@ -910,6 +910,18 @@ const ACTIVITY_ADDONS: Addon[] = [
     steps: activitySteps("your steps, their links and minutes", "What a customer ticks stays in their card; BizPlug keeps none of it."),
     link: ACTIVITIES_KIT,
   },
+  // 0.127.0 (card-games.ts): switched on by the business itself on the Look tab; no content needed.
+  {
+    id: "activity-games", name: "Games", group: "card", status: "included",
+    what: "Short games in your card's menu: Firefly Maze (a maze chase), Cargo Drop (a falling-crates puzzle) and Comet Watch (a space shooter).",
+    value: "Customers have something to play while they wait or browse, without leaving the chat.",
+    steps: [
+      "Open the Look tab of your plug-in and, under Games, tick the games you want and press Save.",
+      "Within a minute each one is an option in your card's menu in ChatGPT and Claude, on test and production, from plug-in version 0.127.0. Upgrade an older plug-in first.",
+      "A game starts only when a customer presses Play. Nothing is stored or sent: the score stays in the card.",
+    ],
+    link: ACTIVITIES_KIT,
+  },
 ];
 // Ideas for activities (community/ideas_list.md in the public plug-in repository): not built, so each is custom work.
 const ACTIVITY_IDEAS_LINK = { label: "The ideas list (ideas_list.md)", href: "https://github.com/msg2ai/bizplug-plugins/blob/main/community/ideas_list.md" };

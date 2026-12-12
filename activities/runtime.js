@@ -15,8 +15,13 @@
 //   data-href="https://..."      open an address (with the host's permission)
 //   data-ask="<text>"            send the text to the chat as the customer's question
 //
+// A game screen (kind "game", plug-in 0.127.0) runs the activity's game.js: `function game(ctx)` returns the game's
+// size, its controls and three pure functions, start(rand), step(state, input, rand) and draw(state). The runtime owns
+// the frame loop (60 steps a second), the keyboard and the touch buttons, and paints what draw returns: a list of
+// shapes (rect, circle, poly, line, text) in the game's own units. A game never touches the page, a timer or the network.
+//
 // render(state) is a pure function from the state to an HTML string, so it also runs in Node: the checker and
-// the pictures use it. mount() adds the taps, the tool calls, the timer and the sound.
+// the pictures use it. mount() adds the taps, the tool calls, the timer, the sound and the game loop.
 (function (root) {
   "use strict";
 
@@ -64,6 +69,88 @@
   function clock(seconds) {
     var s = Math.max(0, Math.floor(seconds));
     return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+
+
+  // ---- Games (kind "game", 0.127.0) ----
+
+  // A small seeded random number generator (mulberry32): a game gets its randomness from the runtime, so the checker can replay it.
+  function seeded(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var PAD = ["left", "up", "down", "right", "a"];
+  var PAD_ICON = {
+    left: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 4v12L5 10z"/></svg>',
+    right: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l8-6z"/></svg>',
+    up: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 13h12L10 5z"/></svg>',
+    down: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 7h12l-6 8z"/></svg>',
+  };
+  var PAD_NAME = { left: "Left", right: "Right", up: "Up", down: "Down" };
+  // A colour from a game: one of the card's tokens, or a hex colour. Anything else is not drawn.
+  var TOKENS = { fg: 1, muted: 1, a1: 1, a2: 1, bg: 1, ink: 1, card: 1, card2: 1, line: 1 };
+  function colour(c) {
+    c = String(c || "");
+    if (TOKENS[c]) return "var(--" + c + ")";
+    return /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c) ? c : "";
+  }
+  function num(v) {
+    var n = Number(v);
+    return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+  }
+  /** What draw(state) returned, as SVG shapes: the pictures, the checker and the frame before Play. At most 4000 shapes. */
+  function shapesSvg(list) {
+    var out = "";
+    (Array.isArray(list) ? list : []).slice(0, 4000).forEach(function (c) {
+      if (!Array.isArray(c)) return;
+      if (c[0] === "rect") {
+        var f = colour(c[5]);
+        if (f) out += '<rect x="' + num(c[1]) + '" y="' + num(c[2]) + '" width="' + Math.max(0, num(c[3])) + '" height="' + Math.max(0, num(c[4])) + '"' + (c[6] ? ' rx="' + num(c[6]) + '"' : "") + ' style="fill:' + f + '"/>';
+      } else if (c[0] === "circle") {
+        var f2 = colour(c[4]);
+        if (f2) out += '<circle cx="' + num(c[1]) + '" cy="' + num(c[2]) + '" r="' + Math.max(0, num(c[3])) + '" style="fill:' + f2 + '"/>';
+      } else if (c[0] === "poly") {
+        var f3 = colour(c[1]);
+        var pts = c.slice(2).map(num);
+        if (f3 && pts.length >= 6) {
+          var ps = [];
+          for (var i = 0; i + 1 < pts.length; i += 2) ps.push(pts[i] + "," + pts[i + 1]);
+          out += '<polygon points="' + ps.join(" ") + '" style="fill:' + f3 + '"/>';
+        }
+      } else if (c[0] === "line") {
+        var s = colour(c[5]);
+        if (s) out += '<line x1="' + num(c[1]) + '" y1="' + num(c[2]) + '" x2="' + num(c[3]) + '" y2="' + num(c[4]) + '" style="stroke:' + s + ";stroke-width:" + Math.max(0.5, num(c[6]) || 1) + ';stroke-linecap:round"/>';
+      } else if (c[0] === "text") {
+        var f4 = colour(c[4]);
+        var al = { left: "start", right: "end" }[c[6]] || "middle";
+        if (f4) out += '<text x="' + num(c[1]) + '" y="' + num(c[2]) + '" text-anchor="' + al + '" dominant-baseline="middle" style="fill:' + f4 + ";font:700 " + Math.max(4, num(c[5]) || 10) + 'px ui-sans-serif,system-ui,sans-serif">' + h(String(c[3]).slice(0, 60)) + "</text>";
+      }
+    });
+    return out;
+  }
+  /** The game's instance for this screen, or null when it does not start. */
+  function gameOf(st) {
+    if (!st.game) return null;
+    try {
+      var g = st.game({ mode: st.mode });
+      if (!g || typeof g.start !== "function" || typeof g.step !== "function" || typeof g.draw !== "function") return null;
+      g.width = Math.min(480, Math.max(64, Number(g.width) || 240));
+      g.height = Math.min(640, Math.max(64, Number(g.height) || 320));
+      g.controls = (Array.isArray(g.controls) ? g.controls : PAD).filter(function (k) { return PAD.indexOf(k) >= 0; });
+      return g;
+    } catch {
+      return null;
+    }
+  }
+  function hud(gs, best) {
+    gs = gs || {};
+    return '<span data-act-game-score>Score <b>' + h(num(gs.score) || 0) + "</b></span>" + (gs.status ? "<span data-act-game-status>" + h(String(gs.status).slice(0, 40)) + "</span>" : "<span data-act-game-status></span>") + '<span data-act-game-best>' + (best ? "Best <b>" + h(best) + "</b>" : "") + "</span>";
   }
 
   // ---- The ready-made screens ----
@@ -195,6 +282,32 @@
     note: function () {
       return "";
     },
+    // 0.127.0: a game from the activity's game.js. Before Play it shows the game's first frame; mount() runs it.
+    game: function (sc, st) {
+      var g = gameOf(st);
+      if (!g) return '<p class="act-note">This screen needs the activity\'s game.js.</p>';
+      var first = null;
+      try { first = g.start(seeded(1)); } catch { first = null; }
+      var frame = "";
+      try { frame = first ? shapesSvg(g.draw(first)) : ""; } catch { frame = ""; }
+      var best = st.ui["best_" + sc.id] || "";
+      var a = g.action ? String(g.action).slice(0, 12) : "Go";
+      var pad = g.controls.length
+        ? '<div class="act-game-pad" aria-label="Controls">' + g.controls.map(function (k) {
+            return '<button class="act-game-key act-game-' + k + '" data-act-pad="' + k + '" aria-label="' + h(k === "a" ? a : PAD_NAME[k]) + '">' + (k === "a" ? h(a) : PAD_ICON[k]) + "</button>";
+          }).join("") + "</div>"
+        : "";
+      return (
+        '<div class="act-game" data-act-game="' + h(sc.id) + '">' +
+        '<div class="act-game-hud">' + hud(first, best) + "</div>" +
+        '<div class="act-game-stage" tabindex="0" style="aspect-ratio:' + g.width + "/" + g.height + ";max-width:" + Math.round(g.width * 1.6) + 'px" aria-label="Game: use the arrow keys' + (g.controls.indexOf("a") >= 0 ? ", and space for " + h(a) : "") + '">' +
+        '<svg data-act-game-frame viewBox="0 0 ' + g.width + " " + g.height + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + frame + "</svg>" +
+        '<div class="act-game-over" data-act-game-over><button class="act-btn primary" data-act-play>' + ICON.play + "<span>" + (best ? "Play again" : "Play") + "</span></button>" +
+        (g.help ? '<p class="act-note">' + h(String(g.help).slice(0, 160)) + "</p>" : "") + "</div>" +
+        "</div>" + pad +
+        "</div>"
+      );
+    },
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
@@ -269,7 +382,7 @@
   var REASONS = { unreachable: "We could not reach that website.", blocked_by_site: "That website asks robots not to read it.", not_a_web_page: "That address is not a web page.", not_https: "Give a website address that starts with https.", private_address: "Give a public website address.", too_large: "That page is too large to read.", needs_name: "That page does not state a business name.", too_many_today: "Too many builds today. Try again tomorrow." };
 
   function mount(el, opts) {
-    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
+    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, game: opts.game || null, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;
@@ -294,6 +407,8 @@
         yt.appendChild(f);
       }
       clocks();
+      var gsc = screenOf(st.activity, st.screen);
+      if (gsc && gsc.kind === "game") wireGame(gsc);
       if (opts.onDraw) opts.onDraw(st);
     }
     // A stopwatch a screen started with {now}: its element shows the minutes and seconds since then.
@@ -330,6 +445,7 @@
       return r;
     }
     function stop() {
+      stopGame();
       if (pollTimer) clearTimeout(pollTimer);
       if (tick) clearInterval(tick);
       if (refreshTimer) clearInterval(refreshTimer);
@@ -415,6 +531,184 @@
         pollTimer = setTimeout(ask, sc.every || 1500);
       };
       ask();
+    }
+
+    // ---- 0.127.0: the game loop. The game's step runs 60 times a second while it is in view; the runtime paints. ----
+    var run = null;
+    function stopGame() {
+      if (!run) return;
+      run.on = false;
+      if (run.raf) cancelAnimationFrame(run.raf);
+      if (run.onShow) document.removeEventListener("visibilitychange", run.onShow);
+      run = null;
+    }
+    var KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down", A: "left", D: "right", W: "up", S: "down", " ": "a", Enter: "a", x: "a", X: "a", z: "a", Z: "a" };
+    function wireGame(sc) {
+      var box = el.querySelector("[data-act-game]");
+      if (!box || box.getAttribute("data-wired")) return;
+      box.setAttribute("data-wired", "1");
+      var stage = box.querySelector(".act-game-stage");
+      var held = { left: false, right: false, up: false, down: false, a: false };
+      var hit = { left: false, right: false, up: false, down: false, a: false };
+      var press = function (k, on) {
+        if (!(k in held)) return;
+        if (on && !held[k]) hit[k] = true;
+        held[k] = on;
+      };
+      stage.addEventListener("keydown", function (e) {
+        if (e.key === "p" || e.key === "P" || e.key === "Escape") { if (run) { run.paused = !run.paused; } e.preventDefault(); e.stopPropagation(); return; }
+        var k = KEYS[e.key];
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!run && (k === "a") && !e.repeat) return begin();
+        press(k, true);
+      });
+      stage.addEventListener("keyup", function (e) {
+        var k = KEYS[e.key];
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        press(k, false);
+      });
+      stage.addEventListener("blur", function () { Object.keys(held).forEach(function (k) { held[k] = false; }); });
+      [].forEach.call(box.querySelectorAll("[data-act-pad]"), function (b) {
+        var k = b.getAttribute("data-act-pad");
+        var up = function (e) { if (e) e.preventDefault(); press(k, false); b.classList.remove("on"); };
+        b.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          if (b.setPointerCapture) try { b.setPointerCapture(e.pointerId); } catch { /* not captured */ }
+          if (!run && k === "a") return begin();
+          press(k, true);
+          b.classList.add("on");
+        });
+        b.addEventListener("pointerup", up);
+        b.addEventListener("pointercancel", up);
+        b.addEventListener("lostpointercapture", up);
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+      box.querySelector("[data-act-play]").addEventListener("click", function (e) { e.stopPropagation(); begin(); });
+
+      function begin() {
+        stopGame();
+        var g = gameOf(st);
+        if (!g) return;
+        var over = box.querySelector("[data-act-game-over]");
+        var svg = box.querySelector("[data-act-game-frame]");
+        var canvas = box.querySelector("canvas");
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          stage.insertBefore(canvas, over);
+        }
+        if (svg) svg.remove();
+        over.hidden = true;
+        var dpr = Math.min(3, window.devicePixelRatio || 1);
+        canvas.width = Math.round(g.width * dpr);
+        canvas.height = Math.round(g.height * dpr);
+        var c2 = canvas.getContext("2d");
+        var css = getComputedStyle(stage);
+        var tok = {};
+        Object.keys(TOKENS).forEach(function (k) { tok[k] = css.getPropertyValue("--" + k).trim() || "#888"; });
+        var paint = function (list) {
+          c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c2.clearRect(0, 0, g.width, g.height);
+          (Array.isArray(list) ? list : []).slice(0, 4000).forEach(function (c) {
+            if (!Array.isArray(c)) return;
+            var col = function (v) { v = String(v || ""); return TOKENS[v] ? tok[v] : /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v) ? v : ""; };
+            var f;
+            if (c[0] === "rect" && (f = col(c[5]))) {
+              c2.fillStyle = f;
+              if (c[6] && c2.roundRect) { c2.beginPath(); c2.roundRect(num(c[1]), num(c[2]), Math.max(0, num(c[3])), Math.max(0, num(c[4])), num(c[6])); c2.fill(); }
+              else c2.fillRect(num(c[1]), num(c[2]), Math.max(0, num(c[3])), Math.max(0, num(c[4])));
+            } else if (c[0] === "circle" && (f = col(c[4]))) {
+              c2.fillStyle = f; c2.beginPath(); c2.arc(num(c[1]), num(c[2]), Math.max(0, num(c[3])), 0, Math.PI * 2); c2.fill();
+            } else if (c[0] === "poly" && (f = col(c[1])) && c.length >= 8) {
+              c2.fillStyle = f; c2.beginPath(); c2.moveTo(num(c[2]), num(c[3]));
+              for (var i = 4; i + 1 < c.length; i += 2) c2.lineTo(num(c[i]), num(c[i + 1]));
+              c2.closePath(); c2.fill();
+            } else if (c[0] === "line" && (f = col(c[5]))) {
+              c2.strokeStyle = f; c2.lineWidth = Math.max(0.5, num(c[6]) || 1); c2.lineCap = "round";
+              c2.beginPath(); c2.moveTo(num(c[1]), num(c[2])); c2.lineTo(num(c[3]), num(c[4])); c2.stroke();
+            } else if (c[0] === "text" && (f = col(c[4]))) {
+              c2.fillStyle = f; c2.font = "700 " + Math.max(4, num(c[5]) || 10) + "px ui-sans-serif,system-ui,sans-serif";
+              c2.textAlign = { left: "left", right: "right" }[c[6]] || "center"; c2.textBaseline = "middle";
+              c2.fillText(String(c[3]).slice(0, 60), num(c[1]), num(c[2]));
+            }
+          });
+        };
+        var rand = seeded((Date.now() ^ (Math.random() * 4294967296)) >>> 0);
+        var gs;
+        var key = "best_" + sc.id;
+        var hudEl = box.querySelector(".act-game-hud");
+        var shown = "";
+        var showHud = function () {
+          var t = hud(gs, st.ui[key] || "");
+          if (t !== shown) { hudEl.innerHTML = t; shown = t; }
+        };
+        var fail = function (e) {
+          stopGame();
+          console.error("[game] " + st.activity.id, e);
+          over.hidden = false;
+          var note = over.querySelector(".act-game-final");
+          if (!note) { note = document.createElement("p"); note.className = "act-game-final"; over.insertBefore(note, over.firstChild); }
+          note.textContent = "This game stopped working.";
+        };
+        try { gs = g.start(rand); } catch (e) { return fail(e); }
+        run = { on: true, paused: false, raf: 0, last: 0, acc: 0, slow: 0 };
+        var me = run;
+        run.onShow = function () { if (document.hidden && run) run.paused = true; };
+        document.addEventListener("visibilitychange", run.onShow);
+        stage.focus({ preventScroll: true });
+        var STEP = 1000 / 60;
+        var frame = function (t) {
+          if (run !== me || !me.on) return;
+          if (el.isConnected === false || !box.isConnected) return stopGame();
+          if (!me.last) me.last = t;
+          var dt = Math.min(250, t - me.last);
+          me.last = t;
+          if (me.paused) {
+            showHud();
+            hudEl.querySelector("[data-act-game-status]").textContent = "Paused · press P";
+            me.raf = requestAnimationFrame(frame);
+            return;
+          }
+          me.acc += dt;
+          var n = 0;
+          var t0 = Date.now();
+          try {
+            while (me.acc >= STEP && n < 5) {
+              gs = g.step(gs, { left: held.left, right: held.right, up: held.up, down: held.down, a: held.a, hit: { left: hit.left, right: hit.right, up: hit.up, down: hit.down, a: hit.a } }, rand) || gs;
+              hit.left = hit.right = hit.up = hit.down = hit.a = false;
+              me.acc -= STEP;
+              n++;
+              if (gs && gs.over) break;
+            }
+            if (n === 5) me.acc = 0;
+            paint(g.draw(gs));
+          } catch (e) {
+            return fail(e);
+          }
+          // A game whose steps take far too long is stopped, so the chat stays usable.
+          me.slow = Date.now() - t0 > 100 ? me.slow + 1 : 0;
+          if (me.slow > 30) return fail(new Error("too slow"));
+          var score = num(gs && gs.score) || 0;
+          if (gs && gs.over) {
+            if (score > (Number(st.ui[key]) || 0)) st.ui[key] = String(score);
+            st.results._game = { score: score, best: Number(st.ui[key]) || score };
+            showHud();
+            stopGame();
+            over.hidden = false;
+            over.querySelector("span").textContent = "Play again";
+            var note = over.querySelector(".act-game-final");
+            if (!note) { note = document.createElement("p"); note.className = "act-game-final"; over.insertBefore(note, over.firstChild); }
+            note.textContent = "Game over · " + score;
+            return;
+          }
+          showHud();
+          me.raf = requestAnimationFrame(frame);
+        };
+        me.raf = requestAnimationFrame(frame);
+      }
     }
     // Two soft notes, made in the page: no file to load. Browsers allow sound only after a tap.
     function chime() {
@@ -502,7 +796,7 @@
     return { state: st, go: go, draw: draw };
   }
 
-  var api = { render: render, mount: mount, h: h, clean: clean, fill: fill, kinds: Object.keys(KINDS) };
+  var api = { render: render, mount: mount, h: h, clean: clean, fill: fill, kinds: Object.keys(KINDS), seeded: seeded, shapesSvg: shapesSvg };
   root.BizPlugActivity = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

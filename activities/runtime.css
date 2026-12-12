@@ -79,3 +79,22 @@ button.act-stage{cursor:pointer}
 @keyframes act-grow{from{width:0}}
 @keyframes act-pulse{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.act-track i,.act-step.now .act-dot,.act-wait i{animation:none}}
+/* 0.127.0: a game screen. The stage keeps the game's own proportions and grows with the card; the pad is for touch. */
+.act-game{display:grid;gap:10px;justify-items:center}
+.act-game-hud{display:flex;gap:14px;justify-content:space-between;width:100%;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.act-game-hud b{color:var(--fg)}
+.act-game-hud [data-act-game-status]{flex:1;text-align:center}
+.act-game-stage{position:relative;width:100%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.act-game-stage:focus-visible{border-color:var(--a2)}
+.act-game-stage svg,.act-game-stage canvas{display:block;width:100%;height:100%}
+.act-game-over{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;gap:8px;padding:16px 16px 18px;text-align:center;background:linear-gradient(to bottom,transparent 40%,color-mix(in srgb,var(--bg) 88%,transparent) 78%)}
+.act-game-over .act-note{max-width:34ch}
+.act-game-over[hidden]{display:none}
+.act-game-over .act-btn{display:inline-flex;align-items:center;gap:8px}
+.act-game-over .act-btn svg{width:16px;height:16px}
+.act-game-final{font-size:18px;font-weight:700;color:var(--fg)}
+.act-game-pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;touch-action:none;user-select:none;-webkit-user-select:none}
+.act-game-key{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;height:48px;padding:0 12px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:14px;font-weight:700;touch-action:none;-webkit-tap-highlight-color:transparent}
+.act-game-key.on,.act-game-key:active{background:var(--card2);border-color:var(--a2)}
+.act-game-key.act-game-a{min-width:76px;color:var(--ink);background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent}
+@media (hover:hover) and (pointer:fine){.act-game-pad{opacity:.85}}

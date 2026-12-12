@@ -781,6 +781,8 @@ __LAYOUTS__
 // ---- 0.122.0: activities (activities.ts, the open-source kit's runtime.js). Each activity's own screen.js is one pure
 // function, wrapped here like a layout; the runtime draws the ready-made screens and handles taps. ----
 const ACT_SCREENS = {};
+// 0.127.0: each game's game.js, wrapped the same way: game(ctx) returns pure functions; the runtime runs the loop.
+const ACT_GAMES = {};
 __ACTIVITIES__
 let actMount = null;
 function activityView() {
@@ -802,6 +804,7 @@ function mountActivity() {
       business: a.business || { name: p().businessName || "" },
       mode: theme,
       custom: ACT_SCREENS[a.id] || null,
+      game: ACT_GAMES[a.id] || null,
       call: async (tool, args) => {
         try {
           const sc = pickStructured(await oa().callTool("activity_step", { activity: a.id, tool, input: args || {} }));
@@ -4066,7 +4069,7 @@ if (!window.openai && window.parent !== window) {
 function buildCard(packages: LayoutPackage[]): string {
   const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"} };\n})();`).join("\n");
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
-  const acts = `${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n");
+  const acts = `${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game).map((b) => `ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");
   const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI));
   // 0.31.0: the layouts' own styles, each scoped under .lay-<id> (layout-check.ts), after the card's. A style
   // closing tag in a layout's CSS would end the style element, so it is taken out.

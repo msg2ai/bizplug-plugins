@@ -149,7 +149,7 @@
     },
     "tools": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "maxItems": 6,
       "items": {
         "type": "object",
@@ -355,8 +355,10 @@
               "form",
               "steps-timer",
               "note",
-              "custom"
-            ]
+              "custom",
+              "game"
+            ],
+            "description": "game (plug-in 0.127.0): the activity's game.js, played in the card. A game needs no tools."
           },
           "title": {
             "type": "string"

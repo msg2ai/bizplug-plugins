@@ -10,6 +10,7 @@ An activity is a folder of plain files that names capabilities BizPlug runs (tal
 ## Rules
 
 - **No code where a ready-made screen fits.** Use `choices`, `bars`, `questions`, `score`, `player`, `form`, `steps-timer` and `note` first. Write a `custom` screen only for what they cannot show.
+- **A game is its own work.** A game is one screen of kind `game` and a `game.js` (ACTIVITIES.md, A game): no tools, no data files, an empty `walk`. Give it its own name, characters, look and levels; never a copy of an existing game, even renamed. Start from `activities/firefly-maze`, `activities/cargo-drop` or `activities/comet-watch`.
 - **Never invent.** Sample data is made up and says so (a made-up business name). Nothing in `sample.json` is a real person or a real business's private data.
 - **Nothing is sent without a yes.** Only `handoff.send` sends a person's details, and the card shows them first.
 - **No sensitive inputs.** No passwords, card, bank or ID numbers.

@@ -1,0 +1,26 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "cargo-drop",
+  "name": "Cargo Drop",
+  "summary": "A falling-crates puzzle: slide and turn each load into a ship's hold, and fill a row from wall to wall to unload it.",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://www.bizplug.ai"
+  },
+  "needs": "0.127.0",
+  "uses": [],
+  "menu": {
+    "title": "Cargo Drop",
+    "description": "Stack the crates and clear the rows: a puzzle game.",
+    "ask": "Can I play the crate game?"
+  },
+  "tools": [],
+  "screens": [
+    {
+      "id": "play",
+      "kind": "game",
+      "title": "Cargo Drop"
+    }
+  ],
+  "start": "play"
+}

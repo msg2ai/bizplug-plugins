@@ -57,7 +57,7 @@ export type Tool = {
 export type Button = { label: string; go?: string; call?: string; args?: Record<string, unknown>; then?: string; href?: string; ask?: string; primary?: boolean };
 export type Screen = {
   id: string;
-  kind: "choices" | "bars" | "questions" | "score" | "player" | "form" | "steps-timer" | "note" | "custom";
+  kind: "choices" | "bars" | "questions" | "score" | "player" | "form" | "steps-timer" | "note" | "custom" | "game";
   title?: string;
   text?: string;
   load?: string;

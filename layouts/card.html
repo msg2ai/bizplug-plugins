@@ -1104,6 +1104,25 @@ button.act-stage{cursor:pointer}
 @keyframes act-grow{from{width:0}}
 @keyframes act-pulse{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.act-track i,.act-step.now .act-dot,.act-wait i{animation:none}}
+/* 0.127.0: a game screen. The stage keeps the game's own proportions and grows with the card; the pad is for touch. */
+.act-game{display:grid;gap:10px;justify-items:center}
+.act-game-hud{display:flex;gap:14px;justify-content:space-between;width:100%;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.act-game-hud b{color:var(--fg)}
+.act-game-hud [data-act-game-status]{flex:1;text-align:center}
+.act-game-stage{position:relative;width:100%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.act-game-stage:focus-visible{border-color:var(--a2)}
+.act-game-stage svg,.act-game-stage canvas{display:block;width:100%;height:100%}
+.act-game-over{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;gap:8px;padding:16px 16px 18px;text-align:center;background:linear-gradient(to bottom,transparent 40%,color-mix(in srgb,var(--bg) 88%,transparent) 78%)}
+.act-game-over .act-note{max-width:34ch}
+.act-game-over[hidden]{display:none}
+.act-game-over .act-btn{display:inline-flex;align-items:center;gap:8px}
+.act-game-over .act-btn svg{width:16px;height:16px}
+.act-game-final{font-size:18px;font-weight:700;color:var(--fg)}
+.act-game-pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;touch-action:none;user-select:none;-webkit-user-select:none}
+.act-game-key{all:unset;box-sizing:border-box;cursor:pointer;min-width:52px;height:48px;padding:0 12px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:14px;font-weight:700;touch-action:none;-webkit-tap-highlight-color:transparent}
+.act-game-key.on,.act-game-key:active{background:var(--card2);border-color:var(--a2)}
+.act-game-key.act-game-a{min-width:76px;color:var(--ink);background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent}
+@media (hover:hover) and (pointer:fine){.act-game-pad{opacity:.85}}
 .act-build-mine{display:grid;gap:10px}
 .act-build-mine .act-build-mine-label{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--atext)}
 .act-build-mine .act-build-mine-frame{--act-build-mine-tint:var(--a2);display:grid;gap:12px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--act-build-mine-tint) 16%,transparent),transparent 55%),var(--card)}
@@ -1148,6 +1167,9 @@ button.act-stage{cursor:pointer}
 .act-build-mine-saved{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted)}
 .act-build-mine-saved svg{color:var(--a1);flex:none}
 .act-build-mine-saved b{color:var(--fg);letter-spacing:.04em}
+
+
+
 
 
 .act-step-by-step-note{color:var(--muted)}
@@ -1994,6 +2016,8 @@ return { render: render, own: true, foot: false, inner: false };
 // ---- 0.122.0: activities (activities.ts, the open-source kit's runtime.js). Each activity's own screen.js is one pure
 // function, wrapped here like a layout; the runtime draws the ready-made screens and handles taps. ----
 const ACT_SCREENS = {};
+// 0.127.0: each game's game.js, wrapped the same way: game(ctx) returns pure functions; the runtime runs the loop.
+const ACT_GAMES = {};
 // The activity runtime: how the card draws an activity's screens and what it does when people tap. This is
 // the open reference for the screens every activity can use without code (choices, bars, questions, score,
 // player, form, steps-timer) and for the attributes a custom screen.js may put in its HTML:
@@ -2011,8 +2035,13 @@ const ACT_SCREENS = {};
 //   data-href="https://..."      open an address (with the host's permission)
 //   data-ask="<text>"            send the text to the chat as the customer's question
 //
+// A game screen (kind "game", plug-in 0.127.0) runs the activity's game.js: `function game(ctx)` returns the game's
+// size, its controls and three pure functions, start(rand), step(state, input, rand) and draw(state). The runtime owns
+// the frame loop (60 steps a second), the keyboard and the touch buttons, and paints what draw returns: a list of
+// shapes (rect, circle, poly, line, text) in the game's own units. A game never touches the page, a timer or the network.
+//
 // render(state) is a pure function from the state to an HTML string, so it also runs in Node: the checker and
-// the pictures use it. mount() adds the taps, the tool calls, the timer and the sound.
+// the pictures use it. mount() adds the taps, the tool calls, the timer, the sound and the game loop.
 (function (root) {
   "use strict";
 
@@ -2060,6 +2089,88 @@ const ACT_SCREENS = {};
   function clock(seconds) {
     var s = Math.max(0, Math.floor(seconds));
     return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+
+
+  // ---- Games (kind "game", 0.127.0) ----
+
+  // A small seeded random number generator (mulberry32): a game gets its randomness from the runtime, so the checker can replay it.
+  function seeded(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var PAD = ["left", "up", "down", "right", "a"];
+  var PAD_ICON = {
+    left: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 4v12L5 10z"/></svg>',
+    right: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l8-6z"/></svg>',
+    up: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 13h12L10 5z"/></svg>',
+    down: '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 7h12l-6 8z"/></svg>',
+  };
+  var PAD_NAME = { left: "Left", right: "Right", up: "Up", down: "Down" };
+  // A colour from a game: one of the card's tokens, or a hex colour. Anything else is not drawn.
+  var TOKENS = { fg: 1, muted: 1, a1: 1, a2: 1, bg: 1, ink: 1, card: 1, card2: 1, line: 1 };
+  function colour(c) {
+    c = String(c || "");
+    if (TOKENS[c]) return "var(--" + c + ")";
+    return /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c) ? c : "";
+  }
+  function num(v) {
+    var n = Number(v);
+    return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+  }
+  /** What draw(state) returned, as SVG shapes: the pictures, the checker and the frame before Play. At most 4000 shapes. */
+  function shapesSvg(list) {
+    var out = "";
+    (Array.isArray(list) ? list : []).slice(0, 4000).forEach(function (c) {
+      if (!Array.isArray(c)) return;
+      if (c[0] === "rect") {
+        var f = colour(c[5]);
+        if (f) out += '<rect x="' + num(c[1]) + '" y="' + num(c[2]) + '" width="' + Math.max(0, num(c[3])) + '" height="' + Math.max(0, num(c[4])) + '"' + (c[6] ? ' rx="' + num(c[6]) + '"' : "") + ' style="fill:' + f + '"/>';
+      } else if (c[0] === "circle") {
+        var f2 = colour(c[4]);
+        if (f2) out += '<circle cx="' + num(c[1]) + '" cy="' + num(c[2]) + '" r="' + Math.max(0, num(c[3])) + '" style="fill:' + f2 + '"/>';
+      } else if (c[0] === "poly") {
+        var f3 = colour(c[1]);
+        var pts = c.slice(2).map(num);
+        if (f3 && pts.length >= 6) {
+          var ps = [];
+          for (var i = 0; i + 1 < pts.length; i += 2) ps.push(pts[i] + "," + pts[i + 1]);
+          out += '<polygon points="' + ps.join(" ") + '" style="fill:' + f3 + '"/>';
+        }
+      } else if (c[0] === "line") {
+        var s = colour(c[5]);
+        if (s) out += '<line x1="' + num(c[1]) + '" y1="' + num(c[2]) + '" x2="' + num(c[3]) + '" y2="' + num(c[4]) + '" style="stroke:' + s + ";stroke-width:" + Math.max(0.5, num(c[6]) || 1) + ';stroke-linecap:round"/>';
+      } else if (c[0] === "text") {
+        var f4 = colour(c[4]);
+        var al = { left: "start", right: "end" }[c[6]] || "middle";
+        if (f4) out += '<text x="' + num(c[1]) + '" y="' + num(c[2]) + '" text-anchor="' + al + '" dominant-baseline="middle" style="fill:' + f4 + ";font:700 " + Math.max(4, num(c[5]) || 10) + 'px ui-sans-serif,system-ui,sans-serif">' + h(String(c[3]).slice(0, 60)) + "</text>";
+      }
+    });
+    return out;
+  }
+  /** The game's instance for this screen, or null when it does not start. */
+  function gameOf(st) {
+    if (!st.game) return null;
+    try {
+      var g = st.game({ mode: st.mode });
+      if (!g || typeof g.start !== "function" || typeof g.step !== "function" || typeof g.draw !== "function") return null;
+      g.width = Math.min(480, Math.max(64, Number(g.width) || 240));
+      g.height = Math.min(640, Math.max(64, Number(g.height) || 320));
+      g.controls = (Array.isArray(g.controls) ? g.controls : PAD).filter(function (k) { return PAD.indexOf(k) >= 0; });
+      return g;
+    } catch {
+      return null;
+    }
+  }
+  function hud(gs, best) {
+    gs = gs || {};
+    return '<span data-act-game-score>Score <b>' + h(num(gs.score) || 0) + "</b></span>" + (gs.status ? "<span data-act-game-status>" + h(String(gs.status).slice(0, 40)) + "</span>" : "<span data-act-game-status></span>") + '<span data-act-game-best>' + (best ? "Best <b>" + h(best) + "</b>" : "") + "</span>";
   }
 
   // ---- The ready-made screens ----
@@ -2191,6 +2302,32 @@ const ACT_SCREENS = {};
     note: function () {
       return "";
     },
+    // 0.127.0: a game from the activity's game.js. Before Play it shows the game's first frame; mount() runs it.
+    game: function (sc, st) {
+      var g = gameOf(st);
+      if (!g) return '<p class="act-note">This screen needs the activity\'s game.js.</p>';
+      var first = null;
+      try { first = g.start(seeded(1)); } catch { first = null; }
+      var frame = "";
+      try { frame = first ? shapesSvg(g.draw(first)) : ""; } catch { frame = ""; }
+      var best = st.ui["best_" + sc.id] || "";
+      var a = g.action ? String(g.action).slice(0, 12) : "Go";
+      var pad = g.controls.length
+        ? '<div class="act-game-pad" aria-label="Controls">' + g.controls.map(function (k) {
+            return '<button class="act-game-key act-game-' + k + '" data-act-pad="' + k + '" aria-label="' + h(k === "a" ? a : PAD_NAME[k]) + '">' + (k === "a" ? h(a) : PAD_ICON[k]) + "</button>";
+          }).join("") + "</div>"
+        : "";
+      return (
+        '<div class="act-game" data-act-game="' + h(sc.id) + '">' +
+        '<div class="act-game-hud">' + hud(first, best) + "</div>" +
+        '<div class="act-game-stage" tabindex="0" style="aspect-ratio:' + g.width + "/" + g.height + ";max-width:" + Math.round(g.width * 1.6) + 'px" aria-label="Game: use the arrow keys' + (g.controls.indexOf("a") >= 0 ? ", and space for " + h(a) : "") + '">' +
+        '<svg data-act-game-frame viewBox="0 0 ' + g.width + " " + g.height + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + frame + "</svg>" +
+        '<div class="act-game-over" data-act-game-over><button class="act-btn primary" data-act-play>' + ICON.play + "<span>" + (best ? "Play again" : "Play") + "</span></button>" +
+        (g.help ? '<p class="act-note">' + h(String(g.help).slice(0, 160)) + "</p>" : "") + "</div>" +
+        "</div>" + pad +
+        "</div>"
+      );
+    },
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
@@ -2265,7 +2402,7 @@ const ACT_SCREENS = {};
   var REASONS = { unreachable: "We could not reach that website.", blocked_by_site: "That website asks robots not to read it.", not_a_web_page: "That address is not a web page.", not_https: "Give a website address that starts with https.", private_address: "Give a public website address.", too_large: "That page is too large to read.", needs_name: "That page does not state a business name.", too_many_today: "Too many builds today. Try again tomorrow." };
 
   function mount(el, opts) {
-    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
+    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, game: opts.game || null, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;
@@ -2290,6 +2427,8 @@ const ACT_SCREENS = {};
         yt.appendChild(f);
       }
       clocks();
+      var gsc = screenOf(st.activity, st.screen);
+      if (gsc && gsc.kind === "game") wireGame(gsc);
       if (opts.onDraw) opts.onDraw(st);
     }
     // A stopwatch a screen started with {now}: its element shows the minutes and seconds since then.
@@ -2326,6 +2465,7 @@ const ACT_SCREENS = {};
       return r;
     }
     function stop() {
+      stopGame();
       if (pollTimer) clearTimeout(pollTimer);
       if (tick) clearInterval(tick);
       if (refreshTimer) clearInterval(refreshTimer);
@@ -2411,6 +2551,184 @@ const ACT_SCREENS = {};
         pollTimer = setTimeout(ask, sc.every || 1500);
       };
       ask();
+    }
+
+    // ---- 0.127.0: the game loop. The game's step runs 60 times a second while it is in view; the runtime paints. ----
+    var run = null;
+    function stopGame() {
+      if (!run) return;
+      run.on = false;
+      if (run.raf) cancelAnimationFrame(run.raf);
+      if (run.onShow) document.removeEventListener("visibilitychange", run.onShow);
+      run = null;
+    }
+    var KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down", A: "left", D: "right", W: "up", S: "down", " ": "a", Enter: "a", x: "a", X: "a", z: "a", Z: "a" };
+    function wireGame(sc) {
+      var box = el.querySelector("[data-act-game]");
+      if (!box || box.getAttribute("data-wired")) return;
+      box.setAttribute("data-wired", "1");
+      var stage = box.querySelector(".act-game-stage");
+      var held = { left: false, right: false, up: false, down: false, a: false };
+      var hit = { left: false, right: false, up: false, down: false, a: false };
+      var press = function (k, on) {
+        if (!(k in held)) return;
+        if (on && !held[k]) hit[k] = true;
+        held[k] = on;
+      };
+      stage.addEventListener("keydown", function (e) {
+        if (e.key === "p" || e.key === "P" || e.key === "Escape") { if (run) { run.paused = !run.paused; } e.preventDefault(); e.stopPropagation(); return; }
+        var k = KEYS[e.key];
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!run && (k === "a") && !e.repeat) return begin();
+        press(k, true);
+      });
+      stage.addEventListener("keyup", function (e) {
+        var k = KEYS[e.key];
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        press(k, false);
+      });
+      stage.addEventListener("blur", function () { Object.keys(held).forEach(function (k) { held[k] = false; }); });
+      [].forEach.call(box.querySelectorAll("[data-act-pad]"), function (b) {
+        var k = b.getAttribute("data-act-pad");
+        var up = function (e) { if (e) e.preventDefault(); press(k, false); b.classList.remove("on"); };
+        b.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          if (b.setPointerCapture) try { b.setPointerCapture(e.pointerId); } catch { /* not captured */ }
+          if (!run && k === "a") return begin();
+          press(k, true);
+          b.classList.add("on");
+        });
+        b.addEventListener("pointerup", up);
+        b.addEventListener("pointercancel", up);
+        b.addEventListener("lostpointercapture", up);
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+      box.querySelector("[data-act-play]").addEventListener("click", function (e) { e.stopPropagation(); begin(); });
+
+      function begin() {
+        stopGame();
+        var g = gameOf(st);
+        if (!g) return;
+        var over = box.querySelector("[data-act-game-over]");
+        var svg = box.querySelector("[data-act-game-frame]");
+        var canvas = box.querySelector("canvas");
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          stage.insertBefore(canvas, over);
+        }
+        if (svg) svg.remove();
+        over.hidden = true;
+        var dpr = Math.min(3, window.devicePixelRatio || 1);
+        canvas.width = Math.round(g.width * dpr);
+        canvas.height = Math.round(g.height * dpr);
+        var c2 = canvas.getContext("2d");
+        var css = getComputedStyle(stage);
+        var tok = {};
+        Object.keys(TOKENS).forEach(function (k) { tok[k] = css.getPropertyValue("--" + k).trim() || "#888"; });
+        var paint = function (list) {
+          c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c2.clearRect(0, 0, g.width, g.height);
+          (Array.isArray(list) ? list : []).slice(0, 4000).forEach(function (c) {
+            if (!Array.isArray(c)) return;
+            var col = function (v) { v = String(v || ""); return TOKENS[v] ? tok[v] : /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v) ? v : ""; };
+            var f;
+            if (c[0] === "rect" && (f = col(c[5]))) {
+              c2.fillStyle = f;
+              if (c[6] && c2.roundRect) { c2.beginPath(); c2.roundRect(num(c[1]), num(c[2]), Math.max(0, num(c[3])), Math.max(0, num(c[4])), num(c[6])); c2.fill(); }
+              else c2.fillRect(num(c[1]), num(c[2]), Math.max(0, num(c[3])), Math.max(0, num(c[4])));
+            } else if (c[0] === "circle" && (f = col(c[4]))) {
+              c2.fillStyle = f; c2.beginPath(); c2.arc(num(c[1]), num(c[2]), Math.max(0, num(c[3])), 0, Math.PI * 2); c2.fill();
+            } else if (c[0] === "poly" && (f = col(c[1])) && c.length >= 8) {
+              c2.fillStyle = f; c2.beginPath(); c2.moveTo(num(c[2]), num(c[3]));
+              for (var i = 4; i + 1 < c.length; i += 2) c2.lineTo(num(c[i]), num(c[i + 1]));
+              c2.closePath(); c2.fill();
+            } else if (c[0] === "line" && (f = col(c[5]))) {
+              c2.strokeStyle = f; c2.lineWidth = Math.max(0.5, num(c[6]) || 1); c2.lineCap = "round";
+              c2.beginPath(); c2.moveTo(num(c[1]), num(c[2])); c2.lineTo(num(c[3]), num(c[4])); c2.stroke();
+            } else if (c[0] === "text" && (f = col(c[4]))) {
+              c2.fillStyle = f; c2.font = "700 " + Math.max(4, num(c[5]) || 10) + "px ui-sans-serif,system-ui,sans-serif";
+              c2.textAlign = { left: "left", right: "right" }[c[6]] || "center"; c2.textBaseline = "middle";
+              c2.fillText(String(c[3]).slice(0, 60), num(c[1]), num(c[2]));
+            }
+          });
+        };
+        var rand = seeded((Date.now() ^ (Math.random() * 4294967296)) >>> 0);
+        var gs;
+        var key = "best_" + sc.id;
+        var hudEl = box.querySelector(".act-game-hud");
+        var shown = "";
+        var showHud = function () {
+          var t = hud(gs, st.ui[key] || "");
+          if (t !== shown) { hudEl.innerHTML = t; shown = t; }
+        };
+        var fail = function (e) {
+          stopGame();
+          console.error("[game] " + st.activity.id, e);
+          over.hidden = false;
+          var note = over.querySelector(".act-game-final");
+          if (!note) { note = document.createElement("p"); note.className = "act-game-final"; over.insertBefore(note, over.firstChild); }
+          note.textContent = "This game stopped working.";
+        };
+        try { gs = g.start(rand); } catch (e) { return fail(e); }
+        run = { on: true, paused: false, raf: 0, last: 0, acc: 0, slow: 0 };
+        var me = run;
+        run.onShow = function () { if (document.hidden && run) run.paused = true; };
+        document.addEventListener("visibilitychange", run.onShow);
+        stage.focus({ preventScroll: true });
+        var STEP = 1000 / 60;
+        var frame = function (t) {
+          if (run !== me || !me.on) return;
+          if (el.isConnected === false || !box.isConnected) return stopGame();
+          if (!me.last) me.last = t;
+          var dt = Math.min(250, t - me.last);
+          me.last = t;
+          if (me.paused) {
+            showHud();
+            hudEl.querySelector("[data-act-game-status]").textContent = "Paused · press P";
+            me.raf = requestAnimationFrame(frame);
+            return;
+          }
+          me.acc += dt;
+          var n = 0;
+          var t0 = Date.now();
+          try {
+            while (me.acc >= STEP && n < 5) {
+              gs = g.step(gs, { left: held.left, right: held.right, up: held.up, down: held.down, a: held.a, hit: { left: hit.left, right: hit.right, up: hit.up, down: hit.down, a: hit.a } }, rand) || gs;
+              hit.left = hit.right = hit.up = hit.down = hit.a = false;
+              me.acc -= STEP;
+              n++;
+              if (gs && gs.over) break;
+            }
+            if (n === 5) me.acc = 0;
+            paint(g.draw(gs));
+          } catch (e) {
+            return fail(e);
+          }
+          // A game whose steps take far too long is stopped, so the chat stays usable.
+          me.slow = Date.now() - t0 > 100 ? me.slow + 1 : 0;
+          if (me.slow > 30) return fail(new Error("too slow"));
+          var score = num(gs && gs.score) || 0;
+          if (gs && gs.over) {
+            if (score > (Number(st.ui[key]) || 0)) st.ui[key] = String(score);
+            st.results._game = { score: score, best: Number(st.ui[key]) || score };
+            showHud();
+            stopGame();
+            over.hidden = false;
+            over.querySelector("span").textContent = "Play again";
+            var note = over.querySelector(".act-game-final");
+            if (!note) { note = document.createElement("p"); note.className = "act-game-final"; over.insertBefore(note, over.firstChild); }
+            note.textContent = "Game over · " + score;
+            return;
+          }
+          showHud();
+          me.raf = requestAnimationFrame(frame);
+        };
+        me.raf = requestAnimationFrame(frame);
+      }
     }
     // Two soft notes, made in the page: no file to load. Browsers allow sound only after a tap.
     function chime() {
@@ -2498,7 +2816,7 @@ const ACT_SCREENS = {};
     return { state: st, go: go, draw: draw };
   }
 
-  var api = { render: render, mount: mount, h: h, clean: clean, fill: fill, kinds: Object.keys(KINDS) };
+  var api = { render: render, mount: mount, h: h, clean: clean, fill: fill, kinds: Object.keys(KINDS), seeded: seeded, shapesSvg: shapesSvg };
   root.BizPlugActivity = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
@@ -2804,6 +3122,722 @@ function render(ctx) {
 }
 return render;
 })();
+ACT_GAMES["cargo-drop"] = (function () {
+"use strict";
+// Cargo Drop: crates are lowered into a ship's hold. Slide and turn each load so it lands snugly; a row filled from
+// wall to wall is unloaded and the crates above settle. Loads come as a pair, a row of three, a corner, a square or a
+// cross. The hold is 9 crates wide and 15 deep. BizPlug's own game for the activities kit (plug-in 0.127.0).
+function game(ctx) {
+  var C = 16; // one crate, in the game's units
+  var COLS = 9;
+  var ROWS = 15;
+  var SIDE = 64; // the panel on the right: the next load and the rows unloaded
+  var LOADS = [
+    { cells: [[0, 0], [1, 0]], mark: "#3b8ea5", weight: 3 },
+    { cells: [[0, 0], [1, 0], [2, 0]], mark: "#c94f3d", weight: 3 },
+    { cells: [[0, 0], [0, 1], [1, 1]], mark: "#2f7d4a", weight: 3 },
+    { cells: [[0, 0], [1, 0], [0, 1], [1, 1]], mark: "#d9a03a", weight: 2 },
+    { cells: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], mark: "#5a4fb0", weight: 1 },
+  ];
+  var TOTAL = LOADS.reduce(function (n, l) { return n + l.weight; }, 0);
+  var light = ctx && ctx.mode === "light";
+  var HOLD = light ? "#e7e1d6" : "#1c1915";
+  var PLANK = light ? "#d8cfc0" : "#26221c";
+  var PANEL = light ? "#efe9df" : "#15130f";
+  var INK = light ? "#3a3128" : "#e8dcc8";
+  var WOOD = "#b98a52";
+  var EDGE = "#7a5631";
+
+  function pick(rand) {
+    var r = rand() * TOTAL;
+    for (var i = 0; i < LOADS.length; i++) {
+      r -= LOADS[i].weight;
+      if (r < 0) return i;
+    }
+    return 0;
+  }
+  // The cells of a load turned `turn` quarter turns, moved so its top-left cell is at 0,0.
+  function shape(kind, turn) {
+    var cells = LOADS[kind].cells.map(function (c) { return [c[0], c[1]]; });
+    for (var t = 0; t < (turn % 4); t++) cells = cells.map(function (c) { return [-c[1], c[0]]; });
+    var mx = Math.min.apply(null, cells.map(function (c) { return c[0]; }));
+    var my = Math.min.apply(null, cells.map(function (c) { return c[1]; }));
+    return cells.map(function (c) { return [c[0] - mx, c[1] - my]; });
+  }
+  function fits(s, kind, turn, x, y) {
+    var cells = shape(kind, turn);
+    for (var i = 0; i < cells.length; i++) {
+      var cx = x + cells[i][0];
+      var cy = y + cells[i][1];
+      if (cx < 0 || cx >= COLS || cy >= ROWS) return false;
+      if (cy >= 0 && s.hold[cy][cx] >= 0) return false;
+    }
+    return true;
+  }
+  function spawn(s, rand) {
+    s.kind = s.next;
+    s.next = pick(rand);
+    s.turn = 0;
+    var w = Math.max.apply(null, shape(s.kind, 0).map(function (c) { return c[0]; })) + 1;
+    s.x = Math.floor((COLS - w) / 2);
+    s.y = 0;
+    s.fall = 0;
+    if (!fits(s, s.kind, s.turn, s.x, s.y)) s.over = true;
+  }
+  function start(rand) {
+    var s = { score: 0, over: false, rows: 0, level: 1, hold: [], fall: 0, slide: 0, flash: [], flashT: 0 };
+    for (var y = 0; y < ROWS; y++) {
+      var row = [];
+      for (var x = 0; x < COLS; x++) row.push(-1);
+      s.hold.push(row);
+    }
+    s.next = pick(rand);
+    spawn(s, rand);
+    s.status = status(s);
+    return s;
+  }
+  function status(s) {
+    return "Level " + s.level + " · " + s.rows + " rows";
+  }
+  function pace(s) {
+    return Math.max(6, 42 - (s.level - 1) * 4);
+  }
+  function land(s, rand) {
+    var cells = shape(s.kind, s.turn);
+    for (var i = 0; i < cells.length; i++) {
+      var cy = s.y + cells[i][1];
+      if (cy < 0) {
+        s.over = true;
+        return;
+      }
+      s.hold[cy][s.x + cells[i][0]] = s.kind;
+    }
+    var full = [];
+    for (var y = 0; y < ROWS; y++) if (s.hold[y].every(function (v) { return v >= 0; })) full.push(y);
+    if (full.length) {
+      s.flash = full;
+      s.flashT = 12;
+      s.score += [0, 10, 30, 60, 100, 150][full.length] * s.level;
+      s.rows += full.length;
+      s.level = 1 + Math.floor(s.rows / 8);
+    } else spawn(s, rand);
+  }
+  function step(s, input, rand) {
+    if (s.flashT > 0) {
+      s.flashT--;
+      if (s.flashT === 0) {
+        s.hold = s.hold.filter(function (row, y) { return s.flash.indexOf(y) < 0; });
+        while (s.hold.length < ROWS) {
+          var row = [];
+          for (var x = 0; x < COLS; x++) row.push(-1);
+          s.hold.unshift(row);
+        }
+        s.flash = [];
+        spawn(s, rand);
+      }
+      s.status = status(s);
+      return s;
+    }
+    var hit = input.hit || {};
+    // Turn: up or the action button. A load next to a wall is nudged away from it when it turns.
+    if (hit.up || hit.a) {
+      var t = (s.turn + 1) % 4;
+      var kicks = [0, -1, 1, -2, 2];
+      for (var k = 0; k < kicks.length; k++)
+        if (fits(s, s.kind, t, s.x + kicks[k], s.y)) {
+          s.turn = t;
+          s.x += kicks[k];
+          break;
+        }
+    }
+    // Slide: once on a press, then again every 5 steps while it is held.
+    var dir = input.left && !input.right ? -1 : input.right && !input.left ? 1 : 0;
+    if (dir === 0) s.slide = 0;
+    else {
+      if (hit.left || hit.right || s.slide === 0 || (s.slide > 10 && s.slide % 5 === 0)) if (fits(s, s.kind, s.turn, s.x + dir, s.y)) s.x += dir;
+      s.slide++;
+    }
+    s.fall += input.down ? 8 : 1;
+    if (s.fall >= pace(s)) {
+      s.fall = 0;
+      if (fits(s, s.kind, s.turn, s.x, s.y + 1)) {
+        s.y++;
+        if (input.down) s.score += 1;
+      } else land(s, rand);
+    }
+    s.status = status(s);
+    return s;
+  }
+  function crate(out, x, y, size, mark) {
+    out.push(["rect", x + 0.5, y + 0.5, size - 1, size - 1, EDGE, 2]);
+    out.push(["rect", x + 2, y + 2, size - 4, size - 4, WOOD, 1]);
+    out.push(["line", x + 3, y + 3, x + size - 3, y + size - 3, EDGE, 1]);
+    out.push(["line", x + size - 3, y + 3, x + 3, y + size - 3, EDGE, 1]);
+    out.push(["rect", x + size / 2 - size / 6, y + size / 2 - size / 6, size / 3, size / 3, mark, 1]);
+  }
+  function draw(s) {
+    var out = [["rect", 0, 0, COLS * C + SIDE, ROWS * C, PANEL], ["rect", 0, 0, COLS * C, ROWS * C, HOLD]];
+    for (var p = 1; p < ROWS; p += 2) out.push(["rect", 0, p * C, COLS * C, C, PLANK]);
+    for (var y = 0; y < ROWS; y++)
+      for (var x = 0; x < COLS; x++) {
+        var v = s.hold[y][x];
+        if (v < 0) continue;
+        if (s.flash.indexOf(y) >= 0 && s.flashT % 4 < 2) out.push(["rect", x * C, y * C, C, C, "#fff6d8"]);
+        else crate(out, x * C, y * C, C, LOADS[v].mark);
+      }
+    if (!s.flash.length && !s.over) {
+      // Where the load would land: its outline on the floor of the hold.
+      var gy = s.y;
+      while (fits(s, s.kind, s.turn, s.x, gy + 1)) gy++;
+      shape(s.kind, s.turn).forEach(function (c) {
+        out.push(["rect", (s.x + c[0]) * C + 3, (gy + c[1]) * C + 3, C - 6, C - 6, light ? "#00000014" : "#ffffff14", 2]);
+      });
+      shape(s.kind, s.turn).forEach(function (c) {
+        if (s.y + c[1] >= 0) crate(out, (s.x + c[0]) * C, (s.y + c[1]) * C, C, LOADS[s.kind].mark);
+      });
+      // The crane's line down to the load.
+      out.push(["line", (s.x + 0.5) * C, 0, (s.x + 0.5) * C, Math.max(0, s.y * C), "#8a8a8a", 1]);
+    }
+    var px = COLS * C + 8;
+    out.push(["text", px, 14, "NEXT", INK, 8, "left"]);
+    shape(s.next, 0).forEach(function (c) { crate(out, px + c[0] * 12, 24 + c[1] * 12, 12, LOADS[s.next].mark); });
+    out.push(["text", px, 88, "ROWS", INK, 8, "left"]);
+    out.push(["text", px, 102, String(s.rows), INK, 14, "left"]);
+    out.push(["text", px, 128, "LEVEL", INK, 8, "left"]);
+    out.push(["text", px, 142, String(s.level), INK, 14, "left"]);
+    return out;
+  }
+  return {
+    width: COLS * C + SIDE,
+    height: ROWS * C,
+    controls: ["left", "down", "right", "a"],
+    action: "Turn",
+    help: "Left and right slide the load, up or Turn turns it, down lowers it faster. Fill a row from wall to wall to unload it.",
+    start: start,
+    step: step,
+    draw: draw,
+  };
+}
+return game;
+})();
+ACT_GAMES["comet-watch"] = (function () {
+"use strict";
+// Comet Watch: an observatory on a hill keeps the town below safe from a field of space rocks drifting down. Slide the
+// telescope, fire light beams, and break up every rock before the field reaches the hill. Rocks throw embers back; a
+// falling star gives two beams at once for a while. BizPlug's own game for the activities kit (plug-in 0.127.0).
+function game(ctx) {
+  var W = 240;
+  var H = 300;
+  var GROUND = 272;
+  var light = ctx && ctx.mode === "light";
+  var SKY = light ? "#dfe8f5" : "#0b1022";
+  var STAR = light ? "#9fb0cc" : "#c9d6ff";
+  var HILL = light ? "#7fa36a" : "#22402e";
+  var TOWN = light ? "#56627a" : "#3a4566";
+  var KINDS = [
+    { fill: "#a9c7e8", edge: "#6e8fb3", pts: 30 }, // ice
+    { fill: "#b08a6e", edge: "#7a5c46", pts: 20 }, // stone
+    { fill: "#e0864f", edge: "#a85a2c", pts: 10 }, // ember rock
+  ];
+  // Each rock's outline: 7 points around its centre, from the rock's own seed so it keeps its shape.
+  function outline(seed) {
+    var pts = [];
+    var a = seed;
+    for (var i = 0; i < 7; i++) {
+      a = (a * 9301 + 49297) % 233280;
+      var r = 0.75 + (a / 233280) * 0.35;
+      var ang = (i / 7) * Math.PI * 2;
+      pts.push(Math.cos(ang) * r, Math.sin(ang) * r);
+    }
+    return pts;
+  }
+  function wave(s, rand) {
+    s.rocks = [];
+    var rows = Math.min(5, 3 + Math.floor((s.wave - 1) / 2));
+    for (var r = 0; r < rows; r++)
+      for (var c = 0; c < 7; c++)
+        s.rocks.push({ c: c, r: r, kind: r === 0 ? 0 : r < 3 ? 1 : 2, shape: outline(Math.floor(rand() * 10000)), spin: rand() * 6 });
+    s.fx = 24;
+    s.fy = 34;
+    s.vx = 0.25 + s.wave * 0.05;
+    s.drop = 0;
+    s.ready = 70;
+  }
+  function start(rand) {
+    var s = { score: 0, over: false, lives: 3, wave: 1, x: W / 2, beams: [], embers: [], bits: [], stars: [], power: 0, cool: 0, hurt: 0, t: 0, sky: [] };
+    for (var i = 0; i < 28; i++) s.sky.push([Math.floor(rand() * W), Math.floor(rand() * (GROUND - 40)), rand() < 0.2 ? 1.2 : 0.7]);
+    wave(s, rand);
+    s.status = status(s);
+    return s;
+  }
+  function status(s) {
+    return "Wave " + s.wave + " · " + (s.lives > 0 ? new Array(s.lives + 1).join("♥") : "");
+  }
+  function pos(s, k) {
+    return { x: s.fx + k.c * 28, y: s.fy + k.r * 24 };
+  }
+  function step(s, input, rand) {
+    s.t++;
+    if (s.hurt > 0) s.hurt--;
+    if (s.power > 0) s.power--;
+    if (s.cool > 0) s.cool--;
+    s.bits = s.bits.filter(function (b) {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.05;
+      b.t--;
+      return b.t > 0;
+    });
+    if (s.ready > 0) {
+      s.ready--;
+      s.status = status(s);
+      return s;
+    }
+    // The telescope.
+    if (input.left) s.x = Math.max(14, s.x - 2.2);
+    if (input.right) s.x = Math.min(W - 14, s.x + 2.2);
+    if ((input.a || input.up) && s.cool === 0 && s.beams.length < (s.power ? 4 : 2)) {
+      if (s.power) s.beams.push({ x: s.x - 5, y: GROUND - 22 }, { x: s.x + 5, y: GROUND - 22 });
+      else s.beams.push({ x: s.x, y: GROUND - 22 });
+      s.cool = 14;
+    }
+    s.beams = s.beams.filter(function (b) {
+      b.y -= 5;
+      return b.y > -10;
+    });
+    // The field drifts side to side and comes lower at each wall.
+    var alive = s.rocks;
+    var minC = 9, maxC = -1, maxR = 0;
+    alive.forEach(function (k) {
+      minC = Math.min(minC, k.c);
+      maxC = Math.max(maxC, k.c);
+      maxR = Math.max(maxR, k.r);
+    });
+    var speed = s.vx * (1 + (35 - alive.length) / 25);
+    s.fx += speed;
+    var left = s.fx + minC * 28;
+    var right = s.fx + maxC * 28;
+    if (right > W - 16 || left < 16) {
+      s.vx = -s.vx;
+      s.fx += s.vx * 2;
+      s.fy += 8;
+    }
+    // Beams against rocks.
+    for (var i = s.beams.length - 1; i >= 0; i--) {
+      var b = s.beams[i];
+      for (var j = 0; j < alive.length; j++) {
+        var p = pos(s, alive[j]);
+        if (Math.abs(b.x - p.x) < 10 && Math.abs(b.y - p.y) < 10) {
+          var k = alive[j];
+          s.score += KINDS[k.kind].pts;
+          for (var n = 0; n < 6; n++) s.bits.push({ x: p.x, y: p.y, vx: (rand() - 0.5) * 2.4, vy: (rand() - 0.8) * 2, t: 24, c: KINDS[k.kind].edge });
+          alive.splice(j, 1);
+          s.beams.splice(i, 1);
+          if (rand() < 0.06) s.stars.push({ x: p.x, y: p.y });
+          break;
+        }
+      }
+    }
+    // Embers from the lowest rock of a random column.
+    if (alive.length && rand() < 0.005 + s.wave * 0.003) {
+      var col = alive[Math.floor(rand() * alive.length)].c;
+      var low = null;
+      alive.forEach(function (k) {
+        if (k.c === col && (!low || k.r > low.r)) low = k;
+      });
+      var lp = pos(s, low);
+      s.embers.push({ x: lp.x, y: lp.y + 8 });
+    }
+    var hitMe = false;
+    s.embers = s.embers.filter(function (e) {
+      e.y += 1.8 + s.wave * 0.1;
+      if (s.hurt === 0 && e.y > GROUND - 22 && e.y < GROUND - 4 && Math.abs(e.x - s.x) < 11) {
+        hitMe = true;
+        return false;
+      }
+      return e.y < GROUND;
+    });
+    s.stars = s.stars.filter(function (st) {
+      st.y += 1.2;
+      if (st.y > GROUND - 24 && st.y < GROUND && Math.abs(st.x - s.x) < 12) {
+        s.power = 480;
+        s.score += 50;
+        return false;
+      }
+      return st.y < GROUND;
+    });
+    if (hitMe) {
+      s.lives--;
+      s.hurt = 90;
+      s.embers = [];
+      for (var m = 0; m < 10; m++) s.bits.push({ x: s.x, y: GROUND - 14, vx: (rand() - 0.5) * 3, vy: -rand() * 2.5, t: 30, c: "#ffd27a" });
+      if (s.lives <= 0) s.over = true;
+    }
+    // The field reached the hill.
+    if (alive.length && s.fy + maxR * 24 + 10 >= GROUND - 26) {
+      s.lives = 0;
+      s.over = true;
+    }
+    if (!alive.length && !s.over) {
+      s.wave++;
+      s.score += 100 * s.wave;
+      s.beams = [];
+      s.embers = [];
+      wave(s, rand);
+    }
+    s.status = status(s);
+    return s;
+  }
+  function draw(s) {
+    var out = [["rect", 0, 0, W, H, SKY]];
+    s.sky.forEach(function (st, i) {
+      var tw = (s.t + i * 13) % 90 < 6 ? 0.4 : 1;
+      out.push(["circle", st[0], st[1], st[2] * tw, STAR]);
+    });
+    s.rocks.forEach(function (k) {
+      var p = pos(s, k);
+      var kind = KINDS[k.kind];
+      var size = 9;
+      var rot = k.spin + s.t * 0.01;
+      var pts = ["poly", kind.edge];
+      var inner = ["poly", kind.fill];
+      for (var i = 0; i < k.shape.length; i += 2) {
+        var x = k.shape[i];
+        var y = k.shape[i + 1];
+        var rx = x * Math.cos(rot) - y * Math.sin(rot);
+        var ry = x * Math.sin(rot) + y * Math.cos(rot);
+        pts.push(p.x + rx * size, p.y + ry * size);
+        inner.push(p.x + rx * (size - 2), p.y + ry * (size - 2));
+      }
+      if (k.kind === 2) out.push(["poly", "#e0864f44", p.x - 4, p.y - 6, p.x + 4, p.y - 6, p.x, p.y - 20]);
+      out.push(pts, inner);
+      out.push(["circle", p.x - 2, p.y - 2, 1.6, kind.edge]);
+    });
+    s.beams.forEach(function (b) {
+      out.push(["line", b.x, b.y, b.x, b.y + 10, "#fff6b0", 2.4]);
+    });
+    s.embers.forEach(function (e) {
+      out.push(["circle", e.x, e.y, 2.6, "#ff9a4a"]);
+      out.push(["line", e.x, e.y - 3, e.x, e.y - 9, "#ff9a4a66", 2]);
+    });
+    s.stars.forEach(function (st) {
+      out.push(["poly", "#ffe066", st.x, st.y - 6, st.x + 2, st.y - 2, st.x + 6, st.y, st.x + 2, st.y + 2, st.x, st.y + 6, st.x - 2, st.y + 2, st.x - 6, st.y, st.x - 2, st.y - 2]);
+    });
+    s.bits.forEach(function (b) {
+      out.push(["rect", b.x - 1, b.y - 1, 2, 2, b.c]);
+    });
+    // The hill, the town lights, and the observatory with its telescope.
+    out.push(["poly", HILL, 0, GROUND, 60, GROUND - 6, 120, GROUND - 2, 180, GROUND - 7, W, GROUND, W, H, 0, H]);
+    for (var t = 0; t < 9; t++) {
+      var tx = 10 + t * 27;
+      var th = 8 + ((t * 7) % 5) * 2;
+      out.push(["rect", tx, H - th - 4, 14, th, TOWN, 1]);
+      out.push(["rect", tx + 4, H - th + 1, 3, 3, "#ffd27a"]);
+    }
+    if (!(s.hurt > 0 && s.t % 10 < 5)) {
+      out.push(["rect", s.x - 12, GROUND - 10, 24, 10, light ? "#e8e8ee" : "#cfd6e6", 2]);
+      out.push(["circle", s.x, GROUND - 10, 9, light ? "#f4f4f8" : "#e4e9f5"]);
+      out.push(["line", s.x, GROUND - 14, s.x, GROUND - 24, s.power ? "#ffe066" : "#8a96b0", 4]);
+    }
+    if (s.ready > 0) out.push(["text", W / 2, 150, "Wave " + s.wave, "#ffe066", 14]);
+    return out;
+  }
+  return {
+    width: W,
+    height: H,
+    controls: ["left", "right", "a"],
+    action: "Fire",
+    help: "Left and right move the telescope, space or Fire sends a beam. Catch a falling star for two beams at once.",
+    start: start,
+    step: step,
+    draw: draw,
+  };
+}
+return game;
+})();
+ACT_GAMES["firefly-maze"] = (function () {
+"use strict";
+// Firefly Maze: guide a firefly through a hedge garden at night, collecting every dew drop while beetles roam the
+// paths. A lantern makes the beetles pale and slow for a few seconds, and a pale beetle can be caught. Clear the
+// garden to go on to a faster night. BizPlug's own game for the activities kit (plug-in 0.127.0).
+function game(ctx) {
+  var T = 12; // one tile, in the game's units
+  var MAP = [
+    "###################",
+    "#L.......#.......L#",
+    "#.###.##.#.##.###.#",
+    "#.................#",
+    "#.#.####.#.####.#.#",
+    "#.#......#......#.#",
+    "#.##.###.#.###.##.#",
+    "#........B........#",
+    "##.#.#.#####.#.#.##",
+    "#..#.#...#...#.#..#",
+    "#.##.###.#.###.##.#",
+    "#........P........#",
+    "#.###.#.###.#.###.#",
+    "#.....#..#..#.....#",
+    "###.#.##.#.##.#.###",
+    "#...#.........#...#",
+    "#.#.#.###.###.#.#.#",
+    "#.#...#.....#...#.#",
+    "#L###.#.###.#.###L#",
+    "#.................#",
+    "###################",
+  ];
+  var W = MAP[0].length;
+  var H = MAP.length;
+  var DIRS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+  var NAMES = ["left", "right", "up", "down"];
+  var BACK = { left: "right", right: "left", up: "down", down: "up" };
+  var COLOURS = ["#c66bf0", "#f0745f", "#5fb4f0"];
+  var light = ctx && ctx.mode === "light";
+  var SOIL = light ? "#e9efe2" : "#152019";
+  var HEDGE = light ? "#4f9a63" : "#2c6e43";
+  var LEAF = light ? "#6cb87f" : "#3d8c57";
+
+  function find(ch) {
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (MAP[y].charAt(x) === ch) return { x: x, y: y };
+    return { x: 1, y: 1 };
+  }
+  var HOME = find("P");
+  var NEST = find("B");
+  function wall(x, y) {
+    if (x < 0 || y < 0 || x >= W || y >= H) return true;
+    return MAP[y].charAt(x) === "#";
+  }
+  function open(e, d) {
+    var v = DIRS[d];
+    return !wall(e.x + v[0], e.y + v[1]);
+  }
+  function fill(s) {
+    s.dew = {};
+    s.left = 0;
+    for (var y = 0; y < H; y++)
+      for (var x = 0; x < W; x++) {
+        var c = MAP[y].charAt(x);
+        if (c === "." || c === "L") {
+          s.dew[x + "," + y] = c === "L" ? 2 : 1;
+          s.left++;
+        }
+      }
+  }
+  function place(s) {
+    s.fly = { x: HOME.x, y: HOME.y, dir: "left", want: "left", p: 0 };
+    s.bugs = [];
+    for (var i = 0; i < 3; i++) s.bugs.push({ x: NEST.x, y: NEST.y, dir: i === 1 ? "right" : "left", p: 0, wait: 60 + i * 90, pale: false, home: false });
+    s.ready = 90;
+  }
+  function start() {
+    var s = { score: 0, over: false, lives: 3, level: 1, pale: 0, chain: 0, t: 0, flash: 0, pops: [] };
+    fill(s);
+    place(s);
+    s.status = status(s);
+    return s;
+  }
+  function status(s) {
+    return "Night " + s.level + " · " + (s.lives > 0 ? new Array(s.lives + 1).join("♥") : "");
+  }
+  // How many steps one tile takes.
+  function flyPace(s) {
+    return Math.max(5, 8 - Math.floor((s.level - 1) / 2));
+  }
+  function bugPace(s, b) {
+    if (b.home) return 4;
+    if (b.pale) return 16;
+    return Math.max(6, 11 - s.level);
+  }
+  function chase(s, b, rand) {
+    var choices = NAMES.filter(function (d) {
+      return d !== BACK[b.dir] && open(b, d);
+    });
+    if (!choices.length) return BACK[b.dir];
+    var target = b.home ? NEST : s.fly;
+    var best = choices[0];
+    var bestD = b.pale ? -1 : 1e9;
+    for (var i = 0; i < choices.length; i++) {
+      var v = DIRS[choices[i]];
+      var dx = b.x + v[0] - target.x;
+      var dy = b.y + v[1] - target.y;
+      var d = dx * dx + dy * dy;
+      if (b.pale ? d > bestD : d < bestD) {
+        bestD = d;
+        best = choices[i];
+      }
+    }
+    // Beetles are not perfect hunters: now and then one wanders.
+    if (!b.home && rand() < (b.pale ? 0.5 : 0.35)) return choices[Math.floor(rand() * choices.length)];
+    return best;
+  }
+  function hitBugs(s) {
+    for (var i = 0; i < s.bugs.length; i++) {
+      var b = s.bugs[i];
+      if (b.wait > 0 || b.home) continue;
+      var near = Math.abs(px(b) - px(s.fly)) < T * 0.7 && Math.abs(py(b) - py(s.fly)) < T * 0.7;
+      if (!near) continue;
+      if (b.pale) {
+        s.chain++;
+        var pts = 100 * Math.pow(2, Math.min(3, s.chain));
+        s.score += pts;
+        s.pops.push({ x: px(b), y: py(b), text: "+" + pts, t: 45 });
+        b.pale = false;
+        b.home = true;
+      } else {
+        s.lives--;
+        s.flash = 40;
+        if (s.lives <= 0) {
+          s.over = true;
+        } else place(s);
+        return;
+      }
+    }
+  }
+  function px(e) {
+    var v = DIRS[e.dir];
+    return (e.x + v[0] * e.p) * T + T / 2;
+  }
+  function py(e) {
+    var v = DIRS[e.dir];
+    return (e.y + v[1] * e.p) * T + T / 2;
+  }
+  function step(s, input, rand) {
+    s.t++;
+    if (s.flash > 0) s.flash--;
+    s.pops = s.pops.filter(function (p) {
+      p.t--;
+      p.y -= 0.3;
+      return p.t > 0;
+    });
+    if (s.ready > 0) {
+      s.ready--;
+      return s;
+    }
+    var f = s.fly;
+    for (var k = 0; k < NAMES.length; k++) if (input[NAMES[k]]) f.want = NAMES[k];
+    // Turning back is allowed at any time; other turns at the next tile.
+    if (f.want === BACK[f.dir] && f.p > 0) {
+      f.x += DIRS[f.dir][0];
+      f.y += DIRS[f.dir][1];
+      f.p = 1 - f.p;
+      f.dir = f.want;
+    }
+    if (f.p === 0) {
+      if (open(f, f.want)) f.dir = f.want;
+    }
+    if (f.p > 0 || open(f, f.dir)) {
+      f.p += 1 / flyPace(s);
+      if (f.p >= 1) {
+        f.x += DIRS[f.dir][0];
+        f.y += DIRS[f.dir][1];
+        f.p = 0;
+        var key = f.x + "," + f.y;
+        var d = s.dew[key];
+        if (d) {
+          delete s.dew[key];
+          s.left--;
+          s.score += d === 2 ? 50 : 10;
+          if (d === 2) {
+            s.pale = 360;
+            s.chain = 0;
+            s.bugs.forEach(function (b) {
+              if (!b.home) b.pale = true;
+            });
+          }
+        }
+      }
+    }
+    if (s.pale > 0) {
+      s.pale--;
+      if (s.pale === 0) s.bugs.forEach(function (b) {
+        b.pale = false;
+      });
+    }
+    for (var i = 0; i < s.bugs.length; i++) {
+      var b = s.bugs[i];
+      if (b.wait > 0) {
+        b.wait--;
+        continue;
+      }
+      if (b.p === 0) b.dir = chase(s, b, rand);
+      if (b.p > 0 || open(b, b.dir)) {
+        b.p += 1 / bugPace(s, b);
+        if (b.p >= 1) {
+          b.x += DIRS[b.dir][0];
+          b.y += DIRS[b.dir][1];
+          b.p = 0;
+          if (b.home && b.x === NEST.x && b.y === NEST.y) {
+            b.home = false;
+            b.wait = 45;
+          }
+        }
+      }
+    }
+    hitBugs(s);
+    if (!s.over && s.left <= 0) {
+      s.level++;
+      s.score += 500;
+      fill(s);
+      place(s);
+    }
+    s.status = status(s);
+    return s;
+  }
+  function draw(s) {
+    var out = [["rect", 0, 0, W * T, H * T, SOIL]];
+    for (var y = 0; y < H; y++)
+      for (var x = 0; x < W; x++) {
+        if (MAP[y].charAt(x) !== "#") continue;
+        out.push(["rect", x * T + 0.5, y * T + 0.5, T - 1, T - 1, HEDGE, 3]);
+        if ((x + y) % 3 === 0) out.push(["circle", x * T + T / 2, y * T + T / 2, 2.2, LEAF]);
+      }
+    var glow = Math.sin(s.t / 6) * 0.8;
+    for (var key in s.dew) {
+      var p = key.split(",");
+      var cx = Number(p[0]) * T + T / 2;
+      var cy = Number(p[1]) * T + T / 2;
+      if (s.dew[key] === 2) {
+        out.push(["circle", cx, cy, 5 + glow, "#ffcf5a44"]);
+        out.push(["rect", cx - 2.5, cy - 3.5, 5, 7, "#ffcf5a", 1.5]);
+      } else out.push(["circle", cx, cy, 1.7, "#9be7ff"]);
+    }
+    s.bugs.forEach(function (b, i) {
+      if (b.wait > 0 && s.t % 20 < 10) return;
+      var bx = px(b);
+      var by = py(b);
+      var body = b.home ? "#ffffff55" : b.pale ? (s.pale < 90 && s.t % 16 < 8 ? "#ffffff" : "#9fb2c6") : COLOURS[i % COLOURS.length];
+      out.push(["line", bx - 5, by - 3, bx + 5, by + 3, "#00000066", 1.2]);
+      out.push(["line", bx - 5, by + 3, bx + 5, by - 3, "#00000066", 1.2]);
+      out.push(["circle", bx, by, 4.6, body]);
+      out.push(["line", bx, by - 4, bx, by + 4, "#00000055", 1]);
+      out.push(["circle", bx + DIRS[b.dir][0] * 4, by + DIRS[b.dir][1] * 4, 2, "#1b1b1b"]);
+    });
+    var fx = px(s.fly);
+    var fy = py(s.fly);
+    var flick = s.flash > 0 && s.flash % 8 < 4;
+    if (!flick) {
+      out.push(["circle", fx, fy, 8 + glow, "#fff27a33"]);
+      out.push(["poly", "#ffffffaa", fx - 1, fy - 1, fx - 7, fy - 5, fx - 4, fy + 1]);
+      out.push(["poly", "#ffffffaa", fx + 1, fy - 1, fx + 7, fy - 5, fx + 4, fy + 1]);
+      out.push(["circle", fx, fy, 3.6, "#fff27a"]);
+    }
+    s.pops.forEach(function (p) {
+      out.push(["text", p.x, p.y, p.text, "#ffffff", 8]);
+    });
+    if (s.ready > 0) out.push(["text", (W * T) / 2, 9 * T + T / 2, s.level > 1 && s.ready > 60 ? "Night " + s.level : "Ready", "#fff27a", 12]);
+    return out;
+  }
+  return {
+    width: W * T,
+    height: H * T,
+    controls: ["left", "up", "down", "right"],
+    help: "Arrow keys or the buttons. Collect every dew drop; a lantern makes the beetles pale, and a pale beetle can be caught.",
+    start: start,
+    step: step,
+    draw: draw,
+  };
+}
+return game;
+})();
 let actMount = null;
 function activityView() {
   const a = state.data.activity;
@@ -2824,6 +3858,7 @@ function mountActivity() {
       business: a.business || { name: p().businessName || "" },
       mode: theme,
       custom: ACT_SCREENS[a.id] || null,
+      game: ACT_GAMES[a.id] || null,
       call: async (tool, args) => {
         try {
           const sc = pickStructured(await oa().callTool("activity_step", { activity: a.id, tool, input: args || {} }));

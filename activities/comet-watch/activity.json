@@ -1,0 +1,26 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "comet-watch",
+  "name": "Comet Watch",
+  "summary": "A space shooter: slide the observatory's telescope and break up a field of drifting space rocks before it reaches the hill.",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://www.bizplug.ai"
+  },
+  "needs": "0.127.0",
+  "uses": [],
+  "menu": {
+    "title": "Comet Watch",
+    "description": "Break up the rocks before they reach the town.",
+    "ask": "Can I play the space game?"
+  },
+  "tools": [],
+  "screens": [
+    {
+      "id": "play",
+      "kind": "game",
+      "title": "Comet Watch"
+    }
+  ],
+  "start": "play"
+}

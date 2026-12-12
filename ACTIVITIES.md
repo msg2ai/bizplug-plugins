@@ -4,7 +4,7 @@ A BizPlug plug-in shows a card in ChatGPT and Claude. An **activity** is somethi
 
 Activities are open source. An activity is a folder of plain files: no server, no hosting, no keys. This page is how to build one and try it on your own computer.
 
-> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names; Build mine, with its email, from 0.123.0. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
+> **Status.** This is the developer kit: the file format, the checker, the reference code for the card and a playground that runs an activity locally. BizPlug's hosted plug-ins show BizPlug's own activities (the examples below) from plug-in version 0.122.0, which their `needs` names; Build mine, with its email, from 0.123.0; the games from 0.127.0. Contributed activities and the `webhook` runner do not run on hosted plug-ins yet.
 
 ## The examples
 
@@ -16,6 +16,9 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Build mine](activities/build-mine/)             | Gives a website address, watches a preview of their own card being built against a clock, can get the next steps by email, and a code that starts their plug-in in the portal.                           | job, share, mail, claim | two screens | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
 | [Step by step](activities/step-by-step/)         | Ticks off the business's steps, each with what to do, a link and its minutes, and sees how many are left.             | data                  | one screen | [computer](activities/step-by-step/preview-desktop.png), [phone](activities/step-by-step/preview-mobile.png)         |
 | [Go live in 3 minutes](activities/three-minute/) | Gives a website address and watches the clock while the site is read, the plug-in is started in the portal with its services and questions, put on its test address and checked in ChatGPT. | job, claim | one screen | [computer](activities/three-minute/preview-desktop.png), [phone](activities/three-minute/preview-mobile.png) |
+| [Firefly Maze](activities/firefly-maze/)         | Plays a maze chase: collects the dew in a hedge garden while beetles roam, and catches them while a lantern makes them pale. | none | a game | [computer](activities/firefly-maze/preview-desktop.png), [phone](activities/firefly-maze/preview-mobile.png) |
+| [Cargo Drop](activities/cargo-drop/)             | Plays a falling-crates puzzle: slides and turns each load into a ship's hold, and unloads every full row.              | none | a game | [computer](activities/cargo-drop/preview-desktop.png), [phone](activities/cargo-drop/preview-mobile.png) |
+| [Comet Watch](activities/comet-watch/)           | Plays a space shooter: slides an observatory's telescope and breaks up a drifting field of space rocks.              | none | a game | [computer](activities/comet-watch/preview-desktop.png), [phone](activities/comet-watch/preview-mobile.png) |
 
 Try one:
 
@@ -98,6 +101,7 @@ At most 6. Most activities need no code: pick a ready-made `kind` and say which 
 | `steps-timer` | A running clock and the job's steps, ticked off as they finish.     | `start`, `status`, `then`, `fail`, `every`                         |
 | `note`        | A title, a text and buttons.                                        | `text`                                                             |
 | `custom`      | Your own HTML.                                                      | `screen.js`                                                        |
+| `game`        | A game, with Play, the score and buttons for a phone.               | `game.js` (from plug-in version 0.127.0)                           |
 
 Every screen can have `title`, `text`, `buttons` (at most 4) and `"chime": true` for one short sound when it opens after a tap. A button has a `label` and one of `go` (a screen), `call` (a tool, with `then`), `href` (an https address) or `ask` (a question for the chat). Texts can hold values from a tool's latest result in braces: `{send_poll_answer.reference}`.
 
@@ -138,7 +142,49 @@ Your HTML asks the card to act with attributes:
 
 In `screen.css` every selector starts with `.act-<id>`, and keyframes are named `act-<id>-...`. Use the card's colours, never your own: `--a1`, `--a2` (accents), `--atext` (text on an accent), `--bg`, `--fg`, `--muted`, `--card`, `--card2`, `--line`, `--ink`. Then it fits every business's theme, dark and light. Your HTML sits in `<div class="act-<id>">`, which has the attribute `data-act-fresh` only the first time a screen is drawn: hang an entrance animation on it (`.act-<id>[data-act-fresh] ...`), so it does not replay on every tap.
 
-### 5. Check it and take its pictures
+### 5. A game
+
+A screen of kind `game` plays your `game.js` in the card. A game needs no tools and no data files: its `tools` and `uses` are empty lists and its `sample.json` has an empty `walk`. It is still a pure function: the runtime runs the frame loop, reads the keyboard (arrow keys and WASD, space, Enter, X or Z for the action, P to pause) and the touch buttons, and paints what your game draws. Your code never touches the page, a timer, the clock, the network or `Math.random`.
+
+```js
+function game(ctx) {
+  return {
+    width: 240, // the game's own units; the card scales it to fit
+    height: 300,
+    controls: ["left", "right", "a"], // the buttons under the game on a phone
+    action: "Fire", // the label of the "a" button
+    help: "Left and right move, Fire shoots.",
+    start: function (rand) {
+      return { score: 0, over: false, x: 120 };
+    },
+    step: function (s, input, rand) {
+      // called 60 times a second
+      if (input.left) s.x -= 2;
+      if (input.right) s.x += 2;
+      if (input.hit.a) s.score += 1; // input.hit: pressed since the last step
+      return s;
+    },
+    draw: function (s) {
+      return [
+        ["rect", 0, 0, 240, 300, "bg"],
+        ["circle", s.x, 280, 8, "a1"],
+        ["text", 120, 20, "Score " + s.score, "fg", 12],
+      ];
+    },
+  };
+}
+```
+
+- `start(rand)` returns the first state; `step(state, input, rand)` returns the next one. `rand()` is the runtime's random number from 0 to 1, so the checker can play your game again. `input` has `left`, `right`, `up`, `down` and `a` (held) and `hit` (the same, pressed since the last step).
+- The state needs `score` (a number) and `over` (true when the game ends). An optional `status` (such as `"Wave 2 · ♥♥"`) shows above the game.
+- `draw(state)` returns at most 4,000 shapes: `["rect", x, y, w, h, colour, radius?]`, `["circle", x, y, r, colour]`, `["poly", colour, x1, y1, x2, y2, ...]`, `["line", x1, y1, x2, y2, colour, width]` and `["text", x, y, text, colour, size, align?]`. A colour is a hex colour (`#ffcf5a`, `#ffcf5a80`) or one of the card's colours by name (`fg`, `muted`, `a1`, `a2`, `bg`, `ink`, `card`, `card2`, `line`).
+- `width` is 64 to 480 and `height` 64 to 640. `ctx.mode` is `"dark"` or `"light"`.
+
+The game starts only when the person presses Play, pauses when the chat is out of view, and shows the score and the best score of this card when it ends. Nothing is stored or sent. The checker plays a minute of your game with made-up key presses, starting again after each game over: it must not stop, take more than 5 seconds, or draw anything but the shapes above.
+
+Make your own game: your own name, characters, look and levels. Game mechanics are free to use, but a copy of an existing game's name, characters, art, sounds or levels is not accepted, even under another name.
+
+### 6. Check it and take its pictures
 
 ```
 npx tsx activities/play.ts community/activities/<id>       # try it in your browser
@@ -154,9 +200,10 @@ The checker reads the files, runs your `walk` and draws every screen, dark and l
 2. **Nothing sent without a yes.** Only `handoff.send` sends a person's details, and `mail.send` an email to them, and only after the card has shown them exactly what goes out and they pressed Send.
 3. **Sound and video only on a tap.** Nothing plays by itself.
 4. **No sensitive data.** No passwords, card, bank or ID numbers, in a data file or an input.
-5. **No code on the server, no network in the card.** Tools name capabilities. Screens are pure functions.
-6. **Small.** 4 tools, 6 screens, 2 data files, 24,000 characters of `screen.js`, 16,000 of `screen.css`.
+5. **No code on the server, no network in the card.** Tools name capabilities. Screens and games are pure functions.
+6. **Small.** 4 tools, 6 screens, 2 data files, 24,000 characters of `screen.js`, 16,000 of `screen.css`, 32,000 of `game.js`.
 7. **Made-up samples.** `sample.json` holds no real person and no real business's private data.
+8. **Your own work.** A game or screen is not a copy of someone else's game, characters or art.
 
 ## Send it in
 

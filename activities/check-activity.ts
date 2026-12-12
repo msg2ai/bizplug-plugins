@@ -3,16 +3,18 @@
  *
  *   npx tsx activities/check-activity.ts community/activities/<your-activity>
  *
- * It checks the files (activity.json, sample.json, and screen.js and screen.css when there are any), then
- * runs sample.json's walk through the kit as one customer and draws every screen from the results. An activity
+ * It checks the files (activity.json, sample.json, and screen.js, screen.css and game.js when there are any), then
+ * runs sample.json's walk through the kit as one customer and draws every screen from the results. A game is
+ * played for a minute of game time with made-up key presses, and must not stop, stall or draw something else. An activity
  * that passes here runs in the playground and on its pull request's preview address.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import vm from "node:vm";
 import { basename, join, resolve, sep } from "node:path";
 import { CAPABILITIES, Kit, RESTRICTED_RUNNERS, type Activity, type Sample, type Screen } from "./kit";
-import { customScreen, load, runtime } from "./card";
+import { customScreen, gameScript, load, runtime } from "./card";
 
-export const LIMITS = { tools: 6, screens: 8, datasets: 2, columns: 10, fields: 10, buttons: 4, steps: 8, js: 24_000, css: 16_000, summary: 160, menuTitle: 30 };
+export const LIMITS = { tools: 6, screens: 8, datasets: 2, columns: 10, fields: 10, buttons: 4, steps: 8, js: 24_000, css: 16_000, game: 32_000, summary: 160, menuTitle: 30 };
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
 const TOOL = /^[a-z][a-z0-9_]{2,39}$/;
 const KEY = /^[a-z][a-z0-9_]{0,39}$/;
@@ -20,7 +22,7 @@ const KEY = /^[a-z][a-z0-9_]{0,39}$/;
 const TAKEN = ["show_menu", "get_business_info", "get_contact", "open_form", "my_registration"];
 /** Data files every plug-in already has. */
 const TAKEN_FILES = ["business.csv", "services.csv", "faqs.csv", "social.csv"];
-const KINDS = ["choices", "bars", "questions", "score", "player", "form", "steps-timer", "note", "custom"];
+const KINDS = ["choices", "bars", "questions", "score", "player", "form", "steps-timer", "note", "custom", "game"];
 /** What no activity may ask for in the chat or the card (CONTRIBUTING.md, Data handling). */
 const SENSITIVE = /pass(word|code)|\bcard\b|cvv|cvc|iban|bank|routing|ssn|social.?security|passport|national.?id|\bpin\b/i;
 const SECRET = /(sk_live_|sk_test_|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
@@ -38,6 +40,11 @@ const FORBIDDEN_JS: [RegExp, string][] = [
   [/\b(document|window|globalThis|self|parent|top|frames|navigator|location|history|localStorage|sessionStorage|indexedDB|caches|cookieStore)\b/, "access to the page or the browser"],
   [/\b(setTimeout|setInterval|requestAnimationFrame|queueMicrotask|addEventListener|postMessage)\b/, "timers or events"],
   [/\b(openai|BizPlugActivity)\b/, "the host's or the card's own API"],
+];
+/** 0.127.0: a game also takes its randomness and its time from the runtime, so the checker can play it again. */
+const FORBIDDEN_GAME: [RegExp, string][] = [
+  [/\bMath\.random\b/, "Math.random (use the rand function step and start are given)"],
+  [/\b(Date|performance)\b/, "the clock (a step is 1/60 of a second: count steps)"],
 ];
 const FORBIDDEN_CSS: [RegExp, string][] = [
   [/@import/i, "@import"],
@@ -94,7 +101,9 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
 
   // Tools
   const tools = Array.isArray(a.tools) ? a.tools : [];
-  if (!tools.length) say("at least one tool is required.");
+  // A game needs no tool: it runs in the card alone (0.127.0).
+  const isGame = Array.isArray(a.screens) && a.screens.some((s) => s && s.kind === "game");
+  if (!tools.length && !isGame) say("at least one tool is required.");
   if (tools.length > LIMITS.tools) say(`${tools.length} tools; at most ${LIMITS.tools}.`);
   const names = new Set<string>();
   const needed = new Set<string>();
@@ -203,8 +212,9 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
 }
 
 /** The problems with screen.js and screen.css. */
-export function screenProblems(a: Activity, js: string, css: string): string[] {
+export function screenProblems(a: Activity, js: string, css: string, game = ""): string[] {
   const out: string[] = [];
+  out.push(...gameProblems(a, game));
   const hasCustom = (a.screens || []).some((s) => s.kind === "custom");
   if (hasCustom && !js.trim()) out.push("screen.js is missing: the activity has a custom screen.");
   if (!hasCustom && js.trim()) out.push("screen.js is not used: no screen has kind \"custom\".");
@@ -228,6 +238,76 @@ export function screenProblems(a: Activity, js: string, css: string): string[] {
     .filter((x) => x && !x.startsWith(scope) && !/^(from|to|\d+%)$/.test(x));
   if (loose.length) out.push(`screen.css: every selector must start with ${scope}; not: ${[...new Set(loose)].slice(0, 5).join(" | ")}`);
   return out;
+}
+
+/** The problems with game.js on its own (0.127.0): there when a screen is a game, the same rules as screen.js, no clock or Math.random. */
+export function gameProblems(a: Activity, game: string): string[] {
+  const out: string[] = [];
+  const hasGame = (a.screens || []).some((s) => s.kind === "game");
+  if (hasGame && !game.trim()) out.push('game.js is missing: the activity has a screen of kind "game".');
+  if (!hasGame && game.trim()) out.push('game.js is not used: no screen has kind "game".');
+  if (!game.trim()) return out;
+  if (game.length > LIMITS.game) out.push(`game.js is ${game.length} characters; at most ${LIMITS.game}.`);
+  if (!/^\s*(\/\/[^\n]*\n|\/\*[\s\S]*?\*\/|\s)*function game\s*\(\s*ctx\s*\)/.test(game)) out.push("game.js must start with `function game(ctx) {` (comments before it are fine).");
+  for (const [re, what] of FORBIDDEN_TEXT) if (re.test(game)) out.push(`game.js writes ${what}, which a game may not.`);
+  if (/\$\{/.test(game) && /`/.test(game)) out.push("game.js: use ' or \" strings joined with +, not template literals.");
+  const code = codeOnly(game);
+  for (const [re, what] of [...FORBIDDEN_JS, ...FORBIDDEN_GAME]) if (re.test(code)) out.push(`game.js uses ${what}, which a game may not.`);
+  return out;
+}
+
+/**
+ * Plays game.js with made-up key presses for `steps` steps (3600 is a minute of game time), starting again after each
+ * game over, in a sandbox that stops it after 5 seconds. What draw returns must be shapes the runtime knows.
+ */
+export function playProblems(game: string, steps = 3600): string[] {
+  const play = `(function () {
+"use strict";
+${game}
+var rng = (function (seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(7);
+var keys = (function (seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(11);
+var out = [];
+var KINDS = { rect: 6, circle: 5, poly: 8, line: 6, text: 6 };
+var g = game({ mode: "dark" });
+if (!g || typeof g !== "object") return ["game(ctx) must return an object with width, height, start, step and draw."];
+["start", "step", "draw"].forEach(function (k) { if (typeof g[k] !== "function") out.push("game(ctx) must return " + k + " as a function."); });
+["width", "height"].forEach(function (k) { if (!(Number(g[k]) >= 64 && Number(g[k]) <= (k === "width" ? 480 : 640))) out.push("game(ctx) must return " + k + " as a number from 64 to " + (k === "width" ? 480 : 640) + "."); });
+if (g.controls !== undefined && (!Array.isArray(g.controls) || g.controls.some(function (c) { return ["left", "right", "up", "down", "a"].indexOf(c) < 0; }))) out.push('controls must list some of "left", "right", "up", "down" and "a".');
+if (out.length) return out;
+var held = { left: false, right: false, up: false, down: false, a: false };
+var s = g.start(rng);
+var games = 1, overs = 0, best = 0;
+var look = function (list, at) {
+  if (!Array.isArray(list)) return "draw(state) must return a list of shapes (step " + at + ").";
+  if (list.length > 4000) return "draw(state) returned " + list.length + " shapes; at most 4000 (step " + at + ").";
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    if (!Array.isArray(c) || !KINDS[c[0]]) return "draw(state): shape " + i + " is not one of rect, circle, poly, line, text (step " + at + ").";
+    if (c.length < KINDS[c[0]]) return "draw(state): a " + c[0] + " needs at least " + KINDS[c[0]] + " values (step " + at + ").";
+  }
+  return "";
+};
+var bad = look(g.draw(s), 0);
+if (bad) return [bad];
+for (var n = 1; n <= ${steps}; n++) {
+  var hit = { left: false, right: false, up: false, down: false, a: false };
+  if (n % 6 === 0) ["left", "right", "up", "down", "a"].forEach(function (k) { var on = keys() < 0.3; if (on && !held[k]) hit[k] = true; held[k] = on; });
+  var next = g.step(s, { left: held.left, right: held.right, up: held.up, down: held.down, a: held.a, hit: hit }, rng);
+  if (next) s = next;
+  if (!s || typeof s !== "object") return ["step must return the state, an object (step " + n + ")."];
+  if (s.score !== undefined && !isFinite(Number(s.score))) return ["state.score must be a number (step " + n + ")."];
+  if (n % 15 === 0 || s.over) { bad = look(g.draw(s), n); if (bad) return [bad]; }
+  if (s.over) { overs++; best = Math.max(best, Number(s.score) || 0); s = g.start(rng); games++; }
+}
+return { games: games, overs: overs };
+})()`;
+  try {
+    const r = vm.runInNewContext(play, {}, { timeout: 5000 });
+    return Array.isArray(r) ? r.map((m: string) => "game.js: " + m) : [];
+  } catch (e) {
+    const m = String((e as Error).message || e);
+    return ["game.js " + (/timed out/i.test(m) ? "took more than 5 seconds for a minute of play: a step is too slow or never ends." : "stopped while it was played: " + m)];
+  }
 }
 
 /** The problems with sample.json: the made-up business the playground, the pictures and the preview address use. */
@@ -257,14 +337,14 @@ export function sampleProblems(folder: string, a: Activity, s: Sample): string[]
     });
   }
   for (const k of Object.keys(s.data || {})) if (!(a.data || []).some((d) => d.file === k + ".csv")) say(`data.${k} has no data file in activity.json.`);
-  if (!Array.isArray(s.walk) || !s.walk.length) say("walk is required: the tool calls a customer would make, in order, as [tool, inputs] pairs.");
+  if (!Array.isArray(s.walk) || (!s.walk.length && (a.tools || []).length)) say("walk is required: the tool calls a customer would make, in order, as [tool, inputs] pairs.");
   for (const step of s.walk || []) if (!Array.isArray(step) || !(a.tools || []).some((t) => t.name === step[0])) say(`walk calls "${Array.isArray(step) ? step[0] : step}", which is not one of the activity's tools.`);
   if ((a.tools || []).some((t) => t.capability === "job") && (!s.job || s.job.result === undefined)) say("job.result is required: what the job returns for the sample business.");
   return out;
 }
 
 /** Run the walk and draw every screen: the problems, and the results the pictures are drawn from. */
-export async function walkProblems(folder: string, a: Activity, s: Sample, js: string): Promise<{ problems: string[]; results: Record<string, unknown> }> {
+export async function walkProblems(folder: string, a: Activity, s: Sample, js: string, gameJs = ""): Promise<{ problems: string[]; results: Record<string, unknown> }> {
   const out: string[] = [];
   // Sample jobs finish at once here; the playground keeps the sample's own time.
   const kit = new Kit(a, { ...s, job: s.job ? { ...s.job, ms: 0 } : undefined });
@@ -277,13 +357,20 @@ export async function walkProblems(folder: string, a: Activity, s: Sample, js: s
   } catch (e) {
     out.push("screen.js does not run: " + String((e as Error).message || e));
   }
+  let game: ((ctx: unknown) => unknown) | null = null;
+  try {
+    game = gameScript(gameJs);
+  } catch (e) {
+    out.push("game.js does not run: " + String((e as Error).message || e));
+  }
+  if (game) out.push(...playProblems(gameJs));
   for (const sc of a.screens) {
     const feeds = ([] as string[]).concat(sc.use || sc.load || []);
     if (feeds.length && !feeds.some((f) => results[f])) out.push(`screen ${sc.id}: the walk never calls ${feeds.join(" or ")}, so the screen cannot be drawn. Add the call to sample.json's walk.`);
     for (const mode of ["dark", "light"]) {
       let html = "";
       try {
-        html = rt.render({ activity: a, business: s.business, mode, custom, screen: sc.id, results: { ...results, _card: { seconds: 27, exact: "27.1", won: "27.1" } }, ui: {}, seconds: "0.0" });
+        html = rt.render({ activity: a, business: s.business, mode, custom, game, screen: sc.id, results: { ...results, _card: { seconds: 27, exact: "27.1", won: "27.1" } }, ui: {}, seconds: "0.0" });
       } catch (e) {
         out.push(`screen ${sc.id} (${mode}) does not draw: ${String((e as Error).message || e)}`);
         continue;
@@ -316,10 +403,10 @@ export async function activityProblems(folder: string, opts: { pictures?: boolea
   const own = !resolve(folder).split(sep).includes("community");
   const problems = manifestProblems(basename(resolve(folder)), l.activity, own);
   if (!l.activity || typeof l.activity !== "object") return problems;
-  problems.push(...screenProblems(l.activity, l.js, l.css));
+  problems.push(...screenProblems(l.activity, l.js, l.css, l.game));
   problems.push(...sampleProblems(folder, l.activity, l.sample));
   problems.push(...secretProblems(folder));
-  if (!problems.length) problems.push(...(await walkProblems(folder, l.activity, l.sample, l.js)).problems);
+  if (!problems.length) problems.push(...(await walkProblems(folder, l.activity, l.sample, l.js, l.game)).problems);
   if (opts.pictures !== false) for (const size of ["desktop", "mobile"]) if (!existsSync(join(folder, `preview-${size}.png`))) problems.push(`preview-${size}.png is missing (make it with: npx tsx activities/preview.ts ${folder}).`);
   return problems;
 }
