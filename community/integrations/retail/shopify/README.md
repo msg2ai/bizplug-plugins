@@ -174,14 +174,21 @@ What the run showed that the docs did not:
   Connecting does not check it.
 - **The customer's email is written with Level 1 alone** and shows on the draft. Reading it back needs Level 2, which
   the adapter never does.
-- **The customer's name was not on the draft.** The adapter sends it as the name on the shop's address; this store has
-  no address and the draft showed no shipping address. Whether a store with an address shows it is not checked.
-- **No tax was calculated.** The store has no address and no tax set up; Shopify's admin read "Estimated tax: Not
-  calculated" for the same draft. Item 3 below is still open.
+- **The customer's name shows once the shop has an address.** The adapter sends the name on the shop's own address
+  as the draft's shipping address. With no store address the draft showed neither (first run); after a store
+  address was set (second run, the same day) the draft showed the customer's name over that address, and the
+  customer linked by email. Reading the name back through the API needs Level 2, which the adapter never does.
+- **No tax was calculated, with or without an address.** Shopify Tax was active, but the store collected in no
+  state, and its admin read "Estimated tax: Not calculated" on both drafts. The **Collect in a new state** dialog
+  under Taxes and duties > United States offered no state to pick on this development store, so a store that adds
+  tax is still not run. Item 3 below is still open.
+- **The pickup address has no state.** The store's address carries its state (`provinceCode`), but `order/1`'s
+  location address has no field for it (`line1`, `line2`, `city`, `postal_code`, `country`), so customers see the
+  street, city and ZIP code only.
 - **An active product on no sales channel is listed** (item 8 below): the Admin API gave 15 active products where
   the store's own storefront endpoint answered 11 the same day.
 
-Not run: a draft completed by the shop (`accepted`, `completed`), a store that adds tax, the
+Not run: a draft completed by the shop (`accepted`, `completed`), a store that adds tax (see above), the
 `shop_not_permitted` error, a legacy `shpat_` token, rate limits, and the whole of it with a customer in ChatGPT or
 Claude.
 

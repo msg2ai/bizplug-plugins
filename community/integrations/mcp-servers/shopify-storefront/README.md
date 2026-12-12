@@ -111,13 +111,19 @@ Run on 11 December 2026 against Shopify's own demo store (`hydrogen-preview.mysh
 agent profile and no sign-in: connect, status, the menu (57 products), search, a quote priced by the store's cart, a
 line the cart refused, a quantity the store lowered, the order's link and its forward to the store's checkout.
 
+Behind a storefront password (11 December 2026, a development store, which keeps its password until it is on a
+paid plan): connect, menu, search, quote and order all answer, as the store's `/api/ucp/mcp` does not ask for the
+password. **A customer cannot check out there:** the order's link forwards to the store's cart, and with no
+cookies that ends, after six redirects, on the store's `/password` page. Such a store suits a test of this adapter,
+not a customer's order.
+
 Never run:
 
 - **With the profile this adapter serves.** Only Shopify's sample profile was named to a store. Whether a store
   reads the profile, and what it then gives, is unknown.
 - **From a deployed adapter,** and under Shopify's limits for requests without sign-in.
-- **A checkout finished by a customer,** or a store with prices in several currencies, a store behind a password,
-  or a catalog of more than 57 products. More than 500 is tested against the stand-in only.
+- **A checkout finished by a customer,** or a store with prices in several currencies, or a catalog of more than 57
+  products. More than 500 is tested against the stand-in only.
 - **With a BizPlug plug-in.** BizPlug's side of `partner_link` for orders (plug-in version 0.124.0, in review at BizPlug on 11 December 2026, not released) is
   checked there against a stand-in adapter, not against this one.
 
