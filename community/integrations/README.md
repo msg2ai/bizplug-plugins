@@ -505,8 +505,11 @@ Listed: it can be connected in the portal. Code and details: [retail/shopify/](r
 
 **In Shopify**
 
-1. In the Dev Dashboard (dev.shopify.com), create an app with the Admin API access scopes `read_products`, `read_inventory`, `write_draft_orders` and `read_orders`, release a version, and install it on your store.
-2. Copy the app's client ID and client secret (Settings). With a custom app made in the store admin before 2026, copy its Admin API access token (`shpat_...`) instead.
+1. Sign in to the Dev Dashboard (dev.shopify.com) with the account that owns your store, and check under **Stores** that the store is listed: the app must be in the same organization as the store.
+2. **Apps**, **Create app**: give it a name, enter the scopes `read_products,read_inventory,write_draft_orders,read_orders` under **API access**, press **Create app** and then **Release**.
+3. In the app's **Settings**, under **Access requests**, open **Protected customer data**, choose **Level 1: Customer data** with a reason (App functionality) and press **Save**. Without it the connection passes, but Shopify refuses every price quote.
+4. On the app's **Overview**, under **Installs**, press **Test app**, choose your store and press **Install**.
+5. Copy the app's client ID and client secret (Settings, Credentials; press Reveal for the secret). With a custom app made in the store admin before 2026, copy its Admin API access token (`shpat_...`) instead.
 
 **In the BizPlug portal**
 
@@ -520,7 +523,7 @@ Listed: it can be connected in the portal. Code and details: [retail/shopify/](r
 
 **Good to know**
 
-- The adapter has not been run against a real Shopify store yet: connect it on a test plug-in first. Its README lists what is still to verify in a development store.
+- The adapter has run on one Shopify development store only (11 December 2026), and not yet with a customer in ChatGPT or Claude: connect it on a test plug-in first. Its README says what that run showed and what is still to verify.
 - Pickup only: no shipping or local delivery, no discount codes or automatic discounts, gift cards or subscriptions.
 - Quotes are in the shop's currency only. Stock is the total over all locations, and the pickup address is the shop's address.
 - Products with more than 25 variants are not shown in full in the menu, but can still be ordered.
