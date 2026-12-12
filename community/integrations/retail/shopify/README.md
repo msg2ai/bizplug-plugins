@@ -1,19 +1,20 @@
 # Shopify adapter (DRAFT reference for `order/1`)
 
-**Status: DRAFT reference, deployed and listed, not yet tested on a real account.** One of the first two shop adapters, built to show that the
+**Status: DRAFT reference, deployed and listed, run on one Shopify development store (11 December 2026), not yet with a customer in ChatGPT or Claude.** One of the first two shop adapters, built to show that the
 [`order/1`](../../kit/contracts/order-1.md) DRAFT contract is not shaped by restaurants alone, and to give BizPlug's
 shop industries (retail, fashion, electronics, furniture, beauty e-commerce, florists, grocery, convenience stores,
 subscription boxes) a reference on the [kit](../../kit/README.md). BizPlug's listing check accepts `order/1`, a
 business can connect an `order/1` integration under Partner integrations in the BizPlug portal (plug-in 0.100.0), and
-the plug-in then uses it when answering customers. But this adapter is deployed and listed, but nothing here has
-run against a real Shopify store: every test runs against a stand-in built from Shopify's documented GraphQL Admin
-API. See [To verify](#to-verify-in-a-development-store).
+the plug-in then uses it when answering customers. The tests run against a stand-in built from Shopify's documented
+GraphQL Admin API; the adapter has also run once against a real development store, from a machine and through the
+BizPlug portal: see [Run on a development store](#run-on-a-development-store) and what is still
+[to verify](#to-verify-in-a-development-store).
 
 | Listing | Contract | Answers at | What a shop gets |
 | --- | --- | --- | --- |
 | [`shopify.json`](listing/shopify.json) | `order/1` | `<ADAPTER_BASE_URL>/shopify` | Its Shopify products (variants by size and colour, prices, stock, photos, collections) in the plug-in, quotes priced and taxed by Shopify itself and signed, and pickup orders sent to Shopify as draft orders it confirms |
 
-BizPlug runs this adapter at `https://adapters.bizplug.ai/shopify`. Its listing is published as `community/integrations/shopify.json` (from the draft in `listing/`), so a business can connect it; it has not yet been tested on a real account, so connect it on a test plug-in first.
+BizPlug runs this adapter at `https://adapters.bizplug.ai/shopify`. Its listing is published as `community/integrations/shopify.json` (from the draft in `listing/`), so a business can connect it; it has run on one development store only, so connect it on a test plug-in first.
 
 **Why `retail/`.** Adapters sit in their industry's folder. Shopify and WooCommerce serve many of the order engine's
 industries at once (a fashion shop, a florist and an electronics store run the same Shopify), so they sit under the
@@ -48,10 +49,18 @@ shop's tax setting.
 store admin (existing ones keep working). The self-serve way is now an app made in Shopify's **Dev Dashboard** by the
 merchant's own organization and installed on their own store:
 
-1. In the Dev Dashboard (dev.shopify.com), create an app, give it the Admin API access scopes
-   `read_products`, `read_inventory`, `write_draft_orders` and `read_orders`, release a version, and install it on the
-   store.
-2. Copy the app's **client ID** and **client secret** (Settings) into BizPlug.
+1. Sign in to the Dev Dashboard (dev.shopify.com) with the account that owns the store. Under **Stores**, the store
+   must be listed in the same organization: an app can only get a token for a store of its own organization.
+2. **Apps > Create app.** Give it a name. Under **API access > Scopes** enter
+   `read_products,read_inventory,write_draft_orders,read_orders`. The app URL can stay as it is; the adapter never
+   opens it. Press **Create app**, then **Release**: creating the app also releases its first version.
+3. **Settings > Access requests > Protected customer data > Manage.** Under **Level 1: Customer data** press
+   **Select customer data**, tick a reason (**App functionality**), **Apply reasons**, then **Save**. Without this
+   Shopify refuses every quote: "This app is not approved to access the CalculatedDraftOrder object". For a
+   development store it takes effect at once; Shopify's page says only public apps are reviewed. Level 2 (name,
+   email, phone, address) is not needed.
+4. **Overview > Installs > Test app**, choose the store, and press **Install**.
+5. **Settings > Credentials:** copy the **client ID** and the **client secret** (press Reveal) into BizPlug.
 
 The adapter exchanges them for an access token with the **client credentials grant**
 (`POST https://<shop>.myshopify.com/admin/oauth/access_token`, `grant_type=client_credentials`). The token lasts 24
@@ -139,14 +148,50 @@ creates nothing) and `CalculatedDraftOrder` (`subtotalPriceSet`, `totalTaxSet`, 
 `inventoryQuantity`, `inventoryPolicy`, `inventoryItem`, `selectedOptions`, `media`; `image` deprecated); money as a
 Decimal string that may drop trailing zeros (`"21.4"`); query cost limits; THROTTLED errors.
 
-**Built and tested here against a stand-in only.** The stand-in answers the documented shapes; its tax is a stand-in's.
+**Built and tested here against a stand-in.** The stand-in answers the documented shapes; its tax is a stand-in's.
+
+### Run on a development store
+
+On 11 December 2026, against one Shopify development store with Shopify's sample products (15 active products, 3
+collections, USD, prices without tax, no store address), a Dev Dashboard app of the store's own organization with
+the four scopes, and API version 2026-10. Once from a machine (`run` in development mode, every request signed with
+the development key) and once through BizPlug's portal and the adapter at `adapters.bizplug.ai/shopify`.
+
+| Step | What answered |
+| --- | --- |
+| Connect | The client credentials grant gave a token (`expires_in` 86399) with the four scopes; the shop, its currency and its tax setting were read. In the portal: connected, and **Check the connection** passed. |
+| Status, location | 15 products; the shop's name, currency and time zone. The address held the country only, as the store has none. |
+| Menu | 15 products with variants, prices and stock counts, 3 collections. A tracked product out of stock and one with untracked inventory read as documented. |
+| Search, collection | `q=snowboard`: 14 products, by Shopify's own search. `category=<collection id>`: 7 products. |
+| Quote | Two lines (a variant twice, a product without variants once): the subtotal `draftOrderCalculate` gave, equal to the variants' prices, signed. No tax lines: see below. An unknown item answered `unknown_item`. |
+| Order | A draft order at the signed total, with the tags, the note (pickup time in the shop's zone, phone), the custom attributes and the "Pickup in store" line at 0. Shopify's admin showed "Items reserved until" 24 hours later. The same quote ordered again answered the same order. |
+| State, cancel | `requested` while the draft was open; `DELETE` deleted the draft in Shopify and the state read `cancelled`. |
+
+What the run showed that the docs did not:
+
+- **Protected customer data, Level 1, is needed** for `draftOrderCalculate` (and so for every quote), also on a
+  development store. It is a setting of the app, not a scope: connect passes without it and the first quote fails.
+  Connecting does not check it.
+- **The customer's email is written with Level 1 alone** and shows on the draft. Reading it back needs Level 2, which
+  the adapter never does.
+- **The customer's name was not on the draft.** The adapter sends it as the name on the shop's address; this store has
+  no address and the draft showed no shipping address. Whether a store with an address shows it is not checked.
+- **No tax was calculated.** The store has no address and no tax set up; Shopify's admin read "Estimated tax: Not
+  calculated" for the same draft. Item 3 below is still open.
+- **An active product on no sales channel is listed** (item 8 below): the Admin API gave 15 active products where
+  the store's own storefront endpoint answered 11 the same day.
+
+Not run: a draft completed by the shop (`accepted`, `completed`), a store that adds tax, the
+`shop_not_permitted` error, a legacy `shpat_` token, rate limits, and the whole of it with a customer in ChatGPT or
+Claude.
 
 ### To verify in a development store
 
 A development store and a Dev Dashboard app are free and self-serve (a Shopify Partner or organization account).
 
-1. The client credentials grant on a merchant's own store and app, end to end; the `shop_not_permitted` error for a
-   store outside the app's organization (the merchant must create the app in the store's own organization).
+1. ~~The client credentials grant on a merchant's own store and app, end to end~~ (run, see above); the
+   `shop_not_permitted` error for a store outside the app's organization (the merchant must create the app in the
+   store's own organization).
 2. Whether `read_inventory` is needed for `inventoryQuantity` and `inventoryItem.tracked` (the docs name only
    `read_products`), and whether `read_orders` is needed for `draftOrder.order`.
 3. **Tax at pickup:** whether `draftOrderCalculate` with the shop's address as `shippingAddress` and a 0 shipping line
@@ -156,7 +201,8 @@ A development store and a Dev Dashboard app are free and self-serve (a Shopify P
    is not settable on a draft order through the API, as far as the docs say), and how the draft shows in Orders >
    Drafts and on the POS.
 5. Whether a tag search finds a draft created a moment ago (search indexing delay), which the retry relies on.
-6. `reserveInventoryUntil`: whether it holds tracked inventory as documented, and what the shop sees.
+6. `reserveInventoryUntil`: the shop sees "Items reserved until" on the draft (run, see above); whether the stock
+   count of another channel goes down while it holds is not checked.
 7. `productsCount(query:)` and `collection_id:` in a product search; query cost for 25 × 25 with media.
 8. Whether a product's `status: ACTIVE` is enough, or publication to a sales channel should also be required (a
    product active but on no channel would show here).

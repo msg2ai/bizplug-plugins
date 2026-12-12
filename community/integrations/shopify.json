@@ -16,7 +16,7 @@
     "kind": "fields",
     "fields": [
       { "key": "shop_domain", "label": "Shopify store address", "type": "text", "help": "Your store's myshopify.com address, for example your-store.myshopify.com.", "required": true },
-      { "key": "client_id", "label": "App client ID", "type": "text", "help": "Needed, with the client secret, unless you give an Admin API access token: from the app you created for your store in Shopify's Dev Dashboard (Settings).", "required": false },
+      { "key": "client_id", "label": "App client ID", "type": "text", "help": "Your Dev Dashboard app's client ID (Settings); or give an Admin API access token instead. The app also needs Protected customer data, Level 1, switched on, or Shopify refuses every price quote.", "required": false },
       { "key": "client_secret", "label": "App client secret", "type": "secret", "help": "Needed with the client ID: the same app's client secret.", "required": false },
       { "key": "admin_token", "label": "Admin API access token (older apps)", "type": "secret", "help": "Needed only instead of the client ID and secret: the Admin API access token of a custom app made in your store admin before 2026 (shpat_...).", "required": false },
       { "key": "pickup_hours", "label": "Pickup hours (optional)", "type": "text", "help": "For example: mon-fri 09:00-18:00; sat 10:00-16:00. Empty: any time, and you confirm each order.", "required": false },
