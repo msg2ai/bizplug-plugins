@@ -1,0 +1,63 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "three-minute",
+  "name": "Go live in 3 minutes",
+  "summary": "The 3-minute challenge: your website read, your plug-in started with its services and questions, put on its test address and checked in ChatGPT.",
+  "author": { "name": "BizPlug", "url": "https://www.bizplug.ai" },
+  "needs": "0.126.0",
+  "uses": ["job", "claim"],
+  "menu": { "title": "Go live in 3 minutes", "description": "Your website read, your plug-in on its test address, and checked in ChatGPT, against the clock.", "ask": "Can you set up my plug-in from my website?" },
+  "tools": [
+    {
+      "name": "start_setup",
+      "title": "Start the clock",
+      "does": "Start reading the website this person gave: its home page and up to five pages it links to for services, questions, hours and contact. Returns a code to follow the reading with.",
+      "capability": "job",
+      "op": "start",
+      "runner": "page-reader",
+      "pages": 5,
+      "steps": ["Reading your home page", "Reading your services and questions", "Picking your industry", "Saving your plug-in"],
+      "limitSeconds": 60,
+      "input": [
+        { "key": "website", "label": "Your website", "type": "url", "required": true },
+        { "key": "name", "label": "Your business name, if the page does not say it", "type": "text" }
+      ]
+    },
+    { "name": "get_setup", "title": "Reading status", "does": "Return the reading's steps, the time so far and, when it is done, what the site states: the business, its services and its questions.", "capability": "job", "op": "status", "of": "start_setup", "reads": true, "input": [{ "key": "job", "label": "The reading's code", "type": "text" }] },
+    {
+      "name": "claim_setup",
+      "title": "Save my plug-in",
+      "does": "Keep what was read for 7 days under a one-time code this person enters in the BizPlug portal, signed in, to start their plug-in from it. The card does this by itself when the reading is done.",
+      "capability": "claim",
+      "op": "create",
+      "of": "get_setup"
+    },
+    {
+      "name": "get_live",
+      "title": "Where it stands",
+      "does": "Return how far the plug-in started from this chat's code has come: started, on its test address with its menu, added in ChatGPT, and answering there.",
+      "capability": "claim",
+      "op": "status",
+      "reads": true
+    }
+  ],
+  "start": "start",
+  "cover": "go",
+  "screens": [
+    {
+      "id": "start",
+      "kind": "form",
+      "title": "Your plug-in live in 3 minutes",
+      "text": "We read your home page and up to five pages it links to (services, questions, hours, contact), with fixed rules and no AI. Nothing is published until you sign in to the BizPlug portal and press Start my plug-in.",
+      "fields": [
+        { "key": "website", "label": "Your website", "type": "url", "required": true, "placeholder": "www.yourbusiness.com" },
+        { "key": "name", "label": "Business name", "type": "text", "placeholder": "Only if your home page does not say it" }
+      ],
+      "submit": "start_setup",
+      "submitLabel": "Start the clock",
+      "then": "reading"
+    },
+    { "id": "reading", "kind": "steps-timer", "title": "Reading your website", "start": "start_setup", "status": "get_setup", "every": 900, "then": "go", "fail": "start" },
+    { "id": "go", "kind": "custom", "title": "The 3-minute challenge", "use": ["get_live", "claim_setup", "get_setup"], "load": "claim_setup", "refresh": { "tool": "get_live", "every": 15000 } }
+  ]
+}

@@ -1,0 +1,26 @@
+.act-three-minute-clock{margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.act-three-minute-clock b{font-size:24px;color:var(--fg);font-variant-numeric:tabular-nums}
+.act-three-minute-clock.won{border-color:var(--a1)}
+.act-three-minute-clock.won svg{color:var(--a1)}
+.act-three-minute-list{display:grid;gap:8px}
+.act-three-minute-row{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.act-three-minute-row.now{border-color:var(--a1)}
+.act-three-minute-row.on{opacity:.75}
+.act-three-minute-row b{display:block}
+.act-three-minute-row p{margin-top:4px;color:var(--muted);font-size:14px}
+.act-three-minute-tick{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;font-size:13px}
+.act-three-minute-row.on .act-three-minute-tick{background:var(--a2);color:var(--ink);border-color:transparent}
+.act-three-minute-act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.act-three-minute-act .act-btn{width:auto;padding-inline:18px}
+.act-three-minute-url{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px;overflow-wrap:anywhere;user-select:all}
+.act-three-minute-proof{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--a1);background:var(--card)}
+.act-three-minute-proof-head{margin-bottom:10px}
+.act-three-minute-proof-head b{display:block;font-size:16px}
+.act-three-minute-proof-head small{color:var(--atext);font-size:12.5px}
+.act-three-minute-opt{padding:9px 12px;margin-top:6px;border-radius:10px;background:var(--card2)}
+.act-three-minute-opt b{display:block;font-size:14px}
+.act-three-minute-opt small{color:var(--muted);font-size:12.5px}
+.act-three-minute-note{margin-top:10px;color:var(--muted);font-size:12px}
+.act-three-minute[data-act-fresh] .act-three-minute-row{animation:act-three-minute-in .35s ease both}
+@keyframes act-three-minute-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.act-three-minute[data-act-fresh] .act-three-minute-row{animation:none}}

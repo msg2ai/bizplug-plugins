@@ -1,0 +1,32 @@
+{
+  "business": { "name": "BizPlug", "subtitle": "Sample mode: the result below is made up" },
+  "job": {
+    "ms": 9000,
+    "result": {
+      "website": "https://northline.example",
+      "business": {
+        "name": "Northline Consulting",
+        "tagline": "Strategy you can run on Monday",
+        "summary": "Northline Consulting helps mid-sized companies choose and deliver their first AI projects.",
+        "email": "hello@northline.example",
+        "address": "200 Tryon Street, Charlotte, NC",
+        "hours": "Mo, Tu, We, Th, Fr 09:00-17:00",
+        "logo": ""
+      },
+      "sources": { "name": "JSON-LD Organization name", "summary": "meta description", "email": "mailto link", "address": "JSON-LD Organization address", "hours": "/contact: opening hours" },
+      "missing": ["phone", "logo"],
+      "colors": { "main": "#0e7490" },
+      "industry": { "slug": "consulting", "name": "Consulting & Professional Services", "main": "Book a discovery call", "alternatives": [] },
+      "content": {
+        "faqs": [
+          { "q": "How long is a project?", "a": "Most projects run in six-week sprints." },
+          { "q": "Do you work with small companies?", "a": "Yes, from about twenty people up." }
+        ],
+        "services": ["AI readiness review", "Six-week delivery sprint", "Team training"],
+        "pages": ["/services", "/faq", "/contact"]
+      },
+      "read_ms": 3400
+    }
+  },
+  "walk": [["start_setup", { "website": "https://northline.example" }], ["get_setup", {}], ["claim_setup", {}], ["get_live", {}]]
+}

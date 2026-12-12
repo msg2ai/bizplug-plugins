@@ -1175,6 +1175,32 @@ button.act-stage{cursor:pointer}
 .act-step-by-step-timer.on{border-color:var(--a1)}
 .act-step-by-step-reset{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
 .act-step-by-step-tick[role=img]{cursor:default}
+.act-three-minute-clock{margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.act-three-minute-clock b{font-size:24px;color:var(--fg);font-variant-numeric:tabular-nums}
+.act-three-minute-clock.won{border-color:var(--a1)}
+.act-three-minute-clock.won svg{color:var(--a1)}
+.act-three-minute-list{display:grid;gap:8px}
+.act-three-minute-row{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.act-three-minute-row.now{border-color:var(--a1)}
+.act-three-minute-row.on{opacity:.75}
+.act-three-minute-row b{display:block}
+.act-three-minute-row p{margin-top:4px;color:var(--muted);font-size:14px}
+.act-three-minute-tick{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;font-size:13px}
+.act-three-minute-row.on .act-three-minute-tick{background:var(--a2);color:var(--ink);border-color:transparent}
+.act-three-minute-act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.act-three-minute-act .act-btn{width:auto;padding-inline:18px}
+.act-three-minute-url{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--card2);font-size:13px;overflow-wrap:anywhere;user-select:all}
+.act-three-minute-proof{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--a1);background:var(--card)}
+.act-three-minute-proof-head{margin-bottom:10px}
+.act-three-minute-proof-head b{display:block;font-size:16px}
+.act-three-minute-proof-head small{color:var(--atext);font-size:12.5px}
+.act-three-minute-opt{padding:9px 12px;margin-top:6px;border-radius:10px;background:var(--card2)}
+.act-three-minute-opt b{display:block;font-size:14px}
+.act-three-minute-opt small{color:var(--muted);font-size:12.5px}
+.act-three-minute-note{margin-top:10px;color:var(--muted);font-size:12px}
+.act-three-minute[data-act-fresh] .act-three-minute-row{animation:act-three-minute-in .35s ease both}
+@keyframes act-three-minute-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.act-three-minute[data-act-fresh] .act-three-minute-row{animation:none}}
 .act-watch-and-listen .act-watch-and-listen-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .act-watch-and-listen .act-watch-and-listen-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--fg);transition:transform .15s}
 .act-watch-and-listen .act-watch-and-listen-tile:hover,.act-watch-and-listen .act-watch-and-listen-tile:focus-visible{background:var(--card2);transform:translateY(-2px)}
@@ -2658,6 +2684,96 @@ function render(ctx) {
     })
     .join("");
   return timer + head + '<div class="act-step-by-step-list">' + list + "</div>";
+}
+return render;
+})();
+ACT_SCREENS["three-minute"] = (function () {
+"use strict";
+// Go live in 3 minutes: one screen that follows the plug-in from the website read to a working answer in ChatGPT.
+// Nothing is pressed here but the portal link and the ChatGPT link: every step is ticked from what the platform
+// reports (get_live, asked again while the screen is open), and the clock runs from the start of the reading to the
+// first tool ChatGPT ran on the new plug-in's test address. The proof shown is the platform's own record of those
+// calls and the plug-in's menu as its test address gives it: no screenshot is taken of anyone's ChatGPT.
+function render(ctx) {
+  var h = ctx.h;
+  var read = (ctx.results.get_setup && ctx.results.get_setup.result) || {};
+  var saved = ctx.results.claim_setup || {};
+  var st = ctx.results.get_live || {};
+  var done = st.done || {};
+  var live = st.live || null;
+  var b = read.business || {};
+  var c = read.content || { faqs: [], services: [], pages: [] };
+  var t0 = Number(st.started_at) || 0;
+  var t1 = Number(done.working) || 0;
+
+  var clock = "";
+  if (t0 && t1 > t0) {
+    var s = Math.floor((t1 - t0) / 1000);
+    var shown = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+    clock = '<div class="act-three-minute-clock won">' + ctx.icon("check") + "<b>" + shown + "</b><span>" + (s <= 180 ? "3-minute challenge completed: live in ChatGPT in " + shown + "." : "Live in ChatGPT in " + shown + ".") + "</span></div>";
+  } else if (t0) clock = '<div class="act-three-minute-clock"><b data-act-clock="' + h(t0) + '">0:00</b><span>The clock stops when ChatGPT first answers from your plug-in.</span></div>';
+
+  var at = function (ms) {
+    var d = new Date(Number(ms));
+    return isNaN(d.getTime()) ? "" : ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  };
+  var found = [c.services.length ? c.services.length + " service" + (c.services.length === 1 ? "" : "s") : "", c.faqs.length ? c.faqs.length + " question" + (c.faqs.length === 1 ? "" : "s") : "", b.hours ? "opening hours" : ""].filter(Boolean);
+  var portal = /^https:\/\//.test(st.start_url || "") ? st.start_url : /^https:\/\//.test(saved.claim_url || "") ? saved.claim_url : "";
+  var started = Boolean(done.industry);
+  var isTest = Boolean(done.test && live && live.test_url);
+  var steps = [
+    {
+      on: Boolean(b.name),
+      title: "Your website read",
+      text: b.name ? b.name + (found.length ? ": " + found.join(", ") + " found" : ": no services or questions found that rules can read; your name and contact details go in") + (c.pages && c.pages.length ? " (" + (c.pages.length + 1) + " pages read)." : ".") : "",
+    },
+    {
+      on: started,
+      title: "Start your plug-in",
+      text: started ? "Started in the BizPlug portal." : "Sign in to the BizPlug portal (or create your account) and press Start my plug-in. Everything is filled in." + (st.code || saved.code ? " Your code: " + (st.code || saved.code) + "." : ""),
+      button: !started && portal ? '<button class="act-btn primary" data-href="' + h(portal) + '">Open the portal</button>' : "",
+    },
+    {
+      on: isTest,
+      title: "On its test address",
+      text: isTest ? "Your plug-in's test address:" : started ? "Publishing to its test address…" : "Your plug-in goes onto its own test address as soon as it is started.",
+      extra: isTest ? '<code class="act-three-minute-url">' + h(live.test_url) + "</code>" : "",
+    },
+    {
+      on: Boolean(done.chatgpt),
+      title: "Added in ChatGPT",
+      text: done.chatgpt ? "ChatGPT reached your plug-in at " + at(done.chatgpt) + "." : "In ChatGPT, open Plugins, press Add and add your plug-in with its test address.",
+      button: !done.chatgpt && isTest ? '<button class="act-btn" data-href="https://chatgpt.com/plugins">Open Plugins in ChatGPT</button>' : "",
+    },
+    {
+      on: Boolean(done.working),
+      title: "Working in ChatGPT",
+      text: done.working ? "Your plug-in first answered in ChatGPT at " + at(done.working) + "." : done.chatgpt ? 'In a new chat, ask "' + (live && live.name ? live.name : b.name || "your plug-in") + ': show me the menu".' : "Once it is added, ask it something in a new chat.",
+    },
+  ];
+  var next = -1;
+  steps.forEach(function (x, i) { if (next < 0 && !x.on) next = i; });
+  var list = steps
+    .map(function (x, i) {
+      return (
+        '<div class="act-three-minute-row' + (x.on ? " on" : i === next ? " now" : "") + '">' +
+        '<span class="act-three-minute-tick" role="img" aria-label="' + (x.on ? "Done: " : "To do: ") + h(x.title) + '">' + (x.on ? ctx.icon("check") : "<span>" + (i + 1) + "</span>") + "</span>" +
+        "<div><b>" + h(x.title) + "</b>" + (x.text ? "<p>" + h(x.text) + "</p>" : "") + (x.extra || "") + (i === next && x.button ? '<div class="act-three-minute-act">' + x.button + "</div>" : "") + "</div></div>"
+      );
+    })
+    .join("");
+
+  // The proof: what BizPlug recorded of ChatGPT's calls, and the menu as the test address gives it.
+  var proof = "";
+  if (live && live.menu && live.menu.length) {
+    proof =
+      '<div class="act-three-minute-proof"><div class="act-three-minute-proof-head"><b>' + h(live.name) + "</b><small>" +
+      (done.working ? "Working in ChatGPT since " + at(done.working) : done.chatgpt ? "Added in ChatGPT at " + at(done.chatgpt) : "On its test address") +
+      "</small></div>" +
+      live.menu.map(function (o) { return '<div class="act-three-minute-opt"><b>' + h(o.title) + "</b><small>" + h(o.description) + "</small></div>"; }).join("") +
+      '<p class="act-three-minute-note">This is your plug-in’s menu as its test address answers it. The times come from BizPlug’s record of the calls ChatGPT made to it.</p></div>';
+  }
+  return clock + '<div class="act-three-minute-list">' + list + "</div>" + proof;
 }
 return render;
 })();

@@ -942,7 +942,7 @@ export function dataSpec(industry: string): PluginDataSpec | null {
 
 export const allDataSpecs = () => industries.map((i) => dataSpec(i.slug)).filter((s): s is PluginDataSpec => Boolean(s));
 
-const csvCell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+export const csvCell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 
 /** The CSV template: the header row and one example row. */
 export const templateCsv = (d: Dataset) => `${d.columns.map((c) => c.key).join(",")}\n${d.columns.map((c) => csvCell(c.example)).join(",")}\n`;

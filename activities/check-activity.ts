@@ -127,6 +127,7 @@ export function manifestProblems(dir: string, a: Activity, own: boolean): string
     }
     if (t.steps !== undefined && (!Array.isArray(t.steps) || !t.steps.length || t.steps.length > LIMITS.steps || !t.steps.every(text))) say(at + `steps must be 1 to ${LIMITS.steps} short texts.`);
     if (t.limitSeconds !== undefined && !(t.limitSeconds > 0 && t.limitSeconds <= 1800)) say(at + "limitSeconds must be between 1 and 1800.");
+    if (t.pages !== undefined && !(Number.isInteger(t.pages) && t.pages >= 1 && t.pages <= 5 && t.runner === "page-reader")) say(at + "pages must be a whole number from 1 to 5, on a page-reader job.");
     if (t.scale !== undefined && (!Array.isArray(t.scale) || t.scale.length < 2 || t.scale.length > 7 || !t.scale.every((s) => text(s.label) && Number.isFinite(s.value) && s.value >= 0))) say(at + "scale must be 2 to 7 answers, each with a label and a value of 0 or more.");
     if (t.bands !== undefined && (!Array.isArray(t.bands) || !t.bands.length || !t.bands.some((b) => b.min === 0) || !t.bands.every((b) => text(b.label) && text(b.text) && b.min >= 0 && b.min <= 100))) say(at + "bands must each have min (0 to 100), label and text, and one band must start at 0.");
     if ((t.input || []).length > LIMITS.fields) say(at + `${t.input!.length} inputs; at most ${LIMITS.fields}.`);

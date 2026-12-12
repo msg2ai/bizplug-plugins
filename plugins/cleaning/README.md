@@ -1,6 +1,6 @@
 # BizPlug Cleaning Services
 
-Version 0.125.0. Price a clean by home size and book for cleaning services businesses.
+Version 0.126.0. Price a clean by home size and book for cleaning services businesses.
 
 - Main function: Price a clean by home size and book
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cleaning` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.125.0. Price a clean by home size and book for cleaning services busin
 
 ## Changes
 
+- **0.126.0** (11 December 2026): The 3-minute challenge: your website read, your plug-in started on its test address with your services and questions, and checked in ChatGPT, against the clock.
 - **0.125.0** (11 December 2026): The challenges run by themselves: Build mine saves a finished build under its code, and Step by step starts its timer and ticks the steps done in the portal.
 - **0.124.0** (11 December 2026): Orders through an integration can be finished on the business's own checkout page, with a link the plug-in gives.
 - **0.123.0** (11 December 2026): Build mine: a preview card with the standard buttons, the next steps by email, and a code that starts the plug-in in the portal.

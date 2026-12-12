@@ -298,6 +298,12 @@
             "exclusiveMinimum": 0,
             "maximum": 1800
           },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "job.start with the page-reader: how many of the pages the home page links to (services, questions, hours, contact) it also reads."
+          },
           "of": {
             "type": "string",
             "description": "job.status, share.create, handoff.send, mail.send, claim.create: the tool whose latest result this one works on."

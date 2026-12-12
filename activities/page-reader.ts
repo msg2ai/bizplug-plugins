@@ -22,6 +22,8 @@ export type PagePreview = {
   missing: string[];
   colors: { main?: string };
   industry: { slug: string; name: string; main: string; alternatives: { slug: string; name: string; main: string }[] } | null;
+  /** With `pages` (the 3-minute challenge): the questions and services the home page and the pages it links to state. */
+  content?: PageContent;
   read_ms: number;
 };
 export type PageResult = { ok: true; preview: PagePreview } | { ok: false; reason: "not_https" | "private_address" | "unreachable" | "blocked_by_site" | "not_a_web_page" | "too_large" | "needs_name"; detail?: string };
@@ -255,6 +257,107 @@ export function extract(html: string, pageUrl: URL): { business: PageBusiness; s
   return { business, sources, colors: /^#[0-9a-f]{3,8}$/i.test(color) ? { main: color } : {}, types, text };
 }
 
+// ---- 3e. More of the site: the pages a 3-minute challenge also reads, and what they state ----
+
+/** What the linked pages may give: questions with their answers, and services. Only what a page states, word for word. */
+export type PageContent = { faqs: { q: string; a: string }[]; services: string[]; pages: string[] };
+export const CONTENT_LIMITS = { pages: 5, faqs: 30, services: 30, question: 300, answer: 1500, service: 120 };
+
+/** Words in a link's address or text that point to a page worth reading for a plug-in's content. */
+const WORTH = /\b(faq|faqs|questions|services?|what-we-do|what we do|offer|offerings|treatments|practice-areas|practice areas|solutions|hours|opening|contact|about)\b/i;
+
+/**
+ * Up to `max` pages of the same site that the home page links to and whose address or link text says they hold
+ * services, questions, hours or contact details. Same host only, https only, no files, no query strings, the order
+ * the home page gives them in.
+ */
+export function linkedPages(html: string, home: URL, max = CONTENT_LIMITS.pages): URL[] {
+  const out: URL[] = [];
+  const seen = new Set<string>([home.pathname.replace(/\/$/, "") || "/"]);
+  for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (out.length >= max) break;
+    let u: URL;
+    try {
+      u = new URL(decode(m[1]), home);
+    } catch {
+      continue;
+    }
+    if (u.protocol !== "https:" || u.host !== home.host || u.search || /\.(pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|mp[34])$/i.test(u.pathname)) continue;
+    const path = u.pathname.replace(/\/$/, "") || "/";
+    if (seen.has(path)) continue;
+    // The address says it, or a short link text does ("Services", "Our FAQ"): a longer text naming a service is not enough.
+    const label = tidy(m[2].replace(/<[^>]+>/g, " "));
+    if (!WORTH.test(path.replace(/[-_/]+/g, " ")) && !(label.split(" ").length <= 3 && WORTH.test(label))) continue;
+    seen.add(path);
+    u.hash = "";
+    out.push(u);
+  }
+  return out;
+}
+
+const strip = (s: string) => tidy(s.replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " "));
+
+/**
+ * The questions and services one page states, by rules only: schema.org FAQPage and Service/Offer data, <details>
+ * blocks with a question as their summary, a question heading followed by its paragraph, and the list items of a
+ * page whose address or main heading says it lists services. Nothing is rewritten: a value is the page's own text.
+ */
+export function extractContent(html: string, pageUrl: URL): Omit<PageContent, "pages"> {
+  const L = CONTENT_LIMITS;
+  const faqs: { q: string; a: string }[] = [];
+  const services: string[] = [];
+  const addFaq = (q: string, a: string) => {
+    q = q.slice(0, L.question).trim();
+    a = a.slice(0, L.answer).trim();
+    if (q.length < 6 || a.length < 2 || !/\?$/.test(q) || faqs.some((f) => f.q.toLowerCase() === q.toLowerCase())) return;
+    faqs.push({ q, a });
+  };
+  const addService = (v: string) => {
+    v = v.replace(/\s*[|:–—-]\s*$/, "").trim();
+    if (v.length < 3 || v.length > L.service || /[.!?]$/.test(v) && v.split(" ").length > 8 || services.some((x) => x.toLowerCase() === v.toLowerCase())) return;
+    services.push(v);
+  };
+  for (const o of jsonLd(html)) {
+    const t = typesOf(o);
+    if (t.includes("FAQPage")) {
+      for (const q of ([] as unknown[]).concat(o.mainEntity ?? []) as Json[]) {
+        const ans = first(q?.acceptedAnswer as Json | Json[]);
+        addFaq(tidy(q?.name), strip(String(ans?.text ?? "")));
+      }
+    }
+    if (t.some((x) => /^(Service|Product|Offer)$/.test(x)) && tidy(o.name)) addService(tidy(o.name));
+    for (const key of ["hasOfferCatalog", "makesOffer"]) {
+      const walk = (v: unknown, depth: number) => {
+        if (depth > 4 || !v) return;
+        if (Array.isArray(v)) return v.forEach((x) => walk(x, depth));
+        if (typeof v !== "object") return;
+        const x = v as Json;
+        const named = tidy((x.itemOffered as Json | undefined)?.name) || (typesOf(x).some((y) => /Service|Product/.test(y)) ? tidy(x.name) : "");
+        if (named) addService(named);
+        walk(x.itemListElement, depth + 1);
+        walk(x.itemOffered, depth + 1);
+      };
+      walk(o[key], 0);
+    }
+  }
+  for (const m of html.matchAll(/<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)) addFaq(strip(m[1]), strip(m[2]));
+  for (const m of html.matchAll(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>\s*((?:<p\b[^>]*>[\s\S]*?<\/p>\s*){1,3})/gi)) addFaq(strip(m[1]), strip(m[2]));
+  // Only a page whose address says it lists services gives its headings as services.
+  if (/(^|\/)(services?|our-services|what-we-do|treatments|offerings|practice-areas|solutions)(\/|$)/i.test(pageUrl.pathname)) {
+    const main = (/<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html) || [, html.replace(/<(header|nav|footer)\b[\s\S]*?<\/\1>/gi, " ")])[1] as string;
+    for (const m of main.matchAll(/<h[2-3]\b[^>]*>([\s\S]*?)<\/h[2-3]>/gi)) addService(strip(m[1]));
+    if (services.length < 3) for (const m of main.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) if (!/<a\b/i.test(m[1]) || strip(m[1]).split(" ").length <= 6) addService(strip(m[1]));
+  }
+  return { faqs: faqs.slice(0, L.faqs), services: services.slice(0, L.services) };
+}
+
+/** Adds one page's questions and services to what was read so far, without repeats and within the limits. */
+export function mergeContent(into: PageContent, more: Omit<PageContent, "pages">): PageContent {
+  for (const f of more.faqs) if (into.faqs.length < CONTENT_LIMITS.faqs && !into.faqs.some((x) => x.q.toLowerCase() === f.q.toLowerCase())) into.faqs.push(f);
+  for (const v of more.services) if (into.services.length < CONTENT_LIMITS.services && !into.services.some((x) => x.toLowerCase() === v.toLowerCase())) into.services.push(v);
+  return into;
+}
+
 // ---- 4. The industry: a stand-in for the server's small model. It only ever chooses from this list. ----
 
 // slug, name and main function as in plugins/<slug>/README.md.
@@ -308,7 +411,7 @@ export function pickIndustry(text: string, types: string[]): PagePreview["indust
 
 // ---- 5. All of it, in order ----
 
-export async function readHomePage(website: string, opts: { name?: string } = {}): Promise<PageResult> {
+export async function readHomePage(website: string, opts: { name?: string; pages?: number } = {}): Promise<PageResult> {
   const started = Date.now();
   const safe = await safeAddress(website);
   if (!safe.ok) return safe;
@@ -326,9 +429,28 @@ export async function readHomePage(website: string, opts: { name?: string } = {}
     got.sources.name = "given by the visitor";
   }
   if (!got.business.name) return { ok: false, reason: "needs_name" };
+  // The 3-minute challenge also reads the pages the home page links to for services, questions, hours and contact.
+  let content: PageContent | undefined;
+  if (opts.pages) {
+    content = mergeContent({ faqs: [], services: [], pages: [] }, extractContent(page.text, page.url));
+    const robotsText = !("error" in robots) && robots.status === 200 ? robots.text : "";
+    for (const u of linkedPages(page.text, page.url, Math.min(opts.pages, CONTENT_LIMITS.pages))) {
+      if (robotsText && robotsForbids(robotsText, u.pathname)) continue;
+      const more = await get(u, "text/html,application/xhtml+xml");
+      if ("error" in more || more.status >= 400 || !/html/i.test(more.type)) continue;
+      mergeContent(content, extractContent(more.text, more.url));
+      content.pages.push(u.pathname);
+      if (!got.business.hours || !got.business.address) {
+        const extra = extract(more.text, more.url).business;
+        if (!got.business.hours && extra.hours) { got.business.hours = extra.hours; got.sources.hours = u.pathname + ": opening hours"; }
+        if (!got.business.address && extra.address) { got.business.address = extra.address; got.sources.address = u.pathname + ": address"; }
+      }
+    }
+  }
   return {
     ok: true,
     preview: {
+      ...(content ? { content } : {}),
       website: page.url.origin,
       business: got.business,
       sources: got.sources,

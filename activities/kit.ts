@@ -45,6 +45,8 @@ export type Tool = {
   runner?: "page-reader" | "webhook";
   steps?: string[];
   limitSeconds?: number;
+  /** A page-reader job: how many of the pages the home page links to it also reads for services and questions (1 to 5). */
+  pages?: number;
   /** job.status, share.create, handoff.send: the tool whose latest result this one works on. */
   of?: string;
   /** share.create: the page's title, with {placeholders} from the result. */
@@ -279,7 +281,7 @@ export class Kit {
         this.jobs.set(id, job);
         const finish = (result?: unknown, fail?: string) => (job.done = { at: Date.now(), result, fail });
         if (tool.runner === "page-reader" && this.opts.live && args.website) {
-          readHomePage(String(args.website), { name: args.name ? String(args.name) : undefined }).then(
+          readHomePage(String(args.website), { name: args.name ? String(args.name) : undefined, pages: tool.pages }).then(
             (r) => (r.ok ? finish({ ...r.preview, business: { ...r.preview.business, logo: r.preview.business.logo ? (this.opts.origin || "") + "/img?u=" + encodeURIComponent(r.preview.business.logo) : "" }, built_in_ms: Date.now() - job.started }) : finish(undefined, r.reason)),
             (e) => finish(undefined, String(e)),
           );

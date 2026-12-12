@@ -15,6 +15,7 @@ Activities are open source. An activity is a folder of plain files: no server, n
 | [Watch and listen](activities/watch-and-listen/) | Picks a clip from a shelf and plays it in the card, with chapters. Video, audio or YouTube. Nothing plays until a tap. | media                 | one screen | [computer](activities/watch-and-listen/preview-desktop.png), [phone](activities/watch-and-listen/preview-mobile.png) |
 | [Build mine](activities/build-mine/)             | Gives a website address, watches a preview of their own card being built against a clock, can get the next steps by email, and a code that starts their plug-in in the portal.                           | job, share, mail, claim | two screens | [computer](activities/build-mine/preview-desktop.png), [phone](activities/build-mine/preview-mobile.png)             |
 | [Step by step](activities/step-by-step/)         | Ticks off the business's steps, each with what to do, a link and its minutes, and sees how many are left.             | data                  | one screen | [computer](activities/step-by-step/preview-desktop.png), [phone](activities/step-by-step/preview-mobile.png)         |
+| [Go live in 3 minutes](activities/three-minute/) | Gives a website address and watches the clock while the site is read, the plug-in is started in the portal with its services and questions, put on its test address and checked in ChatGPT. | job, claim | one screen | [computer](activities/three-minute/preview-desktop.png), [phone](activities/three-minute/preview-mobile.png) |
 
 Try one:
 
@@ -38,9 +39,9 @@ BizPlug runs the server. Your activity never brings server code. It names **capa
 | `share`    | `create`               | A page for one result, to pass on. Not indexed, gone after 7 days.                 |
 | `handoff`  | `send`                 | Sends a result to the business, once the person has seen it and said yes.          |
 | `mail`     | `send`                 | Emails the person their own result, once they have seen it and said yes. BizPlug's own activities only, for now. |
-| `claim`    | `create`               | Keeps a result for 7 days under a one-time code the person enters in the BizPlug portal, signed in. BizPlug's own activities only, for now. |
+| `claim`    | `create`, `status`     | Keeps a result for 7 days under a one-time code the person enters in the BizPlug portal, signed in, and tells how far the plug-in started from it has come. BizPlug's own activities only, for now. |
 
-A `job` is done by a **runner**. `webhook` is yours: BizPlug posts `{ activity, job, input }` to an https address the business sets, and what your address answers is the job's result. `page-reader` (the one behind Build mine, in [activities/page-reader.ts](activities/page-reader.ts)) is for BizPlug's own activities for now.
+A `job` is done by a **runner**. `webhook` is yours: BizPlug posts `{ activity, job, input }` to an https address the business sets, and what your address answers is the job's result. `page-reader` (the one behind Build mine, in [activities/page-reader.ts](activities/page-reader.ts)) is for BizPlug's own activities for now. With `pages` (1 to 5) it also reads that many pages the home page links to about services, questions, hours or contact, and returns what they state under `content` (`faqs`, `services`, `pages`), by rules only (`linkedPages`, `extractContent`).
 
 ## Build an activity
 
@@ -72,11 +73,12 @@ Each tool is one thing the assistant can do in the chat and the card can do on a
 | `score.questions` | `dataset`, `scale`                              | `questions`, `scale`                                                                                                             |
 | `score.compute`   | `dataset`, `scale`, `bands`, an input `answers` | `score`, `band`, `text`, `weakest`, `answered`, `of`, `summary`                                                                  |
 | `media.list`      | `dataset`                                       | `clips`: `title`, `about`, `kind`, `src` (or `youtube` and `url`), `poster`, `chapters`                                          |
-| `job.start`       | `runner`, `steps`, optional `limitSeconds`      | `job`, `status`, `started_at`, `steps`, `limit_seconds`                                                                          |
+| `job.start`       | `runner`, `steps`, optional `limitSeconds`, `pages` | `job`, `status`, `started_at`, `steps`, `limit_seconds`                                                                          |
 | `job.status`      | `of` (the start tool)                           | `status` (building, ready, failed), `steps`, `elapsed_ms`, and `result` or `reason`                                              |
 | `share.create`    | `of`, optional `shareTitle`                     | `share_url`, `expires_in_days`                                                                                                   |
 | `handoff.send`    | optional `of`, inputs for the person's details  | without `confirmed: true`: `confirm`, `to`, `summary`, and nothing is sent. With it: `sent`, `reference`, `to`                   |
 | `claim.create`    | `of`                                            | `code` (`ABCDE-12345`), `claim_url`, `expires_in_days`. The same result keeps its code                                           |
+| `claim.status`    | (none: the code is the one this chat saved)     | `code`, `start_url`, `started_at`, `done` (step names with times: `signup`, `industry`, `data`, `requests`, `test`, `production`, `chatgpt`, `working`), and on the platform's own challenge `live` (`test_url`, `name`, `menu`) |
 | `mail.send`       | `of`, `mail` (`subject`, `lines`), a required `email` input | without `confirmed: true`: `confirm`, `to`, `summary`, and nothing is sent. With it: `sent`, `to`. Once per result; `{seconds}` is how long a job took |
 
 A tool that only reads is marked `"reads": true`. `uses` lists every capability your tools name, except `data`.
