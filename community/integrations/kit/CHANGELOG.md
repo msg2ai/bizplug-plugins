@@ -37,6 +37,9 @@ The first version with a number of its own to follow.
 - [COMPATIBILITY.md](COMPATIBILITY.md): which plug-in version calls which contract, and so which plug-ins an adapter
   on each kit version works with.
 - [GUIDE.md](GUIDE.md#the-system-is-an-mcp-server): The system is an MCP server.
+- DRAFT [`lead/1`](contracts/lead-1.md) (`createLeadApp`, `readLead`, `src/lead.ts`, `example/lead.ts`): a person
+  who asked for something, handed to the business's own system once per lead id, nothing read back. BizPlug does
+  not call it yet. A first adapter over Twenty's own MCP server: [`mcp-servers/twenty/`](../mcp-servers/twenty/README.md).
 
 **Changed**
 

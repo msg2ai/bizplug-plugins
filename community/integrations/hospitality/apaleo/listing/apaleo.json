@@ -1,0 +1,89 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "apaleo",
+  "kind": "open",
+  "name": "Apaleo (open-source adapter)",
+  "summary": "Your Apaleo room types, open nights and rates in your plug-in, with quotes priced by Apaleo. Guests book on your own booking page.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "stay/1",
+  "systems": [
+    "Apaleo"
+  ],
+  "spans": [
+    "nights"
+  ],
+  "capabilities": [
+    "units",
+    "calendar",
+    "quote"
+  ],
+  "base_url": "https://adapters.bizplug.ai/apaleo",
+  "jwks_url": "https://adapters.bizplug.ai/apaleo/.well-known/jwks.json",
+  "checkout": [
+    "partner_link"
+  ],
+  "booking_hosts": [
+    "adapters.bizplug.ai"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "client_id",
+        "label": "Apaleo client ID",
+        "type": "text",
+        "help": "In Apaleo: Apps > Connected apps > Add a new app > Add custom app, with read access only (see the README). The client ID is on the app's page.",
+        "required": true
+      },
+      {
+        "key": "client_secret",
+        "label": "Apaleo client secret",
+        "type": "secret",
+        "help": "The secret of the same custom app, shown once when you save it.",
+        "required": true
+      },
+      {
+        "key": "property_id",
+        "label": "Apaleo property ID (optional)",
+        "type": "text",
+        "help": "For example MUC. Only needed when your client opens more than one property; the connect answer then lists them.",
+        "required": false
+      },
+      {
+        "key": "rate_plan_code",
+        "label": "Rate plan code",
+        "type": "text",
+        "help": "The code of the rate plan guests are quoted, as in Apaleo (e.g. FLEX). Sold on the Ibe channel, not a promo or company rate.",
+        "required": true
+      },
+      {
+        "key": "booking_url",
+        "label": "Your booking page",
+        "type": "url",
+        "help": "Where guests book and pay. May use {property_id}, {unit}, {check_in}, {check_out}, {adults}, {children}, {guests}; {unit} is the unit group ID, e.g. MUC-DBL.",
+        "required": true
+      },
+      {
+        "key": "unit_group_ids",
+        "label": "Apaleo unit group IDs (optional)",
+        "type": "text",
+        "help": "Only these room types, separated by commas, at most 50. Empty offers every bedroom unit group that has the rate plan.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/hospitality/apaleo",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/hospitality/apaleo/README.md",
+  "added": "2026-12-11"
+}

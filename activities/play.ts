@@ -6,7 +6,7 @@
 //   npx tsx activities/play.ts activities/build-mine --live     lets the page reader read real websites
 //   npx tsx activities/play.ts <folder> --webhook https://...   a "webhook" job calls your own address
 //
-// Also served: /share/<code> (what share.create makes), /outbox (what handoff.send delivered),
+// Also served: /share/<code> (what share.create makes), /outbox (what handoff.send delivered), /mailbox (what mail.send emailed),
 // /media/<file> (the activity's own media/ folder) and /img?u=<https address> (a logo, as BizPlug's site
 // would serve it, because the card may load pictures only from BizPlug).
 import { createServer } from "node:http";
@@ -64,6 +64,7 @@ createServer(async (req, res) => {
       return res.end();
     }
     if (url.pathname === "/outbox") return send(200, "application/json", JSON.stringify(kit.outbox, null, 2));
+    if (url.pathname === "/mailbox") return send(200, "application/json", JSON.stringify(kit.mailbox, null, 2));
     if (url.pathname.startsWith("/share/")) {
       const share = kit.shares.get(url.pathname.slice(7));
       if (!share) return send(404, "text/plain", "This page is gone.");

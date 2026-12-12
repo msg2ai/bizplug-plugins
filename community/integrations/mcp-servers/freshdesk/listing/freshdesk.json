@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "freshdesk",
+  "kind": "open",
+  "name": "Freshdesk support desk (open-source adapter)",
+  "summary": "A customer's request becomes a ticket in your Freshdesk; they ask how it stands with its number and their email. Uses your plan's yearly MCP actions.",
+  "partner": { "name": "Your name or company", "url": "https://your-site.example", "support_email": "support@your-site.example", "github": ["your-github-name"] },
+  "contract": "track/1",
+  "systems": ["Freshdesk"],
+  "spans": ["records"],
+  "capabilities": ["lookup", "submit"],
+  "base_url": "https://freshdesk.your-host.example",
+  "jwks_url": "https://freshdesk.your-host.example/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "subdomain", "label": "Freshdesk account name", "type": "text", "help": "The first part of your Freshdesk address: acme for acme.freshdesk.com. A custom domain does not work.", "required": true },
+      { "key": "api_key", "label": "Freshdesk API key", "type": "secret", "help": "The API key of the agent tickets are opened and read as. In Freshdesk: your profile settings, or Admin, Apps & Integrations, MCP.", "required": true },
+      { "key": "organization_name", "label": "Business name", "type": "text", "help": "The name your plug-in shows.", "required": true },
+      { "key": "request_kinds", "label": "What customers can ask for (optional)", "type": "text", "help": "Up to 5 labels separated by commas, for example Support request, Returns. Empty: Support request.", "required": false },
+      { "key": "actions_per_day", "label": "Freshdesk actions a day for look-ups (optional)", "type": "text", "help": "A look-up uses 1 or 2 of your plan's yearly MCP actions. Empty: 3 a day, which is what 1,200 a year allows.", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/mcp-servers/freshdesk",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/mcp-servers/freshdesk/README.md",
+  "added": "2026-12-11"
+}

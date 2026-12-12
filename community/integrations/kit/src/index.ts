@@ -19,6 +19,8 @@
  *                    asked (identity-session.ts: identitySessions, cleanProfile, PROFILE_FIELDS)
  *   createPaymentApp  payment/1 (DRAFT): a payment page on the business's own account, a signed receipt, a refund
  *                    (payment.ts)
+ *   createLeadApp    lead/1 (DRAFT): a person who asked for something, handed to the business's own system as their
+ *                    record with one message, once per lead id; nothing read back (lead.ts)
  *   parseHours ...   pickup hours a business types, local time in its zone (hours.ts)
  *   contractOffers   signed offers of every contract after stay/1 (OFFER_CONTRACTS); placeOnce: one offer makes one
  *                    order (offers.ts, once.ts); local times across daylight-saving changes (zone.ts)
@@ -58,6 +60,7 @@ export { DIRECTORY_MAX_PAGE, DIRECTORY_PAGE, LOOKUPS_PER_CONNECTION, LOOKUPS_PER
 export { ACTION_NAME, CHALLENGE_MS, CLAIM_NAME, CREDENTIAL_TYP, DELEGATION_TYP, MAX_CLAIMS, MAX_DELEGATION_S, MAX_ISSUERS, PRESENTATION_TYP, RESULT_MS, checkPresentation, createIdentityApp, hashOf, readChallenge, readIssuers, type Action, type Challenge, type IdentityAdapter, type IdentityConnection, type IdentitySessionAdapter, type Outcome, type Refusal, type TrustedIssuer, type Verified } from "./identity.ts";
 export { ADDRESS_PARTS, PROFILE_FIELDS, SESSION_CODE_MS, SESSION_ID, SESSION_MS, SESSION_REFUSALS, cleanProfile, identitySessions, pageOnHosts, readSession, type IdentitySessions, type Profile, type ProfileField, type SessionRefusal, type SessionRequest, type SignedIn } from "./identity-session.ts";
 export { MAX_REFERENCE, ORDER_REF, PAYMENT_MODES, PAYMENT_STATES, REFUND_ID, createPaymentApp, readCheckout, readRefund, receiptState, type Checkout, type CheckoutRequest, type PaymentAdapter, type PaymentMode, type PaymentState, type Reported } from "./payment.ts";
+export { LEAD_CONSENT_MS, LEAD_ID, LEAD_RECORDS, LEAD_REFERENCE, MAX_LEAD_CONSENT, MAX_LEAD_MESSAGE, MAX_LEAD_SOURCE, createLeadApp, leadMark, readLead, type Lead, type LeadAdapter, type LeadRecord } from "./lead.ts";
 export { delegate, issueCredential, present } from "./identity-holder.ts";
 export { MCP_LEGACY, MCP_MAX_BYTES, MCP_MAX_PAGES, MCP_MAX_TOOLS, MCP_MODERN, MCP_READ_MS, MCP_TOOL_NAME, MCP_WRITE_MS, McpClient, McpRefused, McpToolError, type McpOptions, type McpResult, type McpState, type McpTool } from "./mcp.ts";
 export { listener, main, missingNeeds, mount, run, type AdapterModule, type Running } from "./server.ts";

@@ -58,7 +58,7 @@
     "uses": {
       "type": "array",
       "items": {
-        "enum": ["tally", "score", "media", "job", "share", "handoff"]
+        "enum": ["tally", "score", "media", "job", "share", "handoff", "mail", "claim"]
       },
       "uniqueItems": true,
       "description": "Every capability the tools name, except data."
@@ -150,7 +150,7 @@
     "tools": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 4,
+      "maxItems": 6,
       "items": {
         "type": "object",
         "required": ["name", "does", "capability", "op"],
@@ -177,7 +177,9 @@
               "media",
               "job",
               "share",
-              "handoff"
+              "handoff",
+              "mail",
+              "claim"
             ]
           },
           "op": {
@@ -298,10 +300,20 @@
           },
           "of": {
             "type": "string",
-            "description": "job.status, share.create, handoff.send: the tool whose latest result this one works on."
+            "description": "job.status, share.create, handoff.send, mail.send, claim.create: the tool whose latest result this one works on."
           },
           "shareTitle": {
             "type": "string"
+          },
+          "mail": {
+            "type": "object",
+            "required": ["subject", "lines"],
+            "additionalProperties": false,
+            "description": "mail.send: the email the person gets, with {placeholders} from the result and {seconds}.",
+            "properties": {
+              "subject": { "type": "string", "maxLength": 140 },
+              "lines": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "maxLength": 600 } }
+            }
           }
         }
       }
@@ -317,7 +329,7 @@
     "screens": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 6,
+      "maxItems": 8,
       "items": {
         "type": "object",
         "required": ["id", "kind"],
@@ -428,6 +440,11 @@
           },
           "submitLabel": {
             "type": "string"
+          },
+          "args": {
+            "type": "object",
+            "description": "form: fixed values sent with what the person typed, with {placeholders} from the results.",
+            "additionalProperties": { "type": "string" }
           },
           "chime": {
             "type": "boolean",

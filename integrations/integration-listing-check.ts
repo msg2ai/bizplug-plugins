@@ -16,7 +16,7 @@ export type IntegrationListingRules = {
    * contract defines (default: partner_link, bizplug_checkout, host_confirms). `places` is the capability that makes the
    * booking, order or reservation, which bizplug_checkout and host_confirms need.
    */
-  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string; checkout?: string[] }>;
+  contracts: Record<string, { spans: string[]; capabilities: string[]; required: string[]; places: string; checkout?: string[]; /** A payment contract: no `checkout`; `payment_hosts` instead. */ payment?: boolean }>;
   /** Ids already taken: listings in either repository, and BizPlug's own integration tiles (`ADDONS` ids in plugin-addons.ts). */
   takenIds: string[];
 };
@@ -32,12 +32,15 @@ export const INTEGRATION_CONTRACTS: IntegrationListingRules["contracts"] = {
   "activity/1": { spans: ["dates", "times"], capabilities: ["location", "products", "availability", "quote", "book"], required: ["products", "availability", "quote"], places: "book", checkout: ["partner_link", "host_confirms", "instant"] },
   "rental/1": { spans: ["hours", "days"], capabilities: ["locations", "resources", "availability", "quote", "book"], required: ["resources", "availability", "quote"], places: "book", checkout: ["partner_link", "host_confirms", "instant"] },
   "track/1": { spans: ["records"], capabilities: ["directory", "events", "lookup", "submit"], required: ["lookup", "submit"], places: "submit", checkout: ["host_confirms"] },
+  // DRAFT payment contract (kit/contracts/payment-1.md): a payment system behind an adapter. It books nothing, so it
+  // has no `checkout`; `payment_hosts` are the hosts its payment pages may be on. Test mode only in BizPlug.
+  "payment/1": { spans: ["payments"], capabilities: ["checkout", "refund"], required: ["checkout"], places: "checkout", payment: true },
 };
 
 /** The checkout methods of a contract that names none (stay/1, order/1). `instant` is only for contracts that list it. */
 const CHECKOUT = ["partner_link", "bizplug_checkout", "host_confirms"];
 const FIELD_TYPES = ["text", "url", "select", "secret"];
-const KEYS = ["schema", "id", "kind", "name", "summary", "partner", "contract", "systems", "spans", "capabilities", "base_url", "jwks_url", "checkout", "booking_hosts", "connect", "pricing", "source", "license", "docs_url", "logo", "countries", "added"];
+const KEYS = ["schema", "id", "kind", "name", "summary", "partner", "contract", "systems", "spans", "capabilities", "base_url", "jwks_url", "checkout", "booking_hosts", "payment_hosts", "connect", "pricing", "source", "license", "docs_url", "logo", "countries", "added"];
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HOST = /^(?=.{1,253}$)(?:(?!-)[a-z0-9-]{1,63}(?<!-)\.)+[a-z]{2,63}$/;
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,63}$/i;
@@ -140,9 +143,16 @@ export function integrationListingProblems(l: Record<string, unknown>, rules: In
   if (!jwks) bad("jwks_url", "must be an https URL");
   else if (base && jwks.host !== base.host) bad("jwks_url", "must be on the same host as base_url");
 
+  // A payment contract: where its payment pages are, and no way of booking.
+  if (contract?.payment) {
+    const hosts = list("payment_hosts", l.payment_hosts, null, 1, 5);
+    for (const h of hosts) if (!HOST.test(h)) bad("payment_hosts", `"${h}" is not a host name`);
+    if (l.checkout !== undefined) bad("checkout", "is not for a payment contract");
+  } else if (l.payment_hosts !== undefined) bad("payment_hosts", "is only for a payment contract");
+
   // Checkout.
   const methods = contract?.checkout ?? CHECKOUT;
-  const checkout = list("checkout", l.checkout, methods, 1, methods.length);
+  const checkout = contract?.payment ? [] : list("checkout", l.checkout, methods, 1, methods.length);
   const places = contract?.places ?? "book";
   if ((checkout.includes("bizplug_checkout") || checkout.includes("host_confirms")) && !caps.includes(places)) bad("checkout", `bizplug_checkout and host_confirms need the "${places}" capability`);
   if (checkout.includes("instant") && !caps.includes(places)) bad("checkout", `instant needs the "${places}" capability`);

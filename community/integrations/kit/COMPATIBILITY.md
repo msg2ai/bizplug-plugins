@@ -30,6 +30,7 @@ published and sends requests by email, as before.
 | [`table/1`](contracts/table-1.md) | 0.102.0 | 0.1.0 | DRAFT |
 | [`payment/1`](contracts/payment-1.md) | Not called | 0.1.0 | DRAFT 0.1.0 |
 | [`identity/1`](contracts/identity-1.md) | Not called | 0.1.0; its sign-in page from 0.2.0 | DRAFT 0.2.0 |
+| [`lead/1`](contracts/lead-1.md) | Not called | 0.2.0 | DRAFT 0.1.0 |
 
 The plug-in versions are BizPlug's own (`src/lib/plugin-versions.ts` there, the flags `stayProvider`,
 `orderProvider`, `apptProvider`, `quoteProvider`, `activityProvider`, `rentalProvider`, `trackProvider` and

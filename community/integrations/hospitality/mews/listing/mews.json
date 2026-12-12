@@ -1,0 +1,82 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "mews",
+  "kind": "open",
+  "name": "Mews (open-source adapter)",
+  "summary": "Your Mews room types, open nights, rates and Mews's own price with city tax in your plug-in. Guests book on your Mews Booking Engine or your own site.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "stay/1",
+  "systems": [
+    "Mews"
+  ],
+  "spans": [
+    "nights"
+  ],
+  "capabilities": [
+    "units",
+    "calendar",
+    "quote"
+  ],
+  "base_url": "https://adapters.bizplug.ai/mews",
+  "jwks_url": "https://adapters.bizplug.ai/mews/.well-known/jwks.json",
+  "checkout": [
+    "partner_link"
+  ],
+  "booking_hosts": [
+    "adapters.bizplug.ai"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "access_token",
+        "label": "Mews access token",
+        "type": "secret",
+        "help": "The AccessToken Mews gives your property for this integration.",
+        "required": true
+      },
+      {
+        "key": "booking_url",
+        "label": "Your booking page",
+        "type": "url",
+        "help": "Your Mews Booking Engine link (https://app.mews.com/distributor/ and your configuration ID), or a page of your own; it may use {room_type_id}, {check_in}, {check_out}, {adults}, {children}.",
+        "required": true
+      },
+      {
+        "key": "service_id",
+        "label": "Mews service ID (optional)",
+        "type": "text",
+        "help": "Only when your property has several accommodation services: the one to offer.",
+        "required": false
+      },
+      {
+        "key": "rate_id",
+        "label": "Mews rate ID (optional)",
+        "type": "text",
+        "help": "The public rate to read prices for. Empty: the property's default public rate.",
+        "required": false
+      },
+      {
+        "key": "room_type_ids",
+        "label": "Mews resource category IDs (optional)",
+        "type": "text",
+        "help": "Only these room types (resource categories), separated by commas, at most 30. Empty offers every place to stay of the service (the first 50).",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/hospitality/mews",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/hospitality/mews/README.md",
+  "added": "2026-12-11"
+}

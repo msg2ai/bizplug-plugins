@@ -29,5 +29,5 @@
       "built_in_ms": 6500
     }
   },
-  "walk": [["start_build", { "website": "https://northline.example" }], ["get_build", {}], ["share_build", {}]]
+  "walk": [["start_build", { "website": "https://northline.example" }], ["get_build", {}], ["share_build", {}], ["mail_build", { "email": "you@northline.example", "seconds": "6.5", "confirmed": true }], ["claim_build", {}]]
 }

@@ -1,0 +1,30 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "direct-api",
+  "kind": "open",
+  "name": "Your own booking system (direct API adapter)",
+  "summary": "Homes, open nights and your website's own prices from your own booking system's API in your plug-in. Guests book and pay on your website.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "stay/1",
+  "systems": ["Own booking system"],
+  "spans": ["nights"],
+  "capabilities": ["units", "calendar", "quote", "book"],
+  "base_url": "https://adapters.bizplug.ai/direct-api",
+  "jwks_url": "https://adapters.bizplug.ai/direct-api/.well-known/jwks.json",
+  "checkout": ["partner_link"],
+  "booking_hosts": ["adapters.bizplug.ai"],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      { "key": "api_base", "label": "API address", "type": "url", "help": "Your booking system's https API address (the part before /listings).", "required": true },
+      { "key": "api_key", "label": "API key", "type": "secret", "help": "The API key your booking system issued for BizPlug.", "required": true },
+      { "key": "currency", "label": "Currency (optional)", "type": "text", "help": "The three-letter code you price in. Empty: USD.", "required": false },
+      { "key": "property_ids", "label": "Home ids (optional)", "type": "text", "help": "Only these homes, separated by commas. Empty offers every active home that has a guest count (the first 50).", "required": false }
+    ]
+  },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/direct-api",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/direct-api/README.md",
+  "added": "2026-12-11"
+}

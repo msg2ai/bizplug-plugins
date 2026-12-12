@@ -573,6 +573,56 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 @keyframes lay-christmas-swing{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}85%{transform:rotate(3deg)}}
 @keyframes lay-christmas-bob{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.lay-christmas *,.lay-christmas *::before,.lay-christmas *::after{animation:none !important;transition:none !important}.lay-christmas .lay-christmas-snow{display:none}.lay-christmas .lay-christmas-lights i{opacity:1}}
+/* SPDX-License-Identifier: MIT
+   80's Computer, a BizPlug card layout. Copyright (c) 2026 msg2ai and the BizPlug contributors.
+   Licensed under the MIT License: see LICENSE in https://github.com/msg2ai/bizplug-plugins. */
+.lay-eighties-computer{display:block;--lay-ec-g:#33ff66;--lay-ec-g2:#a3f7b5;--lay-ec-dim:#1f9e48;--lay-ec-bg:#031208}
+.lay-eighties-computer svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lay-eighties-computer button{all:unset;box-sizing:border-box;cursor:pointer}
+.lay-eighties-computer button:focus-visible{outline:2px dashed var(--lay-ec-g);outline-offset:2px}
+.lay-eighties-computer .lay-eighties-computer-crt{position:relative;overflow:hidden;border-radius:22px;padding:6px;background:linear-gradient(160deg,#2b2f2a,#151714);box-shadow:inset 0 0 0 1px #3c403a,0 10px 30px rgba(0,0,0,.45)}
+.lay-eighties-computer .lay-eighties-computer-screen{position:relative;overflow:hidden;border-radius:18px;padding:18px 16px 16px;color:var(--lay-ec-g);font:500 14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;text-shadow:0 0 6px rgba(51,255,102,.55);background:radial-gradient(120% 100% at 50% 40%,#0a2e14 0%,var(--lay-ec-bg) 62%,#000 100%);animation:lay-eighties-computer-flicker 6s steps(1) infinite}
+.lay-eighties-computer .lay-eighties-computer-screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px)}
+.lay-eighties-computer .lay-eighties-computer-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:18px;box-shadow:inset 0 0 60px rgba(0,0,0,.85),inset 0 0 14px rgba(51,255,102,.18)}
+.lay-eighties-computer .lay-eighties-computer-scan{position:absolute;left:6px;right:6px;top:0;height:70px;pointer-events:none;z-index:3;background:linear-gradient(to bottom,transparent,rgba(51,255,102,.09),transparent);animation:lay-eighties-computer-roll 7s linear infinite}
+.lay-eighties-computer .lay-eighties-computer-head{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.lay-eighties-computer .lay-eighties-computer-bubble{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--lay-ec-g);background:radial-gradient(circle at 35% 30%,rgba(51,255,102,.28),rgba(51,255,102,.04) 70%);box-shadow:0 0 14px rgba(51,255,102,.45),inset 0 0 10px rgba(51,255,102,.3);animation:lay-eighties-computer-pulse 2.6s ease-in-out infinite}
+.lay-eighties-computer .lay-eighties-computer-plug{width:28px;height:28px;fill:var(--lay-ec-g);stroke:none;filter:drop-shadow(0 0 4px rgba(51,255,102,.8));transform-origin:50% 0;animation:lay-eighties-computer-swing 3.2s ease-in-out infinite}
+.lay-eighties-computer .lay-eighties-computer-id{min-width:0;flex:1;display:grid;gap:2px}
+.lay-eighties-computer .lay-eighties-computer-boot{display:block;overflow:hidden;white-space:nowrap;max-width:100%;font-size:11px;letter-spacing:.08em;color:var(--lay-ec-dim);border-right:.6em solid transparent;animation:lay-eighties-computer-type 2.4s steps(32) both}
+.lay-eighties-computer .lay-eighties-computer-id b{font-size:20px;line-height:1.15;letter-spacing:.06em;overflow-wrap:anywhere}
+.lay-eighties-computer .lay-eighties-computer-id small{font-size:12.5px;color:var(--lay-ec-g2);opacity:.85}
+.lay-eighties-computer .lay-eighties-computer-logo{flex:none;width:44px;height:44px;border:1px solid var(--lay-ec-dim);border-radius:6px;overflow:hidden;background:#000}
+.lay-eighties-computer .lay-eighties-computer-logo img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.95)}
+.lay-eighties-computer .lay-eighties-computer-bn{position:relative;z-index:1;display:block;width:100%;margin-top:14px;aspect-ratio:1.91/1;max-height:220px;object-fit:cover;border:1px solid var(--lay-ec-dim);border-radius:6px;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) contrast(1.1) brightness(.85)}
+.lay-eighties-computer .lay-eighties-computer-title{position:relative;z-index:1;margin:16px 0 8px;padding:2px 0;text-align:center;letter-spacing:.3em;font-weight:700;color:var(--lay-ec-bg);background:var(--lay-ec-g);text-shadow:none;box-shadow:0 0 12px rgba(51,255,102,.5)}
+.lay-eighties-computer .lay-eighties-computer-menu{position:relative;z-index:1;display:grid;gap:4px}
+.lay-eighties-computer .lay-eighties-computer-row{display:grid;grid-template-columns:auto auto 1fr;align-items:start;gap:10px;padding:8px 10px;border:1px dashed transparent;border-radius:4px;color:var(--lay-ec-g);animation:lay-eighties-computer-line .5s steps(6) both}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(2){animation-delay:.12s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(3){animation-delay:.24s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(4){animation-delay:.36s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(5){animation-delay:.48s}
+.lay-eighties-computer .lay-eighties-computer-row:nth-child(n+6){animation-delay:.6s}
+.lay-eighties-computer .lay-eighties-computer-row:hover,.lay-eighties-computer .lay-eighties-computer-row:focus-visible{color:var(--lay-ec-bg);background:var(--lay-ec-g);text-shadow:none;box-shadow:0 0 14px rgba(51,255,102,.55)}
+.lay-eighties-computer .lay-eighties-computer-row:hover small,.lay-eighties-computer .lay-eighties-computer-row:focus-visible small{color:var(--lay-ec-bg)}
+.lay-eighties-computer .lay-eighties-computer-start{border-color:var(--lay-ec-dim)}
+.lay-eighties-computer .lay-eighties-computer-key{font-weight:700}
+.lay-eighties-computer .lay-eighties-computer-ic{display:grid;place-items:center;width:20px;height:20px;margin-top:1px}
+.lay-eighties-computer .lay-eighties-computer-ic svg{width:18px;height:18px}
+.lay-eighties-computer .lay-eighties-computer-tx{min-width:0;display:grid;gap:1px}
+.lay-eighties-computer .lay-eighties-computer-tx b{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lay-eighties-computer .lay-eighties-computer-tx em{font-style:normal;font-size:11px;letter-spacing:.1em;animation:lay-eighties-computer-blink 1.1s steps(1) infinite}
+.lay-eighties-computer .lay-eighties-computer-tx small{font-size:12.5px;color:var(--lay-ec-g2);opacity:.8}
+.lay-eighties-computer .lay-eighties-computer-prompt{position:relative;z-index:1;margin-top:12px;font-size:13px;letter-spacing:.06em}
+.lay-eighties-computer .lay-eighties-computer-cursor{display:inline-block;width:.6em;height:1.05em;margin-left:4px;vertical-align:-2px;background:var(--lay-ec-g);box-shadow:0 0 8px rgba(51,255,102,.8);animation:lay-eighties-computer-blink 1s steps(1) infinite}
+@keyframes lay-eighties-computer-flicker{0%,100%{opacity:1}47%{opacity:.96}48%{opacity:1}83%{opacity:.98}}
+@keyframes lay-eighties-computer-roll{from{transform:translateY(-80px)}to{transform:translateY(900px)}}
+@keyframes lay-eighties-computer-pulse{0%,100%{box-shadow:0 0 10px rgba(51,255,102,.35),inset 0 0 8px rgba(51,255,102,.25)}50%{box-shadow:0 0 22px rgba(51,255,102,.7),inset 0 0 14px rgba(51,255,102,.45)}}
+@keyframes lay-eighties-computer-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes lay-eighties-computer-type{from{max-width:0}to{max-width:100%}}
+@keyframes lay-eighties-computer-line{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes lay-eighties-computer-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lay-eighties-computer .lay-eighties-computer-screen,.lay-eighties-computer .lay-eighties-computer-scan,.lay-eighties-computer .lay-eighties-computer-bubble,.lay-eighties-computer .lay-eighties-computer-plug,.lay-eighties-computer .lay-eighties-computer-boot,.lay-eighties-computer .lay-eighties-computer-row,.lay-eighties-computer .lay-eighties-computer-tx em,.lay-eighties-computer .lay-eighties-computer-cursor{animation:none}.lay-eighties-computer .lay-eighties-computer-scan{display:none}}
 .lay-event{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
 .lay-event svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
 .lay-event button{all:unset;box-sizing:border-box;cursor:pointer}
@@ -1063,8 +1113,23 @@ button.act-stage{cursor:pointer}
 .act-build-mine .act-build-mine-alts button{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--fg);display:inline-flex;align-items:center}
 .act-build-mine .act-build-mine-alts button:hover,.act-build-mine .act-build-mine-alts button:focus-visible{background:var(--card2)}
 .act-build-mine .act-build-mine-note{color:var(--muted)}
+.act-build-mine .act-build-mine-chips{display:flex;flex-wrap:wrap;gap:8px}
+.act-build-mine .act-build-mine-chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.act-build-mine .act-build-mine-chip:hover,.act-build-mine .act-build-mine-chip:focus-visible,.act-build-mine .act-build-mine-chip.on{border-color:var(--act-build-mine-tint)}
+.act-build-mine .act-build-mine-soon b{font-size:13px;color:var(--act-build-mine-tint)}
+.act-build-mine .act-build-mine-form{display:grid;gap:8px}
+.act-build-mine .act-build-mine-form label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.act-build-mine .act-build-mine-form input,.act-build-mine .act-build-mine-form textarea{box-sizing:border-box;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:13.5px;opacity:.7;resize:none}
+.act-build-mine .act-build-mine-send{justify-self:start;padding:8px 16px;border-radius:999px;background:var(--line);color:var(--muted);font-size:13px;font-weight:600}
 @keyframes act-build-mine-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.act-build-mine[data-act-fresh] .act-build-mine-frame{animation:none}}
+.act-build-mine .act-build-mine-code{display:grid;gap:4px;padding:16px;border-radius:16px;border:1px dashed var(--a2);text-align:center}
+.act-build-mine .act-build-mine-code span{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--atext)}
+.act-build-mine .act-build-mine-code b{font:700 26px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;user-select:all}
+.act-build-mine .act-build-mine-code small{font-size:12.5px;color:var(--muted)}
+.act-build-mine .act-build-mine-steps{display:grid;gap:10px;margin:0;padding-left:22px}
+.act-build-mine .act-build-mine-steps b{display:block;font-size:14.5px}
+.act-build-mine .act-build-mine-steps small{display:block;font-size:13px;color:var(--muted)}
 
 
 .act-step-by-step-note{color:var(--muted)}
@@ -1486,6 +1551,64 @@ function render(ctx) {
     '<div class="lay-christmas-wrap ' + (dark ? "lay-christmas-dark" : "lay-christmas-light") + '">' +
     lights + head + '<div class="lay-christmas-grid">' + tiles + "</div>" +
     '<div class="lay-christmas-ground" aria-hidden="true"></div></div>'
+  );
+}
+return { render: render, own: true, foot: false, inner: false };
+})();
+LAYOUTS["eighties-computer"] = (function () {
+"use strict";
+// SPDX-License-Identifier: MIT
+// 80's Computer, a BizPlug card layout. Copyright (c) 2026 msg2ai and the BizPlug contributors.
+// Licensed under the MIT License: see LICENSE in https://github.com/msg2ai/bizplug-plugins.
+//
+// The menu as a 1980s green-screen computer: a CRT with scanlines, a rolling scan bar and a slow flicker (CSS only),
+// a boot line that types itself, a glowing plug in a round bubble, and the options as a numbered terminal menu with
+// a blinking cursor. All motion is CSS (@keyframes lay-eighties-computer-*) and stops under prefers-reduced-motion.
+function render(ctx) {
+  const h = ctx.h;
+  const b = ctx.business;
+  const opts = ctx.options;
+  if (!opts.length) return "";
+
+  // The plug, drawn in the bubble: two prongs, the body and the cord (24 by 24, filled in the phosphor colour).
+  const plug =
+    '<svg class="lay-eighties-computer-plug" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h2v5H9zM13 2h2v5h-2zM6 7h12v4a6 6 0 0 1-5 5.9V19a3 3 0 0 1-3 3H8v-2h2a1 1 0 0 0 1-1v-2.1A6 6 0 0 1 6 11z"/></svg>';
+  const logo = b.logo
+    ? '<span class="lay-eighties-computer-logo"><img src="' + h(b.logo) + '" alt=""></span>'
+    : "";
+
+  const name = String(b.name || "").toUpperCase();
+  const head =
+    '<div class="lay-eighties-computer-head">' +
+    '<span class="lay-eighties-computer-bubble">' + plug + "</span>" +
+    '<div class="lay-eighties-computer-id">' +
+    '<span class="lay-eighties-computer-boot">BIZPLUG OS 1.0 &middot; 640K OK &middot; READY</span>' +
+    "<b>" + h(name) + "</b>" +
+    (b.subtitle ? "<small>" + h(b.subtitle) + "</small>" : "") +
+    "</div>" + logo + "</div>" +
+    (b.banner ? '<img class="lay-eighties-computer-bn" src="' + h(b.banner) + '" alt="">' : "");
+
+  const rows = opts
+    .map(function (o, i) {
+      return (
+        '<button class="lay-eighties-computer-row' + (o.start ? " lay-eighties-computer-start" : "") + '" data-open="' + o.index + '">' +
+        '<span class="lay-eighties-computer-key">[' + (i + 1) + "]</span>" +
+        '<span class="lay-eighties-computer-ic">' + o.icon + "</span>" +
+        '<span class="lay-eighties-computer-tx"><b>' + h(o.title) + (o.start ? " <em>&lt;START HERE&gt;</em>" : "") + "</b><small>" + h(o.description) + "</small></span>" +
+        "</button>"
+      );
+    })
+    .join("");
+
+  return (
+    '<div class="lay-eighties-computer-crt">' +
+    '<div class="lay-eighties-computer-screen">' + head +
+    '<div class="lay-eighties-computer-title">MAIN MENU</div>' +
+    '<div class="lay-eighties-computer-menu">' + rows + "</div>" +
+    '<div class="lay-eighties-computer-prompt">&gt; SELECT AN OPTION<span class="lay-eighties-computer-cursor"></span></div>' +
+    "</div>" +
+    '<span class="lay-eighties-computer-scan" aria-hidden="true"></span>' +
+    "</div>"
   );
 }
 return { render: render, own: true, foot: false, inner: false };
@@ -1992,7 +2115,7 @@ const ACT_SCREENS = {};
           var value = st.ui["f_" + f.key] || "";
           return '<label for="' + id + '">' + h(f.label || f.key) + (f.required ? "" : " <small>optional</small>") + "</label>" + (f.type === "longtext" ? "<textarea" + common + ' rows="3">' + h(value) + "</textarea>" : "<input" + common + ' type="' + (f.type === "email" ? "email" : f.type === "number" ? "number" : "text") + '" value="' + h(value) + '">');
         }).join("") +
-        '<button class="act-btn primary" data-act-call="' + h(sc.submit) + '" data-act-form' + (sc.then ? ' data-act-then="' + h(sc.then) + '"' : "") + ">" + h(sc.submitLabel || "Continue") + "</button></div>"
+        '<button class="act-btn primary" data-act-call="' + h(sc.submit) + '" data-act-form' + formArgs(sc, st) + (sc.then ? ' data-act-then="' + h(sc.then) + '"' : "") + ">" + h(sc.submitLabel || "Continue") + "</button></div>"
       );
     },
     "steps-timer": function (sc, st) {
@@ -2020,6 +2143,13 @@ const ACT_SCREENS = {};
       return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
     },
   };
+  // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
+  function formArgs(sc, st) {
+    if (!sc.args) return "";
+    var a = {};
+    Object.keys(sc.args).forEach(function (k) { a[k] = fill(sc.args[k], st.results); });
+    return " data-act-args='" + h(JSON.stringify(a)) + "'";
+  }
   function wait() {
     return '<div class="act-wait"><i></i><i></i><i></i></div>';
   }
@@ -2266,9 +2396,12 @@ const ACT_SCREENS = {};
 ACT_SCREENS["build-mine"] = (function () {
 "use strict";
 // Build mine: the preview. It draws the visitor's own business as a BizPlug card, from what the page reader
-// found on their home page and nothing else. A value the page did not state is not shown; it is listed.
+// found on their home page and nothing else: the header, the standard buttons and a basic menu, with a contact
+// form. None of them works yet: a tap says what it will do once the plug-in is live ("Coming soon"). A value the
+// page did not state is not shown; it is listed.
 function render(ctx) {
   var h = ctx.h;
+  if (ctx.screen === "real") return real(ctx);
   var got = ctx.results.get_build;
   var p = got && got.result;
   if (!p) return '<p class="act-build-mine-note">The preview is not ready yet.</p>';
@@ -2278,6 +2411,9 @@ function render(ctx) {
   var ind = all.filter(function (x) { return x.slug === ctx.ui.ind; })[0] || all[0] || null;
   var open = ctx.ui.open || "";
   var tint = p.colors && /^#[0-9a-fA-F]{3,8}$/.test(p.colors.main || "") ? ' style="--act-build-mine-tint:' + h(p.colors.main) + '"' : "";
+  var soon = function (what) {
+    return '<div class="act-build-mine-panel act-build-mine-soon"><b>Coming soon</b><p>' + h(what) + " This works once your plug-in is live.</p></div>";
+  };
 
   var logo = b.logo
     ? '<img class="act-build-mine-logo" src="' + h(b.logo) + '" alt="">'
@@ -2287,19 +2423,35 @@ function render(ctx) {
     (b.tagline ? "<small>" + h(b.tagline) + "</small>" : "") + "</div></div>" +
     (b.summary ? '<p class="act-build-mine-summary">' + h(b.summary) + "</p>" : "");
 
-  // The menu: the industry's main function is locked until the business adds its data; the rest is real.
-  function row(key, title, line, locked) {
+  // The standard buttons every plug-in card has, each only for what the home page states.
+  var std = [["call", "Call", b.phone], ["email", "Email", b.email], ["web", "Website", host], ["map", "Directions", b.address]].filter(function (x) { return x[2]; });
+  var chips = std.length
+    ? '<div class="act-build-mine-chips">' + std.map(function (x) {
+        return '<button class="act-build-mine-chip' + (open === x[0] ? " on" : "") + '" data-act-ui="open:' + (open === x[0] ? "" : x[0]) + '">' + h(x[1]) + "</button>";
+      }).join("") + "</div>"
+    : "";
+
+  function row(key, title, line) {
     return (
       '<button class="act-build-mine-row' + (open === key ? " on" : "") + '" data-act-ui="open:' + (open === key ? "" : key) + '">' +
-      "<span><b>" + h(title) + "</b><small>" + h(line) + "</small></span>" + (locked ? '<em>' + ctx.icon("lock") + " Locked</em>" : "") + "</button>"
+      "<span><b>" + h(title) + "</b><small>" + h(line) + "</small></span><em>Coming soon</em></button>"
     );
   }
-  var contact = [["Email", b.email], ["Phone", b.phone], ["Address", b.address], ["Hours", b.hours]].filter(function (x) { return x[1]; });
   var panel = "";
-  if (open === "main") {
-    panel = '<div class="act-build-mine-panel"><b>' + h(ind ? ind.main : "Your main function") + '</b><p>Your customers do this from the chat once your plug-in knows your services, prices and open times. Add them in the portal to switch it on.</p></div>';
-  } else if (open === "contact") {
-    panel = '<div class="act-build-mine-panel">' + (contact.length ? contact.map(function (x) { return "<div><span>" + h(x[0]) + "</span>" + h(x[1]) + "</div>"; }).join("") : "<p>Your home page states no contact details.</p>") + "</div>";
+  if (open === "call") panel = soon("Customers call " + b.phone + " from the chat with one tap.");
+  else if (open === "email") panel = soon("Customers write to " + b.email + " from the chat.");
+  else if (open === "web") panel = soon("Customers open " + host + " from the chat.");
+  else if (open === "map") panel = soon("Customers get directions to " + b.address + ".");
+  else if (open === "ask") panel = soon("Customers ask about your business and get answers from the information you publish.");
+  else if (open === "main") panel = soon((ind ? ind.main : "Your main function") + ": customers do this from the chat once your plug-in knows your services, prices and open times.");
+  else if (open === "contact") {
+    panel =
+      '<div class="act-build-mine-panel"><div class="act-build-mine-form">' +
+      '<label>Name<input type="text" disabled placeholder="Your customer\'s name"></label>' +
+      '<label>Email<input type="email" disabled placeholder="Their email"></label>' +
+      '<label>Message<textarea rows="2" disabled placeholder="What they want to ask"></textarea></label>' +
+      '<span class="act-build-mine-send">Send</span></div>' +
+      "<p><b>Coming soon.</b> Customers send this form to " + h(b.email || b.name) + " from the chat, once your plug-in is live. Nothing is sent from this preview.</p></div>";
   } else if (open === "found") {
     var keys = ["name", "tagline", "summary", "email", "phone", "address", "hours", "logo"].filter(function (k) { return b[k]; });
     panel =
@@ -2310,10 +2462,11 @@ function render(ctx) {
   }
   var menu =
     '<div class="act-build-mine-menu">' +
-    row("main", ind ? ind.main : "Your main function", ind ? ind.name : "Pick your industry in the portal", true) +
-    row("contact", "Contact", contact.length + " of 4 details found on your home page", false) +
-    row("found", "What we found", "Every value, and where on the page it came from", false) +
-    "</div>" + panel;
+    row("ask", "Ask a question", "About " + (b.name || "your business")) +
+    row("main", ind ? ind.main : "Your main function", ind ? ind.name : "Pick your industry in the portal") +
+    row("contact", "Contact us", "A short form to your inbox") +
+    '<button class="act-build-mine-row act-build-mine-found' + (open === "found" ? " on" : "") + '" data-act-ui="open:' + (open === "found" ? "" : "found") + '"><span><b>What we found</b><small>Every value, and where on the page it came from</small></span></button>' +
+    "</div>";
 
   var others = all.filter(function (x) { return !ind || x.slug !== ind.slug; });
   var switcher = others.length
@@ -2324,7 +2477,28 @@ function render(ctx) {
 
   return (
     '<div class="act-build-mine-label">Preview · from ' + h(host) + " · nothing is published</div>" +
-    '<div class="act-build-mine-frame"' + tint + ">" + head + menu + "</div>" + switcher
+    '<div class="act-build-mine-frame"' + tint + ">" + head + chips + menu + panel + "</div>" + switcher
+  );
+}
+
+// Make it real: the code that starts their plug-in in the portal, and the 30-minute challenge after it.
+function real(ctx) {
+  var h = ctx.h;
+  var c = ctx.results.claim_build || {};
+  if (!c.code) return '<p class="act-build-mine-note">The code is not ready yet.</p>';
+  var steps = [
+    ["Sign in", "Open the BizPlug portal and sign in with your email and password. New here? Create your account there first."],
+    ["Enter your code", "Your plug-in starts from this preview, with your name, description, contact details and industry, and is published to its own test address at once."],
+    ["Try it in ChatGPT and Claude", "Copy its test address on your plug-in's page. In ChatGPT open Plugins and press Add; in Claude add a custom connector with the same address."],
+    ["Send your data", "Your services, prices and open times, with the templates on your plug-in's page. Request a test deploy and BizPlug publishes them to your test address."],
+    ["Go live", "Request production when you are happy with it."],
+  ];
+  return (
+    '<div class="act-build-mine-code"><span>Your code</span><b>' + h(c.code) + "</b><small>It works once, for " + h(c.expires_in_days || 7) + " days.</small></div>" +
+    '<p class="act-build-mine-summary">The next challenge takes about 30 minutes: from this preview to a plug-in on a test address you try in ChatGPT and Claude, then to one your customers use.</p>' +
+    '<ol class="act-build-mine-steps">' +
+    steps.map(function (s) { return "<li><b>" + h(s[0]) + "</b><small>" + h(s[1]) + "</small></li>"; }).join("") +
+    "</ol>"
   );
 }
 return render;

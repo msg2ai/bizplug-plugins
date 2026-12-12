@@ -1,0 +1,22 @@
+{
+  "name": "bizplug-direct-api",
+  "version": "0.1.0",
+  "description": "An adapter that serves a host's homes, calendar and quotes from the host's own booking system API to BizPlug plug-ins, by BizPlug's stay/1 contract.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "play": "node ../../kit/bin/play.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

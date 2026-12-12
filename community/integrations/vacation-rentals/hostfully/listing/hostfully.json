@@ -1,0 +1,70 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "hostfully",
+  "kind": "open",
+  "name": "Hostfully (open-source adapter)",
+  "summary": "Your Hostfully properties, open nights and prices in your plug-in, quoted by Hostfully. Guests book on your own page or send a request you accept in Hostfully.",
+  "partner": {
+    "name": "Rethink AI",
+    "url": "https://www.bizplug.ai",
+    "support_email": "info@bizplug.ai",
+    "github": [
+      "msg2ai"
+    ]
+  },
+  "contract": "stay/1",
+  "systems": [
+    "Hostfully"
+  ],
+  "spans": [
+    "nights"
+  ],
+  "capabilities": [
+    "units",
+    "calendar",
+    "quote",
+    "book"
+  ],
+  "base_url": "https://adapters.bizplug.ai/hostfully",
+  "jwks_url": "https://adapters.bizplug.ai/hostfully/.well-known/jwks.json",
+  "checkout": [
+    "partner_link",
+    "host_confirms"
+  ],
+  "booking_hosts": [
+    "adapters.bizplug.ai"
+  ],
+  "connect": {
+    "kind": "fields",
+    "fields": [
+      {
+        "key": "agency_uid",
+        "label": "Hostfully agency UID",
+        "type": "text",
+        "help": "The UID of your Hostfully agency, shown with your API key in Agency Settings. Not yet checked against a live account.",
+        "required": true
+      },
+      {
+        "key": "api_key",
+        "label": "Hostfully API key",
+        "type": "secret",
+        "help": "Your agency's API key, from Agency Settings in Hostfully (your plan must include API access). You can revoke it there at any time. Not yet checked against a live account.",
+        "required": true
+      },
+      {
+        "key": "booking_url",
+        "label": "Your booking page (optional)",
+        "type": "url",
+        "help": "Where guests book and pay on your site. May use {property_id}, {check_in}, {check_out}, {adults}, {children}, {guests}. Empty: guests send a request.",
+        "required": false
+      }
+    ]
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/vacation-rentals/hostfully",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/vacation-rentals/hostfully/README.md",
+  "added": "2026-12-11"
+}

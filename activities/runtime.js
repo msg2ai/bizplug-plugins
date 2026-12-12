@@ -170,7 +170,7 @@
           var value = st.ui["f_" + f.key] || "";
           return '<label for="' + id + '">' + h(f.label || f.key) + (f.required ? "" : " <small>optional</small>") + "</label>" + (f.type === "longtext" ? "<textarea" + common + ' rows="3">' + h(value) + "</textarea>" : "<input" + common + ' type="' + (f.type === "email" ? "email" : f.type === "number" ? "number" : "text") + '" value="' + h(value) + '">');
         }).join("") +
-        '<button class="act-btn primary" data-act-call="' + h(sc.submit) + '" data-act-form' + (sc.then ? ' data-act-then="' + h(sc.then) + '"' : "") + ">" + h(sc.submitLabel || "Continue") + "</button></div>"
+        '<button class="act-btn primary" data-act-call="' + h(sc.submit) + '" data-act-form' + formArgs(sc, st) + (sc.then ? ' data-act-then="' + h(sc.then) + '"' : "") + ">" + h(sc.submitLabel || "Continue") + "</button></div>"
       );
     },
     "steps-timer": function (sc, st) {
@@ -198,6 +198,13 @@
       return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
     },
   };
+  // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
+  function formArgs(sc, st) {
+    if (!sc.args) return "";
+    var a = {};
+    Object.keys(sc.args).forEach(function (k) { a[k] = fill(sc.args[k], st.results); });
+    return " data-act-args='" + h(JSON.stringify(a)) + "'";
+  }
   function wait() {
     return '<div class="act-wait"><i></i><i></i><i></i></div>';
   }

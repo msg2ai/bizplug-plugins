@@ -1,0 +1,21 @@
+{
+  "name": "bizplug-twenty",
+  "version": "0.1.0",
+  "description": "An open-source adapter that hands a BizPlug plug-in's lead to a Twenty CRM workspace as a person with a note, without duplicates, by BizPlug's lead/1 contract (DRAFT, not called by BizPlug yet), over Twenty's own MCP server.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
