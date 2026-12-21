@@ -1,0 +1,318 @@
+{
+  "$schema": "https://raw.githubusercontent.com/msg2ai/bizplug-plugins/main/industries/industry.schema.json",
+  "slug": "awards-ceremonies",
+  "name": "Awards & Ceremonies",
+  "group": "Community & public",
+  "engine": "stay",
+  "span": "single",
+  "perGuest": true,
+  "title": "Nominees and ceremony seats",
+  "tools": {
+    "lookup": "check_ceremony_seats",
+    "request": "request_ceremony_seats",
+    "status": "get_seat_request_status"
+  },
+  "noun": "ceremony seats",
+  "ask": "Who is nominated for Best Documentary, and are there seats for the gala?",
+  "covers": "the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats",
+  "rule": "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat.",
+  "example": {
+    "business": "The Harbor Film Awards",
+    "item": "Gala night seat",
+    "price": "150.00"
+  },
+  "who": "Film, music and arts awards, industry and business awards, festival competitions and community honors that announce nominees and hold a ceremony.",
+  "author": "siennacant",
+  "github": "siennacant",
+  "icon": "Award",
+  "accent": "amber",
+  "added": "2026-12-21",
+  "page": {
+    "headline": "Nominees, the race and ceremony night, in one chat",
+    "problem": "A fan of an awards show hops between an announcement page, a winners archive and a box office, and still asks: who is nominated, what are they nominated for, and how do I get a seat. A plug-in answers from what you publish, shows every nominee with its picture and citation, and sends seat requests to your box office to confirm.",
+    "valueProps": [
+      "Nominees, shown::Each category's nominees with their picture, citation and page, searchable and filterable.",
+      "The record::Past winners and nominees by year and category, as you published them.",
+      "Seats you confirm::Gala and matinee requests arrive with the date and party; the box office confirms and takes payment itself."
+    ],
+    "moments": [
+      "The morning of the announcement::Every nominee, with its picture and why it is nominated.",
+      "Who won last time?::Past winners from the published record.",
+      "A seat for the gala::A request the box office confirms.",
+      "Is it black tie?::Answered from your published profile."
+    ],
+    "journeys": [
+      "See the nominees",
+      "Compare the categories",
+      "Request seats",
+      "Ask about the night"
+    ],
+    "faqs": [
+      "Does it say who will win?::No. It presents nominees as you list them, shares only results you have announced, and never ranks, calls a favorite or quotes odds.",
+      "Are seats booked and paid in the chat?::No. Requests go to your box office, which confirms each one and takes payment on its own page."
+    ]
+  },
+  "chat": {
+    "business": "The Harbor Film Awards",
+    "ask": "Who is nominated for Best Documentary, and are there seats for the gala?",
+    "answer": [
+      "*🥂|Gala night|Saturday 14 March, per seat|$150.00",
+      "🎬|Matinee ceremony|Sunday 15 March, per seat|$60.00",
+      "~The box office confirms every seat."
+    ],
+    "confirm": "Two seats for the gala night, please.",
+    "sent": "Gala night · Saturday 14 March · 2 seats · ref HFA-2027-312"
+  },
+  "collections": [
+    {
+      "key": "nominees",
+      "tool": "find_nominees",
+      "title": "Nominees",
+      "noun": "nominee",
+      "description": "This year's nominees, with a picture, the category and why each is nominated.",
+      "ask": "Who is nominated for Best Documentary this year?",
+      "layout": "grid",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nominee",
+          "type": "text",
+          "search": true,
+          "example": "Tides of Change"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "filter": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "citation",
+          "label": "Nominated for",
+          "type": "longtext",
+          "search": true,
+          "example": "A ninety-minute study of the tidal island's fishing families."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "type": "image",
+          "example": "https://www.example.com/nominees/tides-of-change.jpg"
+        },
+        {
+          "key": "page",
+          "label": "Page",
+          "type": "link",
+          "example": "https://www.example.com/nominees/tides-of-change"
+        }
+      ],
+      "sample": [
+        {
+          "name": "Tides of Change",
+          "category": "Best Documentary",
+          "citation": "A ninety-minute study of the tidal island's fishing families.",
+          "photo": "https://www.example.com/nominees/tides-of-change.jpg",
+          "page": "https://www.example.com/nominees/tides-of-change"
+        },
+        {
+          "name": "The Last Lighthouse",
+          "category": "Best Documentary",
+          "citation": "A keeper's final winter, filmed over two years.",
+          "photo": "https://www.example.com/nominees/the-last-lighthouse.jpg",
+          "page": "https://www.example.com/nominees/the-last-lighthouse"
+        },
+        {
+          "name": "Harbor Lights",
+          "category": "Best First Film",
+          "citation": "A debut feature about the ferry crew's night shifts.",
+          "photo": "https://www.example.com/nominees/harbor-lights.jpg",
+          "page": "https://www.example.com/nominees/harbor-lights"
+        },
+        {
+          "name": "Salt and Steel",
+          "category": "Best Original Score",
+          "citation": "A score for strings and field recordings from the boatyard.",
+          "photo": "https://www.example.com/nominees/salt-and-steel.jpg",
+          "page": "https://www.example.com/nominees/salt-and-steel"
+        }
+      ]
+    },
+    {
+      "key": "categories",
+      "tool": "find_award_categories",
+      "title": "Award categories",
+      "noun": "category",
+      "description": "The award's categories, with what each recognizes and when it is announced.",
+      "ask": "What does the Best Original Score category recognize?",
+      "layout": "list",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Category",
+          "type": "text",
+          "search": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "section",
+          "label": "Section",
+          "type": "choice",
+          "filter": true,
+          "example": "Film"
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "type": "longtext",
+          "search": true,
+          "example": "Judged on storytelling, craft and subject by a panel of documentary makers."
+        },
+        {
+          "key": "announced",
+          "label": "Announced on",
+          "type": "date",
+          "example": "2027-03-14"
+        }
+      ],
+      "sample": [
+        {
+          "name": "Best Documentary",
+          "section": "Film",
+          "about": "Judged on storytelling, craft and subject by a panel of documentary makers.",
+          "announced": "2027-03-14"
+        },
+        {
+          "name": "Best First Film",
+          "section": "Film",
+          "about": "A first completed work by a director based in the harbor region.",
+          "announced": "2027-03-14"
+        },
+        {
+          "name": "Best Original Score",
+          "section": "Music",
+          "about": "Scores written for a film or series released in the year of the award.",
+          "announced": "2027-03-14"
+        },
+        {
+          "name": "Community Honor",
+          "section": "Community",
+          "about": "For a person or group in the harbor region, decided by a public vote.",
+          "announced": "2027-03-15"
+        }
+      ]
+    },
+    {
+      "key": "winners",
+      "tool": "find_winners",
+      "title": "Winners & nominees",
+      "noun": "winner",
+      "description": "The winners and nominees the organization has published, by year and category.",
+      "ask": "Who won Best Documentary last year?",
+      "layout": "list",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Work",
+          "type": "text",
+          "search": true,
+          "example": "Tides of Change"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "filter": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "year",
+          "label": "Year",
+          "type": "choice",
+          "filter": true,
+          "example": "2026"
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "type": "choice",
+          "example": "Winner"
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "type": "longtext",
+          "search": true,
+          "example": "A ninety-minute study of the tidal island's fishing families."
+        }
+      ],
+      "sample": [
+        {
+          "name": "Tides of Change",
+          "category": "Best Documentary",
+          "year": "2026",
+          "result": "Winner",
+          "about": "A ninety-minute study of the tidal island's fishing families."
+        },
+        {
+          "name": "The Last Lighthouse",
+          "category": "Best Documentary",
+          "year": "2026",
+          "result": "Nominee",
+          "about": "A keeper's final winter, filmed over two years."
+        },
+        {
+          "name": "Harbor Lights",
+          "category": "Best First Film",
+          "year": "2026",
+          "result": "Winner",
+          "about": "A debut feature about the ferry crew's night shifts."
+        },
+        {
+          "name": "Salt and Steel",
+          "category": "Best Original Score",
+          "year": "2025",
+          "result": "Winner",
+          "about": "A score for strings and field recordings from the boatyard."
+        }
+      ]
+    }
+  ],
+  "menuTitles": {
+    "lookup": "Ceremony seats",
+    "request": "Request seats",
+    "status": "Seat status"
+  },
+  "rules": [
+    "Never rank nominees or call one a favorite; present them as the organization lists them.",
+    "Seats are requested, not booked or paid: the box office confirms each one and takes payment itself."
+  ],
+  "forms": [
+    {
+      "key": "send_sponsorship_enquiry",
+      "title": "Sponsorship enquiry",
+      "when": "When a business asks about sponsoring a category, a table or the ceremony.",
+      "fields": [
+        {
+          "key": "organization",
+          "label": "Your organization",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "sponsorship",
+          "label": "What you would sponsor",
+          "type": "select",
+          "options": ["A category", "A table", "The ceremony", "Not sure yet"],
+          "required": true
+        },
+        {
+          "key": "audience",
+          "label": "Who you want to reach",
+          "type": "textarea"
+        }
+      ],
+      "done": "The partnerships team replies with the sponsorship pack."
+    }
+  ]
+}
