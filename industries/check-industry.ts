@@ -1121,6 +1121,13 @@ const RULES: IndustryFileRules = {
       "about": "the activities on offer, their dates and prices, who they suit, what to bring and where to meet. What is on this Saturday, and are there places for three?"
     },
     {
+      "slug": "awards-ceremonies",
+      "name": "Awards & Ceremonies",
+      "group": "Community & public",
+      "engine": "stay",
+      "about": "the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Who is nominated for Best Documentary, and are there seats for the gala?"
+    },
+    {
       "slug": "bicycle-shops",
       "name": "Bicycle Shops & Repair",
       "group": "Retail & food",

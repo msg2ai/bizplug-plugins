@@ -19,6 +19,7 @@ A layout has `layout.json`, `layout.js`, `layout.css`, `preview-desktop.png` and
 ## Industries: `community/industries/<slug>.json`
 
 - [`activity-calendar.json`](industries/activity-calendar.json)
+- [`awards-ceremonies.json`](industries/awards-ceremonies.json)
 - [`bicycle-shops.json`](industries/bicycle-shops.json)
 - [`estate-planning.json`](industries/estate-planning.json)
 - [`marinas.json`](industries/marinas.json)

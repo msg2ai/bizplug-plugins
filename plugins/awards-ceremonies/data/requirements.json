@@ -1,0 +1,679 @@
+{
+  "industry": "awards-ceremonies",
+  "name": "Awards & Ceremonies",
+  "engine": "stay",
+  "functionTitle": "Nominees and ceremony seats",
+  "datasets": [
+    {
+      "id": "business",
+      "file": "business.csv",
+      "title": "Business details",
+      "why": "What the plugin says about the business and where customers can reach it.",
+      "required": true,
+      "single": true,
+      "maxRows": 1,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Business name",
+          "required": true,
+          "type": "text",
+          "example": "The Harbor Film Awards",
+          "help": "As customers know it."
+        },
+        {
+          "key": "summary",
+          "label": "Summary",
+          "required": true,
+          "type": "text",
+          "example": "The Harbor Film Awards serves customers in and around Charlotte, NC.",
+          "help": "One or two sentences, in the business's own words."
+        },
+        {
+          "key": "email",
+          "label": "Public email",
+          "required": true,
+          "type": "email",
+          "example": "hello@example.com",
+          "help": "The address customers may write to."
+        },
+        {
+          "key": "phone",
+          "label": "Public phone",
+          "required": false,
+          "type": "text",
+          "example": "+1 704 555 0100",
+          "help": "With country code."
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com",
+          "help": "Full URL."
+        },
+        {
+          "key": "tagline",
+          "label": "What you are",
+          "required": false,
+          "type": "text",
+          "example": "Awards & Ceremonies in Charlotte",
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
+        },
+        {
+          "key": "logo",
+          "label": "Logo URL",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/logo.png",
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
+        },
+        {
+          "key": "wordmark",
+          "label": "Wide logo URL",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/logo-wide.png",
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "required": false,
+          "type": "text",
+          "example": "123 Main St, Charlotte, NC 28202",
+          "help": "Street address, if customers visit."
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "required": false,
+          "type": "text",
+          "example": "Charlotte",
+          "help": ""
+        },
+        {
+          "key": "region",
+          "label": "State or country",
+          "required": false,
+          "type": "text",
+          "example": "NC",
+          "help": ""
+        },
+        {
+          "key": "hours",
+          "label": "Opening hours",
+          "required": false,
+          "type": "text",
+          "example": "Mon-Fri 09:00-17:00; Sat 10:00-14:00",
+          "help": "As shown to customers."
+        },
+        {
+          "key": "currency",
+          "label": "Currency",
+          "required": false,
+          "type": "text",
+          "example": "USD",
+          "help": "ISO code for the prices in the other files."
+        },
+        {
+          "key": "notify_email",
+          "label": "Requests go to",
+          "required": false,
+          "type": "email",
+          "example": "orders@example.com",
+          "help": "The team inbox that should receive requests from ChatGPT (not shown to customers)."
+        }
+      ],
+      "collect": [
+        "Copy the name, summary, phone, email, website and address exactly as they appear on the business's website or Google Business Profile.",
+        "Write the summary in the business's own words (one or two sentences). Do not add claims the business does not make.",
+        "Ask the owner which inbox should receive requests from ChatGPT and put it in notify_email."
+      ]
+    },
+    {
+      "id": "inventory",
+      "file": "inventory.csv",
+      "title": "What can be booked (ceremony seatss)",
+      "why": "One row per ceremony seats customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.",
+      "required": true,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Id",
+          "required": true,
+          "type": "text",
+          "example": "gala-night-seat",
+          "help": "Short, unique, lowercase with hyphens."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "required": true,
+          "type": "text",
+          "example": "Gala night seat",
+          "help": ""
+        },
+        {
+          "key": "rate",
+          "label": "Published rate",
+          "required": true,
+          "type": "number",
+          "example": "150.00",
+          "help": "Per night, day or booking, as the business publishes it."
+        },
+        {
+          "key": "capacity",
+          "label": "Capacity",
+          "required": false,
+          "type": "number",
+          "example": "2",
+          "help": "Most guests or people."
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": ""
+        },
+        {
+          "key": "day_rates",
+          "label": "Weekday rates",
+          "required": false,
+          "type": "text",
+          "example": "fri:150.00;sat:150.00",
+          "help": "Optional: a different rate on some weekdays, as day:rate separated by semicolons (sun, mon, tue, wed, thu, fri, sat). Shown on the booking calendar from plugin version 0.29.0."
+        },
+        {
+          "key": "per",
+          "label": "Booked once",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.41.0, and only where bookings are by the night: leave empty for a room priced per night. Write person or booking for something booked once for the stay, such as an activity or a transfer: the rate is then per person or per booking."
+        },
+        {
+          "key": "start",
+          "label": "Event: first day",
+          "required": false,
+          "type": "date",
+          "example": "",
+          "help": "Optional, from plugin version 0.42.0, and only where bookings are for one date: the first day of an event with fixed dates, as YYYY-MM-DD. A list with events is shown as an events calendar, month by month."
+        },
+        {
+          "key": "end",
+          "label": "Event: last day",
+          "required": false,
+          "type": "date",
+          "example": "",
+          "help": "Optional: the event's last day, as YYYY-MM-DD. Leave empty for a one-day event."
+        },
+        {
+          "key": "category",
+          "label": "Event: category",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional: the tab the event is filed under, in your own words, such as Football or Workshops."
+        },
+        {
+          "key": "place",
+          "label": "Event: place",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional: where the event is held."
+        },
+        {
+          "key": "featured",
+          "label": "Event: featured",
+          "required": false,
+          "type": "boolean",
+          "example": "",
+          "help": "Optional, from plugin version 0.44.0: true puts the event in the Featured row above your events calendar. Feature a few, not all."
+        },
+        {
+          "key": "free",
+          "label": "Event: free entry",
+          "required": false,
+          "type": "boolean",
+          "example": "",
+          "help": "Optional: true when entry is free."
+        },
+        {
+          "key": "url",
+          "label": "Event: its own page",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional: the event's own page for tickets or details (https). With one, the plugin sends people there and takes no request."
+        },
+        {
+          "key": "url_label",
+          "label": "Event: what the page is",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional: Tickets or Website."
+        },
+        {
+          "key": "maps_url",
+          "label": "Event: directions",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional: a directions link (https)."
+        },
+        {
+          "key": "image",
+          "label": "Picture",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional: the option's own picture, as an https address of a PNG, JPEG or WebP. From plugin version 0.106.0 a home, room or other option shows it on the booking screen once dates are chosen. From 0.103.0 an event shows it, and when your events have pictures the events calendar is one scrolling list of picture cards instead of a month at a time."
+        },
+        {
+          "key": "amenities",
+          "label": "Features",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.48.0 (vacation rentals): what the home has, separated by semicolons, such as Pet friendly;Pool table;Bunk room. Which home fits matches a group's wishes against them; write No pets for a home that takes no dogs."
+        },
+        {
+          "key": "neighbourhood",
+          "label": "Neighbourhood",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals): the part of town the home is in."
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals), such as 12.3456: Plan my stay then shows how far each pick with a latitude and longitude is from this home."
+        },
+        {
+          "key": "lng",
+          "label": "Longitude",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.149.0 (vacation rentals), such as -65.4321."
+        }
+      ],
+      "collect": [
+        "Copy each bookable option and its standard published rate from the website or booking engine.",
+        "Use the rate customers see before discounts. Note in faqs.csv whether taxes and fees are included."
+      ],
+      "engine": true
+    },
+    {
+      "id": "blocked",
+      "file": "blocked-dates.csv",
+      "title": "Dates not available",
+      "why": "Dates the plugin should not offer for an option. With several homes, rooms or vehicles, add the dates of each one: its calendar shows every date not listed here as available.",
+      "required": false,
+      "maxRows": 2000,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Option id",
+          "required": true,
+          "type": "text",
+          "example": "gala-night-seat",
+          "help": "An id from inventory.csv."
+        },
+        {
+          "key": "start",
+          "label": "From",
+          "required": true,
+          "type": "date",
+          "example": "2026-12-24",
+          "help": "YYYY-MM-DD."
+        },
+        {
+          "key": "end",
+          "label": "To",
+          "required": true,
+          "type": "date",
+          "example": "2026-12-27",
+          "help": "YYYY-MM-DD, the last night or day that is not available (for a stay that ends on 28 December: 2026-12-27)."
+        }
+      ],
+      "collect": [
+        "Give every option its own rows, one row per period: an option without rows shows as available on every date.",
+        "Add closures and sold-out periods the owner knows about. This is not a live calendar; BizPlug confirms each request with the business."
+      ],
+      "engine": true
+    },
+    {
+      "id": "rates",
+      "file": "rates.csv",
+      "title": "Rates by date",
+      "why": "Seasons and holidays with their own rate (from plugin version 0.29.0). A date range here wins over the weekday rates and the standard rate.",
+      "required": false,
+      "maxRows": 2000,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Option id",
+          "required": true,
+          "type": "text",
+          "example": "gala-night-seat",
+          "help": "An id from inventory.csv."
+        },
+        {
+          "key": "start",
+          "label": "From",
+          "required": true,
+          "type": "date",
+          "example": "2026-12-20",
+          "help": "YYYY-MM-DD, the first day at this rate."
+        },
+        {
+          "key": "end",
+          "label": "To",
+          "required": true,
+          "type": "date",
+          "example": "2027-01-03",
+          "help": "YYYY-MM-DD, the last day at this rate."
+        },
+        {
+          "key": "rate",
+          "label": "Rate",
+          "required": true,
+          "type": "number",
+          "example": "150.00",
+          "help": "Per night, day or person, as in inventory.csv."
+        }
+      ],
+      "collect": [
+        "Copy the business's own published seasonal or holiday rates. Only rates customers can see; BizPlug confirms each request with the business."
+      ],
+      "engine": true
+    },
+    {
+      "id": "services",
+      "file": "services.csv",
+      "title": "Services list",
+      "why": "A short list of what the business offers, used in answers.",
+      "required": false,
+      "maxRows": 100,
+      "columns": [
+        {
+          "key": "service",
+          "label": "Service",
+          "required": true,
+          "type": "text",
+          "example": "Nominees and ceremony seats",
+          "help": "One per row."
+        }
+      ],
+      "collect": [
+        "List the services from the website's services or about page, one per row, short names only."
+      ]
+    },
+    {
+      "id": "faqs",
+      "file": "faqs.csv",
+      "title": "Questions and answers",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
+      "required": false,
+      "maxRows": 100,
+      "columns": [
+        {
+          "key": "question",
+          "label": "Question",
+          "required": true,
+          "type": "text",
+          "example": "What are your opening hours?",
+          "help": "How a customer would ask it."
+        },
+        {
+          "key": "answer",
+          "label": "Answer",
+          "required": true,
+          "type": "text",
+          "example": "Monday to Saturday, 9am to 6pm.",
+          "help": "The business's answer, in full sentences."
+        }
+      ],
+      "collect": [
+        "Take the FAQ page of the website first, then policies (cancellation, delivery, payment, parking, accessibility).",
+        "Keep each answer factual and current. Leave out anything the owner has not confirmed."
+      ]
+    },
+    {
+      "id": "nominees",
+      "file": "nominees.csv",
+      "title": "Nominees",
+      "why": "This year's nominees, with a picture, the category and why each is nominated. One row per nominee; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nominee",
+          "required": true,
+          "type": "text",
+          "example": "Tides of Change",
+          "help": ""
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "required": false,
+          "type": "text",
+          "example": "Best Documentary",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "citation",
+          "label": "Nominated for",
+          "required": false,
+          "type": "text",
+          "example": "A ninety-minute study of the tidal island's fishing families.",
+          "help": "A few sentences."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/nominees/tides-of-change.jpg",
+          "help": "An https image address (PNG, JPEG or WebP)."
+        },
+        {
+          "key": "page",
+          "label": "Page",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/nominees/tides-of-change",
+          "help": "A full https address."
+        }
+      ],
+      "collect": [
+        "List each nominee you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "categories",
+      "file": "categories.csv",
+      "title": "Award categories",
+      "why": "The award's categories, with what each recognizes and when it is announced. One row per category; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Category",
+          "required": true,
+          "type": "text",
+          "example": "Best Documentary",
+          "help": ""
+        },
+        {
+          "key": "section",
+          "label": "Section",
+          "required": false,
+          "type": "text",
+          "example": "Film",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "required": false,
+          "type": "text",
+          "example": "Judged on storytelling, craft and subject by a panel of documentary makers.",
+          "help": "A few sentences."
+        },
+        {
+          "key": "announced",
+          "label": "Announced on",
+          "required": false,
+          "type": "date",
+          "example": "2027-03-14",
+          "help": "YYYY-MM-DD."
+        }
+      ],
+      "collect": [
+        "List each category you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "winners",
+      "file": "winners.csv",
+      "title": "Winners & nominees",
+      "why": "The winners and nominees the organization has published, by year and category. One row per winner; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Work",
+          "required": true,
+          "type": "text",
+          "example": "Tides of Change",
+          "help": ""
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "required": false,
+          "type": "text",
+          "example": "Best Documentary",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "year",
+          "label": "Year",
+          "required": false,
+          "type": "text",
+          "example": "2026",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "required": false,
+          "type": "text",
+          "example": "Winner",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "required": false,
+          "type": "text",
+          "example": "A ninety-minute study of the tidal island's fishing families.",
+          "help": "A few sentences."
+        }
+      ],
+      "collect": [
+        "List each winner you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "social",
+      "file": "social.csv",
+      "title": "Social media",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
+      "required": false,
+      "maxRows": 60,
+      "columns": [
+        {
+          "key": "kind",
+          "label": "Kind",
+          "required": true,
+          "type": "text",
+          "example": "follow",
+          "help": "\"follow\" for a profile to follow, \"feed\" for a public feed BizPlug reads (YouTube channel, podcast or blog RSS, Substack, Medium, Bluesky or Mastodon profile), \"post\" for one post you pin."
+        },
+        {
+          "key": "network",
+          "label": "Network",
+          "required": false,
+          "type": "text",
+          "example": "instagram",
+          "help": "instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address."
+        },
+        {
+          "key": "url",
+          "label": "Address",
+          "required": true,
+          "type": "url",
+          "example": "https://www.instagram.com/yourbusiness/",
+          "help": "The profile, the feed or the post, as an https address."
+        },
+        {
+          "key": "image",
+          "label": "Picture",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/post.jpg",
+          "help": "For a pinned post: its picture, an https PNG, JPEG or WebP image."
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "required": false,
+          "type": "text",
+          "example": "What's new at The Harbor Film Awards this month.",
+          "help": "For a pinned post: its caption, or the first lines of it."
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "required": false,
+          "type": "text",
+          "example": "2026-11-20",
+          "help": "For a pinned post: YYYY-MM-DD."
+        }
+      ],
+      "collect": [
+        "Take the profiles from the links on the business's own website (header or footer).",
+        "Add a feed row for a YouTube channel, a podcast or blog RSS, a Substack, Medium, Bluesky or Mastodon profile; its latest posts appear by themselves.",
+        "Pin a few recent posts from LinkedIn, Instagram, X, Facebook or TikTok with their own picture and text: only posts the business published.",
+        "A pinned post may also be one of the business's own YouTube videos (a watch, youtu.be or Shorts address): it plays inside the card, and needs no picture."
+      ]
+    }
+  ],
+  "never": [
+    "Passwords, API keys or other secrets.",
+    "Card numbers, bank details or government ID numbers.",
+    "Customers' personal data (names, phone numbers, addresses, health or financial details).",
+    "The plugin's own rule: Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat."
+  ]
+}

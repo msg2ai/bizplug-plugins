@@ -1,0 +1,286 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bizplug-awards-ceremonies",
+  "version": "0.173.0",
+  "description": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "author": {
+    "name": "Bart Cant - msg2ai",
+    "email": "info@bizplug.ai",
+    "url": "https://www.bizplug.ai"
+  },
+  "homepage": "https://www.bizplug.ai/industries/awards-ceremonies",
+  "repository": "https://github.com/msg2ai/bizplug-plugins",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BizPlug Awards & Ceremonies",
+        "shortDescription": "Nominees and ceremony seats for awards & ceremonies businesses.",
+        "longDescription": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "defaultPrompt": [
+          "Nominees and ceremony seats",
+          "Who is nominated for Best Documentary, and are there seats for the gala?",
+          "How do I contact the business?"
+        ],
+        "category": "Business",
+        "websiteURL": "https://www.bizplug.ai/industries/awards-ceremonies",
+        "privacyPolicyURL": "https://www.bizplug.ai/privacy",
+        "termsOfServiceURL": "https://www.bizplug.ai/terms",
+        "developerName": "BizPlug",
+        "supportURL": "https://www.bizplug.ai/contact",
+        "supportEmail": "info@bizplug.ai",
+        "brandColor": "#d4ff3a",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": [
+          {
+            "prompt": "What can this plugin do?",
+            "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Nominees and ceremony seats",
+            "expect": "Calls check_ceremony_seats and answers from the published profile.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Who is nominated for Best Documentary, and are there seats for the gala?",
+            "expect": "Answers from the business profile, or says it is not covered and offers contact details.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Go ahead and send it.",
+            "expect": "Calls request_ceremony_seats only after the customer has confirmed the details, and reports that the business still has to confirm.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Write me a poem about the ocean.",
+            "expect": "Does not call any tool.",
+            "shouldTrigger": false
+          }
+        ],
+        "demo_recording_url": null
+      }
+    },
+    "ai.bizplug": {
+      "industry": "awards-ceremonies",
+      "engine": "stay",
+      "functionTitle": "Nominees and ceremony seats",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "check_ceremony_seats",
+          "title": "Ceremony seats",
+          "description": "Check which ceremony seats options are free for the customer's dates and party size, with the published rate and total price. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "start",
+            "guests",
+            "adults",
+            "children",
+            "month"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_ceremony_seats",
+          "title": "Request seats",
+          "description": "Send a booking request for the chosen ceremony seats and dates to the business. The business confirms; nothing is held or charged in chat.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "option",
+            "start",
+            "guests",
+            "name",
+            "email",
+            "phone",
+            "notes",
+            "adults",
+            "children"
+          ],
+          "required": [
+            "business",
+            "option",
+            "start",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_seat_request_status",
+          "title": "Seat status",
+          "description": "Look up the status of a booking request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this awards & ceremonies business using only its published profile: the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this awards & ceremonies business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "find_nominees",
+          "title": "Nominees",
+          "description": "Search the nominees this awards & ceremonies business published: This year's nominees, with a picture, the category and why each is nominated. Returns each nominee with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its nominees (nominees.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "category",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_award_categories",
+          "title": "Award categories",
+          "description": "Search the award categories this awards & ceremonies business published: The award's categories, with what each recognizes and when it is announced. Returns each category with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its award categories (categories.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "section",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_winners",
+          "title": "Winners & nominees",
+          "description": "Search the winners & nominees this awards & ceremonies business published: The winners and nominees the organization has published, by year and category. Returns each winner with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its winners & nominees (winners.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "category",
+            "year",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "span": "single",
+          "perGuest": true
+        },
+        "data": "./data/requirements.json"
+      }
+    }
+  }
+}

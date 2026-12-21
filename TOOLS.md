@@ -15,7 +15,7 @@ You can call one yourself. The **sample businesses** below answer like a real bu
 | Engine | Sample businesses |
 | --- | --- |
 | `order` | `beauty-ecommerce/demo-beauty-shop`, `coffee-shops/demo-cafe`, `coffee-shops/demo-coffee-house`, `convenience-stores/demo-corner-store`, `electronics/demo-electronics`, `fashion/demo-fashion`, `florists/demo-florist`, `florists/demo-flower-studio`, `food-delivery/demo-food-delivery`, `furniture/demo-furniture`, `ghost-kitchens/demo-cloud-kitchen`, `grocery/demo-grocery`, `meal-kits/demo-meal-kits`, `restaurants/demo-bistro`, `restaurants/taverna-del-lume-storto`, `retail/demo-general-store`, `retail/demo-shop`, `subscriptions/demo-box-club` |
-| `stay` | `activity-calendar/demo-sample`, `bars-nightlife/demo-cocktail-bar`, `car-rental/demo-car-rental`, `casinos/demo-casino-resort`, `coworking/demo-coworking`, `cruise-lines/demo-cruises`, `events/demo-conference`, `events/demo-venue`, `hospitality/demo-hotel`, `hospitality/vrp-test-villaakerlyckan`, `marinas/demo-sample`, `museums/demo-museum`, `school-clubs/demo-sample`, `sports-teams/demo-sports-club`, `theme-parks/demo-theme-park`, `tour-operators/demo-nile-river-cruises`, `tour-operators/demo-riverbend-journeys`, `tour-operators/demo-tours`, `tourism-bureaus/demo-sample`, `travel/demo-travel`, `vacation-rentals/demo-beach-rentals`, `wedding-services/demo-wedding-venue` |
+| `stay` | `activity-calendar/demo-sample`, `awards-ceremonies/demo-sample`, `bars-nightlife/demo-cocktail-bar`, `car-rental/demo-car-rental`, `casinos/demo-casino-resort`, `coworking/demo-coworking`, `cruise-lines/demo-cruises`, `events/demo-conference`, `events/demo-venue`, `hospitality/demo-hotel`, `hospitality/vrp-test-villaakerlyckan`, `marinas/demo-sample`, `museums/demo-museum`, `school-clubs/demo-sample`, `sports-teams/demo-sports-club`, `theme-parks/demo-theme-park`, `tour-operators/demo-nile-river-cruises`, `tour-operators/demo-riverbend-journeys`, `tour-operators/demo-tours`, `tourism-bureaus/demo-sample`, `travel/demo-travel`, `vacation-rentals/demo-beach-rentals`, `wedding-services/demo-wedding-venue` |
 | `appt` | `accounting/demo-accounting`, `agencies/demo-agency`, `automotive/demo-auto-service`, `beauty/demo-beauty-salon`, `beauty/demo-salon`, `bicycle-shops/demo-sample`, `childcare/demo-daycare`, `chiropractic/demo-chiropractic`, `consulting/demo-consulting`, `consulting/demo-media`, `cybersecurity/demo-security`, `dental/demo-dental`, `dermatology/demo-dermatology`, `dev-tools/demo-dev-tools`, `education/demo-school`, `estate-planning/demo-sample`, `financial-services/demo-financial`, `fitness/demo-gym`, `healthcare/demo-clinic`, `home-health/demo-home-health`, `hr-comms/demo-hr`, `legal/demo-law-office`, `lending/demo-mortgage`, `med-spa/demo-med-spa`, `mental-health/demo-therapy`, `optometry/demo-optometry`, `photography/demo-photography`, `real-estate/demo-realty`, `recruiting/demo-recruiting`, `religious-orgs/demo-congregation`, `restaurant-reservations/demo-sample`, `saas/demo-software`, `senior-care/demo-senior-living`, `tutoring/demo-tutoring`, `universities/demo-university`, `veterinary/demo-vet`, `wealth/demo-wealth` |
 | `quote` | `catering/demo-catering`, `cleaning/demo-cleaning`, `crypto/demo-crypto`, `dmc/demo-andes-path`, `dmc/demo-dmc`, `electricians/demo-electric`, `home-services/demo-handyman`, `hvac/demo-climate-care`, `hvac/demo-hvac`, `insurance/demo-insurance`, `landscaping/demo-landscaping`, `logistics/demo-freight`, `moving-storage/demo-movers`, `pest-control/demo-pest-control`, `plumbing/demo-plumbing`, `solar/demo-solar`, `telecom/demo-telecom` |
 | `track` | `airlines/demo-air`, `associations/demo-association`, `chambers/demo-chamber`, `government/demo-town-hall`, `newsletters/demo-sample`, `nonprofits/demo-charity`, `pharmacy/demo-pharmacy`, `political-campaigns/demo-campaign`, `property-management/demo-pm`, `property-management/demo-property-managers`, `public-transit/demo-transit`, `startup-directories/demo-startup-directory`, `startup-ecosystem-hubs/demo-sample`, `utilities/demo-utility` |
@@ -174,7 +174,7 @@ Read-only.
 
 ### `stay`: Check what is free for dates and party size with the total price, send a booking request, check its status.
 
-The inputs below are Hospitality & Hotels's. Every stay industry takes the same inputs under its own tool names (table at the end of this section); only the words in the descriptions change. Try it on a sample business: `https://mcp.bizplug.ai/plugin/activity-calendar/demo-sample`, `https://mcp.bizplug.ai/plugin/bars-nightlife/demo-cocktail-bar`, `https://mcp.bizplug.ai/plugin/car-rental/demo-car-rental`, `https://mcp.bizplug.ai/plugin/casinos/demo-casino-resort`, `https://mcp.bizplug.ai/plugin/coworking/demo-coworking`, `https://mcp.bizplug.ai/plugin/cruise-lines/demo-cruises`, `https://mcp.bizplug.ai/plugin/events/demo-conference`, `https://mcp.bizplug.ai/plugin/events/demo-venue`, `https://mcp.bizplug.ai/plugin/hospitality/demo-hotel`, `https://mcp.bizplug.ai/plugin/hospitality/vrp-test-villaakerlyckan`, `https://mcp.bizplug.ai/plugin/marinas/demo-sample`, `https://mcp.bizplug.ai/plugin/museums/demo-museum`, `https://mcp.bizplug.ai/plugin/school-clubs/demo-sample`, `https://mcp.bizplug.ai/plugin/sports-teams/demo-sports-club`, `https://mcp.bizplug.ai/plugin/theme-parks/demo-theme-park`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-nile-river-cruises`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-riverbend-journeys`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-tours`, `https://mcp.bizplug.ai/plugin/tourism-bureaus/demo-sample`, `https://mcp.bizplug.ai/plugin/travel/demo-travel`, `https://mcp.bizplug.ai/plugin/vacation-rentals/demo-beach-rentals`, `https://mcp.bizplug.ai/plugin/wedding-services/demo-wedding-venue`.
+The inputs below are Hospitality & Hotels's. Every stay industry takes the same inputs under its own tool names (table at the end of this section); only the words in the descriptions change. Try it on a sample business: `https://mcp.bizplug.ai/plugin/activity-calendar/demo-sample`, `https://mcp.bizplug.ai/plugin/awards-ceremonies/demo-sample`, `https://mcp.bizplug.ai/plugin/bars-nightlife/demo-cocktail-bar`, `https://mcp.bizplug.ai/plugin/car-rental/demo-car-rental`, `https://mcp.bizplug.ai/plugin/casinos/demo-casino-resort`, `https://mcp.bizplug.ai/plugin/coworking/demo-coworking`, `https://mcp.bizplug.ai/plugin/cruise-lines/demo-cruises`, `https://mcp.bizplug.ai/plugin/events/demo-conference`, `https://mcp.bizplug.ai/plugin/events/demo-venue`, `https://mcp.bizplug.ai/plugin/hospitality/demo-hotel`, `https://mcp.bizplug.ai/plugin/hospitality/vrp-test-villaakerlyckan`, `https://mcp.bizplug.ai/plugin/marinas/demo-sample`, `https://mcp.bizplug.ai/plugin/museums/demo-museum`, `https://mcp.bizplug.ai/plugin/school-clubs/demo-sample`, `https://mcp.bizplug.ai/plugin/sports-teams/demo-sports-club`, `https://mcp.bizplug.ai/plugin/theme-parks/demo-theme-park`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-nile-river-cruises`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-riverbend-journeys`, `https://mcp.bizplug.ai/plugin/tour-operators/demo-tours`, `https://mcp.bizplug.ai/plugin/tourism-bureaus/demo-sample`, `https://mcp.bizplug.ai/plugin/travel/demo-travel`, `https://mcp.bizplug.ai/plugin/vacation-rentals/demo-beach-rentals`, `https://mcp.bizplug.ai/plugin/wedding-services/demo-wedding-venue`.
 
 #### `check_room_availability` (look-up: Rooms and rates)
 
@@ -218,7 +218,7 @@ Read-only.
 | --- | --- | --- | --- |
 | `reference` | string | yes | The reference returned when the request was made, e.g. BP-7K2Q9D. |
 
-<details><summary>Tool names of the 18 stay industries</summary>
+<details><summary>Tool names of the 19 stay industries</summary>
 
 | Industry | Look-up | Request | Status |
 | --- | --- | --- | --- |
@@ -237,6 +237,7 @@ Read-only.
 | Car Rental | `check_vehicle_availability` | `request_reservation` | `get_reservation_status` |
 | Coworking & Offices | `check_space_availability` | `request_space_booking` | `get_booking_status` |
 | Activity Calendar | `check_activity_calendar` | `request_activity_places` | `get_activity_request_status` |
+| Awards & Ceremonies | `check_ceremony_seats` | `request_ceremony_seats` | `get_seat_request_status` |
 | Marinas & Boat Slips | `check_berth_availability` | `request_berth_booking` | `get_berth_booking_status` |
 | School Clubs | `check_club_calendar` | `request_club_event_place` | `get_club_request_status` |
 | Tourism Bureaus & Destinations | `find_stays_and_activities` | `book_stay_or_activity` | `get_booking_status` |
@@ -822,6 +823,37 @@ Read-only. Only when the business published its member businesses (members.csv).
 | `prefer_locations` | array of string |  | Optional preferred cohorts: they raise the fit but exclude nobody. |
 | `exclude` | array of string |  | Optional: leave out startups whose entry mentions any of these. |
 | `limit` | integer |  | How many to rank (default 10). |
+
+### `find_nominees` (Nominees)
+
+Read-only. Only when the business published its nominees (nominees.csv). Industries: Awards & Ceremonies.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the nominee names and in nominee, nominated for. |
+| `category` | string |  | Optional: one of the business's own category values, to show only those. |
+| `id` | string |  | Optional: one nominee's id or exact name, to open only that one. |
+
+### `find_award_categories` (Award categories)
+
+Read-only. Only when the business published its award categories (categories.csv). Industries: Awards & Ceremonies.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the category names and in category, about it. |
+| `section` | string |  | Optional: one of the business's own section values, to show only those. |
+| `id` | string |  | Optional: one category's id or exact name, to open only that one. |
+
+### `find_winners` (Winners & nominees)
+
+Read-only. Only when the business published its winners & nominees (winners.csv). Industries: Awards & Ceremonies.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the winner names and in work, about it. |
+| `category` | string |  | Optional: one of the business's own category values, to show only those. |
+| `year` | string |  | Optional: one of the business's own year values, to show only those. |
+| `id` | string |  | Optional: one winner's id or exact name, to open only that one. |
 
 ### `find_bikes` (Bikes for sale)
 
