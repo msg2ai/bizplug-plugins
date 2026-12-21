@@ -489,7 +489,7 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .gpick .gnum{width:40px;min-height:0;padding:5px 2px;text-align:center;font:inherit;font-weight:650;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;outline:none}.gpick .gnum:focus{border-color:var(--a2)}.gpick .err{margin:-2px 0 6px}.gpick .gline{margin-top:6px}
 .form select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;width:100%;color-scheme:dark}:root[data-theme=light] .form select{color-scheme:light}.form select:focus{border-color:var(--a2)}
 .form input[aria-invalid=true],.gpick .gnum[aria-invalid=true]{border-color:#e5484d;box-shadow:0 0 0 1px #e5484d}.planat{margin:8px 0;padding:12px 14px}
-.bfit{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;margin-bottom:6px;border-radius:999px;color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2))}.hfit{margin:18px 0 2px}.hsort{margin:10px 0}.ctrip .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.form label .err{font-weight:400;text-transform:none;letter-spacing:normal}
+.bfit{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;margin-bottom:6px;border-radius:999px;color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2))}.hfit{margin:18px 0 2px}.hsort{margin:10px 0}.hsmall{margin-top:14px}.hsmall>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);padding:6px 0}.hsmall .list{margin-top:8px}.ctrip .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.form label .err{font-weight:400;text-transform:none;letter-spacing:normal}
 .room.pic{padding:0;overflow:hidden}
 .room.pic .rpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .room.pic .rbody{padding:13px 14px}
@@ -1068,6 +1068,11 @@ async function callFirst(tool, a) {
 async function run(tool, args, fallbackPrompt, onNone) {
   save();
   if (!inCard() || !tool) { ask(fallbackPrompt); return; }
+  // 0.173.0 (tabLoading): a tab tapped on the menu opens its own screen at once (openingView) instead of leaving the
+  // screen before it showing, and tappable, until the answer comes. Where it came from is kept for a failed call.
+  const opening = Boolean(state.tabTap && p().tabLoading);
+  if (opening) { if (state.view !== "opening") state.openFrom = { v: state.view, hist: state.hist.slice() }; state.openTitle = state.tabTap.title || ""; state.view = "opening"; }
+  const leaveOpening = () => { if (opening && state.view === "opening") { const f = state.openFrom || { v: "menu", hist: [] }; state.view = f.v; state.hist = f.hist; } };
   state.busy = true; state.error = ""; render();
   let answered = false;
   try {
@@ -1075,9 +1080,13 @@ async function run(tool, args, fallbackPrompt, onNone) {
     answered = true;
     const sc = pickStructured(raw);
     state.busy = false;
-    if (sc) receive(sc); else if (onNone) onNone(); else ask(fallbackPrompt);
+    // 0.171.0: the card's own result, so the same one sent on by the host does not end the request flow (fromChat).
+    if (sc) { try { state.ownOut = JSON.stringify(sc); } catch (e) {} receive(sc); } else if (onNone) onNone(); else ask(fallbackPrompt);
+    // An answer without a screen of its own (the menu again) goes back to where the tab was tapped.
+    if (opening && state.view === "opening") { leaveOpening(); render(); }
   } catch (e) {
     state.busy = false;
+    leaveOpening();
     // The tool's own answer (toolResult) is not a crash. A call that did not go through is reported as that, and
     // an error in drawing what came back as the card's error (plugin-crashes.ts).
     if (!(e && e.toolResult)) crashReport(answered ? "error" : "call", e, { tool });
@@ -1255,13 +1264,14 @@ function track() {
   const same = was && was.v === cur.v && (cur.v !== "form" || was.open === cur.open) && (["item", "option", "member", "mwrite", "speaker", "exhibitor", "tday"].indexOf(cur.v) < 0 || was.sel === cur.sel);
   if (same) return;
   if (["menu", "sent", "whatsapp", "visit", "loading"].indexOf(cur.v) >= 0) state.hist = [];
-  else if (!state.going && was && ["menu", "loading", "asked", "sent", "whatsapp", "visit", "confirm"].indexOf(was.v) < 0) state.hist = state.hist.concat([was]).slice(-12);
+  else if (!state.going && was && ["menu", "loading", "opening", "asked", "sent", "whatsapp", "visit", "confirm"].indexOf(was.v) < 0) state.hist = state.hist.concat([was]).slice(-12);
   state.going = false; state.shown = cur;
 }
 function goBack() {
   const h = state.hist.pop();
   state.going = true;
   if (h) { state.view = h.v; state.open = h.open; state.sel = h.sel; } else { state.view = "menu"; state.homeLeft = true; }
+  if (state.view === "menu") state.reqFlow = false;
   state.error = ""; render();
 }
 // The industry-wide plugin serves every business of its industry: here the customer chooses one, and the
@@ -1960,10 +1970,10 @@ function stayScreen() {
     : picked && !focus && !(hc && asked) ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
   if (hc) {
     const top1 = state.error && shown.some((r) => r.id === state.bookTry) && listed ? "" : errLine();
-    return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + (missed ? "" : chosen) + calendar + (missed ? chosen : "") + (state.busy ? '<div class="note">Checking availability and prices…</div>' : "") + top1 +
+    return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + (missed ? "" : chosen) + calendar + (missed ? chosen : "") + (state.busy ? '<div class="note">Checking availability and prices…</div>' : "") + top1 +
       (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + rooms + party + policies + concierge + "</div>";
   }
-  return top(lookup ? lookup.title : w.title) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
+  return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
 }
 function availabilityView() {
   const a = state.data.availability || { options: [] };
@@ -2979,6 +2989,34 @@ const sleeps = (h) => { const g = guests(); return !h.capacity || h.capacity >= 
 /** The home the stay is at, when one is chosen that sleeps the group. */
 const stayHome = () => { const h = homeOf(state.f.cstay); return h && sleeps(h) ? h : null; };
 function setHome(id) { state.f.cstay = id; state.f.chome = homeOf(id) ? id : ""; }
+// 0.171.0 (requestEntry): Request a stay as two named steps, and the price already shown for this home and these dates.
+const reqEntry = () => Boolean(trip1() && trip1().requestEntry && opt("request"));
+// Where the stay is priced first (direct false) the guest books or pays from that screen, so there is no step 2:
+// the screen is named Request a stay without step numbers. A result the chat brings ends the flow (receive callers).
+const reqStep = (n) => (!state.reqFlow || !reqEntry() ? "" : trip1().direct ? opt("request").title + " · " + tr(n === 1 ? "Step 1 of 2: choose dates and a home" : "Step 2 of 2: your details") : opt("request").title);
+function knownPrice(h) {
+  const a = (state.data.availability || {}).stay || {}, q = a.query || {}, d = state.data.plan;
+  const r = q.start === v("start") && q.end === v("end") ? (a.rooms || []).filter((x) => x.id === h.id)[0] : null;
+  if (r && r.total) return { total: r.total, tax: (a.policies || {}).tax || "" };
+  const ph = d && d.start === v("start") && d.end === v("end") && d.where && d.where.home;
+  return ph && ph.id === h.id && ph.total ? { total: ph.total, tax: d.tax || "" } : {};
+}
+/**
+ * A result the chat brought ends the request flow: its screen is not a step. Not while the card's own call runs (the
+ * host may pass that result on before callTool returns), and not for the card's own last result or the host's last
+ * one sent again (with a theme, language or full screen change).
+ */
+function fromChat(sc) {
+  let j = ""; try { j = JSON.stringify(sc); } catch (e) {}
+  const fresh = j !== state.ownOut && j !== state.hostOut;
+  state.hostOut = j;
+  if (fresh && !state.busy) state.reqFlow = false;
+}
+/** False when the booking screen already answered for these dates and this home was not among the free ones. */
+function notFree(h) {
+  const a = (state.data.availability || {}).stay || {}, q = a.query || {};
+  return q.start === v("start") && q.end === v("end") && Array.isArray(a.rooms) && !a.problem && !a.rooms.some((x) => x.id === h.id);
+}
 const homeOptions = (cur) => ((trip1() || {}).homes || []).filter(sleeps).map((h) => '<option value="' + esc(h.id) + '"' + (h.id === cur ? " selected" : "") + ">" + esc(h.name) + "</option>").join("");
 function stayAtField() {
   const h = stayHome(), cur = h ? h.id : state.f.cstay === "help" ? "help" : "none";
@@ -2996,16 +3034,20 @@ const sortChips = () => '<div class="qs hsort" role="group" aria-label="Sort">' 
 const priceOf = (h) => (h.totalValue != null ? h.totalValue : h.value) || 0;
 const sortHomes = (l) => (sortNow() === "fit" ? l.slice() : l.slice().sort((a, b) => (a.fits === false) - (b.fits === false) || (sortNow() === "low" ? 1 : -1) * (priceOf(a) - priceOf(b))));
 const BLOCKS = { dogs: "Not available: no dogs", "dogs?": "Not available: not listed as taking dogs", dates: "Not available on these dates", size: "Too small for your group" };
-function tripHomes(list, acts) {
-  const best = list.filter((h) => h.fits)[0], all = sortHomes(list), shown = state.moreHomes ? all : all.slice(0, 3);
-  return (list.length > 1 ? sortChips() : "") + '<div class="list">' + shown.map((h) => {
+// 0.172.0 (homeWishes, match.apart): homes too small for the group leave the list for a closed section at its end.
+function tripHomes(list, acts, apart) {
+  const best = list.filter((h) => h.fits)[0], small = apart ? list.filter((h) => h.block === "size") : [];
+  const all = sortHomes(apart ? list.filter((h) => h.block !== "size") : list), shown = state.moreHomes ? all : all.slice(0, 3);
+  const card = (h) => {
     const pic = h.image && /^https:\/\//.test(h.image) ? h.image : "";
     return '<div class="it room' + (pic ? " pic" : "") + (h.fits ? "" : " dim") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") +
       (best && h.id === best.id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(h.name) + '</b><span class="pr">' + esc(h.total || h.nightly) + "</span></div>" +
       '<div class="per">' + esc([h.area, h.total ? h.nights + " " + tr(h.nights === 1 ? "night" : "nights") + " · " + h.nightly + " " + tr("a night on average") : tr("a night")].filter(Boolean).join(" · ")) + "</div>" +
-      (h.reason ? '<div class="bl">' + esc(h.reason) + "</div>" : "") + (h.block ? '<div class="err">' + esc(tr(BLOCKS[h.block] || "")) + "</div>" : "") +
+      (h.reason ? '<div class="bl">' + esc(h.reason) + "</div>" : "") + (h.block && !(apart && h.block === "size") ? '<div class="err">' + esc(tr(BLOCKS[h.block] || "")) + "</div>" : "") +
       (h.fits ? '<div class="acts">' + acts(h) + "</div>" : "") + (pic ? "</div>" : "") + "</div>";
-  }).join("") + "</div>" + (!state.moreHomes && all.length > 3 ? '<div class="actions" style="margin-top:10px"><button class="btn" data-act="morehomes">' + esc(fill("See all {n} {homes}", Object.assign(W(), { n: all.length }))) + "</button></div>" : "");
+  };
+  return (all.length > 1 ? sortChips() : "") + '<div class="list">' + shown.map(card).join("") + "</div>" + (!state.moreHomes && all.length > 3 ? '<div class="actions" style="margin-top:10px"><button class="btn" data-act="morehomes">' + esc(fill("See all {n} {homes}", Object.assign(W(), { n: all.length }))) + "</button></div>" : "") +
+    (small.length ? '<details class="hsmall"><summary>' + esc(tr(BLOCKS.size) + " (" + small.length + ")") + '</summary><div class="list">' + small.map(card).join("") + "</div></details>" : "");
 }
 const viewBtn = (h) => '<button class="btn go" data-cbook="' + esc(h.id) + '">View &amp; request</button>';
 /** No home takes dogs: said once, with the two ways on. */
@@ -3055,7 +3097,7 @@ function tripPlanView() {
 function tripMatchView() {
   const d = state.data.match;
   return top(state.choosing ? fill("Choose your {home}", W()) : W().Homes + " · " + guestLine(d.party)) + dogsBox(d.dogsTaken, d.homes) +
-    tripHomes(d.homes || [], (h) => (state.choosing ? '<button class="btn go" data-planhome="' + esc(h.id) + '">Plan from here</button><button class="btn" data-cbook="' + esc(h.id) + '">View &amp; request</button>' : viewBtn(h) + (opt("plan") ? '<button class="btn" data-planhome="' + esc(h.id) + '">Plan my stay here</button>' : ""))) +
+    tripHomes(d.homes || [], (h) => (state.choosing ? '<button class="btn go" data-planhome="' + esc(h.id) + '">Plan from here</button><button class="btn" data-cbook="' + esc(h.id) + '">View &amp; request</button>' : viewBtn(h) + (opt("plan") ? '<button class="btn" data-planhome="' + esc(h.id) + '">Plan my stay here</button>' : "")), d.apart) +
     '<div class="note">From ' + esc(possOf(hostName(d))) + " published details and rates. The availability check confirms the dates and the price.</div>";
 }
 // The request: the stay as chosen, the guest's details with every problem shown at once, and the plan if they share it.
@@ -3067,7 +3109,7 @@ function tripRequestView() {
   const k = state.pick, home = homeOf(k.id) || {}, g = guests(), fe = state.fe || {}, o = opt("request"), n = nightsOf(v("start"), v("end")), plan = planText();
   const pic = home.image && /^https:\/\//.test(home.image) ? home.image : "";
   const box = (key, label, x) => { const q = x || {}; return '<label><span>' + label + (q.optional ? " <small>(optional)</small>" : "") + "</span>" + (q.area ? '<textarea data-f="' + key + '">' + esc(state.f[key] || "") + "</textarea>" : '<input type="' + (q.type || "text") + '" data-f="' + key + '" value="' + esc(state.f[key] || "") + '"' + (q.auto ? ' autocomplete="' + q.auto + '"' : "") + (q.placeholder ? ' placeholder="' + esc(q.placeholder) + '"' : "") + (fe[key] ? ' aria-invalid="true"' : "") + ">") + (fe[key] ? '<div class="err" role="alert">' + esc(fe[key]) + "</div>" : "") + "</label>"; };
-  return '<div class="form">' + top(o ? o.title : "Request") +
+  return '<div class="form">' + top(reqStep(2) || (o ? o.title : "Request")) +
     '<div class="it room rsum' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" data-room-img><div class="rbody">' : "") + '<div class="nm"><b>' + esc(k.name) + '</b><button class="link" type="button" data-cbook="' + esc(k.id) + '">Edit</button></div>' +
     '<div class="bl">' + esc(longDay(v("start")) + " – " + longDay(v("end")) + " · " + n + " " + tr(n === 1 ? "night" : "nights")) + '</div><div class="bl">' + esc(guestLine(g)) + "</div>" + (k.total ? '<div class="bl"><b>' + esc(k.total) + "</b> " + esc(k.tax || "") + "</div>" : "") + (pic ? "</div>" : "") + "</div>" +
     box("name", "Full name", { auto: "name" }) + box("email", "Email", { type: "email", auto: "email" }) + box("phone", "Phone or WhatsApp", { type: "tel", auto: "tel", optional: true, placeholder: "+1 555 010 1234" }) + box("arrival", "Arrival time", { optional: true, placeholder: "e.g. 6 pm" }) + box("notes", "Anything else?", { optional: true, area: true }) +
@@ -4150,7 +4192,11 @@ function asendOpen(sd, x) {
   if (oa() && oa().openExternal) oa().openExternal({ href, redirectUrl: false }); else window.open(href, "_blank", "noopener");
 }
 
-function openOption(i) {
+// 0.173.0 (tabLoading): the option being opened, while openTab runs, so run() knows a tool call is a tab's.
+function openOption(i) { state.tabTap = state.options[i] || null; try { openTab(i); } finally { state.tabTap = null; } }
+// The tapped tab's screen while its tool runs: its title and the loading line, with nothing of the screen before it.
+const openingView = () => '<div class="bar-top"><h3>' + esc(state.openTitle || "") + '</h3></div><div class="empty" role="status">' + esc(tr("Loading…")) + "</div>";
+function openTab(i) {
   const o = state.options[i];
   if (!o) return;
   // 0.112.0, full screen: the events are already listed on the left under the menu; the option goes to them there
@@ -4160,7 +4206,7 @@ function openOption(i) {
   if (hl) { hl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const ml = p().eventsMenu && splitOn() && o === opt("lookup") && document.querySelector(".pane.l .menuev");
   if (ml) { ml.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-  state.error = ""; state.hint = "";
+  state.error = ""; state.hint = ""; state.reqFlow = false;
   if (o.kind === "account") { openAccount(o.key, ""); return; }
   // 0.33.0: one of the business's own forms. Where the card cannot run tools, the chat fills it in.
   if (o.kind === "customform") { if (!inCard() || !cform(o.key)) { ask(o.example); return; } state.cf = o.key; state.rf = null; state.view = "cform"; render(); return; }
@@ -4239,6 +4285,16 @@ function openOption(i) {
   if (o.kind === "committees" || o.kind === "news" || o.kind === "social") { state.socNet = ""; run(o.tool, { section: o.kind }, o.example); return; }
   // 0.4.0: the business's published information and its questions and answers show in the card first.
   if (o.kind === "question" && nav() && inCard()) { state.open = i; run(o.tool, {}, "", () => { state.view = "form"; render(); }); return; }
+  // 0.171.0 (requestEntry): on a vacation rental, Request a stay goes to the form at once with a home and dates, or to
+  // the booking screen as step 1 of 2. Never to the generic form titled Homes and rates.
+  if (o.kind === "request" && inCard() && reqEntry()) {
+    state.reqFlow = true;
+    const h = stayHome();
+    if (h && datesOk() && trip1().direct && !notFree(h)) {
+      state.pick = Object.assign({ type: "stay", id: h.id, name: h.name }, knownPrice(h)); state.fe = null; state.view = "request"; render(); return;
+    }
+    state.homePick = h ? h.id : ""; runStay(); return;
+  }
   if (o.kind === "request" && inCard()) {
     // In the card a request starts from a result, so the customer picks a real option first.
     if (p().engine === "track") { state.pick = { type: "track" }; state.view = "request"; render(); return; }
@@ -4375,7 +4431,7 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView, opening: openingView };
   // 0.147.0: the presentation takes the whole card, also in full screen, where the menu is otherwise on the left.
   if (state.view === "deck" && !(state.deck && deckOf())) { state.view = "menu"; state.deck = null; }
   if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
@@ -4501,7 +4557,7 @@ function render() {
   });
   on("[data-lang]", (b) => { if (b.dataset.lang !== curLang()) setLang(b.dataset.lang); });
   on('[data-act="fullscreen"]', () => { const full = curMode() === "fullscreen"; displayMode(full ? "inline" : "fullscreen"); state.full = !full; setTimeout(render, 250); });
-  on("[data-view]", (b) => { if (b.dataset.view === "menu") state.homeLeft = true; state.view = b.dataset.view; state.error = ""; render(); });
+  on("[data-view]", (b) => { if (b.dataset.view === "menu") state.homeLeft = true; state.view = b.dataset.view; state.error = ""; if (state.view === "menu") state.reqFlow = false; render(); });
   // 0.48.0: the rental concierge's screens.
   // 0.93.0 (menuAsk): the menu's search narrows the tiles as the customer types; Ask hands the words to the
   // assistant, which finds or fills the right thing (askOwn; customFormsFirst routes it to a form when one fits).
@@ -4957,7 +5013,7 @@ function firstScreen() {
 }
 if (window.openai) {
   load();
-  receive(oa().toolOutput);
+  fromChat(oa().toolOutput); receive(oa().toolOutput);
   firstScreen();
   phoneFull();
   // ChatGPT sends this whenever any of its globals changes, many times while a card is open (its height, its
@@ -4967,7 +5023,16 @@ if (window.openai) {
   window.addEventListener("openai:set_globals", (e) => {
     const gl = (e && e.detail && e.detail.globals) || {};
     if (gl.displayMode) phoneMode(gl.displayMode);
-    if (gl.toolOutput) { receive(gl.toolOutput); firstScreen(); phoneFull(); }
+    if (gl.toolOutput) {
+      // 0.173.0 (hostResend): ChatGPT sends the card's first tool output again with each of those changes, the saved
+      // state the card writes as a tab is tapped included. Drawn again, a card that opened on one screen (the Area
+      // guide, say) showed it while the tapped tab loaded. Output the card already has is not drawn again.
+      let j = ""; try { j = JSON.stringify(gl.toolOutput); } catch (e) {}
+      const again = Boolean(j) && j === state.hostOut;
+      fromChat(gl.toolOutput);
+      if (again && p() && p().hostResend) { if ("theme" in gl || "locale" in gl || "displayMode" in gl) render(); return; }
+      receive(gl.toolOutput); firstScreen(); phoneFull();
+    }
     else if ("theme" in gl || "locale" in gl || "displayMode" in gl) render();
   }, { passive: true });
 }
@@ -5014,7 +5079,7 @@ function placeSheet(sh) {
 window.addEventListener("message", (e) => {
   const m = e.data;
   if (e.source !== window.parent || !m || m.jsonrpc !== "2.0") return;
-  if (m.method === "ui/notifications/tool-result") { receive(m.params && m.params.structuredContent); firstScreen(); return; }
+  if (m.method === "ui/notifications/tool-result") { fromChat(m.params && m.params.structuredContent); receive(m.params && m.params.structuredContent); firstScreen(); return; }
   if (window.openai) return;
   // An MCP Apps host: answers to the card's own requests, then what the host asks or tells.
   if (!m.method) {

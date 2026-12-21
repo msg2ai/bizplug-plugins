@@ -66,6 +66,8 @@
     "homeFocus": true,
     "phoneRoom": true,
     "progressSolid": true,
+    "hostResend": true,
+    "tabLoading": true,
     "phoneFix": true,
     "phoneFull": true,
     "serviceTaps": true,

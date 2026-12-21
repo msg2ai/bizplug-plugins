@@ -1,6 +1,6 @@
 # BizPlug Startup Ecosystem Hubs
 
-Version 0.170.0. Programs, events and resources for founders for startup ecosystem hubs businesses.
+Version 0.173.0. Programs, events and resources for founders for startup ecosystem hubs businesses.
 
 - Main function: Programs, events and resources for founders
 - MCP server URL: `https://mcp.bizplug.ai/plugin/startup-ecosystem-hubs` (streamable HTTP, no sign-in)
@@ -44,6 +44,9 @@ Version 0.170.0. Programs, events and resources for founders for startup ecosyst
 
 ## Changes
 
+- **0.173.0** (21 December 2026): A tapped tab opens at once with its title and a loading line, and switching tabs in ChatGPT no longer flashes the Area guide or the screen before it.
+- **0.172.0** (21 December 2026): Which home fits orders your homes by how many of the guest's wishes each one meets, and puts homes too small for the group in a closed list at the end.
+- **0.171.0** (20 December 2026): Request a stay opens the request form directly when a home and dates are chosen, and otherwise walks the guest through two named steps.
 - **0.170.0** (20 December 2026): What your card shows while it waits for an answer now stands out over photos.
 - **0.169.0** (20 December 2026): Full screen on a phone: the end of your card is no longer hidden under ChatGPT's message box, and it scrolls by a swipe.
 - **0.168.0** (20 December 2026): Full screen on a phone: your card scrolls in full screen, and opens in full screen in ChatGPT's Android app too.
