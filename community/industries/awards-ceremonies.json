@@ -1,0 +1,289 @@
+{
+  "$schema": "https://raw.githubusercontent.com/msg2ai/bizplug-plugins/main/industries/industry.schema.json",
+  "slug": "awards-ceremonies",
+  "name": "Awards & Ceremonies",
+  "group": "Community & public",
+  "engine": "track",
+  "title": "Award entries and nominations",
+  "tools": {
+    "lookup": "lookup_entry_reference",
+    "request": "submit_award_entry",
+    "status": "get_entry_status"
+  },
+  "noun": "award entry",
+  "ask": "Can I still enter Best Documentary, and what does it cost?",
+  "covers": "award categories, eligibility and deadlines, entry fees, how to enter, past winners and nominees, and the ceremony",
+  "rule": "Never say an entry is shortlisted, nominated or winning before the organization announces the results, and never take payment of entry fees in the chat.",
+  "example": {
+    "business": "The Harbor Film Awards",
+    "item": "Best Documentary entry",
+    "price": "45.00"
+  },
+  "who": "Film, music and arts awards, industry and business awards, festival competitions and community honors that take entries and hold a ceremony. One organization that only runs an evening event uses Events & Conferences.",
+  "author": "siennacant",
+  "github": "siennacant",
+  "icon": "Award",
+  "accent": "amber",
+  "added": "2026-12-21",
+  "page": {
+    "headline": "Entries, nominees and ceremony night, answered from one chat",
+    "problem": "An awards body gets the same questions every season: which categories are open, who can enter, what it costs, and whether an entry arrived. A plug-in answers from what you publish, takes entries with the details your judges need, and follows each one by its reference while you decide.",
+    "valueProps": [
+      "Categories and deadlines::The categories you publish, with who can enter, the fee and the closing date.",
+      "Entries you confirm::An entry arrives with the work's details and the category chosen; nothing is entered until you accept it.",
+      "Answers beyond the trophy::Past winners and nominees, the judges and the ceremony, from your published profile."
+    ],
+    "moments": [
+      "The last week of entries::A documentary entered in time, with its reference.",
+      "Did you get my entry?::A reference check instead of an email.",
+      "Who won last year?::Past winners and nominees from the published list.",
+      "Seats for the ceremony::A ticket request the box office confirms."
+    ],
+    "journeys": [
+      "Browse categories and deadlines",
+      "Submit an entry",
+      "Check an entry",
+      "Ask about the ceremony"
+    ],
+    "faqs": [
+      "Does it say who wins?::No. It shares only the winners and nominees you have published, and never predicts or hints at results.",
+      "Is the entry confirmed in the chat?::No. Your team confirms every entry and any ceremony seats; entry fees are paid on your own payment page."
+    ]
+  },
+  "chat": {
+    "business": "The Harbor Film Awards",
+    "ask": "Which categories are open, and how do I enter my documentary?",
+    "answer": [
+      "*🏆|Best Documentary|Entries close 31 January|$45.00",
+      "🎬|Best First Film|Entries close 31 January|$25.00",
+      "~The academy confirms every entry."
+    ],
+    "confirm": "Best Documentary, please — the film is 'Tides of Change'.",
+    "sent": "Best Documentary entry · Tides of Change · ref HFA-2027-118"
+  },
+  "collections": [
+    {
+      "key": "categories",
+      "tool": "find_award_categories",
+      "title": "Award categories",
+      "noun": "category",
+      "description": "The award's categories, with what each recognizes, who can enter, the fee and the closing date.",
+      "ask": "Which categories can a first-time director enter?",
+      "layout": "list",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Category",
+          "type": "text",
+          "search": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "section",
+          "label": "Section",
+          "type": "choice",
+          "filter": true,
+          "example": "Film"
+        },
+        {
+          "key": "deadline",
+          "label": "Entry deadline",
+          "type": "date",
+          "example": "2027-01-31"
+        },
+        {
+          "key": "entry_fee",
+          "label": "Entry fee",
+          "type": "number",
+          "example": "45"
+        },
+        {
+          "key": "eligibility",
+          "label": "Who can enter",
+          "type": "longtext",
+          "search": true,
+          "example": "Documentaries completed after 1 January 2026, any length."
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "type": "longtext",
+          "search": true,
+          "example": "Judged on storytelling, craft and subject by a panel of documentary makers."
+        }
+      ],
+      "sample": [
+        {
+          "name": "Best Documentary",
+          "section": "Film",
+          "deadline": "2027-01-31",
+          "entry_fee": "45",
+          "eligibility": "Documentaries completed after 1 January 2026, any length.",
+          "about": "Judged on storytelling, craft and subject by a panel of documentary makers."
+        },
+        {
+          "name": "Best First Film",
+          "section": "Film",
+          "deadline": "2027-01-31",
+          "entry_fee": "25",
+          "eligibility": "A first completed work by a director based in the harbor region.",
+          "about": "Open to first-time directors; the jury watches every entry in full."
+        },
+        {
+          "name": "Best Original Score",
+          "section": "Music",
+          "deadline": "2027-02-14",
+          "entry_fee": "30",
+          "eligibility": "Scores written for a film or series released in 2026.",
+          "about": "Composers may enter two works; the shortlist is played at the ceremony."
+        },
+        {
+          "name": "Community Honor",
+          "section": "Community",
+          "deadline": "2027-03-01",
+          "entry_fee": "0",
+          "eligibility": "Nominations by anyone, for a person or group in the harbor region.",
+          "about": "Free to enter; decided by a public vote and announced on the night."
+        }
+      ]
+    },
+    {
+      "key": "winners",
+      "tool": "find_winners",
+      "title": "Winners & nominees",
+      "noun": "winner",
+      "description": "The winners and nominees the organization has published, by year and category.",
+      "ask": "Who won Best Documentary last year?",
+      "layout": "list",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Work",
+          "type": "text",
+          "search": true,
+          "example": "Tides of Change"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "filter": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "year",
+          "label": "Year",
+          "type": "choice",
+          "filter": true,
+          "example": "2026"
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "type": "choice",
+          "example": "Winner"
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "type": "longtext",
+          "search": true,
+          "example": "A ninety-minute study of the tidal island's fishing families."
+        }
+      ],
+      "sample": [
+        {
+          "name": "Tides of Change",
+          "category": "Best Documentary",
+          "year": "2026",
+          "result": "Winner",
+          "about": "A ninety-minute study of the tidal island's fishing families."
+        },
+        {
+          "name": "The Last Lighthouse",
+          "category": "Best Documentary",
+          "year": "2026",
+          "result": "Nominee",
+          "about": "A keeper's final winter, filmed over two years."
+        },
+        {
+          "name": "Harbor Lights",
+          "category": "Best First Film",
+          "year": "2026",
+          "result": "Winner",
+          "about": "A debut feature about the ferry crew's night shifts."
+        },
+        {
+          "name": "Salt and Steel",
+          "category": "Best Original Score",
+          "year": "2025",
+          "result": "Winner",
+          "about": "A score for strings and field recordings from the boatyard."
+        }
+      ]
+    }
+  ],
+  "menuTitles": {
+    "lookup": "Check an entry",
+    "request": "Submit an entry",
+    "status": "Entry status"
+  },
+  "rules": [
+    "Winners and nominees are only those the organization has published; never predict or hint at results.",
+    "Entry deadlines and fees are as the organization lists them; the organization confirms every entry it accepts."
+  ],
+  "forms": [
+    {
+      "key": "request_ceremony_seats",
+      "title": "Ceremony seats",
+      "when": "When someone wants seats or a table for the awards ceremony or gala night.",
+      "fields": [
+        {
+          "key": "night",
+          "label": "Which night",
+          "type": "select",
+          "options": ["Awards night", "Gala dinner", "Either"],
+          "required": true
+        },
+        {
+          "key": "guests",
+          "label": "How many seats",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "occasion",
+          "label": "Anything we should know",
+          "type": "textarea"
+        }
+      ],
+      "done": "The box office replies with the seats and how to pay for them."
+    },
+    {
+      "key": "send_sponsorship_enquiry",
+      "title": "Sponsorship enquiry",
+      "when": "When a business asks about sponsoring a category, a table or the ceremony.",
+      "fields": [
+        {
+          "key": "organization",
+          "label": "Your organization",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "sponsorship",
+          "label": "What you would sponsor",
+          "type": "select",
+          "options": ["A category", "A table", "The ceremony", "Not sure yet"],
+          "required": true
+        },
+        {
+          "key": "audience",
+          "label": "Who you want to reach",
+          "type": "textarea"
+        }
+      ],
+      "done": "The partnerships team replies with the sponsorship pack."
+    }
+  ]
+}
