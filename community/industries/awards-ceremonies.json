@@ -3,72 +3,148 @@
   "slug": "awards-ceremonies",
   "name": "Awards & Ceremonies",
   "group": "Community & public",
-  "engine": "track",
-  "title": "Award entries and nominations",
+  "engine": "stay",
+  "span": "single",
+  "perGuest": true,
+  "title": "Nominees and ceremony seats",
   "tools": {
-    "lookup": "lookup_entry_reference",
-    "request": "submit_award_entry",
-    "status": "get_entry_status"
+    "lookup": "check_ceremony_seats",
+    "request": "request_ceremony_seats",
+    "status": "get_seat_request_status"
   },
-  "noun": "award entry",
-  "ask": "Can I still enter Best Documentary, and what does it cost?",
-  "covers": "award categories, eligibility and deadlines, entry fees, how to enter, past winners and nominees, and the ceremony",
-  "rule": "Never say an entry is shortlisted, nominated or winning before the organization announces the results, and never take payment of entry fees in the chat.",
+  "noun": "ceremony seats",
+  "ask": "Who is nominated for Best Documentary, and are there seats for the gala?",
+  "covers": "the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats",
+  "rule": "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat.",
   "example": {
     "business": "The Harbor Film Awards",
-    "item": "Best Documentary entry",
-    "price": "45.00"
+    "item": "Gala night seat",
+    "price": "150.00"
   },
-  "who": "Film, music and arts awards, industry and business awards, festival competitions and community honors that take entries and hold a ceremony. One organization that only runs an evening event uses Events & Conferences.",
+  "who": "Film, music and arts awards, industry and business awards, festival competitions and community honors that announce nominees and hold a ceremony.",
   "author": "siennacant",
   "github": "siennacant",
   "icon": "Award",
   "accent": "amber",
   "added": "2026-12-21",
   "page": {
-    "headline": "Entries, nominees and ceremony night, answered from one chat",
-    "problem": "An awards body gets the same questions every season: which categories are open, who can enter, what it costs, and whether an entry arrived. A plug-in answers from what you publish, takes entries with the details your judges need, and follows each one by its reference while you decide.",
+    "headline": "Nominees, the race and ceremony night, in one chat",
+    "problem": "A fan of an awards show hops between an announcement page, a winners archive and a box office, and still asks: who is nominated, what are they nominated for, and how do I get a seat. A plug-in answers from what you publish, shows every nominee with its picture and citation, and sends seat requests to your box office to confirm.",
     "valueProps": [
-      "Categories and deadlines::The categories you publish, with who can enter, the fee and the closing date.",
-      "Entries you confirm::An entry arrives with the work's details and the category chosen; nothing is entered until you accept it.",
-      "Answers beyond the trophy::Past winners and nominees, the judges and the ceremony, from your published profile."
+      "Nominees, shown::Each category's nominees with their picture, citation and page, searchable and filterable.",
+      "The record::Past winners and nominees by year and category, as you published them.",
+      "Seats you confirm::Gala and matinee requests arrive with the date and party; the box office confirms and takes payment itself."
     ],
     "moments": [
-      "The last week of entries::A documentary entered in time, with its reference.",
-      "Did you get my entry?::A reference check instead of an email.",
-      "Who won last year?::Past winners and nominees from the published list.",
-      "Seats for the ceremony::A ticket request the box office confirms."
+      "The morning of the announcement::Every nominee, with its picture and why it is nominated.",
+      "Who won last time?::Past winners from the published record.",
+      "A seat for the gala::A request the box office confirms.",
+      "Is it black tie?::Answered from your published profile."
     ],
     "journeys": [
-      "Browse categories and deadlines",
-      "Submit an entry",
-      "Check an entry",
-      "Ask about the ceremony"
+      "See the nominees",
+      "Compare the categories",
+      "Request seats",
+      "Ask about the night"
     ],
     "faqs": [
-      "Does it say who wins?::No. It shares only the winners and nominees you have published, and never predicts or hints at results.",
-      "Is the entry confirmed in the chat?::No. Your team confirms every entry and any ceremony seats; entry fees are paid on your own payment page."
+      "Does it say who will win?::No. It presents nominees as you list them, shares only results you have announced, and never ranks, calls a favorite or quotes odds.",
+      "Are seats booked and paid in the chat?::No. Requests go to your box office, which confirms each one and takes payment on its own page."
     ]
   },
   "chat": {
     "business": "The Harbor Film Awards",
-    "ask": "Which categories are open, and how do I enter my documentary?",
+    "ask": "Who is nominated for Best Documentary, and are there seats for the gala?",
     "answer": [
-      "*🏆|Best Documentary|Entries close 31 January|$45.00",
-      "🎬|Best First Film|Entries close 31 January|$25.00",
-      "~The academy confirms every entry."
+      "*🥂|Gala night|Saturday 14 March, per seat|$150.00",
+      "🎬|Matinee ceremony|Sunday 15 March, per seat|$60.00",
+      "~The box office confirms every seat."
     ],
-    "confirm": "Best Documentary, please — the film is 'Tides of Change'.",
-    "sent": "Best Documentary entry · Tides of Change · ref HFA-2027-118"
+    "confirm": "Two seats for the gala night, please.",
+    "sent": "Gala night · Saturday 14 March · 2 seats · ref HFA-2027-312"
   },
   "collections": [
+    {
+      "key": "nominees",
+      "tool": "find_nominees",
+      "title": "Nominees",
+      "noun": "nominee",
+      "description": "This year's nominees, with a picture, the category and why each is nominated.",
+      "ask": "Who is nominated for Best Documentary this year?",
+      "layout": "grid",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nominee",
+          "type": "text",
+          "search": true,
+          "example": "Tides of Change"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "filter": true,
+          "example": "Best Documentary"
+        },
+        {
+          "key": "citation",
+          "label": "Nominated for",
+          "type": "longtext",
+          "search": true,
+          "example": "A ninety-minute study of the tidal island's fishing families."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "type": "image",
+          "example": "https://www.example.com/nominees/tides-of-change.jpg"
+        },
+        {
+          "key": "page",
+          "label": "Page",
+          "type": "link",
+          "example": "https://www.example.com/nominees/tides-of-change"
+        }
+      ],
+      "sample": [
+        {
+          "name": "Tides of Change",
+          "category": "Best Documentary",
+          "citation": "A ninety-minute study of the tidal island's fishing families.",
+          "photo": "https://www.example.com/nominees/tides-of-change.jpg",
+          "page": "https://www.example.com/nominees/tides-of-change"
+        },
+        {
+          "name": "The Last Lighthouse",
+          "category": "Best Documentary",
+          "citation": "A keeper's final winter, filmed over two years.",
+          "photo": "https://www.example.com/nominees/the-last-lighthouse.jpg",
+          "page": "https://www.example.com/nominees/the-last-lighthouse"
+        },
+        {
+          "name": "Harbor Lights",
+          "category": "Best First Film",
+          "citation": "A debut feature about the ferry crew's night shifts.",
+          "photo": "https://www.example.com/nominees/harbor-lights.jpg",
+          "page": "https://www.example.com/nominees/harbor-lights"
+        },
+        {
+          "name": "Salt and Steel",
+          "category": "Best Original Score",
+          "citation": "A score for strings and field recordings from the boatyard.",
+          "photo": "https://www.example.com/nominees/salt-and-steel.jpg",
+          "page": "https://www.example.com/nominees/salt-and-steel"
+        }
+      ]
+    },
     {
       "key": "categories",
       "tool": "find_award_categories",
       "title": "Award categories",
       "noun": "category",
-      "description": "The award's categories, with what each recognizes, who can enter, the fee and the closing date.",
-      "ask": "Which categories can a first-time director enter?",
+      "description": "The award's categories, with what each recognizes and when it is announced.",
+      "ask": "What does the Best Original Score category recognize?",
       "layout": "list",
       "columns": [
         {
@@ -86,64 +162,43 @@
           "example": "Film"
         },
         {
-          "key": "deadline",
-          "label": "Entry deadline",
-          "type": "date",
-          "example": "2027-01-31"
-        },
-        {
-          "key": "entry_fee",
-          "label": "Entry fee",
-          "type": "number",
-          "example": "45"
-        },
-        {
-          "key": "eligibility",
-          "label": "Who can enter",
-          "type": "longtext",
-          "search": true,
-          "example": "Documentaries completed after 1 January 2026, any length."
-        },
-        {
           "key": "about",
           "label": "About it",
           "type": "longtext",
           "search": true,
           "example": "Judged on storytelling, craft and subject by a panel of documentary makers."
+        },
+        {
+          "key": "announced",
+          "label": "Announced on",
+          "type": "date",
+          "example": "2027-03-14"
         }
       ],
       "sample": [
         {
           "name": "Best Documentary",
           "section": "Film",
-          "deadline": "2027-01-31",
-          "entry_fee": "45",
-          "eligibility": "Documentaries completed after 1 January 2026, any length.",
-          "about": "Judged on storytelling, craft and subject by a panel of documentary makers."
+          "about": "Judged on storytelling, craft and subject by a panel of documentary makers.",
+          "announced": "2027-03-14"
         },
         {
           "name": "Best First Film",
           "section": "Film",
-          "deadline": "2027-01-31",
-          "entry_fee": "25",
-          "eligibility": "A first completed work by a director based in the harbor region.",
-          "about": "Open to first-time directors; the jury watches every entry in full."
+          "about": "A first completed work by a director based in the harbor region.",
+          "announced": "2027-03-14"
         },
         {
           "name": "Best Original Score",
           "section": "Music",
-          "deadline": "2027-02-14",
-          "entry_fee": "30",
-          "eligibility": "Scores written for a film or series released in 2026.",
-          "about": "Composers may enter two works; the shortlist is played at the ceremony."
+          "about": "Scores written for a film or series released in the year of the award.",
+          "announced": "2027-03-14"
         },
         {
           "name": "Community Honor",
           "section": "Community",
-          "deadline": "2027-03-01",
-          "entry_fee": "0",
-          "eligibility": "Nominations by anyone, for a person or group in the harbor region.",
-          "about": "Free to enter; decided by a public vote and announced on the night."
+          "about": "For a person or group in the harbor region, decided by a public vote.",
+          "announced": "2027-03-15"
         }
       ]
     },
@@ -224,41 +279,15 @@
     }
   ],
   "menuTitles": {
-    "lookup": "Check an entry",
-    "request": "Submit an entry",
-    "status": "Entry status"
+    "lookup": "Ceremony seats",
+    "request": "Request seats",
+    "status": "Seat status"
   },
   "rules": [
-    "Winners and nominees are only those the organization has published; never predict or hint at results.",
-    "Entry deadlines and fees are as the organization lists them; the organization confirms every entry it accepts."
+    "Never rank nominees or call one a favorite; present them as the organization lists them.",
+    "Seats are requested, not booked or paid: the box office confirms each one and takes payment itself."
   ],
   "forms": [
-    {
-      "key": "request_ceremony_seats",
-      "title": "Ceremony seats",
-      "when": "When someone wants seats or a table for the awards ceremony or gala night.",
-      "fields": [
-        {
-          "key": "night",
-          "label": "Which night",
-          "type": "select",
-          "options": ["Awards night", "Gala dinner", "Either"],
-          "required": true
-        },
-        {
-          "key": "guests",
-          "label": "How many seats",
-          "type": "number",
-          "required": true
-        },
-        {
-          "key": "occasion",
-          "label": "Anything we should know",
-          "type": "textarea"
-        }
-      ],
-      "done": "The box office replies with the seats and how to pay for them."
-    },
     {
       "key": "send_sponsorship_enquiry",
       "title": "Sponsorship enquiry",
