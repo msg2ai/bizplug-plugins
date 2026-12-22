@@ -4,7 +4,7 @@
  * the same way. A figure is only ever the source's own: without an answer from it there is none.
  */
 
-export const MARKET_DISPLAYS = ["number", "trend", "bars", "spread"] as const;
+export const MARKET_DISPLAYS = ["number", "trend", "bars", "spread", "standings"] as const;
 export type MarketDisplay = (typeof MARKET_DISPLAYS)[number];
 export type MarketShape = "yes_no" | "one_of" | "range" | "levels" | "several";
 
@@ -53,7 +53,8 @@ export type ShownMarket = {
   single?: boolean;
   /** The name of the one answer the business chose of several: what the figure is about. */
   answer?: string;
-  outcomes?: { name: string; chance: number | null; result?: "yes" | "no" }[];
+  /** `change` (standings): the points the answer's chance moved in a day, for the answers that lead. */
+  outcomes?: { name: string; chance: number | null; result?: "yes" | "no"; change?: number }[];
   /** How many answers the source has beside `outcomes`. */
   more?: number;
   /** spread: every band, in order. */
@@ -72,13 +73,18 @@ export type ShownMarket = {
 export const MARKET_KEEP_DAYS = 7;
 export const MARKET_TREND_DAYS = 30;
 const SHOWN = 6;
+/** standings: the answers ranked, and how many of them say how far they moved in a day (one read of the source each). */
+export const MARKET_STANDINGS = 10;
+export const MARKET_STANDING_MOVES = 5;
 const DAY = 86_400_000;
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 /** The ways a market can be drawn, the best first. `one`: the business shows one of its answers only. */
 export function marketDisplays(shape: MarketShape, one = false): MarketDisplay[] {
   if (shape === "yes_no" || one) return ["number", "trend"];
-  return shape === "range" ? ["spread", "bars"] : ["bars", "trend"];
+  if (shape === "range") return ["spread", "bars"];
+  // Standings rank a field of contenders (the nominees of an award): not for levels, which are one scale.
+  return shape === "levels" ? ["bars", "trend"] : ["bars", "standings", "trend"];
 }
 
 /** The answer the figure is about. Of levels ("above 3%", "above 3.5%"), the last one still more likely than not. */
@@ -95,13 +101,23 @@ export function marketLead(m: SourceMarket, answer?: string): SourceMarket["outc
 /** The outcome whose days are needed to draw the row, when it is drawn as a trend. */
 export const trendOutcome = (row: MarketRow, m: SourceMarket) => (displayOf(row, m) === "trend" && m.status !== "settled" ? marketLead(m, row.answer)?.id : undefined);
 
+const ranked = (m: SourceMarket) => [...m.outcomes].sort((a, b) => (b.chance ?? -1) - (a.chance ?? -1));
+/** The outcomes whose days are needed to say how far each moved in a day, when the row is drawn as standings. */
+export const standingMoves = (row: MarketRow, m: SourceMarket): string[] => (displayOf(row, m) === "standings" && m.status === "open" ? ranked(m).slice(0, MARKET_STANDING_MOVES).map((o) => o.id) : []);
+/** The points a chance moved since the last day's figure at least 18 hours old; undefined without one. */
+function dayChange(points: MarketPoint[], chance: number | null, now: number): number | undefined {
+  if (chance === null) return undefined;
+  const before = [...points].reverse().find((p) => now - Date.parse(p.at) >= 0.75 * DAY);
+  return before ? Math.round(chance * 100) - Math.round(before.chance * 100) : undefined;
+}
+
 function displayOf(row: MarketRow, m: SourceMarket): MarketDisplay {
   const fits = marketDisplays(m.shape, Boolean(row.answer && m.outcomes.some((o) => o.id === row.answer)));
   return fits.includes(row.display as MarketDisplay) ? (row.display as MarketDisplay) : fits[0];
 }
 
 /** One row as the card draws it; null once a settled market's time is over. `m` null: the source did not answer. */
-export function shownMarket(row: MarketRow, m: SourceMarket | null, points: MarketPoint[] = [], now = Date.now()): ShownMarket | null {
+export function shownMarket(row: MarketRow, m: SourceMarket | null, points: MarketPoint[] = [], now = Date.now(), days: Record<string, MarketPoint[]> = {}): ShownMarket | null {
   const words = { why: row.why ?? "", button: row.button ?? "" };
   if (!m) return { title: row.title || "Market", ...words, unavailable: true };
   if (m.status === "settled" && (/^remove/i.test(row.after ?? "") || now - Date.parse(m.settled_at ?? m.closes_at) > MARKET_KEEP_DAYS * DAY)) return null;
@@ -109,15 +125,19 @@ export function shownMarket(row: MarketRow, m: SourceMarket | null, points: Mark
   const single = Boolean(one) || m.outcomes.length === 1;
   const lead = marketLead(m, row.answer);
   const display = displayOf(row, m);
-  const short = (o: SourceMarket["outcomes"][number]) => ({ name: o.name, chance: o.chance === null ? null : round(o.chance), ...(o.result ? { result: o.result } : {}) });
+  const short = (o: SourceMarket["outcomes"][number]) => {
+    const change = display === "standings" && days[o.id] ? dayChange(days[o.id], o.chance, now) : undefined;
+    return { name: o.name, chance: o.chance === null ? null : round(o.chance), ...(o.result ? { result: o.result } : {}), ...(change === undefined ? {} : { change }) };
+  };
+  const most = display === "standings" ? MARKET_STANDINGS : SHOWN;
 
   let some = single ? [] : m.outcomes;
-  if (some.length > SHOWN) {
+  if (some.length > most) {
     if (m.shape === "levels" || m.shape === "range") {
       // In their own order, around the one that leads.
       const at = Math.max(0, Math.min(some.indexOf(lead!) - SHOWN / 2 + 1, some.length - SHOWN));
       some = some.slice(at, at + SHOWN);
-    } else some = [...some].sort((a, b) => (b.chance ?? -1) - (a.chance ?? -1)).slice(0, SHOWN);
+    } else some = ranked(m).slice(0, most);
   } else if (!single && m.shape !== "levels" && m.shape !== "range") some = [...some].sort((a, b) => (b.chance ?? -1) - (a.chance ?? -1));
 
   const guess = /^yes/i.test(row.guess ?? "") && m.status === "open" ? (!single && (m.shape === "one_of" || m.shape === "range") ? ("pick" as const) : ("yes_no" as const)) : undefined;

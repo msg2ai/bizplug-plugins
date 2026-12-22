@@ -118,6 +118,22 @@
           "help": "ISO code for the prices in the other files."
         },
         {
+          "key": "check_in_time",
+          "label": "Check-in time",
+          "required": false,
+          "type": "text",
+          "example": "4:00 PM",
+          "help": "Optional, from plugin version 0.180.0: the time guests can check in, as you write it. Plan my stay's arrival day says \"Check in from\" this time. Leave empty to say only \"Check in\"."
+        },
+        {
+          "key": "check_out_time",
+          "label": "Checkout time",
+          "required": false,
+          "type": "text",
+          "example": "10:00 AM",
+          "help": "Optional, from plugin version 0.180.0: the time guests check out by. Plan my stay's departure day says \"Check out by\" this time. Leave empty to say only \"Check out\"."
+        },
+        {
           "key": "picks_title",
           "label": "Name for your local picks",
           "required": false,
@@ -625,7 +641,7 @@
           "required": false,
           "type": "number",
           "example": "",
-          "help": "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8."
+          "help": "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. From version 0.180.0, Plan my stay plans 3 hours or more as half a day (the morning through lunch, or lunch through the afternoon) and 6 or more as most of the day."
         },
         {
           "key": "lat",

@@ -482,7 +482,7 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .cd.in,.cal.hc .cd.in{background:var(--glow);border-color:var(--a2)}
 .cd.start,.cd.end{color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));border-color:transparent}
 .cd.start small,.cd.end small{color:var(--ink);opacity:.8}
-.cd.blank{visibility:hidden}
+.cd.blank{visibility:hidden}.cd.wait{opacity:.55;cursor:default}.stay .stst{height:18px;line-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .guest{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
 .guest:first-of-type{border-top:0}
 .guest .qty{margin:0}
@@ -851,6 +851,7 @@ function receive(sc) {
     if (sc.view === "availability" && sc.availability) { state.f.start = sc.availability.start || state.f.start; state.f.end = sc.availability.end || ""; state.f.guests = String(sc.availability.guests || ""); if (sc.availability.stay) guestsFrom(sc.availability.stay.query); }
     // 0.149.0: a plan or a match says who it is for and, once dates are given, which.
     if ((sc.view === "plan" || sc.view === "match") && trip1() && sc[sc.view]) { const d = sc[sc.view]; guestsFrom(d.party); if (d.start) { state.f.start = d.start; state.f.end = d.end; } state.moreHomes = false; if (d.where) setHome(d.where.home ? d.where.home.id : "none"); }
+    if (sc.view === "sent" || sc.view === "whatsapp") { months.clear(); ahead = null; }
     if (sc.view === "sent" && trip1()) state.fe = null;
     if (sc.view === "forms" && sc.forms) state.formSel = sc.forms.open || "";
     if (sc.view === "slots" && sc.slots) { state.f.date = sc.slots.date; if (sc.slots.service) state.f.what = sc.slots.service.id; }
@@ -1026,7 +1027,7 @@ function mountActivity() {
       files: ACT_FILES[a.id] || {},
       call: async (tool, args) => {
         try {
-          const sc = pickStructured(await oa().callTool("activity_step", { activity: a.id, tool, input: args || {} }));
+          const sc = pickStructured(await callHost("activity_step", { activity: a.id, tool, input: args || {} }));
           return (sc && sc.activityStep) || { error: "That did not run." };
         } catch (e) {
           return { error: (e && e.message) || "That did not run." };
@@ -1052,17 +1053,53 @@ function openLink(href, back) {
   if (oa() && oa().openExternal) oa().openExternal(back ? { href } : { href, redirectUrl: false });
   else window.open(href, "_blank", "noopener");
 }
+// 0.176.0 (hostOnce): what the host sends the card is drawn once. ChatGPT sends the card's first output again with every
+// change of its globals, and may pass on the results of the card's own calls as well, before or after callTool returns.
+// Up to 0.175.0 only the last output was remembered (state.hostOut), so after one of the card's own results was passed on
+// the first output looked new again and took the place of the screen the customer was on. Now every output and every
+// result of the card's own calls is remembered, and one that comes while a call runs waits until it is known whose it is.
+const seenOut = new Set();
+let hostCalls = 0, heldOut = null;
+// The same text for the same result, whatever order the host kept its keys in.
+const outKey = (x) => { try { return JSON.stringify(x, (k, o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.keys(o).sort().reduce((r, i) => { r[i] = o[i]; return r; }, {}) : o)); } catch (e) { return ""; } };
+async function callHost(tool, args) {
+  hostCalls++;
+  try {
+    const res = await oa().callTool(tool, args);
+    const sc = res && (res.structuredContent || (res.result && typeof res.result === "object" && res.result.structuredContent));
+    if (sc) seenOut.add(outKey(sc));
+    return res;
+  } finally {
+    hostCalls--;
+    // After the caller has drawn its own answer.
+    if (!hostCalls && heldOut) setTimeout(() => { const o = heldOut; if (hostCalls || !o) return; heldOut = null; hostOutput(o); }, 0);
+  }
+}
+/** An output from the host. False when it is not drawn: one the card already had, or one held while a call runs. */
+function hostOutput(sc) {
+  if (!sc || typeof sc !== "object") return false;
+  const k = outKey(sc);
+  if (p().hostOnce) {
+    if (seenOut.has(k)) return false;
+    if (hostCalls) { heldOut = sc; return false; }
+    // Drawing may change what it is given, and the host may send the same object again.
+    sc = JSON.parse(JSON.stringify(sc));
+  }
+  seenOut.add(k);
+  fromChat(sc); receive(sc); firstScreen();
+  return true;
+}
 // 0.67.0: a tool that sends the customer's details takes a required confirmed. The card's first call is the preview,
 // so it says confirmed: false itself: a host that checks the arguments against the tool's schema (ChatGPT does) refuses
 // a call without it before it reaches BizPlug. Sent where the plugin has the step and the call carries an email (what
 // the server's rule goes by); for any other tool that asks for it, the refused call is made once more with it.
 async function callFirst(tool, a) {
   if (p().confirmSend && a.confirmed === undefined && a.email !== undefined) a.confirmed = false;
-  try { return await oa().callTool(tool, a); }
+  try { return await callHost(tool, a); }
   catch (e) {
     const m = String((e && e.message) || "");
     if (a.confirmed !== undefined || !/confirmed/i.test(m) || !/required|missing/i.test(m)) throw e;
-    return oa().callTool(tool, Object.assign({}, a, { confirmed: false }));
+    return callHost(tool, Object.assign({}, a, { confirmed: false }));
   }
 }
 async function run(tool, args, fallbackPrompt, onNone) {
@@ -1072,6 +1109,12 @@ async function run(tool, args, fallbackPrompt, onNone) {
   // screen before it showing, and tappable, until the answer comes. Where it came from is kept for a failed call.
   const opening = Boolean(state.tabTap && p().tabLoading);
   if (opening) { if (state.view !== "opening") state.openFrom = { v: state.view, hist: state.hist.slice() }; state.openTitle = state.tabTap.title || ""; state.view = "opening"; }
+  // 0.176.0 (steadyStay): an answer of the booking screen counts only while nothing newer was asked there (stayNo), and
+  // one that comes after the customer went to another screen is kept for when they come back, without taking them there.
+  const steady = isStayLookup(tool), no = steady ? ++stayNo : 0, turn = ++runNo, at = state.runAt || state.view;
+  state.runAt = "";
+  // This call already carries the party as it is now.
+  if (steady && stayTimer) { clearTimeout(stayTimer); stayTimer = null; }
   const leaveOpening = () => { if (opening && state.view === "opening") { const f = state.openFrom || { v: "menu", hist: [] }; state.view = f.v; state.hist = f.hist; } };
   state.busy = true; state.error = ""; render();
   let answered = false;
@@ -1079,12 +1122,24 @@ async function run(tool, args, fallbackPrompt, onNone) {
     const raw = await callFirst(tool, withLang(Object.assign({}, biz(), args)));
     answered = true;
     const sc = pickStructured(raw);
+    if (steady && (no !== stayNo || turn !== runNo || state.view !== at)) {
+      if (no === stayNo && sc && sc.view === "availability" && sc.availability) { state.data.availability = sc.availability; keepMonth(); }
+      if (turn === runNo) { state.busy = false; render(); }
+      return;
+    }
     state.busy = false;
     // 0.171.0: the card's own result, so the same one sent on by the host does not end the request flow (fromChat).
     if (sc) { try { state.ownOut = JSON.stringify(sc); } catch (e) {} receive(sc); } else if (onNone) onNone(); else ask(fallbackPrompt);
     // An answer without a screen of its own (the menu again) goes back to where the tab was tapped.
     if (opening && state.view === "opening") { leaveOpening(); render(); }
+    if (steady) { keepMonth(); nextMonthSoon(); }
   } catch (e) {
+    // A late answer that failed says nothing on the screen the customer is on now.
+    if (steady && (no !== stayNo || turn !== runNo || state.view !== at)) {
+      if (!(e && e.toolResult)) crashReport(answered ? "error" : "call", e, { tool });
+      if (turn === runNo) { state.busy = false; render(); }
+      return;
+    }
     state.busy = false;
     leaveOpening();
     // The tool's own answer (toolResult) is not a crash. A call that did not go through is reported as that, and
@@ -1292,7 +1347,7 @@ async function chooseBiz(name) {
   if (!slug || !contact) { state.error = "Type the name of the business."; render(); return; }
   state.busy = true; state.error = ""; render();
   try {
-    const sc = pickStructured(await oa().callTool(contact.tool, { business: slug }));
+    const sc = pickStructured(await callHost(contact.tool, { business: slug }));
     if (!sc || !sc.business) throw new Error("none");
     if (sc.plugin) { state.plugin = sc.plugin; state.options = sc.options || state.options; }
     state.business = sc.business; state.bizName = (sc.plugin && sc.plugin.businessName) || (sc.contact && sc.contact.name) || slug;
@@ -1848,10 +1903,156 @@ function stayArgsOf(q, over) {
 }
 // 0.29.0: the screen's mode, from the result: by the night (a hotel), by the day, or one date.
 const staySpan = () => (((state.data.availability || {}).stay || {}).span) || "nights";
-function stayAsk(over) {
-  const lookup = opt("lookup"), q = stayQ(), a = stayArgsOf(q, over), sp = staySpan();
+function stayCallArgs(q, over) {
+  const a = stayArgsOf(q, over), sp = staySpan();
   if (sp === "single" && a.start) delete a.end;
   if (sp !== "nights") delete a.rooms;
+  return a;
+}
+// ---- 0.176.0 (steadyStay): the month tapped shows at once, its nights as they arrive; a month seen in the last minutes
+// shows without a new request, and the month after the one shown is asked for ahead. Only months without dates are
+// kept: a stay with its dates is always asked for, and the booking tool checks it again. ----
+let stayNo = 0, runNo = 0, aheadT = 0;
+const MONTH_KEEP = 180000;
+// By what was asked (month, party, language): { at, sc } once answered, { wait } while it is asked for.
+const months = new Map();
+const isStayLookup = (tool) => Boolean(p().steadyStay && p().stayCal && inCard() && tool && (opt("lookup") || {}).tool === tool);
+const monthArgs = (month) => stayCallArgs(stayQ(), { month: month });
+const monthKey = (a) => JSON.stringify(Object.keys(a).sort().map((k) => [k, a[k]]).concat([["language", curLang()]]));
+const keptMonth = (key) => { const m = months.get(key); return m && m.sc && Date.now() - m.at < MONTH_KEEP ? m.sc : null; };
+/** The month on the screen, kept when it was asked for without dates. */
+function keepMonth() {
+  const av = state.data.availability, s = av && av.stay;
+  if (!s || s.waiting || !s.calendar || !s.calendar.month || !s.query || s.query.start) return;
+  // Kept under who the server answered for, which is not always who is chosen by now.
+  const q = Object.assign({}, stayQ(), { adults: s.query.adults, children: s.query.children, rooms: s.query.rooms });
+  months.set(monthKey(stayCallArgs(q, { month: s.calendar.month })), { at: Date.now(), sc: { view: "availability", availability: av } });
+}
+// ---- 0.177.0 (monthsAhead): this month and the next twelve, for every home, loaded once behind the screen
+// (stay-booking.ts homesAhead). Any month and any party is drawn from them without a request, for as long as a month is
+// kept. A booking door or a booking system sends none (aheadNone): its months are asked for one by one, as in 0.176.0. ----
+let ahead = null, aheadNone = "";
+const aheadFor = () => state.business + "|" + curLang();
+const aheadNow = () => (p().monthsAhead && ahead && ahead.key === aheadFor() && Date.now() - ahead.at < MONTH_KEEP ? ahead.d : null);
+const wantAhead = () => Boolean(p().monthsAhead && homeCal((state.data.availability || {}).stay || {}) && !aheadNow() && aheadNone !== aheadFor());
+/** Takes the months to come out of an answer, so they are not drawn or kept with it. */
+function takeAhead(sc) {
+  const s = sc.availability.stay, d = s.ahead;
+  if (d && Array.isArray(d.homes) && d.homes.length) { ahead = { key: aheadFor(), at: Date.now(), d: d }; delete s.ahead; } else aheadNone = aheadFor();
+}
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+const monthBy = (month, n) => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + n, 1)).toISOString().slice(0, 7);
+/** The homes that count for the party chosen, by the server's rules: its size, and with a dog those that take one. */
+function aheadHomes(d) {
+  const q = stayQ(), each = Math.ceil((q.adults + q.children) / Math.max(1, q.rooms || 1)), dogs = trip1() && q.dogs && !d.dogsTaken;
+  return d.homes.filter((h) => (!h.max || h.max >= each) && (!dogs || h.dogs));
+}
+/** A month for the party chosen, as the server would answer it; null when it has to be asked. */
+function aheadMonth(month) {
+  const d = aheadNow(), av = state.data.availability, s = av && av.stay;
+  if (!d || !s || month < d.from.slice(0, 7) || month > d.to) return null;
+  const fit = aheadHomes(d), q = stayQ(), today = s.today || isoDay(new Date());
+  // No home for the party: what to say about that is the server's.
+  if (!fit.length) return null;
+  const at = dayDiff(d.from, month + "-01"), n = dayDiff(month + "-01", monthBy(month, 1) + "-01");
+  const homes = fit.map((h) => ({ id: h.id, name: h.name, free: h.free.slice(at, at + n).map((x) => (x < 0 ? null : d.prices[x])) }));
+  const days = Array.from({ length: n }, (_, i) => {
+    const date = month + "-" + String(i + 1).padStart(2, "0"), own = homes.filter((h) => h.free[i] !== null)[0];
+    return { date: date, state: date < today ? "past" : own ? "open" : "soldout", from: own && date >= today && !d.pricesByHome ? own.free[i] : null };
+  });
+  const query = Object.assign({}, s.query, { start: "", end: "", nights: 0, month: month, adults: q.adults, children: q.children, rooms: q.rooms }, trip1() ? { dogs: q.dogs } : {});
+  const stay = Object.assign({}, s, { query: query, problem: null, rooms: [], soldOut: [], tooSmall: d.homes.filter((h) => fit.indexOf(h) < 0).map((h) => h.name), noDogs: [], homes: homes, pricesByHome: d.pricesByHome,
+    dogsTaken: trip1() && q.dogs && d.dogsTaken ? d.dogsTaken : null, calendar: { month: month, days: days, prev: month > today.slice(0, 7) ? monthBy(month, -1) : null, next: monthBy(month, 1) } });
+  delete stay.waiting;
+  return { view: "availability", availability: Object.assign({}, av, { when: month, start: "", end: "", guests: q.adults + q.children, options: [], stay: stay }) };
+}
+/** The month without asking: from the months loaded ahead, else one seen in the last minutes. */
+const readyMonth = (month, key) => aheadMonth(month) || keptMonth(key || monthKey(monthArgs(month)));
+/**
+ * Under a month with nothing free: a button to the next month with a free night, for the home on view or any of them.
+ * Only from months that are loaded, one after the other, so it never skips one it does not know.
+ */
+function nextFree(s, id) {
+  if (!p().monthsAhead || s.waiting || state.busy || stayQ().start || homeDays(s, id).some((d) => d.state === "open")) return "";
+  const from = s.calendar.month, d = aheadNow(), last = d ? d.to : monthBy(from, 12), today = s.today || isoDay(new Date());
+  let m = from;
+  while (m < last) {
+    m = monthBy(m, 1);
+    const sc = readyMonth(m);
+    if (!sc) return "";
+    const st = sc.availability.stay, own = id ? (st.homes || []).filter((h) => h.id === id)[0] : null;
+    if (id && !own) return "";
+    if (st.calendar.days.some((x, i) => x.date >= today && (own ? own.free[i] !== null && own.free[i] !== undefined : x.state === "open")))
+      return '<div class="actions"><button class="btn" data-smonth="' + esc(m) + '" data-shome="' + esc(id) + '">' + esc(fill("Next free: {month}", { month: monthWords(m) })) + "</button></div>";
+  }
+  return d && from < last ? '<div class="note">' + esc(fill("Nothing is free up to {month}.", { month: monthWords(last) })) + "</div>" : "";
+}
+const monthWords = (m) => tr(MONTHS[Number(m.slice(5)) - 1]) + " " + m.slice(0, 4);
+function askMonth(key, a, more) {
+  const m = months.get(key);
+  if (m && m.wait) return m.wait;
+  if (months.size > 40) months.clear();
+  const wait = callFirst(opt("lookup").tool, withLang(Object.assign({}, biz(), a, more ? { ahead: true } : {}))).then((raw) => {
+    const sc = pickStructured(raw);
+    if (!sc || !sc.availability || !sc.availability.stay) throw new Error("That did not run.");
+    if (more) takeAhead(sc);
+    if (months.get(key) === mine) months.set(key, { at: Date.now(), sc: sc });
+    return sc;
+  }).catch((e) => { if (months.get(key) === mine) months.delete(key); throw e; });
+  const mine = { wait: wait };
+  months.set(key, mine);
+  return wait;
+}
+/** A month's answer on the booking screen, with a check-in that waits for its check-out still chosen. */
+function putMonth(sc) {
+  const q = stayQ(), av = sc.availability;
+  state.sqKeep = q.start && !q.end ? q.start : "";
+  // A copy, so what is chosen on it (stayQ) starts afresh each time the month is shown.
+  state.data.availability = Object.assign({}, av, { stay: Object.assign({}, av.stay) });
+  stayQ();
+}
+/** The month's own grid before its nights are known: the days, none of them to tap. */
+function waitingMonth(month) {
+  const av = state.data.availability, s = av.stay, now = stayQ(), y = Number(month.slice(0, 4)), m = Number(month.slice(5));
+  const by = (n) => new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7), today = s.today || isoDay(new Date());
+  const days = Array.from({ length: new Date(Date.UTC(y, m, 0)).getUTCDate() }, (x, i) => { const d = month + "-" + String(i + 1).padStart(2, "0"); return { date: d, state: d < today ? "past" : "wait", from: null }; });
+  return { availability: Object.assign({}, av, { stay: Object.assign({}, s, { waiting: true, problem: "", dogsTaken: null, rooms: [], query: Object.assign({}, s.query, { start: "", end: "", nights: 0, month: month, adults: now.adults, children: now.children, rooms: now.rooms }),
+    homes: s.homes && s.homes.map((h) => Object.assign({}, h, { free: [] })), calendar: { month: month, days: days, prev: month > today.slice(0, 7) ? by(-1) : null, next: by(1) } }) }) };
+}
+function nextMonthSoon() {
+  clearTimeout(aheadT);
+  aheadT = setTimeout(() => {
+    const s = (state.data.availability || {}).stay;
+    if (state.view !== "availability" || !s || s.waiting || state.busy || stayTimer || !s.calendar || !s.calendar.next || (s.query || {}).start || stayQ().end) return;
+    const a = monthArgs(s.calendar.next), key = monthKey(a), more = wantAhead();
+    // 0.177.0 (monthsAhead): the months to come arrive with it; a month still waiting, or one with nothing free, is then drawn again.
+    if (more) askMonth(key, a, true).then(() => {
+      const now = (state.data.availability || {}).stay;
+      if (state.view !== "availability" || !aheadNow() || !now || !now.calendar || (now.query || {}).start || stayQ().end) return;
+      if (now.waiting) showMonth(now.calendar.month); else if (!state.busy && !stayTimer && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "") && !document.querySelector("#app .cd.open")) render();
+    }, () => {});
+    else if (!readyMonth(s.calendar.next, key)) askMonth(key, a).catch(() => {});
+  }, 300);
+}
+/** Shows a month: at once when it is kept, else its empty grid (unless it is the one on view) until the answer. */
+function showMonth(month) {
+  save();
+  const here = state.view === "availability", a = monthArgs(month), key = monthKey(a), no = ++stayNo, turn = here ? ++runNo : -1, kept = readyMonth(month, key), was = (state.data.availability || {}).stay || {};
+  if (here) state.error = "";
+  if (kept) { putMonth(kept); if (here) state.busy = false; render(); nextMonthSoon(); return; }
+  // The last month that did load, to go back to when this one does not.
+  if (!was.waiting) state.monthBack = state.data.availability;
+  if ((was.calendar || {}).month !== month || (was.query || {}).start) putMonth(waitingMonth(month));
+  if (here) state.busy = true;
+  render();
+  const done = (fn) => { if (no !== stayNo) { if (turn === runNo && state.busy) { state.busy = false; render(); } return; } if (turn === runNo) state.busy = false; fn(); render(); nextMonthSoon(); };
+  askMonth(key, a).then((sc) => done(() => putMonth(sc)), (e) => {
+    if (!(e && e.toolResult)) crashReport("call", e, { tool: opt("lookup").tool });
+    done(() => { if (state.monthBack) putMonth({ availability: state.monthBack }); if (state.view === "availability") state.error = (e && e.message) || "That did not run."; });
+  });
+}
+function stayAsk(over) {
+  const lookup = opt("lookup"), q = stayQ(), a = stayCallArgs(q, over), sp = staySpan();
   const party = sp === "days" ? q.adults + (q.adults === 1 ? " person" : " people") : q.adults + " adults" + (q.children ? ", " + q.children + " children" : "") + (q.rooms > 1 && sp === "nights" ? ", " + q.rooms + " rooms" : "");
   const ask = !a.start ? "Show me which " + (sp === "nights" ? "nights" : "days") + " are free in " + monthName(a.month) + "."
     : sp === "single" ? "What is available on " + a.start + " for " + party + "?"
@@ -1860,7 +2061,23 @@ function stayAsk(over) {
   run(lookup && lookup.tool, a, ask);
 }
 let stayTimer = null;
-function stayAskSoon() { if (stayTimer) clearTimeout(stayTimer); stayTimer = setTimeout(() => { stayTimer = null; if (stayQ().start && stayQ().end) stayAsk(); else render(); }, 400); }
+function stayAskSoon() {
+  if (stayTimer) clearTimeout(stayTimer);
+  const steady = isStayLookup((opt("lookup") || {}).tool);
+  // 0.176.0 (steadyStay): what was asked for the party before is not drawn any more, so it cannot put the count back.
+  if (steady) stayNo++;
+  // 0.177.0 (monthsAhead): before the dates are chosen, the month for the new party is drawn at once from what is loaded.
+  if (steady && p().monthsAhead && !(stayQ().start && stayQ().end) && aheadMonth(stayQ().month)) { stayTimer = null; showMonth(stayQ().month); return; }
+  stayTimer = setTimeout(() => {
+    stayTimer = null;
+    if (steady) {
+      const q = stayQ();
+      if (q.start && q.end) { state.runAt = "availability"; stayAsk(); } else showMonth(q.month);
+      return;
+    }
+    if (stayQ().start && stayQ().end) stayAsk(); else render();
+  }, 400);
+}
 // What the screen calls things, by mode.
 function stayWords(sp) {
   // "vehicle class" -> "Vehicle classes", "ticket" -> "Tickets"; a noun with a choice in it ("desk, room or office") -> "Options".
@@ -1883,6 +2100,7 @@ function homeDays(s, id) {
   return days.map((d, i) => {
     const own = id ? list[0] : null, free = open(own, i) && d.state !== "past" && d.state !== "closed";
     const ends = Boolean(q.start && !q.end && d.date > q.start) && (list.length ? list : [null]).some((h) => days.every((x, j) => j >= i || x.date < q.start || open(h, j)));
+    if (d.state === "wait") return { date: d.date, state: "wait", from: "", ends: false };
     return { date: d.date, state: d.state === "past" || d.state === "closed" ? d.state : free ? "open" : "soldout", from: free ? (own ? own.free[i] : d.from) : "", ends };
   });
 }
@@ -1896,6 +2114,8 @@ function homeGrid(s, id) {
       return '<button class="' + cls + '" data-sday="' + esc(d.date) + '" data-shome="' + esc(id) + '"' + (d.ends ? ' data-ends="1"' : "") + (d.state === "open" || d.ends ? "" : " disabled") + "><b>" + Number(d.date.slice(8)) + "</b>" + (d.state === "open" && d.from ? "<small>" + esc(String(d.from).replace(/\.00$/, "")) + "</small>" : d.state === "soldout" ? "<small>Full</small>" : "") + "</button>";
     }).join("") + "</div>";
 }
+// 0.176.0 (steadyStay): the line that says the screen is checking keeps its place when it is empty, so nothing below moves.
+const stayStatus = (t) => (p().steadyStay ? '<div class="note stst" role="status">' + (state.busy ? t : "") + "</div>" : state.busy ? '<div class="note">' + t + "</div>" : "");
 function stayScreen() {
   const s = state.data.availability.stay, q = stayQ(), pol = s.policies || {}, cal = s.calendar || { days: [] };
   const lookup = opt("lookup"), request = opt("request");
@@ -1907,7 +2127,7 @@ function stayScreen() {
   const first = cal.days.length ? new Date(cal.days[0].date + "T00:00:00Z").getUTCDay() : 0;
   const cells = DOW.map((d) => '<span class="dw">' + d + "</span>").join("") + Array.from({ length: first }, () => '<span class="cd blank"></span>').join("") +
     cal.days.map((d) => {
-      const out = sp !== "single" && q.start && !q.end && (sp === "days" ? d.date >= q.start : d.date > q.start) && d.state !== "past";
+      const out = sp !== "single" && q.start && !q.end && (sp === "days" ? d.date >= q.start : d.date > q.start) && d.state !== "past" && d.state !== "wait";
       const can = d.state === "open" || out;
       const cls = ["cd", d.state, d.date === q.start ? "start" : "", d.date === q.end ? "end" : "", q.start && q.end && d.date > q.start && d.date < q.end ? "in" : ""].join(" ");
       return '<button class="' + cls + '" data-sday="' + esc(d.date) + '"' + (can ? "" : " disabled") + "><b>" + Number(d.date.slice(8)) + "</b>" + (d.state === "open" && d.from ? "<small>" + esc(String(d.from).replace(/\.00$/, "")) + "</small>" : d.state === "soldout" ? "<small>Full</small>" : "") + "</button>";
@@ -1930,7 +2150,7 @@ function stayScreen() {
   const listed = hc && asked && !s.problem && !s.dogsTaken && s.rooms.length > 0;
   const calendar = !hc ? plainCalendar()
     : listed ? '<div class="sum"><div><b>' + esc(shortDay(q.start) + " – " + shortDay(q.end)) + "</b><span>" + n + " " + esc(tr(n === 1 ? "night" : "nights")) + '</span></div><button class="btn" style="margin-left:auto" data-act="newdates">Change dates</button></div>'
-    : "<h4>Dates</h4>" + homeGrid(s, own && !asked ? own.id : "") + '<div class="note"><span>' + esc(pickNote) + "</span>" + (!own || asked ? "<br><span>A day is open when at least one home is free.</span>" : "") + "</div>" +
+    : "<h4>Dates</h4>" + homeGrid(s, own && !asked ? own.id : "") + '<div class="note"><span>' + esc(pickNote) + "</span>" + (!own || asked ? "<br><span>A day is open when at least one home is free.</span>" : "") + "</div>" + nextFree(s, own && !asked ? own.id : "") +
       (q.start || own ? '<div class="actions">' + (q.start ? '<button class="link" data-act="newdates">Clear dates</button>' : "") + (own && !asked ? '<button class="link" data-act="everyhome">See all homes</button>' : "") + "</div>" : "");
   const focus = p().homeFocus && asked && !s.problem && state.homePick ? s.rooms.filter((r) => r.id === state.homePick)[0] : null;
   const shown = focus ? [focus] : (trip1() ? sortHomes(s.rooms) : s.rooms.slice()).sort((a, b) => (b.id === state.homePick) - (a.id === state.homePick));
@@ -1944,8 +2164,12 @@ function stayScreen() {
       const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(addonHref(r)) + '">' + esc(label) + "</button>" : "")
         : s.book === "request" ? '<button class="btn go" data-pick-stay="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-total="' + esc(r.total) + '">' + esc(label) + "</button>"
         : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
-      const chips = [r.view ? r.view + " view" : "", r.bed, r.max ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
-        (r.left != null && r.left <= 3 && !hc ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
+      // 0.179.0 (ratesDetails): a home reads here as in All property listings (listingBody), which already says how many it
+      // sleeps and what it offers, so those chips go. Drawn from the same listing (homeList): the look-up's answer has no
+      // amenities. A stay's extra (r.per) keeps its line of text.
+      const parts = homes && p().ratesDetails && !r.per;
+      const chips = [r.view ? r.view + " view" : "", r.bed, r.max && !parts ? "Up to " + r.max + " people" : ""].filter(Boolean).map((c) => '<span class="chip">' + esc(c) + "</span>").join("") +
+        (r.left != null && r.left <= 3 && !hc ? '<span class="chip left">Only ' + r.left + " left</span>" : "") + (parts ? [] : r.amenities || []).map((c) => '<span class="chip">' + esc(c) + "</span>").join("");
       const nights = w.breakdown && r.nightly && r.nightly.length > 1 ? "<details" + (focus ? " open" : "") + "><summary>" + esc(w.breakdown) + "</summary>" + r.nightly.map((n) => "<div><span>" + esc(shortDay(n.date)) + "</span><span>" + esc(n.rate) + "</span></div>").join("") + "</details>" : "";
       // 0.150.0 (homeCalendars): the home's own month, at its own prices, open on the first home; a booking that could
       // not be made says so on the home it was for.
@@ -1954,7 +2178,7 @@ function stayScreen() {
       // 0.106.0 (stayPictures): the home's or room's own picture on top; one that fails to load is taken away.
       const pic = r.image && /^https:\/\//.test(r.image) ? r.image : "";
       return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + (trip1() && !focus && s.rooms.length > 1 && r.id === s.rooms[0].id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
-        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + (s.book === "site" ? addonBox(r) : "") + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
+        (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (parts ? listingBody((p().homeList || []).filter((h) => h.id === r.id)[0] || { description: r.blurb, capacity: r.max, amenities: r.amenities }) : r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + (s.book === "site" ? addonBox(r) : "") + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
     const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + (trip1() && !focus && !s.problem && s.rooms.length > 1 ? sortChips() : "") + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
@@ -1973,10 +2197,10 @@ function stayScreen() {
     : picked && !focus && !(hc && asked) ? '<div class="note">Choose your dates for <b>' + esc(picked.name) + "</b>.</div>" : "";
   if (hc) {
     const top1 = state.error && shown.some((r) => r.id === state.bookTry) && listed ? "" : errLine();
-    return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + (missed ? "" : chosen) + calendar + (missed ? chosen : "") + (state.busy ? '<div class="note">Checking availability and prices…</div>' : "") + top1 +
+    return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + (missed ? "" : chosen) + calendar + (missed ? chosen : "") + stayStatus("Checking availability and prices…") + top1 +
       (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + rooms + party + policies + concierge + "</div>";
   }
-  return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + (state.busy ? '<div class="note">Checking ' + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…</div>" : "") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
+  return top(reqStep(1) || (lookup ? lookup.title : w.title)) + '<div class="stay">' + intro + chosen + (focus ? rooms : "") + calendar + party + stayStatus("Checking " + (sp === "nights" && !homes ? "rooms" : "availability") + " and prices…") + errLine() + (trip1() && state.error && q.start && q.end ? '<div class="actions"><button class="btn" data-act="stayretry">Try again</button></div>' : "") + (focus ? "" : rooms) + policies + concierge + "</div>";
 }
 function availabilityView() {
   const a = state.data.availability || { options: [] };
@@ -2814,6 +3038,8 @@ function planFormView() {
     (tripList().length ? '<div class="note">' + savedNote(tripList().length) + "</div>" : "") + errLine() +
     '<div class="actions">' + primary("Plan my stay", "cplan") + "</div></div>";
 }
+// 0.180.0 (\`paceCaps\`): the server's line when the guest picked no interests, drawn as text.
+const mixNote = (d) => (d.mix ? '<div class="note" style="margin-top:4px">' + esc(d.mix) + "</div>" : "");
 function planView() {
   const d = state.data.plan || { days: [], homes: [] };
   if (trip1() && d.where) return tripPlanView();
@@ -2824,7 +3050,7 @@ function planView() {
   const homes = (d.homes || []).map((h) => '<div class="it"><div class="nm"><b>' + esc(h.name) + "</b><b>" + esc(h.total) + '</b></div><div class="bl">' + esc(h.nights + " nights · " + h.nightly + " a night on average") + (h.capacity ? " · sleeps " + h.capacity : "") + "</div>" +
     '<div class="acts"><button class="btn go" data-cbook="' + esc(h.id) + '">Check availability & book</button></div></div>').join("");
   return top("Your stay · " + (d.party ? d.party.text : "")) + (d.sample ? '<div class="note">Sample data, not a real business.</div>' : "") +
-    '<div class="note" style="margin-top:4px">Built from ' + esc(possOf(hostName(d))) + " own picks. Weather and anything else " + esc(AI()) + " adds is its own.</div>" +
+    '<div class="note" style="margin-top:4px">Built from ' + esc(possOf(hostName(d))) + " own picks. Weather and anything else " + esc(AI()) + " adds is its own.</div>" + mixNote(d) +
     (d.days || []).map(day).join("") + (d.truncated ? '<div class="note">The plan shows the first days of your stay.</div>' : "") +
     ((d.rainy || []).length ? '<div class="ctrip"><b>If it rains</b><span>' + d.rainy.map((x) => esc(x.name)).join(", ") + "</span></div>" : "") +
     ((d.offers || []).length ? '<div class="qlabel" style="margin-top:14px">Guest offers</div>' + d.offers.map((x) => '<div class="coffer"><b>' + esc(x.name) + (x.offerDirect ? " · book-direct perk" : "") + "</b> " + esc(x.offer) + "</div>").join("") : "") +
@@ -3096,7 +3322,7 @@ function tripPlanView() {
     : '<div class="ctrip"><b>' + esc(fill(w.measured ? "Pick a {home} to get exact distances" : "Pick a {home} to plan your stay from it", W())) + "</b></div>";
   const go = h && h.fits ? '<div class="actions" style="margin-top:14px"><button class="primary" data-act="planreq">' + esc(fill(trip1().direct && opt("request") ? "Request {home} for {dates}" : "Book {home} for {dates}", { home: h.name, dates: spanText(d.start, d.end) })) + "</button></div>" : "";
   return top((h ? fill("Your stay at {home}", { home: h.name }) : tr("Your stay")) + " · " + who) + (d.sample ? '<div class="note">Sample data, not a real business.</div>' : "") + at + head +
-    '<div class="note" style="margin-top:4px">Built from ' + esc(possOf(hostName(d))) + " own picks. Weather and anything else " + esc(AI()) + " adds is its own.</div>" +
+    '<div class="note" style="margin-top:4px">Built from ' + esc(possOf(hostName(d))) + " own picks. Weather and anything else " + esc(AI()) + " adds is its own.</div>" + mixNote(d) +
     (h && w.exact ? '<div class="note" style="margin-top:4px">' + esc(fill("Distances from {home} are in a straight line.", { home: h.name })) + "</div>" : "") +
     (d.days || []).map(day).join("") + (d.truncated ? '<div class="note">The plan shows the first days of your stay.</div>' : "") + go +
     ((d.rainy || []).length ? '<div class="ctrip"><b>If it rains</b><span>' + d.rainy.map((x) => esc(x.name)).join(", ") + "</span></div>" : "") +
@@ -3714,7 +3940,7 @@ async function mrCall(args) {
   if (!o || !inCard()) { state.mr = { step: "email", message: "Open this in the card to use it: it cannot be done in the chat." }; state.view = "myreg"; render(); return; }
   state.busy = true; state.error = ""; render();
   try {
-    const sc = pickStructured(await oa().callTool(o.tool, Object.assign({}, biz(), args)));
+    const sc = pickStructured(await callHost(o.tool, Object.assign({}, biz(), args)));
     state.busy = false;
     if (sc && sc.myreg) state.mr = Object.assign({ edit: "" }, sc.myreg);
   } catch (e) {
@@ -3812,7 +4038,7 @@ async function mtTimesLoad() {
   state.mtTimes = null; state.f.mtslot = ""; state.mtDay = "";
   if (!inCard()) return;
   try {
-    const sc = pickStructured(await oa().callTool("get_meeting_times", Object.assign({}, biz())));
+    const sc = pickStructured(await callHost("get_meeting_times", Object.assign({}, biz())));
     state.mtTimes = (sc && sc.meetingTimes && sc.meetingTimes.items) || [];
   } catch (e) { state.mtTimes = []; }
   if (state.view === "mtgform") render();
@@ -3852,7 +4078,7 @@ async function mcCall(args, view) {
   state.busy = true; state.error = ""; render();
   let land = view || "mycal";
   try {
-    const sc = pickStructured(await oa().callTool(o.tool, Object.assign({}, biz(), args)));
+    const sc = pickStructured(await callHost(o.tool, Object.assign({}, biz(), args)));
     state.busy = false;
     if (sc && sc.mycal) { state.mc = sc.mycal; if (sc.mycal.step !== "open") { land = "mycal"; state.mcAtt = null; state.mcOne = null; } }
     if (sc && sc.attendees) state.mcAtt = sc.attendees;
@@ -4064,7 +4290,7 @@ const shown = (x, as) => {
   return String(x);
 };
 const canCall = () => Boolean(p().inCard && oa() && oa().callTool);
-async function acall(tool, args) { return pickStructured(await oa().callTool(tool, clean(args || {}))) || {}; }
+async function acall(tool, args) { return pickStructured(await callHost(tool, clean(args || {}))) || {}; }
 const picked = (it) => (it.pick ? acct.sel[it.pick.tool] || null : null);
 const withPick = (it, args) => { const s = picked(it); const o = Object.assign({}, it.args || {}, args || {}); if (it.pick && s) o[it.pick.arg] = s.value; return o; };
 async function busyDo(fn) {
@@ -4431,7 +4657,11 @@ function busyMark() {
   el.hidden = !state.busy;
   if (state.busy) el.querySelector("span").style.top = Math.max(14, Math.min((window.innerHeight || 600) - 50, tapY - 58)) + "px";
 }
+// 0.176.0 (hostOnce): in full screen each side scrolls itself, and drawing the card again put both back to their top.
+const paneTops = () => [".pane.l", ".pane.r"].map((x) => { const el = document.querySelector("#app>.split>" + x); return el ? el.scrollTop : 0; });
+const screenKey = () => [state.view, state.open, state.sel].join("|");
 function render() {
+  const tops = p().hostOnce ? paneTops() : null;
   busyMark();
   fitRoom();
   const t0 = p() && p().theme;
@@ -4477,6 +4707,8 @@ function render() {
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).
   // 0.141.0 (homeFocus): a new screen opens at its top, not at the point the last one was scrolled to (in full screen
   // the card scrolls itself; inline its frame is as tall as the card and this does nothing).
+  if (tops && (tops[0] || tops[1])) [".pane.l", ".pane.r"].forEach((x, i) => { const el = app.querySelector(".split>" + x); if (el && tops[i] && (i === 0 || (state.shownKey === screenKey() && (state.view === "availability" || state.shownData === state.data[state.view])))) el.scrollTop = tops[i]; });
+  state.shownKey = screenKey(); state.shownData = state.data[state.view];
   if (p() && p().homeFocus && state.view !== state.shownView) toTop();
   state.shownView = state.view;
   placeSheet(app.querySelector(".fly .sheet"));
@@ -4732,6 +4964,7 @@ function render() {
     const q = stayQ(); q.month = b.dataset.smonth;
     // A check-in waiting for its check-out is kept across the month change (stayQ); a whole stay is chosen again.
     state.sqKeep = q.start && !q.end ? q.start : "";
+    if (isStayLookup((lookup || {}).tool)) { q.start = state.sqKeep; q.end = ""; state.f.end = ""; showMonth(b.dataset.smonth); return; }
     stayAsk({ month: b.dataset.smonth });
   });
   // 0.151.0 (bookingSystems): an add-on turned on or off, or one more or fewer.
@@ -4813,7 +5046,12 @@ function render() {
   on("[data-item]", (b) => { state.sel = b.dataset.item; state.view = "item"; state.error = ""; render(); });
   on("[data-option]", (b) => { state.sel = b.dataset.option; state.view = "option"; state.error = ""; render(); });
   on("[data-guests]", (b) => { state.f.guests = b.dataset.guests; render(); });
-  on("[data-when]", (b) => guard(() => { const w = b.dataset.when.split("|"); state.f.start = w[0]; state.f.end = w[1]; const f = formFor(lookup); run(lookup.tool, f.args(), f.prompt()); }));
+  on("[data-when]", (b) => guard(() => { const w = b.dataset.when.split("|"); state.f.start = w[0]; state.f.end = w[1];
+    // 0.176.0 (steadyStay): on Plan my stay the dates are filled in and the form stays; before, the homes opened instead.
+    // Elsewhere the look-up goes with the whole party: as one number of guests, children came back as adults, and no dogs.
+    if (p().steadyStay && state.view === "planform") { state.error = ""; save(); render(); return; }
+    if (trip1() && isStayLookup(lookup.tool)) { runStay(); return; }
+    const f = formFor(lookup); run(lookup.tool, f.args(), f.prompt()); }));
   on("[data-day]", (b) => { state.f.date = b.dataset.day; run(lookup && lookup.tool, clean({ service: v("what"), date: b.dataset.day }), "What times are open on " + b.dataset.day + (v("what") ? " for " + v("what") : "") + "?"); });
   // Only the answer opens or closes. Drawing the whole card again put a scrolling pane back at its top.
   on("[data-faq]", (b) => {
@@ -5025,8 +5263,7 @@ function firstScreen() {
 }
 if (window.openai) {
   load();
-  fromChat(oa().toolOutput); receive(oa().toolOutput);
-  firstScreen();
+  hostOutput(oa().toolOutput);
   phoneFull();
   // ChatGPT sends this whenever any of its globals changes, many times while a card is open (its height, its
   // safe area, the card's own saved state). The card is drawn again only for what it reads: new tool output, the
@@ -5035,7 +5272,11 @@ if (window.openai) {
   window.addEventListener("openai:set_globals", (e) => {
     const gl = (e && e.detail && e.detail.globals) || {};
     if (gl.displayMode) phoneMode(gl.displayMode);
-    if (gl.toolOutput) {
+    if (gl.toolOutput && p().hostOnce) {
+      if (hostOutput(gl.toolOutput)) phoneFull();
+      else if ("theme" in gl || "locale" in gl || "displayMode" in gl) render();
+    }
+    else if (gl.toolOutput) {
       // 0.173.0 (hostResend): ChatGPT sends the card's first tool output again with each of those changes, the saved
       // state the card writes as a tab is tapped included. Drawn again, a card that opened on one screen (the Area
       // guide, say) showed it while the tapped tab loaded. Output the card already has is not drawn again.
@@ -5043,6 +5284,7 @@ if (window.openai) {
       const again = Boolean(j) && j === state.hostOut;
       fromChat(gl.toolOutput);
       if (again && p() && p().hostResend) { if ("theme" in gl || "locale" in gl || "displayMode" in gl) render(); return; }
+      seenOut.add(outKey(gl.toolOutput));
       receive(gl.toolOutput); firstScreen(); phoneFull();
     }
     else if ("theme" in gl || "locale" in gl || "displayMode" in gl) render();
@@ -5091,7 +5333,7 @@ function placeSheet(sh) {
 window.addEventListener("message", (e) => {
   const m = e.data;
   if (e.source !== window.parent || !m || m.jsonrpc !== "2.0") return;
-  if (m.method === "ui/notifications/tool-result") { fromChat(m.params && m.params.structuredContent); receive(m.params && m.params.structuredContent); firstScreen(); return; }
+  if (m.method === "ui/notifications/tool-result") { hostOutput(m.params && m.params.structuredContent); return; }
   if (window.openai) return;
   // An MCP Apps host: answers to the card's own requests, then what the host asks or tells.
   if (!m.method) {

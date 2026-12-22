@@ -18,7 +18,7 @@
         { "key": "market", "label": "Market", "type": "text", "required": true, "example": "KXFEDDECISION-27MAR" },
         { "key": "title", "label": "Question", "type": "text", "example": "Fed decision in Mar 2027?" },
         { "key": "answer", "label": "One answer only", "type": "text", "example": "KXFEDDECISION-27MAR-H0" },
-        { "key": "display", "label": "How it is shown", "type": "choice", "options": ["number", "trend", "bars", "spread"] },
+        { "key": "display", "label": "How it is shown", "type": "choice", "options": ["number", "trend", "bars", "spread", "standings"] },
         { "key": "why", "label": "Why it matters to your customers", "type": "longtext", "example": "Variable mortgage rates follow the Fed's." },
         { "key": "button", "label": "Button under the market", "type": "text", "example": "Talk to a loan officer" },
         { "key": "after", "label": "When the market settles", "type": "choice", "options": ["show 7 days", "remove"] },

@@ -54,7 +54,7 @@ export type PluginDataSpec = {
 const col = (key: string, label: string, required: boolean, type: ColumnType, example: string, help: string): DataColumn => ({ key, label, required, type, example, help });
 
 // Shared by every plugin. Examples come from plugin-examples.ts so each industry sees its own kind of business.
-const businessDataset = (name: string, ex?: IndustryExample, software = false, orders = false, trips = false, concierge = false, show = false): Dataset => ({
+const businessDataset = (name: string, ex?: IndustryExample, software = false, orders = false, trips = false, concierge = false, show = false, planner = false): Dataset => ({
   id: "business",
   file: "business.csv",
   title: "Business details",
@@ -82,6 +82,8 @@ const businessDataset = (name: string, ex?: IndustryExample, software = false, o
     ...(show ? [col("timezone", "Event time zone", false, "text", "Asia/Qatar", "For a show or conference with an agenda, from plugin version 0.84.0: the time zone your session times are in, by its IANA name, such as Asia/Qatar, Europe/Lisbon or America/New_York. Add to calendar then puts each session at the right moment in every visitor's calendar. Left empty, or with a name that is not a time zone, the times are placed in the visitor's own calendar time zone.")] : []),
     ...(trips ? [col("trip_layout", "Trip layout", false, "text", "plan", "plan (the default: a photo and the days as a list that opens in place) or cards (the days as a grid of picture cards, each day on its own screen). Travellers can switch in the card.")] : []),
     // Vacation rentals (0.51.0): the host's own name for its local picks.
+    // Vacation rentals (0.180.0; not hotels, which have no Plan my stay): check-in and check-out times, for its first and last day.
+    ...(planner ? [col("check_in_time", "Check-in time", false, "text", "4:00 PM", "Optional, from plugin version 0.180.0: the time guests can check in, as you write it. Plan my stay's arrival day says \"Check in from\" this time. Leave empty to say only \"Check in\"."), col("check_out_time", "Checkout time", false, "text", "10:00 AM", "Optional, from plugin version 0.180.0: the time guests check out by. Plan my stay's departure day says \"Check out by\" this time. Leave empty to say only \"Check out\".")] : []),
     ...(concierge ? [col("picks_title", "Name for your local picks", false, "text", "Harrison's Suggestions", "Optional, up to 40 characters. Replaces \"Explore the area\" on your card's menu and picks screen. Leave empty to keep Explore the area.")] : []),
     ...(orders ? [col("delivery_fee", "Delivery fee", false, "number", "5", "Number only, in your currency. Added to every delivery order and its checkout; pickup orders never carry it. Leave empty if delivery is free or you price it yourself.")] : []),
     col("notify_email", "Requests go to", false, "email", "orders@example.com", "The team inbox that should receive requests from ChatGPT (not shown to customers)."),
@@ -481,7 +483,7 @@ const placesDataset: Dataset = {
     col("meal_slots", "Meals", false, "text", "", "Optional, from plugin version 0.149.0: breakfast, lunch, dinner, separated by semicolons. Plan my stay uses the place only for these meals."),
     col("kid_friendly", "Good with children", false, "boolean", "", "Optional, from plugin version 0.149.0: yes when it suits children."),
     col("adults_only", "Adults only", false, "boolean", "", "Optional, from plugin version 0.149.0: yes keeps it out of every plan with children."),
-    col("duration_hours", "Hours there", false, "number", "", "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8."),
+    col("duration_hours", "Hours there", false, "number", "", "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. From version 0.180.0, Plan my stay plans 3 hours or more as half a day (the morning through lunch, or lunch through the afternoon) and 6 or more as most of the day."),
     col("lat", "Latitude", false, "text", "", "Optional, from plugin version 0.149.0, such as 12.3456. With the homes' own latitude and longitude, a plan shows the distance from the home the guest chose."),
     col("lng", "Longitude", false, "text", "", "Optional, from plugin version 0.149.0, such as -65.4321."),
     col("offer", "Partner offer", false, "text", "", "Optional: an offer the place gives your guests, as agreed with it, such as 10% off a kayak tour."),
@@ -964,7 +966,7 @@ export function dataSpec(industry: string): PluginDataSpec | null {
     engine: fn.engine,
     functionTitle: fn.title,
     datasets: [
-      businessDataset(ind.name, ex, Boolean(fn.software), fn.engine === "order", Boolean(fn.itinerary), Boolean(fn.concierge), Boolean(fn.show)),
+      businessDataset(ind.name, ex, Boolean(fn.software), fn.engine === "order", Boolean(fn.itinerary), Boolean(fn.concierge), Boolean(fn.show), fn.concierge === true),
       // 0.18.0: a show or conference publishes its programme instead of a venue's spaces.
       // A member list on a calendar industry needs no inventory.csv: its members' editors add the events (member-editors.ts).
       // A member list on a calendar industry (a school's clubs) may have no calendar at all: its list is the optional calendar.csv.

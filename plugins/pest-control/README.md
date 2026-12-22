@@ -1,6 +1,6 @@
 # BizPlug Pest Control
 
-Version 0.175.0. Estimate treatment and request a visit for pest control businesses.
+Version 0.181.0. Estimate treatment and request a visit for pest control businesses.
 
 - Main function: Estimate treatment and request a visit
 - MCP server URL: `https://mcp.bizplug.ai/plugin/pest-control` (streamable HTTP, no sign-in)
@@ -33,6 +33,12 @@ Version 0.175.0. Estimate treatment and request a visit for pest control busines
 
 ## Changes
 
+- **0.181.0** (22 December 2026): Market outlook can show a market as standings: its answers ranked by the market's price, with the day's move and questions to ask the chat.
+- **0.180.0** (22 December 2026): Plan my stay keeps to the pace the guest picks, gives half-day tours the time they take, and follows your check-in and checkout times.
+- **0.179.0** (22 December 2026): Homes and rates shows each home's description the way All property listings does.
+- **0.178.0** (22 December 2026): A greeting or a broad request such as "share details" is meant to open your menu, not a page of text.
+- **0.177.0** (22 December 2026): On a rental's calendar the coming months and any number of guests show without waiting, and a full month offers the next free one.
+- **0.176.0** (22 December 2026): The card stays on the screen the customer is on, and the booking calendar changes month at once.
 - **0.175.0** (21 December 2026): With the Showcase or Hotel layout, your footer shows once in full screen, not twice.
 - **0.174.0** (21 December 2026): Every event under News & events has an Ask more button that asks ChatGPT or Claude about it in the chat.
 - **0.173.0** (21 December 2026): A tapped tab opens at once with its title and a loading line, and switching tabs in ChatGPT no longer flashes the Area guide or the screen before it.

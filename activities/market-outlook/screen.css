@@ -35,3 +35,26 @@
 .act-market-outlook .mo-from .mo-source{flex:1 1 180px;min-width:0}
 .act-market-outlook .mo-logo{flex:none;display:flex;align-items:center;height:32px;padding:0 10px;border-radius:8px;background:#050d0a}
 .act-market-outlook .mo-logo img{display:block;width:auto;height:14px;max-width:80px;object-fit:contain}
+.act-market-outlook .mo-ranks{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.act-market-outlook .mo-rank{border:1px solid var(--line);border-radius:12px;background:var(--card);animation:act-market-outlook-in .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.act-market-outlook .mo-rank.mine{border-color:var(--a2)}
+.act-market-outlook .mo-rank summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:6px 10px;padding:10px 12px;cursor:pointer;list-style:none;border-radius:12px}
+.act-market-outlook .mo-rank summary::-webkit-details-marker{display:none}
+.act-market-outlook .mo-rank summary:hover,.act-market-outlook .mo-rank summary:focus-visible{background:var(--card2)}
+.act-market-outlook .mo-medal{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);border:1px solid var(--line)}
+.act-market-outlook .mo-rank.r1 .mo-medal{color:#221a02;border-color:transparent;background:linear-gradient(135deg,#fbe38a,#e0a81c)}
+.act-market-outlook .mo-rank.r2 .mo-medal{color:#1b1f24;border-color:transparent;background:linear-gradient(135deg,#eef1f5,#aab3bf)}
+.act-market-outlook .mo-rank.r3 .mo-medal{color:#2a1503;border-color:transparent;background:linear-gradient(135deg,#eab184,#b9713a)}
+.act-market-outlook .mo-name{min-width:0;font-size:14.5px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.act-market-outlook .mo-rank summary b{grid-column:4;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+.act-market-outlook .mo-move{grid-column:3;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.act-market-outlook .mo-move.up{color:#4ade80}
+.act-market-outlook .mo-move.down{color:#f87171}
+.act-market-outlook .mo-meter{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:var(--card2);overflow:hidden}
+.act-market-outlook .mo-meter i{display:block;height:100%;border-radius:99px;background:var(--a2);opacity:.6;animation:act-market-outlook-grow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms + .12s)}
+.act-market-outlook .mo-rank.r1 .mo-meter i,.act-market-outlook .mo-rank.mine .mo-meter i{opacity:1;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.act-market-outlook .mo-asks{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 12px}
+.act-market-outlook .mo-scale{display:flex;justify-content:space-between;padding:0 12px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@keyframes act-market-outlook-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes act-market-outlook-grow{from{max-width:0}to{max-width:100%}}
+@media (prefers-reduced-motion:reduce){.act-market-outlook .mo-rank,.act-market-outlook .mo-meter i{animation:none}}

@@ -21,7 +21,7 @@
  * address does the work) or, here, a replay of sample.json's `job`.
  */
 import { randomBytes } from "node:crypto";
-import { marketsAnswer, shownMarket, trendOutcome, type SourceMarket } from "./market";
+import { marketsAnswer, shownMarket, standingMoves, trendOutcome, type SourceMarket } from "./market";
 import { readHomePage } from "./page-reader";
 
 export type Column = { key: string; label: string; type?: "text" | "longtext" | "number" | "date" | "url" | "choice"; required?: boolean; example?: string; options?: string[] };
@@ -320,8 +320,11 @@ export class Kit {
         const shown = this.rows(tool).map((row) => {
           const m = this.sample.markets?.list.find((x) => x.id === row.market) ?? null;
           const of = m ? trendOutcome(row, m) : undefined;
-          const days = (of && this.sample.markets?.history?.[of]) || [];
-          return shownMarket(row, m, days.map((chance, i) => ({ at: new Date(Date.now() - (days.length - 1 - i) * 86_400_000).toISOString(), chance })));
+          const points = (id?: string) => {
+            const days = (id && this.sample.markets?.history?.[id]) || [];
+            return days.map((chance, i) => ({ at: new Date(Date.now() - (days.length - 1 - i) * 86_400_000).toISOString(), chance }));
+          };
+          return shownMarket(row, m, points(of), Date.now(), m ? Object.fromEntries(standingMoves(row, m).map((id) => [id, points(id)])) : {});
         });
         return marketsAnswer(shown, this.sample.business.name);
       }

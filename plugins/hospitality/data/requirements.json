@@ -625,7 +625,7 @@
           "required": false,
           "type": "number",
           "example": "",
-          "help": "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8."
+          "help": "Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. From version 0.180.0, Plan my stay plans 3 hours or more as half a day (the morning through lunch, or lunch through the afternoon) and 6 or more as most of the day."
         },
         {
           "key": "lat",

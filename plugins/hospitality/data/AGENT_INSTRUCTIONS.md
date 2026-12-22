@@ -131,7 +131,7 @@ Columns (first row of the file, exactly these names):
 - `meal_slots`: Meals, text. Optional, from plugin version 0.149.0: breakfast, lunch, dinner, separated by semicolons. Plan my stay uses the place only for these meals. Example: 
 - `kid_friendly`: Good with children, boolean. Optional, from plugin version 0.149.0: yes when it suits children. Example: 
 - `adults_only`: Adults only, boolean. Optional, from plugin version 0.149.0: yes keeps it out of every plan with children. Example: 
-- `duration_hours`: Hours there, number. Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. Example: 
+- `duration_hours`: Hours there, number. Optional, from plugin version 0.149.0: how long a visit takes, 0.5 to 8. From version 0.180.0, Plan my stay plans 3 hours or more as half a day (the morning through lunch, or lunch through the afternoon) and 6 or more as most of the day. Example: 
 - `lat`: Latitude, text. Optional, from plugin version 0.149.0, such as 12.3456. With the homes' own latitude and longitude, a plan shows the distance from the home the guest chose. Example: 
 - `lng`: Longitude, text. Optional, from plugin version 0.149.0, such as -65.4321. Example: 
 - `offer`: Partner offer, text. Optional: an offer the place gives your guests, as agreed with it, such as 10% off a kayak tour. Example: 
