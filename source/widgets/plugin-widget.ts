@@ -1537,7 +1537,10 @@ function noticeBar() {
 // 0.75.0: the business's own footer under the menu: its picture (from BizPlug's site, removed if it fails to load), a line and links.
 function cardFooter() {
   // A layout that draws the footer itself (layout.json ownFooter, ctx.footer) leaves the card's out of its menu.
-  if (state.view === "menu" && p().bound && activeLayout() && LAYOUTS[activeLayout()].foot && !picker()) return "";
+  // 0.175.0 (footerOnce): that goes for full screen too, where the menu stays on the left whatever screen is open; before,
+  // opening one drew the footer a second time. On an events home without a layout nothing else draws it, so it stays.
+  const byLayout = p().bound && activeLayout() && LAYOUTS[activeLayout()].foot && !picker();
+  if (byLayout && (p().footerOnce ? !evHome() || layHome() : state.view === "menu")) return "";
   const f = p().footer;
   if (!f || !(f.text || f.image || (f.links || []).length)) return "";
   const links = (f.links || []).filter((l) => l && l.label && /^https:\/\//.test(l.url)).slice(0, 4);
@@ -2337,10 +2340,19 @@ function newsView() {
     const up = x.kind === "event" && x.date >= today;
     return m ? '<div class="dt' + (up ? " up" : "") + '"><b>' + (m[3] ? Number(m[3]) : MON[Number(m[2]) - 1]) + "</b><span>" + (m[3] ? MON[Number(m[2]) - 1] + " " + m[1].slice(2) : m[1]) + "</span></div>" : '<div class="dt"><b>·</b><span>' + (x.kind === "event" ? "Event" : "News") + "</span></div>";
   };
+  // 0.174.0 (newsAsk): a question about this one event for the assistant itself, answered in the chat (askOwn).
+  const askNews = (x) => "Tell me more about " + x.title + (x.url ? " (" + x.url + ")" : "") + (x.date ? ", " + x.date : "") + (x.location ? " at " + x.location : "") +
+    (x.date >= today ? ": what to expect, how to get tickets or take part, how to get there, and anything else worth knowing before going." : ": what it was, how it went, and whether it is coming back.") +
+    " You may use what you know and search the web; tell me which parts are not from " + (d.business || p().businessName || p().title || "the business") + "'s own events.";
+  const acts = (x) => {
+    const b = (/^https:\/\//.test(x.url) ? '<button class="btn" data-href="' + esc(x.url) + '">' + (x.kind === "event" ? "Event page" : "Read more") + "</button>" : "") +
+      (p().newsAsk && x.kind === "event" ? '<button class="btn" data-own="1" data-ask="' + esc(askNews(x)) + '">Ask more from ' + esc(AI()) + "</button>" : "");
+    return b ? '<div class="acts">' + b + "</div>" : "";
+  };
   const row = (x) => '<div class="it nw">' + box(x) + "<div>" +
     '<div class="kd">' + (x.kind === "event" ? (x.date >= today ? "Upcoming event" : "Past event") : "News") + (x.location ? " · " + esc(x.location) : "") + "</div>" +
     "<b>" + esc(x.title) + "</b>" + (x.summary ? '<div class="bl">' + esc(x.summary) + "</div>" : "") +
-    (/^https:\/\//.test(x.url) ? '<div class="acts"><button class="btn" data-href="' + esc(x.url) + '">' + (x.kind === "event" ? "Event page" : "Read more") + "</button></div>" : "") + "</div></div>";
+    acts(x) + "</div></div>";
   const upcoming = items.filter((x) => x.kind === "event" && x.date >= today).sort((a, b) => (a.date < b.date ? -1 : 1));
   const rest = items.filter((x) => upcoming.indexOf(x) < 0);
   const issues = n && n.issues && n.issues.length ? '<div class="qlabel" style="margin-top:10px">Latest issues</div><div class="list" style="margin-top:6px">' + n.issues.slice(0, 4).map((i) => '<div class="it"><button class="rowb"' + (/^https:\/\//.test(i.url) ? ' data-href="' + esc(i.url) + '"' : "") + '><div class="nm"><b>' + esc(i.title) + '</b><span class="qlabel">' + esc(i.date || "") + "</span></div></button></div>").join("") + "</div>" : "";

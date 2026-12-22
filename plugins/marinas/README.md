@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.173.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.175.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)
@@ -48,6 +48,8 @@ Version 0.173.0. Visitor berths by the night and harbour services for marinas & 
 
 ## Changes
 
+- **0.175.0** (21 December 2026): With the Showcase or Hotel layout, your footer shows once in full screen, not twice.
+- **0.174.0** (21 December 2026): Every event under News & events has an Ask more button that asks ChatGPT or Claude about it in the chat.
 - **0.173.0** (21 December 2026): A tapped tab opens at once with its title and a loading line, and switching tabs in ChatGPT no longer flashes the Area guide or the screen before it.
 - **0.172.0** (21 December 2026): Which home fits orders your homes by how many of the guest's wishes each one meets, and puts homes too small for the group in a closed list at the end.
 - **0.171.0** (20 December 2026): Request a stay opens the request form directly when a home and dates are chosen, and otherwise walks the guest through two named steps.

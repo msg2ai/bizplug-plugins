@@ -74,6 +74,8 @@
     "progressSolid": true,
     "hostResend": true,
     "tabLoading": true,
+    "newsAsk": true,
+    "footerOnce": true,
     "phoneFix": true,
     "phoneFull": true,
     "serviceTaps": true,

@@ -173,10 +173,12 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.173.0
+## Version 0.175.0
 
 All 96 plugins share one version. What changed in each:
 
+- **0.175.0** (21 December 2026): With the Showcase or Hotel layout, your footer shows once in full screen, not twice.
+- **0.174.0** (21 December 2026): Every event under News & events has an Ask more button that asks ChatGPT or Claude about it in the chat.
 - **0.173.0** (21 December 2026): A tapped tab opens at once with its title and a loading line, and switching tabs in ChatGPT no longer flashes the Area guide or the screen before it.
 - **0.172.0** (21 December 2026): Which home fits orders your homes by how many of the guest's wishes each one meets, and puts homes too small for the group in a closed list at the end.
 - **0.171.0** (20 December 2026): Request a stay opens the request form directly when a home and dates are chosen, and otherwise walks the guest through two named steps.
