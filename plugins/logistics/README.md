@@ -1,6 +1,6 @@
 # BizPlug Logistics & Delivery
 
-Version 0.181.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
+Version 0.184.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
 
 - Main function: Shipping rate estimate and pickup request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/logistics` (streamable HTTP, no sign-in)
@@ -33,6 +33,9 @@ Version 0.181.0. Shipping rate estimate and pickup request for logistics & deliv
 
 ## Changes
 
+- **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
+- **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
+- **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.
 - **0.181.0** (22 December 2026): Market outlook can show a market as standings: its answers ranked by the market's price, with the day's move and questions to ask the chat.
 - **0.180.0** (22 December 2026): Plan my stay keeps to the pace the guest picks, gives half-day tours the time they take, and follows your check-in and checkout times.
 - **0.179.0** (22 December 2026): Homes and rates shows each home's description the way All property listings does.

@@ -136,8 +136,8 @@
       "id": "inventory",
       "file": "inventory.csv",
       "title": "What can be booked (seat sections)",
-      "why": "One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.",
-      "required": true,
+      "why": "One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it. Optional: without it the plugin leaves dates, prices and requests for them out of its menu, until you add it.",
+      "required": false,
       "maxRows": 500,
       "columns": [
         {

@@ -116,7 +116,7 @@ How to collect it:
 
 ## Submit
 1. The business owner signs in to the BizPlug client portal: https://www.bizplug.ai/portal. Do not sign in on their behalf.
-2. Open the Religious Organizations plugin under My plugins (add it from the marketplace first).
+2. Open the Religious Organizations plugin under My plugins (add it from the Industries page first).
 3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.
 4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.
 5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.

@@ -1536,11 +1536,11 @@ function eventsScreen() {
       const nav = '<div class="enav"><button class="btn" data-emonth="' + esc(d.prev || "") + '"' + (d.prev ? "" : " disabled") + ">‹ " + esc(evMonthName(d.prev)) + "</button>" + mid + '<button class="btn" data-emonth="' + esc(d.next || "") + '"' + (d.next ? "" : " disabled") + ">" + esc(evMonthName(d.next)) + " ›</button></div>";
       const head = home && p().eventsWindow ? evHero(d, win, list.length) : d.monthLabel ? '<div class="ehead"><b>' + esc(d.monthLabel) + "</b><span>" + list.length + "</span></div>" : "";
       const find = '<div class="esearch"><input id="f-eq" placeholder="Search events" value="' + esc(state.f.eq || "") + '"><button class="btn" data-esearch="1">Search</button></div>';
-      return top0 + head + nav + find + tabs + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + (flown ? evFly(flown) : "");
+      return top0 + head + nav + find + tabs + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + feedBtn() + (flown ? evFly(flown) : "");
     }
-    return top0 + back + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + (flown ? evFly(flown) : "");
+    return top0 + back + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + cards + feedBtn() + (flown ? evFly(flown) : "");
   }
-  return top0 + evFeatured(d) + month + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + rows + (flown ? evFly(flown) : "");
+  return top0 + evFeatured(d) + month + tabs + search + (state.busy ? '<div class="note">Loading…</div>' : "") + errLine() + rows + feedBtn() + (flown ? evFly(flown) : "");
 }
 // Under a layout that draws its own header the stickers are left out: they sit beside the business's name, which the
 // layout draws itself (often with its own picture), and without the name they would cover the full-screen bar.
@@ -2425,6 +2425,7 @@ function collectionView() {
     ? items.map((x) => { const img = colImage(d, x); return '<button class="ltile" data-citem="' + esc(x.id) + '">' + (img ? '<span class="lg"><img src="' + esc(img) + '" alt="" loading="lazy" data-fallback="' + esc(initials(x.values.name)) + '"></span>' : '<span class="lg mono">' + esc(initials(x.values.name)) + "</span>") + "<b>" + esc(x.values.name) + '</b><span class="lcat">' + esc(colLine(d, x)) + "</span></button>"; }).join("")
     : items.map((x) => '<div class="it"><button class="rowb" data-citem="' + esc(x.id) + '"><div class="nm"><b>' + esc(x.values.name) + '</b><span class="qlabel">' + esc(colLine(d, x)) + "</span></div>" + (colText(d, x) ? '<div class="bl clamp">' + esc(colText(d, x)) + "</div>" : "") + "</button></div>").join("");
   return head + '<div class="' + (grid ? "lgrid" : "list") + '">' + rows + "</div>" + (d.more ? '<div class="note">' + d.more + " more: search or choose a filter to narrow the list.</div>" : "") + errLine() +
+    (d.feed ? feedBtn(d.feed) : "") +
     '<div class="note">This is what ' + esc(d.business || "the business") + " lists.</div>";
 }
 function collectionItemView() {
@@ -2438,6 +2439,8 @@ function collectionItemView() {
   const links = cols.filter((c) => c.type === "link" && /^https:\/\//.test(x.values[c.key] || "")).map((c) => '<button class="btn go" data-href="' + esc(x.values[c.key]) + '">' + esc(c.label) + "</button>").join("");
   return top(x.values.name) + (img ? '<img class="cimg" src="' + esc(img) + '" alt="">' : "") + long + (facts ? '<table class="tbl">' + facts + "</table>" : "") +
     (links ? '<div class="actions" style="margin-top:14px">' + links + "</div>" : "") +
+    // 0.182.0 (calendarFeed): an upcoming entry of a list the industry marked as a calendar goes into the reader's own calendar.
+    (calLink(x) ? calButtons(x, "margin-top:14px").replace(/data-href=/g, 'data-cal="' + esc(x.key || "") + '" data-href=') + (calFile(x.file) ? '<div class="note" style="margin-top:6px">' + (x.alert ? "The calendar file reminds you 15 minutes before." : "Added as the whole day: no time is published.") + "</div>" : "") : "") +
     '<button class="tile wide morebtn" data-own="1" data-ask="' + esc("Tell me more about " + x.values.name + " from " + (d.business || "the business") + ". Tell me which parts are not from " + (d.business || "the business") + "'s list.") + '">Ask for more</button>';
 }
 // ---- Members (version 0.12.0, coworking) ----
@@ -2583,7 +2586,7 @@ function newsView() {
   const letter = n ? '<div class="nl"><span class="kd">Newsletter' + (n.frequency ? " · " + esc(n.frequency) : "") + "</span><b>" + esc(n.name) + "</b>" + (n.description ? "<p>" + esc(n.description) + "</p>" : "") +
     '<div class="actions">' + (/^https:\/\//.test(n.signupUrl) ? '<button class="primary" data-href="' + esc(n.signupUrl) + '">Subscribe</button>' : "") + (/^https:\/\//.test(n.archiveUrl) ? '<button class="btn" data-href="' + esc(n.archiveUrl) + '">Past issues</button>' : "") + "</div>" + issues + "</div>" : "";
   return top(o ? o.title : "News & events") +
-    (upcoming.length ? '<div class="qlabel" style="margin-top:6px">Coming up</div><div class="list" style="margin-top:6px">' + upcoming.map(row).join("") + "</div>" : "") +
+    (upcoming.length ? '<div class="qlabel" style="margin-top:6px">Coming up</div><div class="list" style="margin-top:6px">' + upcoming.map(row).join("") + "</div>" + feedBtn() : "") +
     letter +
     (rest.length ? '<div class="qlabel">Latest</div><div class="list" style="margin-top:6px">' + rest.map(row).join("") + "</div>" : "") +
     '<div class="note">Published by ' + esc(d.business || "the business") + ". Links open its own pages.</div>" + links("news");
@@ -3773,6 +3776,13 @@ const calButtons = (x, style) => (calLink(x)
   ? '<div class="qlabel" style="' + style + '">Add to calendar</div><div class="actions" style="margin-top:6px"><button class="btn" data-href="' + esc(x.calendar) + '">' + icon("calendar") + "Google Calendar</button>" +
     (calFile(x.file) ? '<button class="btn" data-href="' + esc(x.file) + '">' + icon("bell") + "Calendar file</button>" : "") + "</div>"
   : "");
+// 0.182.0 (\`calendarFeed\`): Subscribe to calendar opens this site's page that offers the business's calendar feed
+// (calendar-feed.ts) to the reader's own calendar app. Only that page's address is taken. The press is counted (tap).
+const feedPage = (h) => /^https:\/\/[a-z0-9.-]+\/calendar\/[a-z0-9-]+\/[a-z0-9-]+$/.test(h || "");
+const feedBtn = (h) => (feedPage(h === undefined ? p().calendarFeed : h)
+  ? '<div class="actions" style="margin-top:12px"><button class="btn" data-feed="1" data-href="' + esc(h === undefined ? p().calendarFeed : h) + '">' + icon("calendar") + "Subscribe to calendar</button></div>" +
+    '<div class="note" style="margin-top:6px">' + "Get every new event in your own calendar app." + "</div>"
+  : "");
 // 0.154.0 (\`sessionDetails\`, \`sessionDeck\`): a session's page says more. From here on a session is one item with the same fields
 // wherever it was listed (event-guide.ts \`sessionItem\`): the agenda's, a speaker's Speaks in, or Who should I meet's. Its id is its key,
 // so it opens from a speaker's list too: in the panel beside the list on a computer, on its own page on a phone.
@@ -3855,7 +3865,7 @@ function agendaView() {
       (open ? calButtons(x, "margin-top:8px") + sessionExtras(x, listMode() !== "off", d.business || "the event") : "") + "</div>";
   }).join("");
   const flyS = flySession();
-  return head + '<div class="list">' + rows + "</div>" + (d.more ? '<div class="note">' + d.more + " more: choose a day or search.</div>" : "") + errLine() + links("agenda") +
+  return head + '<div class="list">' + rows + "</div>" + (d.more ? '<div class="note">' + d.more + " more: choose a day or search.</div>" : "") + errLine() + (d.past ? "" : feedBtn()) + links("agenda") +
     (flyS ? sessionFly(flyS, d.business || "the event") : "");
 }
 function speakersView() {
@@ -4842,7 +4852,8 @@ function render() {
   });
   const layFilter = app.querySelector(".lay input[data-lay-filter]");
   if (layFilter) wireLayoutFilter(layFilter.closest(".lay"), layFilter);
-  on("[data-href]", (b) => openLink(b.dataset.href, b.dataset.back === "1"));
+  // 0.182.0 (calendarFeed): Subscribe to calendar and a list entry's Add to calendar are counted, by the entry's own key.
+  on("[data-href]", (b) => { if (b.dataset.feed) tap("feed", "calendar"); else if (b.dataset.cal) tap("cal", b.dataset.cal); openLink(b.dataset.href, b.dataset.back === "1"); });
   // 0.134.0 (tourPopup): the tour opens over the card, and follows the card when the host changes its size.
   on("[data-tour]", (b) => openTour(b.dataset.tour, b.dataset.name || "", b));
   placeTour();

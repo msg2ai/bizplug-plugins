@@ -518,6 +518,10 @@
               "grid"
             ]
           },
+          "calendar": {
+            "type": "boolean",
+            "description": "The rows are dated events: each upcoming one gets Add to calendar and joins the business's calendar feed. Needs a date column."
+          },
           "columns": {
             "type": "array",
             "minItems": 2,

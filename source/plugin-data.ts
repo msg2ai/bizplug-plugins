@@ -29,8 +29,6 @@ export type Dataset = {
   title: string;
   why: string;
   required: boolean;
-  /** A required file that is not needed when one of these is given instead (a show needs no venue inventory). */
-  unless?: string[];
   /** 0.71.0: one of the engine's own files, not needed by a plugin that leaves out all of the industry's own tools (`without`). */
   engine?: boolean;
   /** One row (business details) or many. */
@@ -185,7 +183,6 @@ const guidesDataset: Dataset = {
 
 // Events (`show` in industry-functions.ts), from plugin version 0.18.0: a show or conference's own programme, for the
 // event guide (event-guide.ts). With any of these the plugin is an event guide and needs no venue inventory.
-const SHOW_FILES = ["sessions", "speakers", "exhibitors", "sponsors"];
 const sessionsDataset: Dataset = {
   id: "sessions",
   file: "sessions.csv",
@@ -278,10 +275,10 @@ const sponsorsDataset: Dataset = {
   collect: ["Copy the sponsors and partners from the event's own sponsors page, in its own groups."],
 };
 
-/** The required files not accepted yet. A required file with `unless` is not needed when one of those files is. */
+/** The required files not accepted yet. */
 export function missingRequired(spec: PluginDataSpec, accepted: (id: string) => boolean, without?: readonly string[] | null): Dataset[] {
   const engineOut = leavesOutEngine(spec.industry, without);
-  return spec.datasets.filter((d) => d.required && !accepted(d.id) && !(d.unless ?? []).some(accepted) && !(engineOut && d.engine));
+  return spec.datasets.filter((d) => d.required && !accepted(d.id) && !(engineOut && d.engine));
 }
 /** Whether a plugin leaves out every one of its industry's own tools (`without`), so their files are not needed. */
 export function leavesOutEngine(industry: string, without?: readonly string[] | null): boolean {
@@ -749,8 +746,8 @@ function engineDatasets(engine: Engine, noun: string, ex?: IndustryExample): Dat
           id: "inventory",
           file: "inventory.csv",
           title: `What can be booked (${noun}s)`,
-          why: `One row per ${noun} customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.`,
-          required: true,
+          why: `One row per ${noun} customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it. Optional: without it the plugin leaves dates, prices and requests for them out of its menu, until you add it.`,
+          required: false,
           maxRows: 500,
           columns: [
             col("id", "Id", true, "text", it.id, "Short, unique, lowercase with hyphens."),
@@ -968,9 +965,8 @@ export function dataSpec(industry: string): PluginDataSpec | null {
     datasets: [
       businessDataset(ind.name, ex, Boolean(fn.software), fn.engine === "order", Boolean(fn.itinerary), Boolean(fn.concierge), Boolean(fn.show), fn.concierge === true),
       // 0.18.0: a show or conference publishes its programme instead of a venue's spaces.
-      // A member list on a calendar industry needs no inventory.csv: its members' editors add the events (member-editors.ts).
       // A member list on a calendar industry (a school's clubs) may have no calendar at all: its list is the optional calendar.csv.
-      ...engineDatasets(fn.engine, fn.noun, ex).map((d) => ({ ...(fn.show && d.id === "inventory" ? { ...d, unless: SHOW_FILES } : memberCalendar ? asMemberCalendar(d, fn.noun, fn.memberWords?.many ?? "members") : d), engine: true })),
+      ...engineDatasets(fn.engine, fn.noun, ex).map((d) => ({ ...(memberCalendar ? asMemberCalendar(d, fn.noun, fn.memberWords?.many ?? "members") : d), engine: true })),
       servicesDataset(ex),
       faqDataset(ex),
       // A member list is spread over a city or region, except in one building of a coworking business (as membersSchemaFor in plugin-mcp.ts).
@@ -1043,7 +1039,7 @@ export function agentInstructions(spec: PluginDataSpec): string {
     "",
     "## Submit",
     `1. The business owner signs in to the BizPlug client portal: ${portal}. Do not sign in on their behalf.`,
-    `2. Open the ${spec.name} plugin under My plugins (add it from the marketplace first).`,
+    `2. Open the ${spec.name} plugin under My plugins (add it from the Industries page first).`,
     "3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.",
     "4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.",
     "5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.",

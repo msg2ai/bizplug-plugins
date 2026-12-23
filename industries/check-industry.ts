@@ -209,6 +209,10 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
         txt("ask", 120);
         if (typeof c.ask === "string" && !c.ask.trim().endsWith("?")) out.push(`${at}.ask must be a question a customer would ask, ending with ?.`);
         if (c.layout !== undefined && c.layout !== "list" && c.layout !== "grid") out.push(`${at}.layout must be list or grid.`);
+        // 0.182.0: the rows are dated events (Add to calendar, the business's calendar feed). It needs a date column.
+        if (c.calendar !== undefined && typeof c.calendar !== "boolean") out.push(`${at}.calendar is true or false.`);
+        else if (c.calendar === true && Array.isArray(c.columns) && !c.columns.some((x) => (x as Record<string, unknown>)?.type === "date")) out.push(`${at}.calendar needs a date column: the day each entry is on.`);
+        else if (c.calendar === true && Array.isArray(c.columns) && c.columns.some((x) => (x as Record<string, unknown>)?.key === "time" && (x as Record<string, unknown>)?.type !== "text")) out.push(`${at}.calendar: a time column must be of type text (18:30 or 18:30-20:00).`);
         const cols = c.columns;
         if (!Array.isArray(cols) || cols.length < 2 || cols.length > 12) { out.push(`${at}.columns must be a list of 2 to 12 columns.`); return; }
         // Contact and personal details stay out of a collection: a list of people's details needs their agreement and its own rules.
@@ -248,7 +252,7 @@ function industryFileProblems(p: Record<string, unknown>, rules: IndustryFileRul
             }
           });
         }
-        for (const k of Object.keys(c)) if (!["key", "tool", "title", "noun", "description", "ask", "columns", "layout", "sample"].includes(k)) out.push(`${at} has an unknown key: ${k}.`);
+        for (const k of Object.keys(c)) if (!["key", "tool", "title", "noun", "description", "ask", "columns", "layout", "calendar", "sample"].includes(k)) out.push(`${at} has an unknown key: ${k}.`);
       });
     }
   }

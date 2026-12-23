@@ -144,8 +144,8 @@
       "id": "inventory",
       "file": "inventory.csv",
       "title": "What can be booked (venue spaces)",
-      "why": "One row per venue space customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.",
-      "required": true,
+      "why": "One row per venue space customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it. Optional: without it the plugin leaves dates, prices and requests for them out of its menu, until you add it.",
+      "required": false,
       "maxRows": 500,
       "columns": [
         {
@@ -320,12 +320,6 @@
       "collect": [
         "Copy each bookable option and its standard published rate from the website or booking engine.",
         "Use the rate customers see before discounts. Note in faqs.csv whether taxes and fees are included."
-      ],
-      "unless": [
-        "sessions",
-        "speakers",
-        "exhibitors",
-        "sponsors"
       ],
       "engine": true
     },

@@ -33,8 +33,8 @@ How to collect it:
 2. Write the summary in the business's own words (one or two sentences). Do not add claims the business does not make.
 3. Ask the owner which inbox should receive requests from ChatGPT and put it in notify_email.
 
-### inventory.csv (required, up to 500 rows)
-One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it.
+### inventory.csv (optional, up to 500 rows)
+One row per seat section customers can ask about or book (a room, a space, a dated event and the like), with the rate the business publishes: the plugin checks dates and quotes prices from this list. It is not a shop's product list, and nothing is sold from it. Optional: without it the plugin leaves dates, prices and requests for them out of its menu, until you add it.
 
 Columns (first row of the file, exactly these names):
 - `id` (required): Id, text. Short, unique, lowercase with hyphens. Example: lower-bowl-sideline
@@ -141,7 +141,7 @@ How to collect it:
 
 ## Submit
 1. The business owner signs in to the BizPlug client portal: https://www.bizplug.ai/portal. Do not sign in on their behalf.
-2. Open the Sports Teams & Venues plugin under My plugins (add it from the marketplace first).
+2. Open the Sports Teams & Venues plugin under My plugins (add it from the Industries page first).
 3. Upload each file under its matching dataset. Fix every error the portal lists and upload again.
 4. When the required files show as accepted, press Request test deploy. BizPlug deploys to the test server and confirms by email.
 5. After checking the test plugin in ChatGPT, press Request production. BizPlug confirms plan details with the business before any payment.

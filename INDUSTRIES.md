@@ -405,6 +405,7 @@ A collection is a searchable list your industry defines: bikes for sale, climbin
 | `title`, `noun` | The menu option's title (30 characters) and one entry in the singular |
 | `description`, `ask` | What the list is (200 characters) and a question a customer would ask about it |
 | `layout` | `list` (rows) or `grid` (tiles with the first `image` column) |
+| `calendar` | Optional, `true` when the rows are dated events (from plugin version 0.182.0). It needs a `date` column. Each upcoming row then has **Add to calendar** on its screen (Google Calendar or a calendar file), and the rows join the business's calendar feed, which a reader subscribes to in their own calendar app. An entry is the whole day unless the list has a text column named `time` (`18:30` or `18:30-20:00`). The place is the first of the columns named `place`, `venue`, `location`, `where` or `city`; the notes are the first `longtext` column and the link the first `link` column |
 | `columns` | 2 to 12; the first is always `{ "key": "name", "type": "text" }`. `type`: `text`, `longtext`, `choice`, `number`, `date`, `link`, `image`. `search` on text, longtext or choice columns; `filter` on up to 2 choice columns (they become chips). Every column has an `example`: the template's example row |
 | `sample` | Optional: 1 to 8 made-up rows for your pull request's preview and the sample business |
 
