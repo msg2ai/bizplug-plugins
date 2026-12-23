@@ -746,7 +746,7 @@ function mcpHost(init) {
 const AI = () => (window.openai ? "ChatGPT" : (mcp && mcp.assistant) || "the assistant");
 // Views: menu, form (one option's inputs), asked (what went to the chat), and from 0.3.0 the results:
 // catalog, availability, slots, estimate, status, contact, request (details before sending), sent, whatsapp.
-const state = { closed: [], plugin: null, options: [], view: "loading", open: null, data: {}, f: {}, cart: {}, pick: null, business: "", busy: false, error: "", asked: "",
+const state = { closed: [], plugin: null, options: [], view: "loading", nothing: false, open: null, data: {}, f: {}, cart: {}, pick: null, business: "", busy: false, error: "", asked: "",
   // 0.93.0 (formSlots): the request option an assigned form was opened from, for its fallback to the built-in form.
   rf: null,
   // 0.4.0: the screens to go back through, the item or option that is open, every item seen (for the order summary), the chosen business.
@@ -798,6 +798,27 @@ function langBar() {
 }
 // One of the card's own words in the card's language, for a text built around a name ("Reach <business>").
 const tr = (s) => (UI_LANG[curLang()] || {})[s] || s;
+// ---- A card with nothing to draw (scripts/check-plugin-crashes.ts runs this block) ----
+// A tool that draws in the card can answer with text only, such as an error the assistant reads (a date it could not
+// read). The host draws the card for that tool all the same and gives it nothing: window.openai.toolOutput is the
+// structured content alone. The card then sat on "Loading…" for good. Once a tool's result has come and left nothing
+// to draw, the card says so after a moment, in the language of the host; a result that arrives later draws as usual.
+const NOTHING_TEXT = "Nothing to show in this card.";
+function nothingText() {
+  const lang = String((oa() && oa().locale) || navigator.language || "").slice(0, 2).toLowerCase();
+  return (UI_LANG[lang] || {})[NOTHING_TEXT] || NOTHING_TEXT;
+}
+let nothingT = 0;
+function nothingSoon() {
+  clearTimeout(nothingT);
+  nothingT = setTimeout(() => {
+    if (!state.plugin && state.view === "loading") {
+      state.nothing = true;
+      render();
+    }
+  }, 3000);
+}
+// ---- End of the card with nothing to draw ----
 // The card's own words in the language: a text, placeholder or label that is exactly one in the dictionary.
 function translateCard(root) {
   const l = curLang(), lc = langs().find((x) => x.code === l), dict = UI_LANG[l];
@@ -827,7 +848,7 @@ function setLang(code) {
 
 function receive(sc) {
   if (!sc || typeof sc !== "object") return;
-  if (sc.plugin) { state.plugin = sc.plugin; state.options = sc.options || state.options; }
+  if (sc.plugin) { state.plugin = sc.plugin; state.options = sc.options || state.options; state.nothing = false; }
   // 0.112.0 (eventsMenu): the menu's events come with the menu (plugin-mcp.ts menuEventsFor).
   if (sc.menuEvents) state.menuEv = sc.menuEvents;
   // 0.113.0 (eventsHome): the card opens on the events list, drawn from the events that came with the menu.
@@ -1349,7 +1370,7 @@ async function chooseBiz(name) {
   try {
     const sc = pickStructured(await callHost(contact.tool, { business: slug }));
     if (!sc || !sc.business) throw new Error("none");
-    if (sc.plugin) { state.plugin = sc.plugin; state.options = sc.options || state.options; }
+    if (sc.plugin) { state.plugin = sc.plugin; state.options = sc.options || state.options; state.nothing = false; }
     state.business = sc.business; state.bizName = (sc.plugin && sc.plugin.businessName) || (sc.contact && sc.contact.name) || slug;
     state.data = {}; state.cart = {}; state.items = {}; state.mem = {}; state.hist = []; state.f.biz = ""; state.busy = false; state.view = "menu";
     save(); render();
@@ -4689,7 +4710,7 @@ function render() {
   if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
-  const body0 = state.view === "loading" || !state.plugin ? '<div class="empty">Loading…</div>' : homeNow ? (layHome() || state.ev ? "" : menuExtras()) + (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
+  const body0 = state.view === "loading" || !state.plugin ? (state.nothing ? '<div class="empty">' + esc(nothingText()) + "</div>" : '<div class="empty">Loading…</div>') : homeNow ? (layHome() || state.ev ? "" : menuExtras()) + (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
   const ownHead = layoutOwnHead(homeNow);
   // 0.87.0 (layoutInner): a layout that styles the screens behind the menu gets each of them inside its own class.
   const inner = state.plugin && state.view !== "menu" && state.view !== "loading" && views[state.view] && p().layoutInner && p().bound && activeLayout() && LAYOUTS[activeLayout()].inner;
@@ -5276,6 +5297,7 @@ if (window.openai) {
   load();
   hostOutput(oa().toolOutput);
   phoneFull();
+  if (!state.plugin) nothingSoon();
   // ChatGPT sends this whenever any of its globals changes, many times while a card is open (its height, its
   // safe area, the card's own saved state). The card is drawn again only for what it reads: new tool output, the
   // theme, the language or full screen. Drawing it again for each of them made an open side panel repaint itself
@@ -5283,6 +5305,7 @@ if (window.openai) {
   window.addEventListener("openai:set_globals", (e) => {
     const gl = (e && e.detail && e.detail.globals) || {};
     if (gl.displayMode) phoneMode(gl.displayMode);
+    if (gl.toolOutput && !state.plugin) nothingSoon();
     if (gl.toolOutput && p().hostOnce) {
       if (hostOutput(gl.toolOutput)) phoneFull();
       else if ("theme" in gl || "locale" in gl || "displayMode" in gl) render();
@@ -5344,7 +5367,7 @@ function placeSheet(sh) {
 window.addEventListener("message", (e) => {
   const m = e.data;
   if (e.source !== window.parent || !m || m.jsonrpc !== "2.0") return;
-  if (m.method === "ui/notifications/tool-result") { hostOutput(m.params && m.params.structuredContent); return; }
+  if (m.method === "ui/notifications/tool-result") { hostOutput(m.params && m.params.structuredContent); if (!state.plugin) nothingSoon(); return; }
   if (window.openai) return;
   // An MCP Apps host: answers to the card's own requests, then what the host asks or tells.
   if (!m.method) {
