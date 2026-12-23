@@ -66,6 +66,7 @@
       "description": "The events the newsletter features: date, city, in person or online, what it is and where to register.",
       "ask": "Is there anything virtual in January?",
       "layout": "list",
+      "calendar": true,
       "columns": [
         { "key": "name", "label": "Event", "type": "text", "search": true, "example": "AI in Government Summit" },
         { "key": "date", "label": "Date", "type": "date", "example": "2027-01-28" },
