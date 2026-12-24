@@ -14,7 +14,7 @@ import { LESSON_TOOL_DEFS, LESSON_TOOLS, LESSONS_OPTION } from "@/lib/lessons";
 import { RESERVATION_FORM, RESERVE_OPTION } from "@/lib/reservations";
 import { mcpHosts } from "@/lib/deploy-env";
 
-export const PLUGIN_VERSION = "0.190.0"; // versions and their notes: plugin-versions.ts
+export const PLUGIN_VERSION = "0.194.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
 /** Where plugins answer in production: mcp.bizplug.ai, or dev-mcp-prod / test-mcp-prod in those environments (deploy-env.ts). */
@@ -51,8 +51,10 @@ export type MenuKind = "activity" | "learn" | "mealplan" | "reserve" | "dishes" 
  * On an events plugin (industry-functions.ts `show`), "show" options are the event guide of a show or conference that
  * published its programme (from 0.18.0), and "venue" options the menu of a venue; plugin-mcp.ts shows one of the two.
  * `hidden`: the card needs the option (a demo request is sent from the open times) but draws no button for it.
+ * `dropped`: the version flag from which the menu shows no button for the option, in the card and in the portal. Its
+ * tool and the screens that lead to it stay (plugin-mcp.ts `optionsFor`, which never sends this field).
  */
-export type MenuOption = { /** 0.184.0 (`menuChoice`): the business took this option out of its menu (menu-choice.ts); `hidden` goes with it. */ off?: true; tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string; /** The version flag that brings the option's own words, when it is not `contactWords` (0.107.0, 0.128.0). */ flag?: "managerContact" | "realtorMenu" }; /** 0.128.0 (`realtorMenu`): the look-up option's words before the industry's `lookupWords`, kept for a plugin on a version without the flag (plugin-mcp.ts `lookupFor`). */ lookupBefore?: { title: string; description: string; example: string; flag: "realtorMenu" } };
+export type MenuOption = { dropped?: "stayMenuTrim"; /** 0.184.0 (`menuChoice`): the business took this option out of its menu (menu-choice.ts); `hidden` goes with it. */ off?: true; tool: string; kind: MenuKind; title: string; description: string; example: string; /** 0.98.0 (`mealPlanChat`): Plan a meal hands the guest's request to the chat instead of opening the card's planner (plugin-mcp.ts). */ chat?: boolean; /** 0.91.0 (`organiserContact`): the Contact option's title and example on an event guide (plugin-mcp.ts `contactFor`, `displayMenu`); a venue and an older version keep the option's own. */ showWords?: { title: string; example: string }; /** 0.90.0 (reservations.ts): what Make a reservation opens: one of the business's saved links, by key, or one of its linked forms, by id. Set per request. */ reserve?: { link?: string; form?: string }; /** 0.93.0 (`formSlots`): the business's form assigned to this option's request kind (custom-forms.ts `usedFor`), by tool name. The card opens that form for the option; only on a version with the flag. */ form?: string; /** 0.78.0 (`industryTexts`): the engine's words, kept when the industry gives its own. */ before?: { title: string; description: string; example: string }; only?: "software" | "legacy" | "show" | "venue"; hidden?: boolean; /** 0.19.0, kind "account": which entry of the business's account menu this is, and its icon. 0.32.0, kind "form": the form's tool name. */ key?: string; icon?: string; /** 0.63.0: the engine's title, kept when the industry gives its own (`menuTitles`). */ defaultTitle?: string; /** 0.83.0 (`contactWords`): the Contact option's words for every industry, kept when the industry gives its own. */ contactBefore?: { title: string; example: string; /** The version flag that brings the option's own words, when it is not `contactWords` (0.107.0, 0.128.0). */ flag?: "managerContact" | "realtorMenu" }; /** 0.128.0 (`realtorMenu`): the look-up option's words before the industry's `lookupWords`, kept for a plugin on a version without the flag (plugin-mcp.ts `lookupFor`). */ lookupBefore?: { title: string; description: string; example: string; flag: "realtorMenu" } };
 
 export type IndustryPlugin = {
   slug: string;
@@ -306,7 +308,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
         { tool: CONCIERGE_TOOLS.match, kind: "homes", title: "All property listings", description: "Every home with its price, size and features, each with Find availability & book.", example: "Show me all your properties." },
         { tool: CONCIERGE_TOOLS.plan, kind: "plan", title: "Plan my stay", description: "A day-by-day plan for your dates and your group from the host's own picks, with the price of the homes that fit and Book.", example: "Plan 4 days for a family of five with a dog." },
         { tool: CONCIERGE_TOOLS.explore, kind: "explore", title: "Explore the area", description: "The host's own picks nearby: where to eat, the beach, groceries and things to do, with why and how far.", example: "Where should we eat near the house?" },
-        { tool: CONCIERGE_TOOLS.match, kind: "match", title: "Which home fits?", description: "Tell us who's coming and what you want: the home that fits best, and why.", example: "Which home is best for 10 people with kids and a dog?" },
+        { tool: CONCIERGE_TOOLS.match, kind: "match", dropped: "stayMenuTrim", title: "Which home fits?", description: "Tell us who's coming and what you want: the home that fits best, and why.", example: "Which home is best for 10 people with kids and a dog?" },
         { tool: CONCIERGE_TOOLS.area, kind: "area", title: "Area guide & what's on", description: "Getting here and around, the seasons, local rules, and what's on during your dates.", example: "What's on while we're there?" },
         { tool: CONCIERGE_TOOLS.house, kind: "house", title: "House guide", description: "How things work in the home: the stove, grill, washer, Wi-Fi and more.", example: "How do I use the grill?" },
       ]
@@ -345,7 +347,7 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
   return [
     ...learn,
     ...(fn.shortlist ? [...members, ...shortlist] : []),
-    ...(fn.infoFirst ? [question, ...showcase, step(1), step(0), ...visits] : [...itinerary, step(0), ...dishes, ...mealplan, ...reserve, ...concierge, step(1), ...visits, question]),
+    ...(fn.infoFirst ? [question, ...showcase, step(1), step(0), ...visits] : [...itinerary, step(0), ...dishes, ...mealplan, ...reserve, ...concierge, ...(fn.concierge === true ? [{ ...step(1), dropped: "stayMenuTrim" as const }] : [step(1)]), ...visits, question]),
     step(2),
     // 0.62.0: the industry's own collections, after the request, each only for a business that published rows (plugin-mcp.ts).
     ...(fn.collections ?? []).map((c) => ({ tool: c.tool, kind: "collection" as const, key: c.key, title: c.title, description: c.description, example: c.ask })),
@@ -616,7 +618,9 @@ export const plugins: IndustryPlugin[] = industries.map(buildPlugin);
 
 /** The menu a customer sees on the current plugin version, as the public pages and the portal list it. */
 // An events plugin lists the venue menu here: the event guide is per business, for a show that published its programme.
-export const currentMenu = (p: IndustryPlugin) => p.menu.filter((o) => o.only !== "legacy" && o.only !== "show" && !o.hidden);
+export const currentMenu = (p: IndustryPlugin) => formMenu(p).filter((o) => !o.dropped);
+/** The same with the options the menu dropped: their forms are still reached from other screens, so the Default Forms list keeps them. */
+export const formMenu = (p: IndustryPlugin) => p.menu.filter((o) => o.only !== "legacy" && o.only !== "show" && !o.hidden);
 
 /**
  * 0.184.0 (menu-choice.ts): the options a business can take out of its menu or put back, one per key. An events plugin

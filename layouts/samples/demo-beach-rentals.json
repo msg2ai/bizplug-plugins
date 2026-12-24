@@ -1,0 +1,387 @@
+{
+  "view": "menu",
+  "title": "Demo Beach Rentals",
+  "subtitle": "Home availability, nightly rates and booking",
+  "options": [
+    {
+      "tool": "check_rental_availability",
+      "kind": "lookup",
+      "title": "Homes and rates",
+      "description": "See which homes are free for your dates, with the nightly rate and total.",
+      "example": "Do you have anything free this weekend for 2 guests?",
+      "before": {
+        "title": "Availability and price",
+        "description": "See what is free for your dates and party size, with the total price.",
+        "example": "Do you have anything free this weekend for 2 guests?"
+      }
+    },
+    {
+      "tool": "match_home",
+      "kind": "homes",
+      "title": "All property listings",
+      "description": "Every home with its price, size and features, each with Find availability & book.",
+      "example": "Show me all your properties."
+    },
+    {
+      "tool": "plan_stay",
+      "kind": "plan",
+      "title": "Plan my stay",
+      "description": "A day-by-day plan for your dates and your group, built from Demo Beach Rentals' picks, with the price of the homes that fit and Book.",
+      "example": "Plan 4 days for a family of five with a dog."
+    },
+    {
+      "tool": "explore_area",
+      "kind": "explore",
+      "title": "Explore the area",
+      "description": "Demo Beach Rentals' own picks nearby: where to eat, the beach, groceries, things to do, with why the host likes each one and how far it is.",
+      "example": "Where should we eat near the house?"
+    },
+    {
+      "tool": "match_home",
+      "kind": "match",
+      "title": "Which home fits?",
+      "description": "Tell us who's coming and what you want: Demo Beach Rentals' home that fits best, and why.",
+      "example": "Which home is best for 10 people with kids and a dog?",
+      "hidden": true,
+      "off": true
+    },
+    {
+      "tool": "get_area_guide",
+      "kind": "area",
+      "title": "Area guide & what's on",
+      "description": "Getting here and around, the seasons, local rules, and what's on during your dates.",
+      "example": "What's on while we're there?"
+    },
+    {
+      "tool": "get_house_guide",
+      "kind": "house",
+      "title": "House guide",
+      "description": "How things work in the home: the stove, grill, washer, Wi-Fi and more, as Demo Beach Rentals explains them.",
+      "example": "How do I use the grill?"
+    },
+    {
+      "tool": "request_booking",
+      "kind": "request",
+      "title": "Request a stay",
+      "description": "Ask to stay in the home you chose. The host confirms it; nothing is held or charged here.",
+      "example": "Please request the first home for us",
+      "before": {
+        "title": "Request the booking",
+        "description": "Send a booking request. The business confirms it; nothing is held or charged here.",
+        "example": "Please request the first option for me"
+      },
+      "hidden": true,
+      "off": true
+    },
+    {
+      "tool": "get_business_info",
+      "kind": "question",
+      "title": "Ask a question",
+      "description": "Answers from the business's own information: homes and who they sleep, nightly rates, house rules, check-in and the local area.",
+      "example": "Do you have a house on Seabrook Island for 4 people next weekend?"
+    },
+    {
+      "tool": "get_booking_status",
+      "kind": "status",
+      "title": "Booking status",
+      "description": "Check a booking request with its reference.",
+      "example": "What's the status of my booking request?"
+    },
+    {
+      "tool": "get_contact",
+      "kind": "contact",
+      "title": "Contact the property manager",
+      "description": "Phone, email, website and opening hours.",
+      "example": "How do I contact the property manager?"
+    }
+  ],
+  "plugin": {
+    "title": "Demo Beach Rentals",
+    "subtitle": "Home availability, nightly rates and booking",
+    "bound": true,
+    "inCard": true,
+    "nav": true,
+    "stayCal": true,
+    "countBase": "https://www.bizplug.ai/go/vacation-rentals/demo-beach-rentals",
+    "crash": "https://www.bizplug.ai/go/vacation-rentals",
+    "listing": "panel",
+    "listingGrid": true,
+    "eventPanels": true,
+    "homeWords": true,
+    "askMore": true,
+    "askHint": true,
+    "homeFocus": true,
+    "phoneRoom": true,
+    "progressSolid": true,
+    "hostResend": true,
+    "tabLoading": true,
+    "newsAsk": true,
+    "footerOnce": true,
+    "hostOnce": true,
+    "steadyStay": true,
+    "ratesDetails": true,
+    "monthsAhead": true,
+    "phoneFix": true,
+    "phoneFull": true,
+    "serviceTaps": true,
+    "homeCalendars": true,
+    "askMoreHint": true,
+    "askedNotes": true,
+    "askPanel": true,
+    "followCards": true,
+    "menuAsk": true,
+    "layoutAsk": true,
+    "slug": "demo-beach-rentals",
+    "quick": {
+      "maxGuests": 10
+    },
+    "businessName": "Demo Beach Rentals",
+    "sample": true,
+    "concierge": {
+      "homes": [
+        {
+          "id": "dune-cottage",
+          "name": "Dune Cottage"
+        },
+        {
+          "id": "harbor-loft",
+          "name": "Harbor Loft"
+        },
+        {
+          "id": "driftwood-bungalow",
+          "name": "Driftwood Bungalow"
+        },
+        {
+          "id": "lighthouse-view-house",
+          "name": "Lighthouse View House"
+        },
+        {
+          "id": "boardwalk-family-house",
+          "name": "Boardwalk Family House"
+        },
+        {
+          "id": "tideline-villa",
+          "name": "Tideline Villa"
+        }
+      ],
+      "whatsapp": false,
+      "tool": {
+        "explore": "explore_area",
+        "area": "get_area_guide",
+        "house": "get_house_guide",
+        "match": "match_home",
+        "plan": "plan_stay",
+        "whatsapp": "continue_on_whatsapp"
+      },
+      "savedFirst": true
+    },
+    "stayTrip": {
+      "max": 10,
+      "direct": true,
+      "requestEntry": true,
+      "homes": [
+        {
+          "id": "dune-cottage",
+          "name": "Dune Cottage",
+          "capacity": 2,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=dune-cottage&v=e35b18aa45"
+        },
+        {
+          "id": "harbor-loft",
+          "name": "Harbor Loft",
+          "capacity": 3,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=harbor-loft&v=ef14994319"
+        },
+        {
+          "id": "driftwood-bungalow",
+          "name": "Driftwood Bungalow",
+          "capacity": 4,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=driftwood-bungalow&v=47e8f4f251"
+        },
+        {
+          "id": "lighthouse-view-house",
+          "name": "Lighthouse View House",
+          "capacity": 6,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=lighthouse-view-house&v=58b131e48d"
+        },
+        {
+          "id": "boardwalk-family-house",
+          "name": "Boardwalk Family House",
+          "capacity": 8,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=boardwalk-family-house&v=7a877afd9b"
+        },
+        {
+          "id": "tideline-villa",
+          "name": "Tideline Villa",
+          "capacity": 10,
+          "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=tideline-villa&v=d9f5f62ac9"
+        }
+      ]
+    },
+    "photoBase": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=photo",
+    "homeList": [
+      {
+        "id": "dune-cottage",
+        "name": "Dune Cottage",
+        "price": "$185",
+        "capacity": 2,
+        "description": "A one-room cottage behind the dunes for two, with a queen bed, a small kitchen and a porch. 3 minutes on foot to Long Strand. Included: linens, towels, Wi-Fi, parking, beach chairs and the final cleaning.",
+        "amenities": [
+          "Porch",
+          "Queen bed",
+          "Kitchenette",
+          "Outdoor shower",
+          "Wi-Fi",
+          "Parking for 1 car"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=dune-cottage&v=e35b18aa45",
+        "area": "Dune Lane",
+        "photos": 3,
+        "photosV": "10570fc1c0"
+      },
+      {
+        "id": "harbor-loft",
+        "name": "Harbor Loft",
+        "price": "$210",
+        "capacity": 3,
+        "description": "A loft above the old net store with a view of the harbor: one bedroom with a queen bed and a sofa bed in the living room. Stairs only. Included: linens, towels, Wi-Fi, parking and the final cleaning.",
+        "amenities": [
+          "Harbor view",
+          "Full kitchen",
+          "Washer and dryer",
+          "Wi-Fi",
+          "Parking for 1 car"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=harbor-loft&v=ef14994319",
+        "area": "The Harbor",
+        "photos": 3,
+        "photosV": "8813062663"
+      },
+      {
+        "id": "driftwood-bungalow",
+        "name": "Driftwood Bungalow",
+        "price": "$245",
+        "capacity": 4,
+        "description": "A two-bedroom bungalow with a fenced yard, a queen room and a room with two single beds. Dogs welcome. 5 minutes on foot to the beach. Included: linens, towels, Wi-Fi, parking, beach chairs and the final cleaning.",
+        "amenities": [
+          "Pet friendly",
+          "Fenced yard",
+          "Gas grill",
+          "Full kitchen",
+          "Washer and dryer",
+          "Wi-Fi"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=driftwood-bungalow&v=47e8f4f251",
+        "area": "Dune Lane",
+        "photos": 3,
+        "photosV": "a8443a773c"
+      },
+      {
+        "id": "lighthouse-view-house",
+        "name": "Lighthouse View House",
+        "price": "$340",
+        "capacity": 6,
+        "description": "A three-bedroom house on the point with a deck facing the lighthouse: a king room, a queen room and a bunk room. Included: linens, towels, Wi-Fi, parking for 2 cars, beach gear and the final cleaning.",
+        "amenities": [
+          "Sea view",
+          "Deck",
+          "Gas grill",
+          "Full kitchen",
+          "Washer and dryer",
+          "Wi-Fi",
+          "Parking for 2 cars"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=lighthouse-view-house&v=58b131e48d",
+        "area": "The Point",
+        "photos": 4,
+        "photosV": "17095771f6"
+      },
+      {
+        "id": "boardwalk-family-house",
+        "name": "Boardwalk Family House",
+        "price": "$420",
+        "capacity": 8,
+        "description": "A four-bedroom house at the start of the boardwalk, with a big kitchen table, a high chair, a travel cot and a games shelf. Dogs welcome. Included: linens, towels, Wi-Fi, parking for 2 cars, beach gear and the final cleaning.",
+        "amenities": [
+          "Pet friendly",
+          "High chair and travel cot",
+          "Screened porch",
+          "Gas grill",
+          "Full kitchen",
+          "Washer and dryer",
+          "Wi-Fi"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=boardwalk-family-house&v=7a877afd9b",
+        "area": "The Boardwalk",
+        "photos": 4,
+        "photosV": "a9611a3199"
+      },
+      {
+        "id": "tideline-villa",
+        "name": "Tideline Villa",
+        "price": "$560",
+        "capacity": 10,
+        "description": "A five-bedroom villa on the beach side of Dune Lane with a heated pool, a long dining table and two living rooms. Included: linens, towels, Wi-Fi, parking for 3 cars, beach gear and the final cleaning.",
+        "amenities": [
+          "Heated pool",
+          "Sea view",
+          "Deck",
+          "Gas grill",
+          "Two living rooms",
+          "Full kitchen",
+          "Washer and dryer",
+          "Wi-Fi",
+          "Parking for 3 cars"
+        ],
+        "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=event&k=tideline-villa&v=d9f5f62ac9",
+        "area": "Dune Lane",
+        "photos": 5,
+        "photosV": "de457c8621"
+      }
+    ],
+    "homeListDetails": true,
+    "engine": "stay",
+    "span": "nights",
+    "noun": "home",
+    "needsContact": true,
+    "theme": {
+      "a1": "#67e8f9",
+      "a2": "#60a5fa",
+      "ink": "#06121f",
+      "bg": "#071a2b",
+      "glow": "rgba(103,232,249,.14)"
+    },
+    "banner": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?v=2fc6abb918",
+    "pictures": {
+      "lookup": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=lookup&v=9ab2f4ef2c",
+      "plan": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=plan&v=ceb54e8e6e",
+      "explore": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=explore&v=b11264e6e0",
+      "match": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=match&v=ef14994319",
+      "area": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=area&v=fcd196e6c0",
+      "house": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=house&v=743408cbd3",
+      "request": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=request&v=35c73a57e3",
+      "question": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=question&v=a8e2372353",
+      "status": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=status&v=07153af23a",
+      "contact": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=option&k=contact&v=f5005b5a65"
+    },
+    "footer": {
+      "text": "Pelican Reach\nFictitious demo business. The pictures are stock photos from Pexels, shown for illustration.",
+      "links": [
+        {
+          "label": "bizplug.ai",
+          "url": "https://www.bizplug.ai"
+        }
+      ],
+      "image": "https://www.bizplug.ai/banner/vacation-rentals/demo-beach-rentals?part=footer&v=c535896c90"
+    },
+    "confirmSend": true,
+    "layoutInner": true,
+    "layoutShell": true,
+    "contact": {
+      "title": "Contact BizPlug",
+      "description": "Questions about this plugin, or one like it for your business.",
+      "whatsapp": "https://wa.me/17047372724?text=Hi%20BizPlug%2C%20I'm%20using%20the%20Demo%20Beach%20Rentals%20plugin%20in%20ChatGPT%20and%20would%20like%20to%20know%20more.",
+      "email": "mailto:info@bizplug.ai"
+    }
+  }
+}

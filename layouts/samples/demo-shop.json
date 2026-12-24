@@ -106,6 +106,7 @@
     "theme": null,
     "confirmSend": true,
     "layoutInner": true,
+    "layoutShell": true,
     "contact": {
       "title": "Contact BizPlug",
       "description": "Questions about this plugin, or one like it for your business.",

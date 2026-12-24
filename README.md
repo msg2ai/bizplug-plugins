@@ -173,10 +173,14 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.190.0
+## Version 0.194.0
 
 All 97 plugins share one version. What changed in each:
 
+- **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
+- **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.
+- **0.192.0** (24 December 2026): Vacation rentals: a shorter menu, without the Request a stay and Which home fits buttons.
+- **0.191.0** (24 December 2026): Lessons: asking for a subject also finds the course named after it.
 - **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
 - **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
 - **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.

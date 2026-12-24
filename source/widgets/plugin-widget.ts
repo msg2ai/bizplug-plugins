@@ -152,6 +152,8 @@ html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,syste
 #app{padding:18px;position:relative;overflow:hidden}
 /* 0.169.0 (phoneRoom): full screen on a phone. The card scrolls inside its own body, and its end clears ChatGPT's message box. */
 html.fsroom,html.fsroom body{height:100%}html.fsroom body{overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}html.fsroom #app{padding-bottom:calc(var(--safe-b,0px) + var(--room,150px))}
+/* 0.193.0 (layoutShell): a layout that draws the frame of every screen sets its own edges. */
+#app.is-shell{padding:0}.is-shell>.dec.top,.is-shell>.dec.bot,.is-shell>.btop,.is-shell .btop .banner{margin:0;width:100%}.shend{padding:0 20px 18px}@media(min-width:1000px){.shend{padding-inline:clamp(24px,5.65vw,104px)}}.shend:empty{display:none}.shend .contact,.shend .cfoot{margin-top:12px}
 #app{z-index:1}#fx{position:fixed;inset:0;pointer-events:none;z-index:0;display:none;overflow:hidden}#fx svg{width:100%;height:100%;display:block}
 [data-bgfx] #fx{display:block}
 [data-bgfx=aurora] #fx{inset:-25%;filter:blur(26px);animation:fx-aur 22s ease-in-out infinite alternate;background:radial-gradient(34% 40% at 24% 26%,color-mix(in srgb,var(--a1) 28%,transparent),transparent 70%),radial-gradient(40% 44% at 76% 34%,color-mix(in srgb,var(--a2) 24%,transparent),transparent 70%),radial-gradient(44% 40% at 50% 86%,color-mix(in srgb,var(--a1) 16%,transparent),transparent 70%)}
@@ -765,8 +767,8 @@ const state = { closed: [], plugin: null, options: [], view: "loading", nothing:
   // 0.38.0: the language the customer chose on the card, and whether the menu was already asked for in the host's.
   lang: "", langAsked: false };
 const p = () => state.plugin || {};
-function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], party: state.party || null, closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail), ...(state.phone ? { phone: state.phone } : {}), ...(state.learn ? { learn: state.learn } : {}) }); } catch (e) {} }
-function load() { const ws = oa() && oa().widgetState; if (ws && ws.learn && ws.learn.done) state.learn = { done: Object.assign({}, ws.learn.done), missed: (ws.learn.missed || []).slice(-60), code: String(ws.learn.code || ""), kept: Boolean(ws.learn.kept) }; if (ws && ws.phone) state.phone = ws.phone === "asked" ? "asked" : "left"; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && ws.party && typeof ws.party === "object") state.party = { adults: Number(ws.party.adults) || 2, children: Number(ws.party.children) || 0, dogs: Number(ws.party.dogs) || 0 }; if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
+function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], ...((state.favs || []).length ? { favs: state.favs } : {}), party: state.party || null, closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail), ...(state.phone ? { phone: state.phone } : {}), ...(state.learn ? { learn: state.learn } : {}) }); } catch (e) {} }
+function load() { const ws = oa() && oa().widgetState; if (ws && ws.learn && ws.learn.done) state.learn = { done: Object.assign({}, ws.learn.done), missed: (ws.learn.missed || []).slice(-60), code: String(ws.learn.code || ""), kept: Boolean(ws.learn.kept), fav: (ws.learn.fav || []).slice(0, 200), begun: (ws.learn.begun || []).slice(0, 500), ...(ws.learn.byMail ? { byMail: true, key: String(ws.learn.key || "") } : {}), ...(ws.learn.mail ? { mail: { email: String(ws.learn.mail.email || ""), at: Number(ws.learn.mail.at) || 0 } } : {}) }; if (ws && ws.phone) state.phone = ws.phone === "asked" ? "asked" : "left"; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.favs)) state.favs = ws.favs.filter((x) => typeof x === "string").slice(0, 30); if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && ws.party && typeof ws.party === "object") state.party = { adults: Number(ws.party.adults) || 2, children: Number(ws.party.children) || 0, dogs: Number(ws.party.dogs) || 0 }; if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
 const opt = (kind) => state.options.find((o) => o.kind === kind) || null;
 // 0.131.0 (askedNotes): what the customer asked from this card and which items they opened, kept in the card only.
 // The request form lists them and sends them with the request as part of its notes, unless the customer leaves them
@@ -908,7 +910,9 @@ function receive(sc) {
     if (sc.view === "members" && sc.members) { (sc.members.items || []).forEach((x) => { state.mem[x.id] = x; }); state.f.mq = sc.members.query || ""; state.mpage = 0; }
     // 0.72.0: a ranked shortlist's entries open on the member screen like the list's.
     if (sc.view === "shortlist" && sc.shortlist) { (sc.shortlist.items || []).forEach((x) => { state.mem[x.id] = x; }); state.mpick = []; }
-    state.view = sc.view;
+    // 0.193.0 (layoutShell): dates or guests changed on another screen of the layout (Explore, My trip) stay on it.
+    const keeps = shellKeeps(sc);
+    if (!keeps) state.view = sc.view;
   }
   state.busy = false; state.error = "";
   // 0.38.0: a menu drawn in English for a customer whose ChatGPT or Claude speaks one of the card's languages is
@@ -1027,7 +1031,7 @@ function askOwn(prompt, b) {
   b.textContent = "Asked \u2713 " + AI() + "\u2019s answer is in the chat"; b.disabled = true;
 }
 // In full screen on a computer the card splits in two: the menu on the left, what was opened on the right.
-const splitOn = () => Boolean(p().askMore && state.plugin) && curMode() === "fullscreen" && window.innerWidth >= 900;
+const splitOn = () => Boolean(p().askMore && state.plugin) && !shellOn() && curMode() === "fullscreen" && window.innerWidth >= 900;
 const fullBar = () => (p().askMore && canMode() && (state.view === "menu" || splitOn()) ? '<div class="fsbar"><button class="link" data-act="fullscreen">' + (curMode() === "fullscreen" ? "Exit full screen" : "\u2922 Full screen") + "</button></div>" : "");
 // ChatGPT opens web links from a card, not mailto: links, so an email goes through a page that starts it in the
 // customer's mail app. The address travels in the fragment and is not sent to the server.
@@ -1151,7 +1155,7 @@ async function run(tool, args, fallbackPrompt, onNone) {
   // 0.173.0 (tabLoading): a tab tapped on the menu opens its own screen at once (openingView) instead of leaving the
   // screen before it showing, and tappable, until the answer comes. Where it came from is kept for a failed call.
   const opening = Boolean(state.tabTap && p().tabLoading);
-  if (opening) { if (state.view !== "opening") state.openFrom = { v: state.view, hist: state.hist.slice() }; state.openTitle = state.tabTap.title || ""; state.view = "opening"; }
+  if (opening) { if (state.view !== "opening") state.openFrom = { v: state.view, hist: state.hist.slice() }; state.openTitle = state.tabTap.title || ""; state.openKind = state.tabTap.kind; state.view = "opening"; }
   // 0.176.0 (steadyStay): an answer of the booking screen counts only while nothing newer was asked there (stayNo), and
   // one that comes after the customer went to another screen is kept for when they come back, without taking them there.
   const steady = isStayLookup(tool), no = steady ? ++stayNo : 0, turn = ++runNo, at = state.runAt || state.view;
@@ -1290,7 +1294,7 @@ function formFor(o) {
 
 const back = (label) => '<button class="link" data-view="menu">← ' + (label || "Menu") + "</button>";
 const top = (title) => '<div class="bar-top"><h3>' + esc(title) + "</h3>" +
-  (nav() && state.hist.length ? '<span class="navs"><button class="link" data-act="back">← Back</button><button class="link" data-view="menu">Menu</button></span>' : back()) + "</div>";
+  (shellOn() ? '<button class="link" data-act="back">← Back</button>' : nav() && state.hist.length ? '<span class="navs"><button class="link" data-act="back">← Back</button><button class="link" data-view="menu">Menu</button></span>' : back()) + "</div>";
 const errLine = () => (state.error ? '<div class="err">' + esc(state.error) + "</div>" + (state.retry && state.retry.error === state.error ? '<div class="actions" style="margin-top:8px"><button class="btn" data-ask="' + esc(state.retry.prompt) + '">Continue in the chat</button></div><div class="note">The chat opens the sign-in page. Use the email and password the business gave you.</div>' : "") : "");
 const primary = (label, act, extra) => '<button class="primary" data-act="' + act + '"' + (extra || "") + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Working…" : esc(label)) + "</button>";
 
@@ -1629,7 +1633,7 @@ function header() {
 // 0.75.0: the business's notices under its name (card-notices.ts), each closed with its ✕ and kept closed in this chat.
 function noticeBar() {
   const list = (p().notices || []).filter((n) => n && n.text && state.closed.indexOf(n.id) < 0).slice(0, 3);
-  if (!list.length || !(state.view === "menu" || splitOn())) return "";
+  if (!list.length || !(state.view === "menu" || splitOn() || shellHome())) return "";
   return '<div class="notices" role="status">' + list.map((n) => '<div class="notice">' + icon("megaphone") + "<div>" + (n.heading ? "<b>" + esc(n.heading) + "</b>" : "") + "<span>" + esc(n.text) + '</span></div><button class="nx" data-nx="' + esc(n.id) + '" aria-label="Close" title="Close">✕</button></div>').join("") + "</div>";
 }
 // 0.75.0: the business's own footer under the menu: its picture (from BizPlug's site, removed if it fails to load), a line and links.
@@ -1685,6 +1689,9 @@ function layoutCtx() {
     mode: document.documentElement.dataset.theme === "light" ? "light" : "dark",
     h: esc,
     icon: (n) => icon(n),
+    // 0.193.0 (layoutShell): one of the card's own texts in its language, with {names} filled in, and the screen to frame.
+    t: (s, o) => fill(s, o || {}),
+    shell: shellOn() ? shellCtx() : null,
   };
 }
 // What a layout returns is drawn without scripts, frames, forms or inline event handlers.
@@ -1700,6 +1707,178 @@ function cleanHtml(html) {
 function layoutMenu(id) {
   try { return '<div class="lay lay-' + id + '">' + cleanHtml(LAYOUTS[id].render(layoutCtx())) + "</div>"; }
   catch (e) { console.error("[layout] " + id, e); return ""; }
+}
+// ---- 0.193.0 (layoutShell): a layout that draws the frame of every screen (layout.json "shell") ----
+// Such a layout draws the name, the tabs, the dates and guests, the homes, one home's page, Explore and My trip itself, from
+// ctx.shell. What books, prices, plans or asks stays the card's own: the layout leaves an empty element with
+// data-lay-slot for it, which is filled here after the layout's HTML was cleaned. A tap goes through data-shell.
+const shellOn = () => Boolean(state.plugin && p().layoutShell && p().bound && activeLayout() && LAYOUTS[activeLayout()].shell && !picker() && !evHome());
+const layUi = () => state.lay || (state.lay = {});
+const stayNow = () => (state.data.availability || {}).stay || null;
+// The homes can be browsed on the layout's own screens: they are booked by the night, with one stay kept across screens.
+const shellHomes = () => (trip1() && p().stayCal && p().homeWords && (p().homeList || p().soleHome || []).length ? p().homeList || p().soleHome : null);
+const pickedHome = () => (shellHomes() || []).filter((h) => h.id === state.homePick)[0] || null;
+/** The screen the layout draws: list, home, more, explore, trip, plan or house; "card" is one of the card's own. */
+function shellScreen() {
+  const v = state.view;
+  if (["menu", "homes", "availability"].indexOf(v) >= 0) return v === "menu" && layUi().more ? "more" : shellHomes() ? (pickedHome() ? "home" : "list") : v === "menu" ? "more" : "card";
+  if (v === "places") return state.cpick && !wideNow() ? "card" : "explore";
+  if (v === "mytrip") return "trip";
+  if (["plan", "planform", "match", "matchform"].indexOf(v) >= 0) return "plan";
+  return v === "house" ? "house" : "card";
+}
+const SHELL_TABS = { list: "homes", home: "homes", more: "more", explore: "explore", trip: "trip", plan: "trip", house: "house" };
+function shellTab(screen) {
+  if (SHELL_TABS[screen]) return SHELL_TABS[screen];
+  const v = state.view, k = v === "opening" ? state.openKind : v;
+  return { places: "explore", explore: "explore", area: "explore", house: "house", trip: "trip", request: "homes", sent: "homes", confirm: "homes", whatsapp: "homes", availability: "homes", lookup: "homes", homes: "homes" }[k] || "more";
+}
+const shellHome = () => shellOn() && ["list", "more"].indexOf(shellScreen()) >= 0;
+/** The stay the homes were last priced for, when it is still the one chosen. */
+function pricedStay() {
+  const s = stayNow(), q = s && !s.waiting ? stayQ() : null;
+  return q && q.start && q.end && s.query && s.query.start === q.start && s.query.end === q.end ? s : null;
+}
+/** A home's bedrooms, only when its own text gives one number for them. */
+function bedroomsOf(h) {
+  const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 }, seen = [];
+  const re = /\b(\d{1,2}|one|two|three|four|five|six|seven|eight)[ -]bed ?rooms?\b/gi, text = [h.description || ""].concat(h.amenities || []).join(" · ");
+  for (let m = re.exec(text); m; m = re.exec(text)) { const n = words[m[1].toLowerCase()] || Number(m[1]); if (n && seen.indexOf(n) < 0) seen.push(n); }
+  return seen.length === 1 ? seen[0] : 0;
+}
+/** A home's pictures: its own set, counted by the server and loaded from BizPlug's route, else its one picture. */
+const photosOf = (h) => (h.photos && p().photoBase ? Array.from({ length: Math.min(h.photos, 12) }, (_, i) => p().photoBase + "&k=" + encodeURIComponent(h.id) + "&n=" + i + "&v=" + encodeURIComponent(h.photosV || "")) : h.image && /^https:\/\//.test(h.image) ? [h.image] : []);
+const amountOf = (x) => Number(String(x || "").replace(/[^0-9.]/g, "")) || 0;
+function shellHomeCtx(h, s) {
+  const r = s && !s.problem && !s.dogsTaken ? s.rooms.filter((x) => x.id === h.id)[0] : null, beds = bedroomsOf(h);
+  return {
+    id: h.id, name: h.name, price: h.price || "", capacity: h.capacity || 0, bedrooms: beds, area: h.area || "", kind: h.kind || "", description: h.description || "", amenities: h.amenities || [], photos: photosOf(h),
+    saved: (state.favs || []).indexOf(h.id) >= 0, fits: sleeps(h), free: s && !s.problem ? Boolean(r) : null, total: r ? r.total : "", nightly: r ? r.avgNightly : "", reason: r ? r.reason || "" : "", value: r ? r.totalValue : amountOf(h.price),
+  };
+}
+function shellStay() {
+  const g = guests(), q = stayNow() && !stayNow().waiting ? stayQ() : null, on = q && (q.start || q.end) ? Boolean(q.start && q.end) : datesOk();
+  const a = !on ? "" : q && q.start ? q.start : v("start"), b = !on ? "" : q && q.start ? q.end : v("end"), n = on ? nightsOf(a, b) : 0;
+  return { start: a, end: b, startLabel: a ? shortDay(a) : "", endLabel: b ? shortDay(b) : "", dates: on ? spanText(a, b) : "", nights: n, nightsLabel: n ? n + " " + tr(n === 1 ? "night" : "nights") : "", guests: guestLine(g, ", "), people: g.adults + g.children, priced: Boolean(pricedStay()), choosing: Boolean(q && q.start && !q.end) };
+}
+/** The places seen on this card, by name, so what was saved keeps its picture when the list shows another category. */
+function placeNamed(name) {
+  const l = (state.data.places || {}).items || [];
+  state.seenPl = state.seenPl || {};
+  l.forEach((x) => { state.seenPl[x.name] = { id: x.id, image: x.image || "", label: x.categoryLabel || "" }; });
+  const x = state.seenPl[name] || {};
+  return { name: name, id: x.id || "", image: x.image || "", label: x.label || "" };
+}
+function shellCtx() {
+  const screen = shellScreen(), s = pricedStay(), list = shellHomes(), d = state.data.places, plan = state.data.plan, at = (k) => state.options.indexOf(opt(k));
+  const all = (list || []).map((h) => shellHomeCtx(h, s)), order = s ? s.rooms.map((r) => r.id) : null, sort = sortNow();
+  const place = (id) => { const i = order ? order.indexOf(id) : 0; return i < 0 ? 999 : i; };
+  if (sort !== "fit") all.sort((a, b) => (sort === "low" ? 1 : -1) * (a.value - b.value)); else if (order) all.sort((a, b) => place(a.id) - place(b.id));
+  const byId = (id) => all.filter((h) => h.id === id)[0] || null, saved = (state.favs || []).map(byId).filter(Boolean), stayAt = trip1() ? stayHome() : null;
+  return {
+    screen: screen, tab: shellTab(screen), view: state.view, full: curMode() === "fullscreen", canFull: canMode(), width: window.innerWidth, busy: state.busy, panel: layUi().panel || "",
+    words: { home: tr(cw().home), homes: tr(cw().homes), Homes: capw(tr(cw().homes)), guide: capw(tr(cw().houseGuide)) },
+    homes: list ? all : null, home: pickedHome() ? byId(state.homePick) : null, stayAt: stayAt ? byId(stayAt.id) : null, sort: sort,
+    stay: trip1() ? shellStay() : null,
+    // The options the layout has a place for, by their number for data-open (-1: this plugin has none).
+    at: { homes: at("homes"), explore: at("explore"), area: at("area"), house: at("house"), plan: at("plan"), status: at("status"), request: at("request") },
+    places: d ? { items: (d.items || []).map((x) => ({ id: x.id, name: x.name, label: x.categoryLabel || "", distance: x.distance || "", why: x.why || x.note || "", image: x.image || "", price: x.price || "", saved: inTrip(x.name) })), categories: (d.categories || []).map((c) => ({ id: c.id, label: c.label })), category: d.category || "", sample: Boolean(d.sample), host: possOf(hostName(d)) } : null,
+    saved: { homes: saved, places: tripList().map(placeNamed), count: saved.length + tripList().length },
+    plan: plan && plan.days ? { dates: plan.start && plan.end ? spanText(plan.start, plan.end) : "", days: plan.days.map((x) => ({ label: x.label, stops: (x.items || []).filter((i) => i.place).map((i) => ({ part: i.part, name: i.place.name })) })) } : null,
+    whatsapp: Boolean((conc() || {}).whatsapp),
+    more: state.options.map((o, i) => ({ o: o, i: i })).filter((x) => !x.o.hidden && ["explore", "house"].concat(list ? ["homes", "lookup"] : []).indexOf(x.o.kind) < 0).map((x) => x.i),
+  };
+}
+/** The dates panel: the availability calendar of every home, or of the one that is open, at its own prices. */
+function shellDates() {
+  const s = stayNow();
+  if (!s || !s.calendar) return state.busy ? '<div class="note" role="status">' + esc(tr("Loading…")) + "</div>" : "";
+  const q = stayQ(), w = stayWords("nights"), id = pickedHome() && (s.homes || []).some((h) => h.id === state.homePick) ? state.homePick : "";
+  const note = !q.start ? w.pick[0] : !q.end ? shortDay(q.start) + " · " + tr(w.pick[1]) : spanText(q.start, q.end);
+  return homeGrid(s, id) + '<div class="note">' + esc(tr(note)) + (id ? "" : "<br><span>A day is open when at least one home is free.</span>") + "</div>" + nextFree(s, id) + stayStatus("Checking availability and prices…") + (q.start ? '<div class="actions"><button class="link" data-shell="undate">Clear dates</button></div>' : "");
+}
+/** The booking panel's own part: the price of this home for these dates and the button that books or requests it. */
+function shellBook() {
+  const h = pickedHome();
+  if (!h) return "";
+  const s = pricedStay(), raw = stayNow(), lk = opt("lookup");
+  if (!s) return (state.busy ? '<div class="note" role="status">' + esc(tr("Checking availability and prices…")) + "</div>" : "") + '<button class="primary" ' + (inCard() ? 'data-shell="' + (datesOk() ? "search" : "panel:dates") + '"' : 'data-ask="' + esc((lk && lk.example) || "") + '"') + (state.busy ? " disabled" : "") + ">Check availability</button>" + errLine() + (raw && raw.concierge ? '<button class="btn wa" data-href="' + esc(raw.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button>" : "");
+  if (s.dogsTaken) return dogsBox(s.dogsTaken);
+  const again = '<div class="actions"><button class="btn go" data-shell="panel:dates">Change dates</button><button class="btn" data-shell="homes">See all homes</button></div>';
+  if (s.problem) return '<div class="err">' + esc(s.problem) + "</div>" + again;
+  const r = s.rooms.filter((x) => x.id === h.id)[0];
+  if (!r) {
+    const has = (l) => (l || []).some((x) => x === h.name || String(x).indexOf(h.name + " (") === 0), long = (s.tooShort || []).filter((x) => String(x).indexOf(h.name) === 0)[0];
+    const why = has(s.tooSmall) ? tr(BLOCKS.size) : has(s.noDogs) ? tr(BLOCKS["dogs?"]) : long ? "Needs a longer stay: " + long + "." : fill("{home} is not free on every night you chose.", { home: h.name });
+    return '<div class="err" role="status">' + esc(why) + "</div>" + again;
+  }
+  const n = s.query.nights, nights = r.nightly && r.nightly.length > 1 ? "<details><summary>Night by night</summary>" + r.nightly.map((x) => "<div><span>" + esc(shortDay(x.date)) + "</span><span>" + esc(x.rate) + "</span></div>").join("") + "</details>" : "";
+  return '<div class="room"><div class="shtot"><span>' + esc(r.avgNightly + " " + tr("a night on average") + " · " + n + " " + tr(n === 1 ? "night" : "nights")) + "</span><b>" + esc(r.total) + "</b></div>" + nights + (s.book === "site" ? addonBox(r) : "") + stayStatus("Checking availability and prices…") + (state.error ? errLine() : "") + '<div class="acts">' + roomButton(s, r) + "</div></div>" + stayPolicies(s, "nights", true, true) +
+    (s.concierge ? '<button class="btn wa" data-href="' + esc(s.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button>" : "");
+}
+/** Under the list of homes: a date that cannot be booked, no home that takes dogs, and the homes left out with the reason. */
+function shellNote() {
+  const s = pricedStay();
+  if (!s) return "";
+  return s.dogsTaken ? dogsBox(s.dogsTaken) : s.problem ? '<div class="err">' + esc(s.problem) + "</div>" : stayOut(s) ? '<div class="note">' + esc(stayOut(s)) + "</div>" : "";
+}
+function shellSlot(name, screen) {
+  if (name === "screen") return state.shellBody || "";
+  if (name === "dates") return trip1() ? shellDates() : "";
+  if (name === "guests") return trip1() ? guestPicker() : "";
+  if (name === "book") return shellBook();
+  if (name === "listing") { const h = pickedHome(); return h ? listingBody(h) : ""; }
+  if (name === "note") return shellNote();
+  if (name === "error") return screen === "home" || (state.shellBody || "").indexOf('class="err"') >= 0 ? "" : errLine();
+  if (name === "langs") return reminderBar() + noticeBar() + langBar();
+  if (name === "extras") return learnHero() + menuExtras();
+  if (name === "actions") return actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
+  return "";
+}
+/** The whole card in the layout's frame, or "" when the layout could not draw it: the card then draws itself as usual. */
+function shellFrame(body) {
+  const id = activeLayout(), t = document.createElement("template"), screen = shellScreen();
+  try { t.innerHTML = cleanHtml(LAYOUTS[id].render(layoutCtx())); } catch (e) { console.error("[layout] " + id, e); return ""; }
+  if (!t.innerHTML.trim()) return "";
+  state.shellBody = body;
+  t.content.querySelectorAll("[data-lay-slot]").forEach((n) => { n.innerHTML = shellSlot(n.dataset.laySlot, screen); n.hidden = !n.innerHTML.trim(); });
+  state.shellBody = "";
+  // A side panel is drawn over the whole card, so it goes outside the frame.
+  let over = Array.from(t.content.querySelectorAll(".fly")).map((n) => { n.remove(); return n.outerHTML; }).join("");
+  const d = state.data.places, open = screen === "explore" && d ? (d.items || []).filter((x) => x.id === state.cpick)[0] : null;
+  if (open) over += pickSheet(open, d);
+  return '<div class="lay lay-' + id + '">' + t.innerHTML + "</div>" + (over ? '<div class="lay-' + id + '-inner">' + over + "</div>" : "");
+}
+/** Dates or guests changed in a panel of Explore, My trip or a plan: their answer does not take the guest away from there. */
+function shellKeeps(sc) {
+  if (sc.view !== "availability" || !shellOn()) return false;
+  const panel = layUi().panel, q = ((sc.availability || {}).stay || {}).query || {};
+  if (panel === "dates" && q.start && q.end) delete state.lay.panel;
+  return Boolean(panel) && ["places", "area", "mytrip", "plan", "planform", "house"].indexOf(state.view) >= 0;
+}
+function shellHandlers(on) {
+  if (!shellOn()) return;
+  const go = (view) => { state.view = view; state.error = ""; state.reqFlow = false; };
+  on("[data-shell]", (b) => {
+    const [act, arg] = [b.dataset.shell.split(":")[0], b.dataset.shell.split(":").slice(1).join(":")], ui = layUi();
+    if (act === "save") { const l = state.favs || (state.favs = []), i = l.indexOf(arg); if (i >= 0) l.splice(i, 1); else l.push(arg); save(); render(); return; }
+    if (act === "panel") {
+      if (ui.panel === arg) delete ui.panel; else ui.panel = arg;
+      if (ui.panel === "dates" && !stayNow() && !state.busy) { runStay(); return; }
+      render(); return;
+    }
+    if (act === "undate") { const q = stayQ(); q.start = ""; q.end = ""; state.sqKeep = ""; state.f.start = ""; state.f.end = ""; state.error = ""; save(); render(); return; }
+    if (act === "search") { delete ui.panel; if (datesOk() && !pricedStay()) { runStay(); return; } if (!datesOk()) { ui.panel = "dates"; if (!stayNow()) { runStay(); return; } } render(); return; }
+    if (act === "all") { ui.all = "1"; if (canMode() && curMode() !== "fullscreen") { displayMode("fullscreen"); state.full = true; setTimeout(render, 250); } render(); return; }
+    if (act === "exit") { delete ui.all; displayMode("inline"); state.full = false; setTimeout(render, 250); return; }
+    delete ui.panel; delete ui.photo; delete ui.more;
+    if (act === "home") { state.homePick = arg; if (homeOf(arg)) { setHome(arg); save(); } go(stayNow() ? "availability" : "menu"); if (inCard() && datesOk() && !pricedStay() && !state.busy) { runStay(); toTop(); return; } }
+    else if (act === "homes") { state.homePick = ""; go("menu"); }
+    else if (act === "more") { state.homePick = ""; ui.more = "1"; go("menu"); }
+    else if (act === "trip") go("mytrip");
+    else return;
+    render(); toTop();
+  });
 }
 // A layout's search box filters the rows marked data-lay-text without drawing the card again, so it keeps its focus.
 function wireLayoutFilter(root, input) {
@@ -1846,7 +2025,7 @@ function menuView() {
   const opts = state.options.filter((o) => !o.hidden);
   const pick = picker();
   // 0.31.0: the business's own layout, when it picked one (a business's card only; the industry-wide card keeps the tiles).
-  const lay = !pick && p().bound ? activeLayout() : "";
+  const lay = !pick && p().bound && !shellOn() ? activeLayout() : "";
   const drawn = lay ? layoutMenu(lay) : "";
   // 0.187.0: the courses to swipe through stand first, and take the place of the Start learning tile.
   const hero = pick ? "" : learnHero();
@@ -2176,6 +2355,27 @@ function homeGrid(s, id) {
 }
 // 0.176.0 (steadyStay): the line that says the screen is checking keeps its place when it is empty, so nothing below moves.
 const stayStatus = (t) => (p().steadyStay ? '<div class="note stst" role="status">' + (state.busy ? t : "") + "</div>" : state.busy ? '<div class="note">' + t + "</div>" : "");
+// The button that books or requests a home or room, by how the business takes its bookings.
+function roomButton(s, r) {
+  const request = opt("request");
+  const label = s.book === "pay" || s.payHere ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
+  // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
+  return s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(addonHref(r)) + '">' + esc(label) + "</button>" : "")
+    : s.book === "request" ? '<button class="btn go" data-pick-stay="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-total="' + esc(r.total) + '">' + esc(label) + "</button>"
+    : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
+}
+// What the booking button does, the check-in times and the cancellation line, under the homes or rooms.
+function stayPolicies(s, sp, homes, hc) {
+  const pol = s.policies || {};
+  const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the " + (homes && hc ? "dates are" : "room is") + " held for 30 minutes while you pay. Card details are never entered here."
+    : s.payHere ? "Book & pay asks for your name and email, then opens a secure Stripe page. The dates are held for 30 minutes while you pay."
+    : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates" + ((s.rooms || []).some((r) => r.bookAddons) ? " and the add-ons you chose" : "") + ". You book and pay there; the price on that site is the price, and nothing is booked or paid here."
+    : s.book === "whatsapp" ? (sp === "nights" && !s.chat && !s.rooms.some((r) => r.per) ? "Book on WhatsApp opens the hotel's concierge with your visit code; nothing is booked until you pay there." : "Book on WhatsApp opens a chat with " + (p().businessName || "the business") + "; nothing is booked or paid until it is confirmed there.")
+    : (sp === "nights" && !homes ? "The hotel" : (p().businessName || "The business")) + " confirms your request by email; nothing is held or charged here." + (sp !== "nights" ? " Prices can differ by day." : "");
+  return '<div class="pol">' + (pol.checkIn ? "Check-in from " + esc(pol.checkIn) + " · check-out by " + esc(pol.checkOut) + ". " : "") + (pol.cancellation ? esc(pol.cancellation) + " " : "") + esc(how) + "</div>";
+}
+// Why a home is not among the free ones, as one line for all of them.
+const stayOut = (s) => [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
 function stayScreen() {
   const s = state.data.availability.stay, q = stayQ(), pol = s.policies || {}, cal = s.calendar || { days: [] };
   const lookup = opt("lookup"), request = opt("request");
@@ -2219,11 +2419,7 @@ function stayScreen() {
     else if (s.problem) rooms = '<div class="empty">' + esc(s.problem) + "</div>";
     else if (!s.rooms.length) rooms = '<div class="empty">' + esc(w.none) + "</div>";
     else rooms = '<div class="list">' + shown.map((r) => {
-      const label = s.book === "pay" || s.payHere ? "Book & pay " + r.total : s.book === "whatsapp" ? "Book on WhatsApp" : s.book === "site" ? "Book online" : (request ? request.title : "Request the booking");
-      // 0.105.0: the business's own booking site, opened for this home and these dates; nothing is sent from the card.
-      const btn = s.book === "site" ? (r.bookUrl ? '<button class="btn go" data-href="' + esc(addonHref(r)) + '">' + esc(label) + "</button>" : "")
-        : s.book === "request" ? '<button class="btn go" data-pick-stay="' + esc(r.id) + '" data-name="' + esc(r.name) + '" data-total="' + esc(r.total) + '">' + esc(label) + "</button>"
-        : '<button class="' + (s.book === "whatsapp" ? "btn wa" : "btn go") + '" data-book-room="' + esc(r.id) + '" data-name="' + esc(r.name) + '"' + (state.busy ? " disabled" : "") + ">" + (s.book === "whatsapp" ? icon("whatsapp") : "") + esc(label) + "</button>";
+      const btn = roomButton(s, r);
       // 0.179.0 (ratesDetails): a home reads here as in All property listings (listingBody), which already says how many it
       // sleeps and what it offers, so those chips go. Drawn from the same listing (homeList): the look-up's answer has no
       // amenities. A stay's extra (r.per) keeps its line of text.
@@ -2240,15 +2436,10 @@ function stayScreen() {
       return '<div class="it room' + (pic ? " pic" : "") + '">' + (pic ? '<img class="rpic" src="' + esc(pic) + '" alt="" loading="lazy" data-room-img><div class="rbody">' : "") + (trip1() && !focus && s.rooms.length > 1 && r.id === s.rooms[0].id ? '<span class="bfit">Best fit</span>' : "") + '<div class="nm"><b>' + esc(r.name) + '</b><span class="pr">' + esc(r.total) + '</span></div><div class="per">' + esc(r.avgNightly) + " " + (r.per ? "per " + r.per + ", once for your stay" : (sp === "single" && s.unit !== "person" ? "per booking" : w.per) + (q.rooms > 1 && sp === "nights" ? " · " + q.rooms + " rooms" : "")) + "</div>" +
         (trip1() && (r.area || r.reason) ? '<div class="bl"><b>' + esc([r.area, r.reason].filter(Boolean).join(" · ")) + "</b></div>" : "") + (parts ? listingBody((p().homeList || []).filter((h) => h.id === r.id)[0] || { description: r.blurb, capacity: r.max, amenities: r.amenities }) : r.blurb ? '<div class="bl">' + esc(r.blurb) + "</div>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + nights + month + (s.book === "site" ? addonBox(r) : "") + failed + '<div class="acts">' + btn + "</div>" + (pic ? "</div>" : "") + "</div>";
     }).join("") + "</div>" + (focus ? '<div class="actions" style="margin-top:10px"><button class="link" data-act="allhomes">See all homes</button></div>' : "");
-    const out = focus ? "" : [s.soldOut && s.soldOut.length ? "Full on these dates: " + s.soldOut.join(", ") + "." : "", s.tooSmall && s.tooSmall.length ? "Too small for your party: " + s.tooSmall.join(", ") + "." : "", s.tooShort && s.tooShort.length ? "Needs a longer stay: " + s.tooShort.join(", ") + "." : "", s.noDogs && s.noDogs.length ? fill("Not listed as taking dogs: {names}.", { names: s.noDogs.join(", ") }) : ""].filter(Boolean).join(" ");
+    const out = focus ? "" : stayOut(s);
     rooms = "<h4>" + esc(s.rooms.some((r) => r.per) ? "Stays and activities" : w.list) + "</h4>" + (trip1() && !focus && !s.problem && s.rooms.length > 1 ? sortChips() : "") + rooms + (out ? '<div class="note">' + esc(out) + "</div>" : "");
   }
-  const how = s.book === "pay" ? "Book & pay opens " + (s.checkout ? s.checkout.label : "the hotel") + "'s secure page; the " + (homes && hc ? "dates are" : "room is") + " held for 30 minutes while you pay. Card details are never entered here."
-    : s.payHere ? "Book & pay asks for your name and email, then opens a secure Stripe page. The dates are held for 30 minutes while you pay."
-    : s.book === "site" ? "Book online opens " + (p().businessName || "the business") + "'s own booking site with your dates" + ((s.rooms || []).some((r) => r.bookAddons) ? " and the add-ons you chose" : "") + ". You book and pay there; the price on that site is the price, and nothing is booked or paid here."
-    : s.book === "whatsapp" ? (sp === "nights" && !s.chat && !s.rooms.some((r) => r.per) ? "Book on WhatsApp opens the hotel's concierge with your visit code; nothing is booked until you pay there." : "Book on WhatsApp opens a chat with " + (p().businessName || "the business") + "; nothing is booked or paid until it is confirmed there.")
-    : (sp === "nights" && !homes ? "The hotel" : (p().businessName || "The business")) + " confirms your request by email; nothing is held or charged here." + (sp !== "nights" ? " Prices can differ by day." : "");
-  const policies = '<div class="pol">' + (pol.checkIn ? "Check-in from " + esc(pol.checkIn) + " · check-out by " + esc(pol.checkOut) + ". " : "") + (pol.cancellation ? esc(pol.cancellation) + " " : "") + esc(how) + "</div>";
+  const policies = stayPolicies(s, sp, homes, hc);
   const concierge = s.concierge ? '<div class="actions" style="margin-top:12px"><button class="btn wa" data-href="' + esc(s.concierge) + '">' + icon("whatsapp") + "Questions? Chat with the concierge</button></div>" : "";
   // 0.121.0: the home chosen in All property listings, named above the calendar.
   const picked = (p().homeList || []).filter((h) => h.id === state.homePick)[0];
@@ -3470,7 +3661,7 @@ function copyText(t) {
 function tripHandlers(on, app) {
   if (!trip1()) return;
   // On the booking screen the new count is asked for at once; on a form it waits for the form's own button.
-  const changed = () => { if (state.view === "availability") { render(); stayAskSoon(); } else render(); };
+  const changed = () => { if (state.view === "availability" || (shellOn() && (state.lay || {}).panel === "guests" && (state.data.availability || {}).stay)) { render(); stayAskSoon(); } else render(); };
   on("[data-gp]", (b) => { const k = b.dataset.gp; if (countTo(k, guests()[k] + Number(b.dataset.by))) changed(); else render(); });
   app.querySelectorAll("[data-gn]").forEach((el) => {
     el.addEventListener("focus", () => el.select());
@@ -4584,7 +4775,7 @@ function openTab(i) {
   if (o.kind === "tickets") { run(o.tool, {}, o.example); return; }
   if (o.kind === "enquiry") { if (!inCard()) { state.open = i; state.view = "form"; render(); return; } if (!v("etopic")) state.f.etopic = "Exhibiting"; state.view = "enquiry"; render(); return; }
   // 0.121.0: All property listings is drawn from the card's own data; without the card, the chat lists the homes.
-  if (o.kind === "homes") { if (!inCard() || !p().homeList) { ask(o.example); return; } state.view = "homes"; render(); return; }
+  if (o.kind === "homes") { if (!inCard() || !p().homeList) { ask(o.example); return; } if (shellOn()) state.homePick = ""; state.view = "homes"; render(); return; }
   // A home chosen in the listing leads the booking screen; opening it from the menu starts without one.
   if (o.kind === "lookup") state.homePick = "";
   // 0.48.0, the rental concierge: lists open with their results, Plan my stay and Which home fits with their forms.
@@ -4772,9 +4963,10 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, membership: membershipView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView, opening: openingView, courses: learnView };
+  const views = { mytrip: menuView, meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, membership: membershipView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView, opening: openingView, courses: learnView };
   // 0.147.0: the presentation takes the whole card, also in full screen, where the menu is otherwise on the left.
   if (state.view === "deck" && !(state.deck && deckOf())) { state.view = "menu"; state.deck = null; }
+  if (state.view === "deck" || state.view === "lesson") app.classList.remove("is-shell");
   if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
   // 0.187.0: a lesson takes the whole card too, in its course's colours.
   if (state.view === "lesson" && (!lnPl || (state.error && !state.busy))) state.view = "courses";
@@ -4795,7 +4987,13 @@ function render() {
   // when it fails, so the menu says so above its buttons: at the bottom of a tall card it is out of sight, and without
   // the error line a refused call looked like a tap that did nothing. The picker carries its own error line.
   const menuStatus = state.view === "menu" && state.plugin ? (nav() && state.busy ? '<div class="note">Working…</div>' : "") + (picker() ? "" : errLine()) : "";
-  if (splitOn() && state.view !== "loading") {
+  const framed = shellOn() && !homeNow && views[state.view] ? shellFrame(body0) : "";
+  app.classList.toggle("is-shell", Boolean(framed));
+  if (framed) {
+    app.classList.remove("is-split");
+    const ends = shellHome();
+    app.innerHTML = topPicture() + decorTop(true) + framed + (ends ? '<div class="shend">' + menuEvents() + cardFooter() + contactBar() + "</div>" : "") + decorBottom();
+  } else if (splitOn() && state.view !== "loading") {
     // 0.49.0, full screen on a computer: the menu stays on the left, and what the customer opened shows on the right.
     const menuHead = p().layoutHome && evHome() ? layHome() && Boolean(LAYOUTS[activeLayout()].own) : p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
     const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + (evHome() ? (layHome() ? "" : menuExtras()) + evHomeLeft() : menuView() + menuEvents()) + cardFooter() + contactBar();
@@ -4913,7 +5111,7 @@ function render() {
   });
   on("[data-lang]", (b) => { if (b.dataset.lang !== curLang()) setLang(b.dataset.lang); });
   on('[data-act="fullscreen"]', () => { const full = curMode() === "fullscreen"; displayMode(full ? "inline" : "fullscreen"); state.full = !full; setTimeout(render, 250); });
-  on("[data-view]", (b) => { if (b.dataset.view === "menu") state.homeLeft = true; state.view = b.dataset.view; state.error = ""; if (state.view === "menu") state.reqFlow = false; render(); });
+  on("[data-view]", (b) => { if (b.dataset.view === "menu") { state.homeLeft = true; if (shellOn()) state.homePick = ""; } state.view = b.dataset.view; state.error = ""; if (state.view === "menu") state.reqFlow = false; render(); });
   // 0.48.0: the rental concierge's screens.
   // 0.93.0 (menuAsk): the menu's search narrows the tiles as the customer types; Ask hands the words to the
   // assistant, which finds or fills the right thing (askOwn; customFormsFirst routes it to a form when one fits).
@@ -4946,6 +5144,7 @@ function render() {
     if (b.closest(".sheet") && b.classList.contains("primary")) { b.textContent = inFull() ? askedFull() : "Asked: scroll down in the chat for the answer \u2193"; b.disabled = true; }
   });
   // 0.31.0: a layout's own state (a tab, an open panel): data-lay="key:value"; an empty value clears the key.
+  shellHandlers(on);
   on("[data-lay]", (b) => {
     state.lay = state.lay || {};
     // Several pairs at once: data-lay="tab:3;more:".
@@ -5503,7 +5702,7 @@ if (!window.openai && window.parent !== window) {
  * 2.1, the painter for it, and the 3D games with their data and pictures. The card of every other plugin has none of it.
  */
 function buildCard(packages: LayoutPackage[], games3d = false): string {
-  const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"} };\n})();`).join("\n");
+  const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"}, shell: ${l.meta.shell ? "true" : "false"} };\n})();`).join("\n");
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
   // 0.139.0: GamezPlug's game kit first (pure helpers, no page access), which the runtime hands to every game as ctx.kit.
   const acts = `${games3d ? `${GAME_KIT_3D_JS}\n${GAME_3D_JS}` : GAME_KIT_JS}\n${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game && (games3d || !b.files)).map((b) => `${b.files ? `ACT_FILES[${JSON.stringify(b.activity.id)}] = ${JSON.stringify(b.files)};\n` : ""}ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");

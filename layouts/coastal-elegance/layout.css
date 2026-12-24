@@ -1,0 +1,365 @@
+/* Coastal Elegance. Arrangement only:every colour is the card's theme (--a1, --atext, --fg, --muted, --line, --card, --bg). */
+.lay-coastal-elegance{container:lay-ce / inline-size;--serif:ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;--mist:color-mix(in srgb, var(--a1) 11%, var(--bg));--edge:color-mix(in srgb, var(--fg) 15%, transparent);--gut:20px;--r:13px;font-size:15px;line-height:1.5;color:var(--fg)}
+.lay-coastal-elegance .ce-root{background:var(--bg)}
+.lay-coastal-elegance button:not(:where(.lay-coastal-elegance-inner *)){font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;text-align:start;cursor:pointer;line-height:1.35}
+.lay-coastal-elegance button:disabled:not(:where(.lay-coastal-elegance-inner *)){opacity:.4;cursor:default}
+.lay-coastal-elegance button:focus-visible:not(:where(.lay-coastal-elegance-inner *)){outline:2px solid var(--atext);outline-offset:2px}
+.lay-coastal-elegance h1:not(:where(.lay-coastal-elegance-inner *)),.lay-coastal-elegance h2:not(:where(.lay-coastal-elegance-inner *)),.lay-coastal-elegance h3:not(:where(.lay-coastal-elegance-inner *)){font-family:var(--serif);font-weight:500;letter-spacing:-.03em;line-height:1.14}
+.lay-coastal-elegance h1:not(:where(.lay-coastal-elegance-inner *)){font-size:2.15rem}
+.lay-coastal-elegance h2:not(:where(.lay-coastal-elegance-inner *)){font-size:1.6rem}
+.lay-coastal-elegance h3{font-size:1.32rem}
+.lay-coastal-elegance img:not(:where(.lay-coastal-elegance-inner *)){display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.lay-coastal-elegance .ce-noimg{display:grid;place-items:center;width:100%;height:100%;color:var(--atext);background:var(--mist)}
+.lay-coastal-elegance .ce-noimg svg{width:34px;height:34px;stroke-width:1.4}
+.lay-coastal-elegance svg{stroke-width:1.7}
+.lay-coastal-elegance .ce-gut{padding-inline:var(--gut)}
+.lay-coastal-elegance .ce-pad{padding:24px var(--gut) 22px}
+.lay-coastal-elegance .ce-narrow{max-width:800px;margin-inline:auto}
+.lay-coastal-elegance .ce-wrap{position:relative;padding-inline:var(--gut)}
+.lay-coastal-elegance .ce-langs1{margin-top:12px}
+.lay-coastal-elegance .ce-langs1 .langs{margin:0}
+.lay-coastal-elegance .ce-fine{font-size:.86rem;color:var(--muted)}
+/* Header:brand | controls, then the tabs */
+.lay-coastal-elegance .ce-hd{display:grid;align-items:center;grid-template-areas:"brand ctl" "nav nav";grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:15px var(--gut) 0;border-bottom:1px solid var(--line)}
+.lay-coastal-elegance .ce-hd.ce-one{padding-bottom:15px}
+.lay-coastal-elegance .ce-brand{grid-area:brand;justify-self:start;display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;font:500 1.4rem/1.15 var(--serif);letter-spacing:-.035em}
+.lay-coastal-elegance .ce-brand .ce-nm{min-width:0;overflow-wrap:anywhere}
+.lay-coastal-elegance .ce-logo{flex:none;width:38px;height:38px;border-radius:9px;overflow:hidden;display:grid;place-items:center;font:600 .85rem/1 system-ui, sans-serif;letter-spacing:0}
+.lay-coastal-elegance .ce-logo img{object-fit:contain}
+.lay-coastal-elegance .ce-logo.ce-wide{width:auto;max-width:210px;height:40px}
+.lay-coastal-elegance .ce-logo.ce-wide img{width:auto;max-width:100%}
+.lay-coastal-elegance .ce-logo.mono{background:var(--mist);color:var(--atext);width:38px}
+.lay-coastal-elegance .ce-ctl{grid-area:ctl;display:flex;align-items:center;gap:8px}
+.lay-coastal-elegance .ce-tripbtn{display:flex;align-items:center;gap:7px;min-height:38px;padding:8px 14px;border:1px solid var(--edge);border-radius:99px;font-size:.9rem;font-weight:600;white-space:nowrap}
+.lay-coastal-elegance .ce-tripbtn svg,.lay-coastal-elegance .ce-tabs svg{width:18px;height:18px}
+.lay-coastal-elegance .ce-tripbtn:hover,.lay-coastal-elegance .ce-expand:hover,.lay-coastal-elegance .ce-round:not(:disabled):hover,.lay-coastal-elegance .ce-ghost:hover,.lay-coastal-elegance .ce-chip:hover,.lay-coastal-elegance .ce-savebig:hover{background:var(--mist)}
+.lay-coastal-elegance .ce-tripbtn[aria-current]{color:var(--atext);border-color:currentColor;background:var(--mist)}
+.lay-coastal-elegance .ce-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--a1);color:var(--ink);font-size:.78rem;font-weight:650}
+.lay-coastal-elegance .ce-expand{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--edge);border-radius:10px}
+.lay-coastal-elegance .ce-expand svg{width:17px;height:17px}
+.lay-coastal-elegance .ce-tabs{grid-area:nav;display:flex;align-items:stretch;gap:30px;min-width:0}
+.lay-coastal-elegance .ce-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-size:.94rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.lay-coastal-elegance .ce-tabs button:hover,.lay-coastal-elegance .ce-tabs button[aria-current]{color:var(--atext)}
+.lay-coastal-elegance .ce-tabs button[aria-current]{font-weight:600}
+.lay-coastal-elegance .ce-tabs button[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:2.5px;border-radius:3px;background:var(--atext)}
+/* Buttons */
+.lay-coastal-elegance .ce-cta{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:10px;font-size:.95rem;font-weight:600;text-align:center;background:var(--a1);color:var(--ink)}
+.lay-coastal-elegance .ce-cta:hover{filter:brightness(1.06)}
+.lay-coastal-elegance .ce-cta svg{width:19px;height:19px}
+.lay-coastal-elegance .ce-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border:1px solid var(--edge);border-radius:10px;font-weight:600;font-size:.93rem;background:var(--bg);text-align:center}
+.lay-coastal-elegance .ce-lnk,.lay-coastal-elegance .ce-back{display:inline-flex;align-items:center;gap:6px;padding:5px 0;font-weight:600;font-size:.92rem;color:var(--atext)}
+.lay-coastal-elegance .ce-lnk:hover,.lay-coastal-elegance .ce-back:hover{text-decoration:underline;text-underline-offset:3px}
+.lay-coastal-elegance .ce-lnk svg,.lay-coastal-elegance .ce-back svg{width:16px;height:16px}
+.lay-coastal-elegance .ce-back{color:var(--muted)}
+.lay-coastal-elegance .ce-round{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%}
+.lay-coastal-elegance .ce-round svg{width:16px;height:16px}
+.lay-coastal-elegance .ce-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lay-coastal-elegance .ce-chip,.lay-coastal-elegance .ce-sorter{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 15px;border:1px solid var(--edge);border-radius:24px;font-size:.88rem;font-weight:500}
+.lay-coastal-elegance .ce-chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.lay-coastal-elegance .ce-sorter{border-radius:9px}
+.lay-coastal-elegance .ce-sorter svg{width:15px;height:15px}
+/* The dates and guests bar (compact) */
+.lay-coastal-elegance .ce-stayrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px var(--gut)}
+.lay-coastal-elegance .ce-dg{display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;min-width:0}
+.lay-coastal-elegance .ce-dg .ce-div{width:1px;height:18px;background:var(--edge)}
+.lay-coastal-elegance .ce-dg .ce-fld,.lay-coastal-elegance .ce-ctxbar .ce-fld{display:flex;align-items:center;gap:8px;min-height:36px;font-size:.93rem}
+.lay-coastal-elegance .ce-fld b{font-weight:500}
+.lay-coastal-elegance .ce-fld > svg:first-child{color:var(--atext);width:19px;height:19px}
+.lay-coastal-elegance .ce-fld:hover b,.lay-coastal-elegance .ce-fld.ce-on b{color:var(--atext)}
+.lay-coastal-elegance .ce-filter{display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 12px;border:1px solid var(--edge);border-radius:9px;font-size:.88rem;font-weight:500}
+.lay-coastal-elegance .ce-filter svg{width:17px;height:17px}
+.lay-coastal-elegance .ce-filter:hover,.lay-coastal-elegance .ce-filter.ce-on{background:var(--mist);color:var(--atext);border-color:currentColor}
+.lay-coastal-elegance .ce-pop{margin:2px var(--gut) 16px;padding:18px;border:1px solid var(--edge);border-radius:16px;background:var(--bg);box-shadow:0 10px 32px rgba(8,28,40,.13)}
+.lay-coastal-elegance .ce-wrap .ce-pop,.lay-coastal-elegance .ce-pad .ce-pop{margin:14px 0}
+.lay-coastal-elegance .ce-pop.ce-guests{max-width:430px}
+.lay-coastal-elegance .ce-pop.ce-filters{max-width:620px}
+.lay-coastal-elegance .ce-poph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.lay-coastal-elegance .ce-popf{display:flex;justify-content:flex-end;margin-top:14px}
+.lay-coastal-elegance .ce-popf .ce-cta{min-width:130px;min-height:42px}
+.lay-coastal-elegance .ce-lbl{margin:16px 0 8px;font-size:.9rem;font-weight:600}
+/* Homes */
+.lay-coastal-elegance .ce-list2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 var(--gut)}
+.lay-coastal-elegance .ce-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(16px,1.55vw,26px)}
+.lay-coastal-elegance .ce-grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px}
+.lay-coastal-elegance .ce-home,.lay-coastal-elegance .ce-place{min-width:0;position:relative}
+.lay-coastal-elegance .ce-pic{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);background:var(--mist)}
+.lay-coastal-elegance .ce-list2 .ce-pic{aspect-ratio:2.14}
+.lay-coastal-elegance .ce-grid4 .ce-pic{aspect-ratio:1.29}
+.lay-coastal-elegance .ce-grid2 .ce-pic{aspect-ratio:1.6}
+.lay-coastal-elegance .ce-open{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:stretch}
+.lay-coastal-elegance .ce-open img{transition:transform .35s}
+.lay-coastal-elegance .ce-open:hover img{transform:scale(1.035)}
+.lay-coastal-elegance .ce-open:focus-visible{outline-offset:-4px}
+.lay-coastal-elegance .ce-badge,.lay-coastal-elegance .ce-fav,.lay-coastal-elegance .ce-roll{position:absolute;z-index:1;background:rgba(255,255,255,.96);color:#17313d;box-shadow:0 1px 5px rgba(12,34,54,.18)}
+.lay-coastal-elegance .ce-badge{left:11px;top:11px;max-width:calc(100% - 68px);padding:6px 11px;border-radius:99px;font-size:.77rem;font-weight:600;line-height:1.1;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lay-coastal-elegance .ce-fav{right:10px;top:9px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.lay-coastal-elegance .ce-fav svg{width:18px;height:18px}
+.lay-coastal-elegance .ce-fav:hover{color:#c84c51}
+.lay-coastal-elegance .ce-fav[aria-pressed=true] svg,.lay-coastal-elegance .ce-savebig[aria-pressed=true] svg{fill:#c84c51;stroke:#c84c51}
+.lay-coastal-elegance .ce-roll{top:calc(50% - 16px);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;opacity:0}
+.lay-coastal-elegance .ce-roll svg{width:15px;height:15px}
+.lay-coastal-elegance .ce-roll.ce-prev{left:9px}
+.lay-coastal-elegance .ce-roll.ce-next{right:9px}
+.lay-coastal-elegance .ce-pic:hover .ce-roll,.lay-coastal-elegance .ce-roll:focus-visible{opacity:1}
+.lay-coastal-elegance .ce-dots{position:absolute;z-index:1;inset:auto 0 12px;display:flex;justify-content:center;align-items:center;gap:5px;pointer-events:none}
+.lay-coastal-elegance .ce-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(22,50,70,.4)}
+.lay-coastal-elegance .ce-dots .ce-lit{width:7px;height:7px;background:#fff}
+.lay-coastal-elegance .ce-cap{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding-top:13px}
+.lay-coastal-elegance .ce-cap strong{font:500 1.4rem/1.15 var(--serif);letter-spacing:-.035em}
+.lay-coastal-elegance .ce-cap:hover strong{color:var(--atext)}
+.lay-coastal-elegance .ce-facts,.lay-coastal-elegance .ce-rate,.lay-coastal-elegance .ce-pin{font-size:.9rem;line-height:1.4;color:var(--muted)}
+.lay-coastal-elegance .ce-pin{display:flex;align-items:center;gap:5px}
+.lay-coastal-elegance .ce-pin svg{width:16px;height:16px;color:var(--atext)}
+.lay-coastal-elegance .ce-rate{margin-top:3px}
+.lay-coastal-elegance .ce-rate b{color:var(--fg);font-size:1.06rem;font-weight:600}
+.lay-coastal-elegance .ce-rate i{font-style:normal}
+.lay-coastal-elegance .ce-grid4 .ce-rate{width:100%;margin-top:7px;padding-top:12px;border-top:1px solid var(--line)}
+.lay-coastal-elegance .ce-resfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px var(--gut)}
+.lay-coastal-elegance .ce-pager{display:flex;align-items:center;gap:7px;font-size:.86rem;color:var(--muted)}
+.lay-coastal-elegance .ce-pager .ce-round{color:var(--fg)}
+.lay-coastal-elegance .ce-none{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 18px;padding:32px 18px;border-radius:15px;background:var(--card);text-align:center}
+.lay-coastal-elegance .ce-none > svg{color:var(--atext);width:28px;height:28px}
+.lay-coastal-elegance .ce-none p{color:var(--muted);font-size:.92rem}
+.lay-coastal-elegance .ce-none.ce-sm{padding:22px 18px}
+/* Full screen:the opening picture with the search bar over its lower edge, then four homes to a row */
+.lay-coastal-elegance .ce-full{--gut:clamp(24px,5.65cqi,104px);--r:15px}
+.lay-coastal-elegance .ce-full .ce-hd{grid-template-areas:"brand nav ctl";grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:18px;min-height:82px;padding-block:0}
+.lay-coastal-elegance .ce-full .ce-ctl{justify-self:end}
+.lay-coastal-elegance .ce-full .ce-tabs{align-self:stretch;gap:clamp(18px,2.6cqi,44px)}
+.lay-coastal-elegance .ce-full .ce-brand{font-size:clamp(1.16rem,1.65cqi,1.53rem)}
+.lay-coastal-elegance .ce-hero{position:relative;isolation:isolate;height:clamp(280px,22.5cqi,388px);display:flex;align-items:center;padding-bottom:46px;background:color-mix(in srgb, var(--a1) 34%, #14303f);color:#fff}
+.lay-coastal-elegance .ce-himg{position:absolute;inset:0;z-index:-1}
+.lay-coastal-elegance .ce-himg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(10,33,48,.86), rgba(10,33,48,.5) 42%, rgba(10,33,48,.05) 78%)} 
+.lay-coastal-elegance .ce-hero h1{font-size:clamp(2.7rem,4.8cqi,4.9rem);font-weight:400;letter-spacing:-.045em}
+.lay-coastal-elegance .ce-hero p{margin-top:12px;max-width:46ch;font-size:1.04rem}
+.lay-coastal-elegance .ce-search{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr 1.28fr auto;align-items:center;min-height:92px;margin-top:-46px;padding:15px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 36px rgba(12,52,66,.12)}
+.lay-coastal-elegance .ce-search .ce-fld{display:flex;align-items:center;gap:15px;height:100%;min-width:0;padding:6px clamp(12px,2cqi,32px);border-radius:10px}
+.lay-coastal-elegance .ce-search .ce-fld + .ce-fld{border-inline-start:1px solid var(--line);border-start-start-radius:0;border-end-start-radius:0}
+.lay-coastal-elegance .ce-search .ce-fld:hover{background:var(--card)}
+.lay-coastal-elegance .ce-fld small{display:block;margin-bottom:3px;font-size:.84rem;color:var(--muted)}
+.lay-coastal-elegance .ce-search .ce-fld b{display:block;font-weight:600}
+.lay-coastal-elegance .ce-search .ce-cta{min-height:58px;min-width:clamp(150px,16cqi,240px)}
+.lay-coastal-elegance .ce-reshead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:38px 0 22px}
+.lay-coastal-elegance .ce-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.lay-coastal-elegance .ce-sorts{margin:-8px 0 22px}
+.lay-coastal-elegance .ce-band{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:42px 0 24px;padding:28px 32px;border-radius:var(--r);background:var(--mist)}
+.lay-coastal-elegance .ce-band > div{display:flex;align-items:center;gap:20px;min-width:0}
+.lay-coastal-elegance .ce-band > div > svg{width:28px;height:28px;color:var(--atext)}
+.lay-coastal-elegance .ce-band p{margin-top:5px;color:var(--muted);font-size:.94rem}
+.lay-coastal-elegance .ce-band p b{color:var(--fg);font-weight:600}
+.lay-coastal-elegance .ce-band .ce-ghost{flex:none}
+/* One home:the pictures left, the booking panel right */
+.lay-coastal-elegance .ce-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(262px,34%);column-gap:24px;grid-template-rows:auto auto auto 1fr}
+.lay-coastal-elegance .ce-detail > .ce-back,.lay-coastal-elegance .ce-dtop{grid-column:1/-1}
+.lay-coastal-elegance .ce-detail > .ce-back,.lay-coastal-elegance .ce-pad > .ce-back{justify-self:start;margin-bottom:12px}
+.lay-coastal-elegance .ce-detail > .ce-gallery,.lay-coastal-elegance .ce-detail > .ce-viewer{grid-column:1;grid-row:3}
+.lay-coastal-elegance .ce-detail > .ce-booking{grid-column:2;grid-row:3 / span 2;align-self:start}
+.lay-coastal-elegance .ce-detail > .ce-prose{grid-column:1;grid-row:4;margin-top:22px}
+.lay-coastal-elegance .ce-dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.lay-coastal-elegance .ce-dtop .ce-pin{margin-top:7px;font-size:.97rem}
+.lay-coastal-elegance .ce-savebig{flex:none;display:flex;align-items:center;gap:8px;min-height:42px;padding:9px 15px;border:1px solid var(--edge);border-radius:10px;font-weight:600;font-size:.92rem}
+.lay-coastal-elegance .ce-savebig svg{width:18px;height:18px}
+.lay-coastal-elegance .ce-gallery{display:grid;gap:9px;grid-template-columns:1.73fr 1fr;grid-template-rows:1fr 1fr;height:clamp(278px,27cqi,440px);border-radius:18px;overflow:hidden}
+.lay-coastal-elegance .ce-gallery button{position:relative;min-height:0;overflow:hidden}
+.lay-coastal-elegance .ce-gallery button:first-child{grid-row:span 2}
+.lay-coastal-elegance .ce-gallery button:focus-visible{outline-offset:-4px}
+.lay-coastal-elegance .ce-gallery.ce-g1{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-gallery.ce-g1 > *{grid-row:span 2}
+.lay-coastal-elegance .ce-gallery.ce-g2 button{grid-row:span 2}
+.lay-coastal-elegance .ce-gallery button > span:not(.ce-noimg){position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.96);color:#17313d;font-size:.84rem;font-weight:600}
+.lay-coastal-elegance .ce-gallery span svg{width:16px;height:16px}
+.lay-coastal-elegance .ce-gallery .ce-noimg svg{width:40px;height:40px}
+.lay-coastal-elegance .ce-big{position:relative;height:clamp(278px,34cqi,540px);border-radius:18px;overflow:hidden;background:#0c2535}
+.lay-coastal-elegance .ce-big img{object-fit:contain}
+.lay-coastal-elegance .ce-big .ce-round{position:absolute;top:calc(50% - 17px);background:rgba(255,255,255,.96);color:#17313d;border:0}
+.lay-coastal-elegance .ce-big .ce-prev{left:12px}
+.lay-coastal-elegance .ce-big .ce-next{right:12px}
+.lay-coastal-elegance .ce-big .ce-shut{top:12px;right:12px}
+.lay-coastal-elegance .ce-thumbs{display:flex;gap:8px;margin-top:9px;overflow-x:auto}
+.lay-coastal-elegance .ce-thumbs button{flex:none;width:74px;height:52px;border-radius:9px;overflow:hidden;opacity:.65}
+.lay-coastal-elegance .ce-thumbs [aria-current]{opacity:1;box-shadow:0 0 0 2px var(--atext) inset}
+.lay-coastal-elegance .ce-panel{min-width:0;padding:clamp(17px,2cqi,28px);border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 6px 22px rgba(20,51,68,.06)}
+.lay-coastal-elegance .ce-from{color:var(--muted);font-size:.92rem}
+.lay-coastal-elegance .ce-from b{color:var(--fg);font:500 1.6rem/1.1 var(--serif);letter-spacing:-.03em}
+.lay-coastal-elegance .ce-cats+.ce-fine{margin:-6px 0 14px}
+.lay-coastal-elegance .ce-panel>.ce-fine+.ce-cta{margin-top:14px}
+.lay-coastal-elegance .ce-sfs{margin:15px 0;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.lay-coastal-elegance .ce-sfs .ce-fld{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px}
+.lay-coastal-elegance .ce-sfs .ce-fld + .ce-fld{border-top:1px solid var(--line)}
+.lay-coastal-elegance .ce-sfs .ce-fld span{flex:1;min-width:0}
+.lay-coastal-elegance .ce-sfs .ce-fld b{font-size:.94rem;font-weight:600}
+.lay-coastal-elegance .ce-sfs .ce-fld:hover{background:var(--card)}
+.lay-coastal-elegance .ce-sfs svg:last-child{width:15px;height:15px;color:var(--muted)}
+.lay-coastal-elegance .ce-panel .ce-pop{margin:0 0 14px;padding:12px;box-shadow:none}
+.lay-coastal-elegance .ce-panel .ce-cta{width:100%}
+.lay-coastal-elegance .ce-panel .ce-lnk{width:100%;justify-content:center;margin-top:8px}
+.lay-coastal-elegance .ce-sep{height:1px;background:var(--line);margin:16px 0 4px}
+.lay-coastal-elegance .ce-planpic{display:block;aspect-ratio:2.2;margin-bottom:16px;border-radius:12px;overflow:hidden}
+.lay-coastal-elegance .ce-prose > .ce-lnk{margin-top:18px}
+/* Explore, My trip, the guide */
+.lay-coastal-elegance .ce-phead{margin-bottom:18px}
+.lay-coastal-elegance .ce-phead p{margin-top:8px;color:var(--muted)}
+.lay-coastal-elegance .ce-ctxbar{display:flex;flex-wrap:wrap;gap:2px 6px;padding:7px;border-radius:13px;background:var(--card)}
+.lay-coastal-elegance .ce-ctxbar .ce-fld{padding:7px 12px;border-radius:9px}
+.lay-coastal-elegance .ce-ctxbar .ce-fld:hover{background:var(--card2)}
+.lay-coastal-elegance .ce-exgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(222px,25cqi,322px);gap:clamp(20px,3cqi,44px);align-items:start;margin-top:22px}
+.lay-coastal-elegance .ce-cats{gap:7px;margin-bottom:20px}
+.lay-coastal-elegance .ce-cats .ce-chip{font-size:.85rem;padding-inline:13px;min-height:36px}
+.lay-coastal-elegance .ce-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+.lay-coastal-elegance .ce-full .ce-places{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lay-coastal-elegance .ce-place .ce-pic{aspect-ratio:1.56}
+.lay-coastal-elegance .ce-plain .ce-place .ce-pic{aspect-ratio:3}
+.lay-coastal-elegance .ce-bare .ce-open{place-items:center;color:var(--atext)}
+.lay-coastal-elegance .ce-bare .ce-open svg{width:28px;height:28px}
+.lay-coastal-elegance .ce-place .ce-cap strong{font-size:1.32rem}
+.lay-coastal-elegance .ce-tag{font-size:.81rem;font-weight:600;color:var(--atext)}
+.lay-coastal-elegance .ce-why{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;color:var(--muted)}
+.lay-coastal-elegance .ce-svh{display:flex;align-items:center;justify-content:space-between}
+.lay-coastal-elegance .ce-svh .ce-count{background:var(--mist);color:var(--atext)}
+.lay-coastal-elegance .ce-svl{margin:8px 0 14px}
+.lay-coastal-elegance .ce-sv{display:flex;align-items:center;gap:11px;padding:11px 0;font-size:.93rem}
+.lay-coastal-elegance .ce-sv + .ce-sv{border-top:1px solid var(--line)}
+.lay-coastal-elegance .ce-sv > span:nth-child(2){flex:1;min-width:0}
+.lay-coastal-elegance .ce-sv b{font-weight:600}
+.lay-coastal-elegance .ce-sv small{display:block;color:var(--muted);font-size:.82rem}
+.lay-coastal-elegance .ce-tiny{flex:none;width:50px;height:50px;border-radius:9px;overflow:hidden}
+.lay-coastal-elegance .ce-tiny.ce-i{display:grid;place-items:center;background:var(--mist);color:var(--atext)}
+.lay-coastal-elegance .ce-sv .ce-round{width:30px;height:30px;border:0;color:var(--muted)}
+.lay-coastal-elegance .ce-hint{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px auto;text-align:center;color:var(--atext)}
+.lay-coastal-elegance .ce-hint p{color:var(--muted);font-size:.92rem}
+.lay-coastal-elegance .ce-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);gap:clamp(22px,4cqi,72px);align-items:start}
+.lay-coastal-elegance .ce-split .ce-band{margin:0 0 28px;padding:20px 22px}
+.lay-coastal-elegance .ce-sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px}
+.lay-coastal-elegance .ce-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lay-coastal-elegance .ce-row{display:flex;align-items:center;gap:14px;width:100%;padding:13px;border:1px solid var(--line);border-radius:var(--r)}
+.lay-coastal-elegance .ce-row:hover{background:var(--mist)}
+.lay-coastal-elegance .ce-row > span:nth-child(2){flex:1;min-width:0}
+.lay-coastal-elegance .ce-row b{display:block;font:500 1.14rem/1.2 var(--serif);letter-spacing:-.02em}
+.lay-coastal-elegance .ce-row small{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}
+.lay-coastal-elegance .ce-row > svg{width:16px;height:16px;color:var(--muted)}
+.lay-coastal-elegance .ce-rp{flex:none;width:74px;height:58px;border-radius:9px;overflow:hidden}
+.lay-coastal-elegance .ce-ri{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--atext)}
+.lay-coastal-elegance .ce-arearow{margin-top:28px}
+/* The card's own screens inside the frame:the same serif, square buttons, day bars and lists */
+.lay-coastal-elegance-inner .bar-top h3,.lay-coastal-elegance-inner .hfit{font:500 1.6rem/1.14 ui-serif, "Iowan Old Style", Georgia, serif;letter-spacing:-.03em}
+.lay-coastal-elegance-inner .primary,.lay-coastal-elegance-inner .btn{border-radius:10px;font-weight:600;box-sizing:border-box}
+.lay-coastal-elegance-inner .primary,.lay-coastal-elegance-inner .btn.go{background:var(--a1);color:var(--ink)}
+.lay-coastal-elegance-inner .btn.go{border:1px solid transparent}
+.lay-coastal-elegance .ce-booking .primary,.lay-coastal-elegance .ce-booking .btn{display:flex;justify-content:center;width:100%;text-align:center;padding:12px 16px;font-size:.95rem}
+.lay-coastal-elegance .ce-booking .btn + .btn,.lay-coastal-elegance .ce-booking .btn.wa{margin-top:8px}
+.lay-coastal-elegance .ce-booking .actions,.lay-coastal-elegance .ce-booking .acts{display:block;margin-top:12px}
+.lay-coastal-elegance .ce-booking .qty .btn{width:auto}
+.lay-coastal-elegance .ce-booking .room{padding:0;border:0;background:none;box-shadow:none}
+.lay-coastal-elegance .shtot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--muted)}
+.lay-coastal-elegance .shtot b{font-size:1.28rem;font-weight:600;color:var(--fg)}
+.lay-coastal-elegance .ce-booking details{margin-top:8px;font-size:.86rem}
+.lay-coastal-elegance .ce-booking details summary{cursor:pointer;color:var(--muted)}
+.lay-coastal-elegance .ce-booking details div{display:flex;justify-content:space-between;padding:3px 0}
+.lay-coastal-elegance .ce-booking .pol{margin-top:12px;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.lay-coastal-elegance .ce-booking .err{margin:8px 0}
+.lay-coastal-elegance .ce-booking .cd{min-height:40px;padding:4px 0;border-radius:8px}
+.lay-coastal-elegance .ce-booking .cal{gap:3px}
+.lay-coastal-elegance .ce-booking .cd small{font-size:8.5px}
+.lay-coastal-elegance .ce-booking .ce-pop .ce-cta{width:100%}
+.lay-coastal-elegance .ce-pop .guest:first-child{border-top:0}
+.lay-coastal-elegance .ce-pop .dates-in{max-width:620px}
+.lay-coastal-elegance-inner .cd.start,.lay-coastal-elegance-inner .cd.end{background:var(--a1)}
+.lay-coastal-elegance-inner .cday{margin-top:20px;padding:0;border:0;background:none}
+.lay-coastal-elegance-inner .cday .cdh{padding:13px 17px;border-radius:10px;background:color-mix(in srgb, var(--a1) 11%, var(--bg));font:500 1.2rem/1.2 ui-serif, "Iowan Old Style", Georgia, serif;letter-spacing:-.02em;color:var(--fg)}
+.lay-coastal-elegance-inner .cslot{padding:16px 10px;border-top:0;border-bottom:1px solid var(--line)}
+.lay-coastal-elegance-inner .ldesc{margin:0;font-size:1rem;line-height:1.7}
+.lay-coastal-elegance-inner .lofh{margin-top:24px;font:500 1.45rem/1.2 ui-serif, "Iowan Old Style", Georgia, serif;letter-spacing:-.03em;color:var(--fg)}
+.lay-coastal-elegance-inner .ldesc .loffers{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px;font-size:.95rem}
+.lay-coastal-elegance-inner .chouse{border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 2px}
+.lay-coastal-elegance .ce-prose h2{margin-bottom:10px}
+/* Narrower cards. The widths are the card's own, not the screen's. */
+@container lay-ce (max-width:1240px){.lay-coastal-elegance .ce-full .ce-places{grid-template-columns:1fr 1fr}
+.lay-coastal-elegance .ce-grid4 .ce-cap strong{font-size:1.3rem} }
+@container lay-ce (max-width:1020px){.lay-coastal-elegance .ce-grid4{grid-template-columns:1fr 1fr}
+.lay-coastal-elegance .ce-grid4 .ce-pic{aspect-ratio:1.55}
+.lay-coastal-elegance .ce-full .ce-hd{grid-template-columns:minmax(0,1fr) auto auto;min-height:76px}
+.lay-coastal-elegance .ce-full .ce-tabs{gap:17px}
+.lay-coastal-elegance .ce-full .ce-tabs svg{display:none}
+.lay-coastal-elegance .ce-search .ce-fld{padding-inline:12px;gap:10px} }
+@container lay-ce (max-width:780px){.lay-coastal-elegance .ce-full{--gut:22px}
+.lay-coastal-elegance .ce-full .ce-hd{grid-template-areas:"brand ctl" "nav nav";grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding-top:12px}
+.lay-coastal-elegance .ce-full .ce-tabs{justify-content:space-between}
+.lay-coastal-elegance .ce-hero{height:clamp(155px,25cqi,187px);padding-bottom:0}
+.lay-coastal-elegance .ce-hero h1{font-size:2.4rem}
+.lay-coastal-elegance .ce-search{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.lay-coastal-elegance .ce-search .ce-fld:nth-child(3){border-inline-start:0}
+.lay-coastal-elegance .ce-reshead{margin:24px 0 18px}
+.lay-coastal-elegance .ce-tabs{gap:24px}
+.lay-coastal-elegance .ce-exgrid{grid-template-columns:minmax(0,1fr) 216px}
+.lay-coastal-elegance .ce-exgrid .ce-panel{padding:16px}
+.lay-coastal-elegance .ce-rows{gap:10px} }
+@container lay-ce (max-width:680px){.lay-coastal-elegance .ce-exgrid{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-exgrid .ce-svl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.lay-coastal-elegance .ce-exgrid .ce-sv + .ce-sv{border-top:0} }
+@container lay-ce (max-width:620px){.lay-coastal-elegance .ce-root{--gut:13px}
+.lay-coastal-elegance .ce-full{--gut:18px}
+.lay-coastal-elegance .ce-hd{padding-top:10px}
+.lay-coastal-elegance .ce-brand,.lay-coastal-elegance .ce-full .ce-brand{font-size:1.13rem;gap:7px}
+.lay-coastal-elegance .ce-logo{width:30px;height:30px;border-radius:7px}
+.lay-coastal-elegance .ce-logo.ce-wide{height:32px;max-width:150px}
+.lay-coastal-elegance .ce-ctl{gap:4px}
+.lay-coastal-elegance .ce-tripbtn{min-height:35px;padding:7px 10px;font-size:.83rem}
+.lay-coastal-elegance .ce-tripbtn svg,.lay-coastal-elegance .ce-tabs svg{display:none}
+.lay-coastal-elegance .ce-expand{width:33px;height:35px}
+  .lay-coastal-elegance .ce-tabs,.lay-coastal-elegance .ce-full .ce-tabs{justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}
+.lay-coastal-elegance .ce-tabs button{min-height:44px;font-size:.86rem}
+  .lay-coastal-elegance .ce-stayrow{padding-block:10px}
+.lay-coastal-elegance .ce-dg{gap:3px 9px}
+.lay-coastal-elegance .ce-dg .ce-fld{font-size:.85rem;gap:5px;min-height:31px}
+.lay-coastal-elegance .ce-filter span{display:none}
+.lay-coastal-elegance .ce-filter{width:36px;padding:0;justify-content:center;flex:none}
+  .lay-coastal-elegance .ce-list2{grid-template-columns:minmax(0,1fr)}
+.lay-coastal-elegance .ce-list2 .ce-pic{aspect-ratio:1.95}
+.lay-coastal-elegance .ce-cap strong{font-size:1.32rem}
+.lay-coastal-elegance .ce-roll{opacity:.95}
+.lay-coastal-elegance .ce-resfoot{flex-wrap:wrap;padding-block:14px}
+.lay-coastal-elegance .ce-resfoot .ce-lnk{font-size:.88rem}
+  .lay-coastal-elegance .ce-pad{padding-top:18px}
+.lay-coastal-elegance h1:not(:where(.lay-coastal-elegance-inner *)){font-size:1.9rem}
+.lay-coastal-elegance h2:not(:where(.lay-coastal-elegance-inner *)){font-size:1.45rem}
+.lay-coastal-elegance .ce-detail{display:flex;flex-direction:column}
+.lay-coastal-elegance .ce-detail > .ce-back{align-self:flex-start}
+.lay-coastal-elegance .ce-detail > .ce-booking{margin-top:16px}
+.lay-coastal-elegance .ce-dtop{margin-bottom:15px}
+.lay-coastal-elegance .ce-gallery{height:244px}
+.lay-coastal-elegance .ce-savebig{width:43px;min-height:43px;padding:0;justify-content:center;border-radius:50%}
+.lay-coastal-elegance .ce-savebig span{display:none}
+  .lay-coastal-elegance .ce-split{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-rows{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-band{flex-direction:column;align-items:stretch;padding:20px}
+.lay-coastal-elegance .ce-band > div{align-items:flex-start;gap:14px}
+.lay-coastal-elegance .ce-pop{padding:14px}
+}
+@container lay-ce (max-width:540px){.lay-coastal-elegance .ce-grid4,.lay-coastal-elegance .ce-grid2,.lay-coastal-elegance .ce-places,.lay-coastal-elegance .ce-full .ce-places{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-grid4 .ce-pic{aspect-ratio:1.45}
+.lay-coastal-elegance .ce-place .ce-pic{aspect-ratio:1.88}
+.lay-coastal-elegance .ce-search{padding:10px 14px 14px}
+.lay-coastal-elegance .ce-search .ce-fld:nth-child(3),.lay-coastal-elegance .ce-search .ce-cta{grid-column:1/-1}
+.lay-coastal-elegance .ce-search .ce-fld:nth-child(3){border-top:1px solid var(--line);border-radius:0;padding-block:12px}
+.lay-coastal-elegance .ce-search .ce-fld:first-child,.lay-coastal-elegance .ce-search .ce-fld:nth-child(3){padding-inline-start:2px}
+.lay-coastal-elegance .ce-hero h1{font-size:2.1rem}
+.lay-coastal-elegance .ce-hero p{font-size:.9rem}
+.lay-coastal-elegance .ce-gallery{grid-template-columns:1fr}
+.lay-coastal-elegance .ce-gallery button:not(:first-child){position:absolute;inset:auto 8px 8px auto;width:auto;height:auto;overflow:visible}
+.lay-coastal-elegance .ce-gallery{position:relative}
+.lay-coastal-elegance .ce-gallery button:not(:first-child) img,.lay-coastal-elegance .ce-gallery.ce-g3 button:nth-child(2){display:none}
+.lay-coastal-elegance .ce-gallery button:not(:first-child) > span:not(.ce-noimg){position:static}
+.lay-coastal-elegance .ce-exgrid .ce-svl{grid-template-columns:1fr}
+.lay-coastal-elegance-inner .ldesc .loffers{grid-template-columns:1fr} }
+@container lay-ce (max-width:440px){.lay-coastal-elegance .ce-brand,.lay-coastal-elegance .ce-full .ce-brand{font-size:1.03rem}
+.lay-coastal-elegance .ce-logo{width:27px;height:27px}
+.lay-coastal-elegance .ce-tabs button{font-size:.81rem}
+.lay-coastal-elegance .ce-dg .ce-fld{font-size:.79rem}
+.lay-coastal-elegance .ce-dg .ce-fld svg{width:15px;height:15px}
+.lay-coastal-elegance .ce-facts,.lay-coastal-elegance .ce-rate{font-size:.86rem} }
+@container lay-ce (max-width:360px){.lay-coastal-elegance .ce-dg .ce-div,.lay-coastal-elegance .ce-dg svg{display:none}
+.lay-coastal-elegance .ce-tabs button{font-size:.765rem} }
+.lay-coastal-elegance-inner .cslot small{color:var(--atext)}
+.lay-coastal-elegance .ce-back:dir(rtl) svg,.lay-coastal-elegance .ce-pager .ce-round:dir(rtl) svg,.lay-coastal-elegance .ce-lnk:dir(rtl) svg:last-child:not(:first-child),.lay-coastal-elegance .ce-row:dir(rtl)>svg{transform:scaleX(-1)}
+.lay-coastal-elegance .ce-single{grid-template-columns:minmax(0,1fr)}
+.lay-coastal-elegance .ce-single .ce-home{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}

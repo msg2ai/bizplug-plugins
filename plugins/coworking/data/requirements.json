@@ -293,6 +293,14 @@
           "help": "Optional, from plugin version 0.149.0 (vacation rentals): the part of town the home is in."
         },
         {
+          "key": "photos",
+          "label": "More pictures",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.193.0 (vacation rentals): up to 12 pictures of the home, as https addresses separated by semicolons, the best one first. The Coastal Elegance menu layout shows them on the home's own page."
+        },
+        {
           "key": "lat",
           "label": "Latitude",
           "required": false,

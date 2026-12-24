@@ -10,8 +10,15 @@
  *   `inner`: the layout also styles the screens behind the menu (a guide, a list, a form, a calendar). The card wraps
  *   each of them in `.lay-<id>-inner`, and layout.css styles them with selectors that start there. It is styles only:
  *   a layout draws the menu, never those screens. The card's class names in them can change with a plugin version.
+ *   `shell` (plugin 0.193.0): the layout draws the frame of every screen, not only the menu: the name, the tabs and, for a
+ *   vacation rental, the dates and guests, the homes, one home's page, Explore and My trip (ctx.shell; null on an older
+ *   plugin, where the layout draws a menu like any other). What books, prices or plans stays the card's: the layout
+ *   leaves `<div data-lay-slot="screen">` (or dates, guests, book, listing, note, error, langs, extras, actions) empty
+ *   and the card fills it. Its own buttons use data-shell ("homes", "home:<id>", "trip", "more", "save:<id>",
+ *   "panel:<name>", "search", "all", "exit"). A shell layout may be larger (SHELL_LIMITS).
+ *   `industries`: the industries the portal offers the layout to; every one when it is left out.
  *   `sample` names the BizPlug sample business the layout is shown with first, as "<industry>/<slug>"
- *   (hospitality/demo-hotel, coffee-shops/demo-cafe or retail/demo-shop), so a shop layout is not shown on a hotel.
+ *   (hospitality/demo-hotel, coffee-shops/demo-cafe, retail/demo-shop or vacation-rentals/demo-beach-rentals), so a shop layout is not shown on a hotel.
  * - layout.css: styles, every selector scoped under `.lay-<id>`, and every @keyframes named `lay-<id>-<name>`
  * - layout.js: `function render(ctx) { ... return html; }`: a pure function from the card's data to an HTML string
  *
@@ -26,9 +33,9 @@ const VERSION = /^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/;
  * `version` is the layout's own, "1.0.0" style: raised when the layout changes (the last number for a fix, the middle
  * one for an addition, the first for a redesign). A label only: every card gets the current layout.
  */
-export type LayoutMeta = { id: string; name: string; version?: string; author: { name: string; url?: string; github?: string }; license?: string; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; sample?: string };
+export type LayoutMeta = { id: string; name: string; version?: string; author: { name: string; url?: string; github?: string }; license?: string; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; shell?: boolean; industries?: string[]; sample?: string };
 /** The sample businesses a layout can be shown with (card-layouts.ts PREVIEW_SAMPLES; no imports here). */
-const SAMPLES = ["hospitality/demo-hotel", "coffee-shops/demo-cafe", "retail/demo-shop"];
+const SAMPLES = ["hospitality/demo-hotel", "coffee-shops/demo-cafe", "retail/demo-shop", "vacation-rentals/demo-beach-rentals"];
 
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
 /** Checked on the whole file, strings included: what a layout must never write into its HTML. */
@@ -53,6 +60,8 @@ const FORBIDDEN_CSS: [RegExp, string][] = [
   [/(^|[;{\s])position\s*:\s*fixed/i, "position: fixed (the card grows with its content; there is no screen to fix to)"],
 ];
 export const LIMITS = { js: 24_000, css: 16_000 };
+/** A layout that draws the frame of every screen (layout.json `shell`). */
+export const SHELL_LIMITS = { js: 40_000, css: 36_000 };
 
 /** The code without comments and string contents, so a class name like "lay-x-top" is not read as `top`. */
 function codeOnly(js: string): string {
@@ -81,8 +90,11 @@ export function layoutProblems(dir: string, metaText: string, css: string, js: s
   if (meta.version !== undefined && !VERSION.test(String(meta.version))) out.push("layout.json: version must be three numbers with dots, such as 1.0.0.");
   if (meta.license !== undefined && !/^[A-Za-z0-9.+-]{2,40}$/.test(String(meta.license))) out.push("layout.json: license must be an SPDX identifier, such as MIT.");
   if (meta.sample !== undefined && !SAMPLES.includes(String(meta.sample))) out.push(`layout.json: sample must be one of ${SAMPLES.join(", ")}.`);
-  if (js.length > LIMITS.js) out.push(`layout.js is ${js.length} characters; at most ${LIMITS.js}.`);
-  if (css.length > LIMITS.css) out.push(`layout.css is ${css.length} characters; at most ${LIMITS.css}.`);
+  if (meta.shell !== undefined && typeof meta.shell !== "boolean") out.push("layout.json: shell must be true or false.");
+  if (meta.industries !== undefined && !(Array.isArray(meta.industries) && meta.industries.length && meta.industries.every((x) => typeof x === "string" && /^[a-z][a-z0-9-]*$/.test(x)))) out.push("layout.json: industries must be a list of industry ids, such as [\"vacation-rentals\"].");
+  const limits = meta.shell === true ? SHELL_LIMITS : LIMITS;
+  if (js.length > limits.js) out.push(`layout.js is ${js.length} characters; at most ${limits.js}.`);
+  if (css.length > limits.css) out.push(`layout.css is ${css.length} characters; at most ${limits.css}.`);
   if (!/^\s*(\/\/[^\n]*\n|\/\*[\s\S]*?\*\/|\s)*function render\s*\(\s*ctx\s*\)/.test(js)) out.push("layout.js must start with `function render(ctx) {` (comments before it are fine).");
   for (const [re, what] of FORBIDDEN_TEXT) if (re.test(js)) out.push(`layout.js writes ${what}, which a layout may not.`);
   const code = codeOnly(js);

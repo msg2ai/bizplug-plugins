@@ -1,0 +1,17 @@
+{
+  "id": "coastal-elegance",
+  "name": "Coastal Elegance",
+  "version": "1.0.0",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://www.bizplug.ai"
+  },
+  "license": "MIT",
+  "summary": "Your homes are the first screen: name and My trip on top, tabs, one dates and guests bar, then your homes, two to a row in the chat and four in full screen. Each home has its own page with pictures on the left and booking on the right.",
+  "suits": "Vacation rentals with a picture for each home. From plugin version 0.193.0; an older plugin shows its menu under the same header.",
+  "ownHeader": true,
+  "inner": true,
+  "shell": true,
+  "industries": ["vacation-rentals"],
+  "sample": "vacation-rentals/demo-beach-rentals"
+}

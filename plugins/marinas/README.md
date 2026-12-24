@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.190.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.194.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)
@@ -13,10 +13,8 @@ Version 0.190.0. Visitor berths by the night and harbour services for marinas & 
 - **All property listings**: Every home with its price, size and features, each with Find availability & book.
 - **Plan my stay**: A day-by-day plan for your dates and your group from the host's own picks, with the price of the homes that fit and Book.
 - **Ashore**: The host's own picks nearby: where to eat, the beach, groceries and things to do, with why and how far.
-- **Which berth fits?**: Tell us who's coming and what you want: the home that fits best, and why.
 - **Area guide & what's on**: Getting here and around, the seasons, local rules, and what's on during your dates.
 - **Your berth: how it works**: How things work in the home: the stove, grill, washer, Wi-Fi and more.
-- **Book a berth**: Send a booking request. The business confirms it; nothing is held or charged here.
 - **Ask a question**: Answers from the business's own information: visitor berths and nightly rates, boat length limits, fuel, water and shore power, showers and laundry, haul-out and the harbour area.
 - **Berth booking**: Check a booking request with its reference.
 - **Harbour services**: What the marina offers boats and crews: fuel, water, shore power, showers, laundry, repairs and haul-out, with where and when.
@@ -48,6 +46,10 @@ Version 0.190.0. Visitor berths by the night and harbour services for marinas & 
 
 ## Changes
 
+- **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
+- **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.
+- **0.192.0** (24 December 2026): Vacation rentals: a shorter menu, without the Request a stay and Which home fits buttons.
+- **0.191.0** (24 December 2026): Lessons: asking for a subject also finds the course named after it.
 - **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
 - **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
 - **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
