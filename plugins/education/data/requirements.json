@@ -316,6 +316,225 @@
       ]
     },
     {
+      "id": "courses",
+      "file": "courses.csv",
+      "title": "Courses",
+      "why": "The courses people can learn in the plugin itself. With at least one course, one of its lessons and that lesson's steps, the plugin opens with Start learning.",
+      "required": false,
+      "maxRows": 40,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Course ID",
+          "required": true,
+          "type": "text",
+          "example": "moon",
+          "help": "Short, lowercase, no spaces. The lessons name it."
+        },
+        {
+          "key": "name",
+          "label": "Course",
+          "required": true,
+          "type": "text",
+          "example": "The Moon and the sky",
+          "help": "As learners see it."
+        },
+        {
+          "key": "summary",
+          "label": "What it teaches",
+          "required": false,
+          "type": "text",
+          "example": "See why the Moon changes shape, and what an eclipse is.",
+          "help": "One or two sentences."
+        },
+        {
+          "key": "level",
+          "label": "Level",
+          "required": false,
+          "type": "text",
+          "example": "Beginner",
+          "help": "In your own words: Beginner, Grade 5, Ages 7 and up."
+        },
+        {
+          "key": "color",
+          "label": "Colour",
+          "required": false,
+          "type": "text",
+          "example": "night",
+          "help": "One of: night, violet, blue, teal, green, amber, coral, pink. Empty: each course gets its own."
+        },
+        {
+          "key": "cover",
+          "label": "Cover",
+          "required": false,
+          "type": "text",
+          "example": "moon",
+          "help": "One emoji, or a moving picture: moon, orbit, wave, light, growth, fraction, pendulum."
+        }
+      ],
+      "collect": [
+        "List the courses you teach that work as short lessons on a phone.",
+        "Only your own material, or material you may publish. Everything in these files can be read by anyone who uses the plugin, the answers too."
+      ]
+    },
+    {
+      "id": "lessons",
+      "file": "lessons.csv",
+      "title": "Lessons",
+      "why": "The lessons of each course, in the order people should take them. Three to six minutes each works best.",
+      "required": false,
+      "maxRows": 400,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Lesson ID",
+          "required": true,
+          "type": "text",
+          "example": "moon-phases",
+          "help": "Short, lowercase, no spaces, and never used twice. Keep it when you change a lesson: a learner's stars are kept by it."
+        },
+        {
+          "key": "course",
+          "label": "Course ID",
+          "required": true,
+          "type": "text",
+          "example": "moon",
+          "help": "The id of its course in courses.csv."
+        },
+        {
+          "key": "name",
+          "label": "Lesson",
+          "required": true,
+          "type": "text",
+          "example": "Why the Moon changes shape",
+          "help": "As learners see it."
+        },
+        {
+          "key": "summary",
+          "label": "What it teaches",
+          "required": false,
+          "type": "text",
+          "example": "The Moon never changes. Our view of it does.",
+          "help": "One sentence."
+        },
+        {
+          "key": "minutes",
+          "label": "Minutes",
+          "required": false,
+          "type": "number",
+          "example": "5",
+          "help": "About how long it takes."
+        },
+        {
+          "key": "questions",
+          "label": "Questions to go deeper",
+          "required": false,
+          "type": "text",
+          "example": "Why do we always see the same side of the Moon?; Can you see the Moon in the daytime?",
+          "help": "Up to four things a learner may want to ask next. The card offers them, and the assistant answers in the chat."
+        }
+      ],
+      "collect": [
+        "Split each course into lessons with one idea each.",
+        "Write a few questions a curious learner would ask after each lesson."
+      ]
+    },
+    {
+      "id": "lesson_steps",
+      "file": "lesson_steps.csv",
+      "title": "Lesson steps",
+      "why": "What happens in each lesson, one row per step, in order. The card shows one step at a time.",
+      "required": false,
+      "maxRows": 4000,
+      "columns": [
+        {
+          "key": "lesson",
+          "label": "Lesson ID",
+          "required": true,
+          "type": "text",
+          "example": "moon-phases",
+          "help": "The id of its lesson in lessons.csv."
+        },
+        {
+          "key": "kind",
+          "label": "Kind of step",
+          "required": true,
+          "type": "text",
+          "example": "choice",
+          "help": "read: something to read, with an optional picture or a simulator that runs by itself. flip: cards to turn over: choices as `front = back`. stages: a slider through stages: choices as `stage = what happens`. play: a simulator to play with; with a goal in settings it is a challenge. choice: a question with choices. fill: a sentence with ___ for the missing word, and choices. order: choices to put in order, written in the right order. match: pairs to match: choices as `left = right`. number: a number to estimate on a slider."
+        },
+        {
+          "key": "title",
+          "label": "Title or question",
+          "required": true,
+          "type": "text",
+          "example": "What makes the Moon seem to change shape?",
+          "help": "The large line at the top of the step."
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Up to about 60 words. For fill, the sentence with ___ where the word goes."
+        },
+        {
+          "key": "choices",
+          "label": "Choices",
+          "required": false,
+          "type": "text",
+          "example": "The shadow of the Earth falls on it; We see more or less of its sunlit half",
+          "help": "Separated by semicolons. For flip, stages and match, pairs written as `front = back`. For order, in the right order."
+        },
+        {
+          "key": "answer",
+          "label": "Answer",
+          "required": false,
+          "type": "text",
+          "example": "We see more or less of its sunlit half",
+          "help": "For choice and fill, the right choice word for word. For number, the number."
+        },
+        {
+          "key": "explain",
+          "label": "Explanation",
+          "required": false,
+          "type": "text",
+          "example": "Half of the Moon is always lit. As it goes round us we see that half from different sides.",
+          "help": "Why, shown after the answer. This is where most of the learning happens."
+        },
+        {
+          "key": "scene",
+          "label": "Simulator",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional: moon (the Moon going round the Earth, and the phase seen from the Earth), orbit (a planet going round its star: its year and its speed by its distance), wave (a sound wave to see and to hear), light (red, green and blue light mixed), growth (100 growing by a percentage every year, on what it already grew), fraction (a circle cut in equal parts), pendulum (a pendulum swinging, by its length and the pull of gravity)."
+        },
+        {
+          "key": "settings",
+          "label": "Settings",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "For a simulator, where its sliders start and, for a challenge, where they must end: `day=3; goal day=14..16`. For number: `min=0; max=100; step=1; unit=km; within=5`."
+        },
+        {
+          "key": "image",
+          "label": "Picture",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional: the web address of a picture you may use."
+        }
+      ],
+      "collect": [
+        "Simulators and their sliders: moon: day 0 to 29.5; orbit: distance 0.4 to 6; wave: pitch 110 to 880, loudness 5 to 100; light: red 0 to 100, green 0 to 100, blue 0 to 100; growth: rate 0 to 15, years 1 to 40; fraction: parts 1 to 12, taken 0 to 12; pendulum: length 0.2 to 4, gravity 1.6 to 24.8.",
+        "Start with something to see or to try, then explain it, then ask. Five to eight steps make a lesson.",
+        "Give every question an explanation, and check every fact and every answer yourself before you upload."
+      ]
+    },
+    {
       "id": "social",
       "file": "social.csv",
       "title": "Social media",

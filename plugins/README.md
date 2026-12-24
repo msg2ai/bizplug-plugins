@@ -1,6 +1,6 @@
 # Plugin packages
 
-BizPlug's plugins, one folder each: the 96 industry plugins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plugins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plugin](#contribute-a-plugin). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
+BizPlug's plugins, one folder each: the 97 industry plugins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plugins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plugin](#contribute-a-plugin). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
 
 ## What is in a package
 
@@ -99,6 +99,7 @@ To try a plugin first, add its MCP server URL as a plugin in ChatGPT (Plugins, t
 | [`associations/`](associations) | Membership Associations: Membership applications and renewals | `https://mcp.bizplug.ai/plugin/associations` |
 | [`childcare/`](childcare) | Childcare & Daycare: Schedule tours and enrollment calls | `https://mcp.bizplug.ai/plugin/childcare` |
 | [`tutoring/`](tutoring) | Tutoring & Test Prep: Book tutoring sessions and prep trials | `https://mcp.bizplug.ai/plugin/tutoring` |
+| [`online-learning/`](online-learning) | Online Courses & Academies: Interactive lessons and quizzes | `https://mcp.bizplug.ai/plugin/online-learning` |
 | [`universities/`](universities) | Universities & Colleges: Book campus tours and advising | `https://mcp.bizplug.ai/plugin/universities` |
 | [`political-campaigns/`](political-campaigns) | Political Campaigns & Advocacy: Volunteer and event sign-ups | `https://mcp.bizplug.ai/plugin/political-campaigns` |
 | [`public-transit/`](public-transit) | Public Transit & Mobility: Service alerts and issue reports | `https://mcp.bizplug.ai/plugin/public-transit` |

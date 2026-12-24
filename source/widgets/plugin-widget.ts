@@ -54,6 +54,7 @@ import { brand } from "@/lib/brand";
 import { siteConfig, siteOrigins } from "@/lib/seo";
 import { CARD_IMAGE_ORIGINS } from "@/lib/profile-store";
 import { PROGRESS_CSS } from "@/lib/card-progress";
+import { LESSON_CSS, LESSON_JS } from "@/lib/widgets/lesson-card";
 import { LAYOUT_PACKAGES, type LayoutPackage } from "@/lib/layouts.generated";
 import { ACTIVITY_RUNTIME_CSS, ACTIVITY_RUNTIME_JS, BUILT_ACTIVITIES, GAME_3D_JS, GAME_KIT_3D_JS, GAME_KIT_JS } from "@/lib/activities.generated";
 
@@ -62,6 +63,8 @@ export const PLUGIN_WIDGET_MIME = "text/html+skybridge";
 export const PLUGIN_APP_MIME = "text/html;profile=mcp-app";
 
 const ICONS: Record<string, string> = {
+  // 0.187.0: lessons (lessons.ts).
+  learn: '<path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
   slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',
   // 0.122.0: an activity (activities.ts): a poll, a check, clips, a build, steps.
   activity: '<path d="M5 12h3l2-6 4 12 2-6h3"/>',
@@ -105,6 +108,7 @@ const ICONS: Record<string, string> = {
   survey: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 13l2 2 4-4"/>',
   form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   tour: '<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  membership: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/>',
   committees: '<circle cx="12" cy="6" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8.5v3M12 11.5l-5 3.5M12 11.5l5 3.5"/>',
   meet: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M14.5 19.5a4.5 4.5 0 0 1 7-3"/>',
   meeting: '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3l2 1.5"/>',
@@ -147,7 +151,7 @@ const CSS = String.raw`
 html,body{background:var(--bg);color:var(--fg);font:15px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
 #app{padding:18px;position:relative;overflow:hidden}
 /* 0.169.0 (phoneRoom): full screen on a phone. The card scrolls inside its own body, and its end clears ChatGPT's message box. */
-html.fsroom,html.fsroom body{height:100%}html.fsroom body{overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}html.fsroom #app{padding-bottom:calc(var(--safe-b,0px) + 150px)}
+html.fsroom,html.fsroom body{height:100%}html.fsroom body{overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}html.fsroom #app{padding-bottom:calc(var(--safe-b,0px) + var(--room,150px))}
 #app{z-index:1}#fx{position:fixed;inset:0;pointer-events:none;z-index:0;display:none;overflow:hidden}#fx svg{width:100%;height:100%;display:block}
 [data-bgfx] #fx{display:block}
 [data-bgfx=aurora] #fx{inset:-25%;filter:blur(26px);animation:fx-aur 22s ease-in-out infinite alternate;background:radial-gradient(34% 40% at 24% 26%,color-mix(in srgb,var(--a1) 28%,transparent),transparent 70%),radial-gradient(40% 44% at 76% 34%,color-mix(in srgb,var(--a2) 24%,transparent),transparent 70%),radial-gradient(44% 40% at 50% 86%,color-mix(in srgb,var(--a1) 16%,transparent),transparent 70%)}
@@ -622,6 +626,7 @@ button.tlink{all:unset;cursor:pointer;color:var(--a2);font-weight:600;text-decor
 .cm .ch{font-size:12px;color:var(--a2);font-weight:650;margin-top:2px}
 :root[data-theme=light] .cm .ch{color:var(--fg)}
 .cm p{font-size:13px;color:var(--muted);margin-top:6px}
+#app .spot{display:flex;box-sizing:border-box;width:100%;gap:12px;align-items:center;text-align:left;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer}#app .spot:hover,#app .spot:focus-visible{border-color:var(--a2)}#app .spot>span:last-child{min-width:0;flex:1}.spot .dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mperks{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:7px;font-size:13.5px;line-height:1.4}.mperks li{display:flex;gap:8px}.mperks li:before{content:"✓";color:var(--a1);font-weight:700}.mfee{font-size:26px;font-weight:800;margin:2px 0 0}.mfee small{font-size:13px;font-weight:500;color:var(--muted)}
 .nl{padding:16px;border-radius:18px;border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(110deg,var(--a1),var(--a2)) border-box;margin:10px 0 14px}
 .nl b{font-size:16px;display:block}
 .nl p{font-size:13px;color:var(--muted);margin:4px 0 10px}
@@ -760,8 +765,8 @@ const state = { closed: [], plugin: null, options: [], view: "loading", nothing:
   // 0.38.0: the language the customer chose on the card, and whether the menu was already asked for in the host's.
   lang: "", langAsked: false };
 const p = () => state.plugin || {};
-function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], party: state.party || null, closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail), ...(state.phone ? { phone: state.phone } : {}) }); } catch (e) {} }
-function load() { const ws = oa() && oa().widgetState; if (ws && ws.phone) state.phone = ws.phone === "asked" ? "asked" : "left"; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && ws.party && typeof ws.party === "object") state.party = { adults: Number(ws.party.adults) || 2, children: Number(ws.party.children) || 0, dogs: Number(ws.party.dogs) || 0 }; if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
+function save() { try { oa() && oa().setWidgetState && oa().setWidgetState({ f: state.f, business: state.business, bizName: state.bizName, lang: state.lang, trip: state.trip || [], party: state.party || null, closed: state.closed || [], qlog: state.qlog || [], seen: state.seen || [], noTrail: Boolean(state.noTrail), ...(state.phone ? { phone: state.phone } : {}), ...(state.learn ? { learn: state.learn } : {}) }); } catch (e) {} }
+function load() { const ws = oa() && oa().widgetState; if (ws && ws.learn && ws.learn.done) state.learn = { done: Object.assign({}, ws.learn.done), missed: (ws.learn.missed || []).slice(-60), code: String(ws.learn.code || ""), kept: Boolean(ws.learn.kept) }; if (ws && ws.phone) state.phone = ws.phone === "asked" ? "asked" : "left"; if (ws && Array.isArray(ws.qlog)) state.qlog = ws.qlog.filter((x) => typeof x === "string").slice(-10); if (ws && Array.isArray(ws.seen)) state.seen = ws.seen.filter((x) => typeof x === "string").slice(-10); if (ws && ws.noTrail) state.noTrail = true; if (ws && ws.f) state.f = Object.assign(state.f, ws.f); if (ws && ws.business) state.business = ws.business; if (ws && ws.bizName) state.bizName = ws.bizName; if (ws && ws.lang) state.lang = ws.lang; if (ws && Array.isArray(ws.trip)) state.trip = ws.trip.filter((x) => typeof x === "string").slice(0, 30); if (ws && ws.party && typeof ws.party === "object") state.party = { adults: Number(ws.party.adults) || 2, children: Number(ws.party.children) || 0, dogs: Number(ws.party.dogs) || 0 }; if (ws && Array.isArray(ws.closed)) state.closed = ws.closed.filter((x) => typeof x === "string").slice(0, 30); }
 const opt = (kind) => state.options.find((o) => o.kind === kind) || null;
 // 0.131.0 (askedNotes): what the customer asked from this card and which items they opened, kept in the card only.
 // The request form lists them and sends them with the request as part of its notes, unless the customer leaves them
@@ -861,6 +866,11 @@ function receive(sc) {
   }
   if (!state.plugin) return;
   flushCrashes();
+  // 0.187.0: a learner's stars, kept in this chat or brought back with their code (lesson-progress.ts).
+  if (sc.learner && learnOf()) lnMerge(sc.learner);
+  if (sc.view === "learner") { state.lc = ""; sc = Object.assign({}, sc, { view: "courses", courses: { open: "" } }); }
+  if (sc.view === "courses") state.lc = (sc.courses || {}).open || "";
+  if (sc.view === "lesson") { lnBegin(sc.lesson); if (!lnPl) sc = Object.assign({}, sc, { view: "courses", courses: { open: "" } }); }
   if (sc.view === "menu" || !sc.view) {
     if (state.view === "loading") state.view = "menu";
     // 0.162.0: the card opens on the business's own activity (plugin-mcp.ts homeActivity) until the customer went to the menu.
@@ -957,9 +967,21 @@ const inFull = () => Boolean(p().phoneFull) && curMode() === "fullscreen";
 // at its end for the box and the bottom of the screen (safeArea, where ChatGPT gives it). Where the page or the body
 // scrolls, pageTop and toTop read and reset both.
 const roomOn = () => Boolean(p().phoneRoom) && curMode() === "fullscreen" && onPhone();
+// Only ChatGPT's own app draws its message box, and its round close button, over the card. On chatgpt.com in a phone's
+// browser both are outside the frame, and room kept for them there is empty space. The app shows a web view, whose name
+// says so; where it does not, a frame about as tall as the screen has no browser's bars around it.
+const appOver = () => {
+  const ua = navigator.userAgent || "";
+  if (/; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua))) return true;
+  const a = Number(screen.width) || 0, b = Number(screen.height) || 0, tall = window.innerWidth > window.innerHeight ? Math.min(a, b) : Math.max(a, b);
+  return tall > 0 && window.innerHeight / tall > 0.82;
+};
 function fitRoom() {
   const on = roomOn(), el = document.documentElement;
+  const over = on && appOver();
   el.classList.toggle("fsroom", on);
+  el.classList.toggle("fsapp", over);
+  if (on) el.style.setProperty("--room", over ? "150px" : "16px"); else el.style.removeProperty("--room");
   const ins = (((window.openai || {}).safeArea || {}).insets || {});
   el.style.setProperty("--safe-b", (on && Number(ins.bottom) > 0 ? Math.round(Number(ins.bottom)) : 0) + "px");
 }
@@ -1631,7 +1653,7 @@ function contactBar() {
     (c.email ? '<button class="btn" data-href="' + esc(c.email) + '">' + icon("mail") + "Email</button>" : "") + "</div>";
 }
 // ---- 0.31.0: the business's menu layout (card-layouts.ts, layouts/<id>/) ----
-const LAYOUT_SHORT = { question: "Ask", status: "Status", members: "Members", contact: "Contact", committees: "Committees", news: "News", social: "Social", agenda: "Agenda", speakers: "Speakers", exhibitors: "Exhibitors", features: "Features", pricing: "Pricing", guides: "Help", support: "Support", enquiry: "Enquire", tickets: "Tickets", myreg: "My ticket", survey: "Survey", meet: "Who to meet", meeting: "Meetings", mycal: "My calendar", tour: "Tour", daypass: "Day pass", account: "Account" };
+const LAYOUT_SHORT = { learn: "Learn", question: "Ask", status: "Status", members: "Members", contact: "Contact", membership: "Join", committees: "Committees", news: "News", social: "Social", agenda: "Agenda", speakers: "Speakers", exhibitors: "Exhibitors", features: "Features", pricing: "Pricing", guides: "Help", support: "Support", enquiry: "Enquire", tickets: "Tickets", myreg: "My ticket", survey: "Survey", meet: "Who to meet", meeting: "Meetings", mycal: "My calendar", tour: "Tour", daypass: "Day pass", account: "Account" };
 // A short label for tabs, round buttons and chapters.
 function shortOf(o) {
   if (o.short) return o.short;
@@ -1712,9 +1734,22 @@ function wireLayoutFilter(root, input) {
   apply();
 }
 // ---- 0.147.0: scrolling icons and a presentation on the menu (menu-extras.ts) ----
+// In a menu layout the member of the week stands above the layout's own buttons, not under the last of them: the
+// smallest part of the layout that holds three or more of them, whichever layout it is.
+function placeSpot() {
+  const spot = app.querySelector('[class*="lay-"] ~ .spot'), all = spot ? app.querySelectorAll('[class*="lay-"] [data-open]') : [];
+  let el = all[all.length - 1];
+  while (el && el.parentElement && el.querySelectorAll("[data-open]").length < 3) el = el.parentElement;
+  if (el && el !== app && !el.contains(spot) && !el.classList.contains("lay")) el.before(spot);
+}
 const menuExtras = () => {
   const a = iconWall(), b = p().deck && p().deck.count ? '<button class="btn go" data-deck="0">' + icon("slides") + esc(tr(p().deck.title)) + "</button>" : "";
-  return a || b ? '<div class="mxs">' + a + b + "</div>" : "";
+  return (a || b ? '<div class="mxs">' + a + b + "</div>" : "") + spotlight();
+};
+// 0.186.0 (memberConnect, membership.ts memberOfTheWeek): a different member on the menu every week.
+const spotlight = () => {
+  const m = p().spotlight;
+  return m && m.name && inCard() ? '<button class="tile wide spot" data-spot="1">' + mlogo(m) + '<span><div class="kd">Member of the week</div><div class="tt">' + esc(m.name) + '</div><div class="dd">' + esc(m.description) + "</div></span></button>" : "";
 };
 function iconWall() {
   const w = p().icons;
@@ -1806,19 +1841,23 @@ function wireDeck(app) {
   });
   try { box.focus({ preventScroll: true }); } catch (e) {}
 }
+__LEARN__
 function menuView() {
   const opts = state.options.filter((o) => !o.hidden);
   const pick = picker();
   // 0.31.0: the business's own layout, when it picked one (a business's card only; the industry-wide card keeps the tiles).
   const lay = !pick && p().bound ? activeLayout() : "";
   const drawn = lay ? layoutMenu(lay) : "";
-  if (drawn) return drawn + menuExtras() + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
+  // 0.187.0: the courses to swipe through stand first, and take the place of the Start learning tile.
+  const hero = pick ? "" : learnHero();
+  if (hero) opts.splice(0, opts.length, ...opts.filter((o) => o.kind !== "learn"));
+  if (drawn) return drawn + hero + menuExtras() + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
   // 0.93.0 (menuAsk): a search box above the tiles. Typing narrows the buttons; Ask hands the words to the
   // assistant, which answers in the chat and fills in the form that fits (customFormsFirst does the routing).
   const find = p().menuAsk && opts.length ? '<div class="find"><input type="search" data-mfind placeholder="' + esc(tr("Search")) + '" aria-label="' + esc(tr("Search")) + '"><button class="btn" data-mask>' + esc(tr("Ask")) + "</button></div>" : "";
-  return pick + find + (pick ? "" : menuExtras()) + '<div class="grid">' + opts.map((o, i) =>
+  return pick + hero + find + (pick ? "" : menuExtras()) + '<div class="grid">' + opts.map((o, i) =>
     '<button class="tile' + (i === 0 ? " hero" : "") + (i > 0 && opts.length % 2 === 0 && i === opts.length - 1 ? " wide" : "") + '" data-open="' + state.options.indexOf(o) + '" data-mtext="' + esc((o.title + " " + o.description).toLowerCase()) + '"><span class="ic">' + icon(o.icon || o.kind) + "</span><span>" +
-    '<div class="tt">' + esc(o.title) + (i === 0 ? '<span class="badge">Start here</span>' : "") + '</div><div class="dd">' + esc(o.description) + "</div></span></button>").join("") + "</div>" +
+    '<div class="tt">' + esc(o.title) + (i === 0 && !hero ? '<span class="badge">Start here</span>' : "") + '</div><div class="dd">' + esc(o.description) + "</div></span></button>").join("") + "</div>" +
     (p().bound || pick ? "" : '<div class="note">This plugin serves every business in its industry: the assistant will ask which business you mean.</div>') +
     actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
 }
@@ -2488,7 +2527,7 @@ function membersView() {
     '<div class="find"><input type="search" data-f="mq" data-enter="mfind" value="' + esc(state.f.mq || "") + '" placeholder="' + (w ? "A name, a " + esc(w.category) + ", or what you need" : "A name, a kind of business, or what you need") + '"><button class="btn" data-act="mfind">Search</button></div>' +
     (inds.length ? chips(inds, "data-mind", "All", d.industry) : "") +
     (locs.length > 1 ? '<div class="qlabel" style="margin-top:8px">' + (w ? esc(memberCap(w.place)) : "Where") + "</div>" + chips(locs, "data-mloc", w ? "Any " + esc(w.place) : "Anywhere", d.location) : "") +
-    '<div class="actions" style="margin:12px 0">' + (p().memberShortlist ? '<button class="btn go" data-act="slform">Ranked shortlist</button>' : "") + '<button class="btn' + (p().memberShortlist ? "" : " go") + '" data-act="collab">Find a collaborator</button></div>';
+    '<div class="actions" style="margin:12px 0">' + (p().memberShortlist ? '<button class="btn go" data-act="slform">' + esc(slTitle()) + "</button>" : "") + (p().memberShortlist && p().memberMatch ? "" : '<button class="btn' + (p().memberShortlist ? "" : " go") + '" data-act="collab">Find a collaborator</button>') + "</div>";
   // 0.71.0 (memberPages): the whole list arrives, and the card shows d.page of it at a time with Show more.
   const all = d.items || [];
   const upTo = d.page ? (state.mpage || d.page) : all.length;
@@ -2530,13 +2569,13 @@ function memberView() {
     (web || mail || p().memberWrite ? '<div class="actions" style="margin-top:14px">' + (p().memberWrite ? '<button class="primary" data-act="mwrite">Write to them</button>' : "") + (web ? '<button class="btn go" data-href="' + esc(m.website) + '">Website</button>' : "") +
       (mail ? '<button class="btn" data-href="mailto:' + esc(m.email) + '">' + icon("mail") + "Email</button>" : "") + (li ? '<button class="btn" data-href="' + esc(m.linkedin) + '">LinkedIn</button>' : "") + (ig ? '<button class="btn" data-href="' + esc(m.instagram) + '">Instagram</button>' : "") + "</div>" : (ig ? '<div class="actions" style="margin-top:14px"><button class="btn" data-href="' + esc(m.instagram) + '">Instagram</button></div>' : "")) +
     (more ? '<button class="tile wide morebtn" ' + (listMode() === "chat" ? 'data-own="1" data-ask="' + esc("Tell me more about " + m.name + (web ? " (" + m.website + ")" : "") + ": what they do, recent news, and how I could work with them. You may use what you know and search the web; tell me which parts are not from " + ((state.data.members || {}).business || "the business") + "'s " + (mw() ? mw().one : "member") + " list.") + '"' : 'data-act="mfly"') + '><span class="ic">' + icon("lookup") + '</span><div><div class="tt">More about ' + esc(m.name) + '</div><div class="dd">' + (m.about || (m.highlights || []).length ? (mw() ? "What they do and where it comes from" : "What they do, their main services and where it comes from") : "Ask " + AI() + " what it knows or finds about them") + "</div></div></button>" : "") +
-    '<div class="note">These are the contact details listed for ' + esc(m.name) + ". You write or call them yourself: " + esc((state.data.members || {}).business || "the business") + " and BizPlug do not introduce you, pass a message on or vouch for " + (mw() ? "any " + esc(mw().one) : "a member") + ".</div>" +
+    '<div class="note">These are the contact details listed for ' + esc(m.name) + ". You write or call them yourself: " + esc((state.data.members || {}).business || p().businessName || p().title || "the business") + " and BizPlug do not introduce you, pass a message on or vouch for " + (mw() ? "any " + esc(mw().one) : "a member") + ".</div>" +
     (more && state.fly === state.sel ? memberFly(m) : "");
 }
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
 // 0.26.0: the More about panel. What the business lists for the member; anything more comes from the chat, and says so.
 function memberFly(m, profile) {
-  const biz = (state.data.members || {}).business || "the business";
+  const biz = (state.data.members || {}).business || p().businessName || p().title || "the business";
   return companyFly(m, biz, [m.industry, m.location].filter(Boolean).join(" · "), m.level, (mw() ? mw().one : "member") + " list", profile, mw() ? mw().one : "");
 }
 // The More about panel for a member (0.26.0), an exhibitor or a sponsor (0.28.0): what the business lists for the
@@ -2562,6 +2601,25 @@ function companyFly(m, biz, sub, badge, listName, profile, kind) {
 }
 // ---- Committees, and news, events and newsletter (version 0.25.0, showcase) ----
 // What the business published, with links to its own pages. Nothing is sent from these screens.
+// 0.186.0 (memberConnect, membership.ts): who are you, the level that fits, what it costs and includes, and the page to join.
+function membershipView() {
+  const d = state.data.membership || { items: [] };
+  const o = opt("membership"), items = d.items || [], biz = d.business || "the business";
+  const at = items[state.mlevel] ? state.mlevel : items.length === 1 ? 0 : -1, l = items[at];
+  // Once a level is open the others are one row of buttons under it, so its benefits and Join stay in view.
+  const pick = items.length > 1 && l ? '<div class="qlabel" style="margin-top:6px">Which one is you?</div><div class="actions" style="margin-top:6px">' + items.map((x, i) => i === at ? "" : '<button class="btn" data-mlevel="' + i + '">' + esc(x.name) + "</button>").join("") + "</div>" : items.length > 1 ? '<div class="qlabel" style="margin-top:6px">Which one is you?</div><div class="list" style="margin-top:6px">' + items.map((x, i) =>
+    '<div class="it"><button class="rowb" data-mlevel="' + i + '" aria-pressed="' + (i === at) + '"><div class="nm"><b>' + esc(x.who || x.name) + '</b><span class="qlabel">' + esc(x.price) + "</span></div>" + (x.who ? '<div class="bl">' + esc(x.name) + "</div>" : "") + "</button></div>").join("") + "</div>" : "";
+  const ask = l ? "I am thinking about joining " + biz + " as " + l.name + (l.price ? " (" + l.price + (l.period ? " " + l.period : "") + ")" : "") + ". Ask me two short questions about what I do and what I want from it, then tell me which of its published benefits I would use and which I would not. Do not promise results." : "";
+  const join = l && /^https:\/\//.test(l.url || d.website || "") ? l.url || d.website : "";
+  const level = l ? '<div class="nl"><b>' + esc(l.name) + "</b>" + (l.price ? '<div class="mfee">' + esc(l.price) + " <small>" + esc(l.period) + "</small></div>" : "") +
+    ((l.benefits || []).length ? '<ul class="mperks">' + l.benefits.map((x) => "<li><span>" + esc(x) + "</span></li>").join("") + "</ul>" : "") +
+    '<div class="actions">' + (join ? '<button class="primary" data-href="' + esc(join) + '">Join</button>' : "") + '<button class="btn" data-own="1" data-ask="' + esc(ask) + '">Is it worth it for me?</button></div></div>' : "";
+  const saves = (d.savings || []).length ? '<div class="qlabel">Members pay less</div><div class="list" style="margin-top:6px">' + d.savings.map((x) =>
+    '<div class="it"><div class="nm"><b>' + esc(x.event) + '</b><span class="lvl">\u2212' + esc(x.save) + '</span></div><div class="bl">' + esc(socDate(x) || evMonthName(x.date) || x.date) + " · <span>Member ticket</span> " + (x.member ? esc(x.member) : "<span>Free</span>") + " · <span>Guest ticket</span> " + esc(x.guest) + "</div>" +
+    (/^https:\/\//.test(x.url) ? '<div class="acts"><button class="btn" data-href="' + esc(x.url) + '">Event page</button></div>' : "") + "</div>").join("") + "</div>" : "";
+  return top(o ? o.title : "Membership") + level + pick + saves + errLine() +
+    '<div class="note">These are the levels and prices as published. You join on the organization&rsquo;s own page: nothing is paid here.</div>' + links("membership");
+}
 function committeesView() {
   const d = state.data.committees || { items: [] };
   const o = opt("committees");
@@ -2698,7 +2756,7 @@ function mwriteView() {
     field("wname", "Your name", { placeholder: "First and last name" }) + field("wcompany", mw() ? "Your " + (mw().writer || mw().one) : "Your company", { optional: true }) + field("wemail", "Your email", { optional: true, type: "email", placeholder: "To sign the message" }) +
     field("wmsg", "What would you like to discuss?", { type: "textarea", placeholder: mw() ? "e.g. We would like to run something together this term." : "e.g. We are looking for a logistics partner for our new plant." }) + errLine() +
     '<div class="actions">' + primary("Draft my message", "mdraft") + "</div>" +
-    '<div class="note" style="margin-top:0">Nothing is sent from here. ' + esc((state.data.members || {}).business || "The business") + " and BizPlug do not introduce you, pass a message on or vouch for " + (mw() ? "any " + esc(mw().one) : "a member") + ".</div></div>";
+    '<div class="note" style="margin-top:0">Nothing is sent from here. ' + esc((state.data.members || {}).business || p().businessName || p().title || "The business") + " and BizPlug do not introduce you, pass a message on or vouch for " + (mw() ? "any " + esc(mw().one) : "a member") + ".</div></div>";
 }
 function memberMessageView() {
   const d = state.data.memberMessage || {};
@@ -2708,16 +2766,23 @@ function memberMessageView() {
   return top("Your message to " + ((d.member || {}).name || "the " + (mw() ? mw().one : "member"))) +
     '<div class="sum"><div><b>' + esc(d.subject || "") + '</b><span>Subject</span></div></div>' +
     '<div class="draft" style="white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5">' + esc(d.body || "") + "</div>" +
-    (routes.length ? '<div class="actions">' + routes.map(btn).join("") + "</div>" : '<div class="empty">This ' + (mw() ? esc(mw().one) : "member") + ' published no email, WhatsApp number or website here. Copy the message and use another way you know.</div>') +
+    (d.paste ? '<div class="note">This member lists no email here. Copy the message, then paste it on one of these pages.</div>' : "") + (routes.length ? '<div class="actions">' + (d.paste ? '<button class="primary" data-copy="' + esc(d.body || "") + '">Copy</button>' : "") + routes.map(btn).join("") + "</div>" : '<div class="empty">This ' + (mw() ? esc(mw().one) : "member") + ' published no email, WhatsApp number or website here. Copy the message and use another way you know.</div>') +
     '<div class="note">You send it yourself from your own email or WhatsApp. Nothing was sent by this card, ' + esc(d.business || "the business") + " or BizPlug. Check that a number uses WhatsApp before relying on it.</div>";
 }
 
 // ---- Ranked shortlist (version 0.72.0, member-shortlist.ts) ----
 // What the person looks for and what matters most, in order; the list ranked with a fit from 0 to 100, why, and what
 // each does not mention. Keyword matching on what the business lists, never a recommendation, and the card says so.
+const slTitle = () => (p().memberMatch ? (opt("shortlist") || {}).title || "Find your match" : "Ranked shortlist");
 function slformView() {
   const w = mw();
-  return '<div class="form">' + top("Ranked shortlist") + '<div class="hint">Say what you look for and what matters most. The ' + (w ? esc(w.many) : "members") + " are ranked by how much of it their entries mention.</div>" +
+  // 0.186.0 (memberConnect): Find your match asks what the person needs and what they offer.
+  if (p().memberMatch) return '<div class="form">' + top(slTitle()) + '<div class="hint">Say what you need, what you can offer, or both. The members that fit come with the reasons.</div>' +
+    field("slneeds", "What do you need?", { optional: true, placeholder: "e.g. catering for an office lunch" }) +
+    field("sloffer", "What can you offer?", { optional: true, placeholder: "e.g. bookkeeping for small teams" }) + errLine() +
+    '<div class="actions">' + primary("Find my matches", "slrank") + "</div>" +
+    '<div class="note" style="margin-top:0">Your words are matched against what each member does, and against what it is looking for. It is not a recommendation, and nothing is sent.</div></div>';
+  return '<div class="form">' + top(slTitle()) + '<div class="hint">Say what you look for and what matters most. The ' + (w ? esc(w.many) : "members") + " are ranked by how much of it their entries mention.</div>" +
     field("slneeds", "What are you looking for?", { type: "textarea", placeholder: "e.g. B2B software that cuts costs for clinics" }) +
     field("slprio", "What matters most, in order", { optional: true, placeholder: "e.g. healthcare, AI, B2B" }) + errLine() +
     '<div class="actions">' + primary("Rank them", "slrank") + "</div>" +
@@ -2728,12 +2793,12 @@ function shortlistView() {
   const w = mw();
   const items = d.items || [];
   const pick = state.mpick || [];
-  const head = top("Ranked shortlist") + '<div class="sum"><div><b>' + esc(d.needs || (d.priorities || []).join(", ")) + "</b><span>" + d.matched + " of " + d.considered + " " + (w ? esc(w.many) : "members") + " fit</span></div></div>" +
+  const head = top(slTitle()) + '<div class="sum"><div><b>' + esc([d.needs, d.offers].filter(Boolean).join(" · ") || (d.priorities || []).join(", ")) + "</b><span>" + d.matched + " of " + d.considered + " " + (w ? esc(w.many) : "members") + " fit</span></div></div>" +
     ((d.priorities || []).length ? '<div class="qlabel">Priorities: ' + esc(d.priorities.map((t, i) => i + 1 + ". " + t).join("  ")) + "</div>" : "");
   if (!items.length) return head + '<div class="empty">None mentions enough of that to rank. Try broader words or fewer priorities.</div>' + (d.notes || []).map((n) => '<div class="note">' + esc(n) + "</div>").join("") + '<div class="actions"><button class="btn" data-act="slform">Change what you look for</button></div>' + errLine();
   const rows = items.map((x, i) => '<div class="it mb"><button class="rowb" data-member="' + esc(x.id) + '">' + mlogo(x) + '<div><div class="nm"><b>' + (i + 1) + ". " + esc(x.name) + '<span class="lvl">' + x.fit + '% fit</span></b><span class="qlabel">' + esc([x.industry, x.location].filter(Boolean).join(" · ")) + "</span></div>" +
     ((x.reasons || []).length ? '<div class="bl">' + esc(x.reasons.join("; ")) + "</div>" : "") + ((x.gaps || []).length ? '<div class="bl clamp">Not mentioned: ' + esc(x.gaps.join("; ")) + "</div>" : "") + "</div></button>" +
-    (p().memberWrite ? '<label class="qlabel" style="display:flex;gap:6px;align-items:center;margin:4px 0 0 4px"><input type="checkbox" data-mpick="' + esc(x.id) + '"' + (pick.indexOf(x.id) >= 0 ? " checked" : "") + "> Write to</label>" : "") + "</div>").join("");
+    (p().memberWrite ? '<label class="qlabel" style="display:flex;gap:6px;align-items:center;margin:4px 0 0 4px;white-space:nowrap"><input type="checkbox" data-mpick="' + esc(x.id) + '"' + (pick.indexOf(x.id) >= 0 ? " checked" : "") + "> Write to</label>" : "") + "</div>").join("");
   return head + '<div class="list">' + rows + "</div>" + (d.notes || []).map((n) => '<div class="note">' + esc(n) + "</div>").join("") + errLine() +
     '<div class="actions" style="margin:12px 0">' + (p().memberWrite && pick.length ? '<button class="primary" data-act="mwritesel">Write to ' + pick.length + "</button>" : "") + '<button class="btn" data-act="slform">Change what you look for</button></div>' +
     '<div class="note">The fit is keyword matching on what ' + esc(d.business || "the business") + " lists for each " + (w ? esc(w.one) : "member") + ", not a judgement of quality or a recommendation. You contact them directly; nobody introduces you or passes a message on.</div>" +
@@ -2745,7 +2810,7 @@ function memberMessagesView() {
   const label = { email: "Open in email", whatsapp: "Open in WhatsApp", website: "Website" };
   return top("Your messages") + (d.items || []).map((m) => '<div class="it"><div class="nm"><b>' + esc((m.member || {}).name || "") + '</b><span class="qlabel">' + esc(m.subject || "") + "</span></div>" +
     '<div class="draft" style="white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14px;line-height:1.5">' + esc(m.body || "") + "</div>" +
-    ((m.routes || []).length ? '<div class="actions">' + m.routes.map((r, i) => '<button class="btn' + (r.kind === "whatsapp" ? " wa" : i === 0 ? " go" : "") + '" data-href="' + esc(r.url) + '">' + (r.kind === "whatsapp" ? icon("whatsapp") : r.kind === "email" ? icon("mail") : "") + esc(label[r.kind] || r.label) + "</button>").join("") + "</div>" : '<div class="empty">No email, WhatsApp number or website published. Copy the message and use another way you know.</div>') + "</div>").join("") +
+    ((m.routes || []).length ? '<div class="actions">' + (m.paste ? '<button class="primary" data-copy="' + esc(m.body || "") + '">Copy</button>' : "") + m.routes.map((r, i) => '<button class="btn' + (r.kind === "whatsapp" ? " wa" : i === 0 ? " go" : "") + '" data-href="' + esc(r.url) + '">' + (r.kind === "whatsapp" ? icon("whatsapp") : r.kind === "email" ? icon("mail") : "") + esc(label[r.kind] || r.label) + "</button>").join("") + "</div>" : '<div class="empty">No email, WhatsApp number or website published. Copy the message and use another way you know.</div>') + "</div>").join("") +
     '<div class="note">You send each one yourself from your own email or WhatsApp. Nothing was sent by this card, ' + esc(d.business || "the business") + " or BizPlug.</div>";
 }
 
@@ -4477,6 +4542,8 @@ function openTab(i) {
   if (ml) { ml.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   state.error = ""; state.hint = ""; state.reqFlow = false;
   if (o.kind === "account") { openAccount(o.key, ""); return; }
+  // 0.187.0: the courses are drawn from what came with the menu.
+  if (o.kind === "learn" && learnOf()) { lnOpenCourse(""); return; }
   // 0.33.0: one of the business's own forms. Where the card cannot run tools, the chat fills it in.
   if (o.kind === "customform") { if (!inCard() || !cform(o.key)) { ask(o.example); return; } state.cf = o.key; state.rf = null; state.view = "cform"; render(); return; }
   // 0.93.0 (formSlots): the request or enquiry option a form is assigned to opens that form, with the built-in
@@ -4551,6 +4618,7 @@ function openTab(i) {
   if (o.kind === "mealplan") { if (!inCard()) { ask(o.example); return; } state.error = ""; state.view = "mealform"; render(); return; }
   // 0.25.0: committees, and news, events and newsletter, each on its own screen.
   if (o.kind === "forms") { state.formSel = ""; state.data.forms = { items: p().forms || [] }; state.view = "forms"; render(); return; }
+  if (o.kind === "membership") { state.mlevel = -1; run(o.tool, { section: o.kind }, o.example); return; }
   if (o.kind === "committees" || o.kind === "news" || o.kind === "social") { state.socNet = ""; run(o.tool, { section: o.kind }, o.example); return; }
   // 0.4.0: the business's published information and its questions and answers show in the card first.
   if (o.kind === "question" && nav() && inCard()) { state.open = i; run(o.tool, {}, "", () => { state.view = "form"; render(); }); return; }
@@ -4704,10 +4772,18 @@ function render() {
   // 0.35.0: a video that is playing is left alone when the card is drawn again for something else (a new theme).
   const playing = app.querySelector(".player iframe");
   if (state.view === "video" && state.vid && !state.vidBlocked && playing && playing.dataset.vid === (videoOf(state.vid) || {}).id) return;
-  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView, opening: openingView };
+  const views = { meetform: meetFormView, meet: meetView, mtgform: mtgFormView, meetingSent: meetingSentView, mycal: mycalView, mcatt: mcAttView, mcone: mcOneView, cform: cformView, mwrite: mwriteView, memberMessage: memberMessageView, memberMessages: memberMessagesView, shortlist: shortlistView, slform: slformView, aform: aformView, alist: alistView, adetail: adetailView, adone: adoneView, await: awaitView, item: itemView, option: optionView, info: infoView, events: eventsScreen, menu: menuView, form: formView, asked: askedView, catalog: catalogView, availability: availabilityView, slots: slotsView, estimate: estimateView, status: statusView, contact: contactView, request: requestView, sent: sentView, confirm: confirmView, whatsapp: whatsappView, members: membersView, member: memberView, collection: collectionView, collitem: collectionItemView, membership: membershipView, committees: committeesView, news: newsView, social: socialView, video: videoView, forms: formsView, collab: collabView, visitform: visitFormView, visit: visitView, directOffer: directOfferView, visits: visitsView, places: placesView, area: areaView, house: houseView, dishes: dishesView, mealform: mealFormView, mealPlan: mealPlanView, plan: planView, planform: planFormView, match: matchView, matchform: matchFormView, homes: homesView, trip: tripView, trips: () => (tripLayout() === "cards" ? tripsViewC() : tripsView()), tripcode: tripCodeView, itinerary: () => (tripLayout() === "cards" ? itineraryViewC() : itineraryView()), tday: () => (tripLayout() === "cards" ? tripDayViewC() : itineraryView()), tprices: () => (tripLayout() === "cards" ? tripPricesViewC() : tripPricesView()), features: featuresView, pricing: pricingView, guides: guidesView, support: supportView, agenda: agendaView, speakers: speakersView, speaker: speakerView, session: sessionView, exhibitors: exhibitorsView, exhibitor: exhibitorView, enquiry: enquiryView, tickets: ticketsView, myreg: myregView, survey: surveyView, surveySent: surveySentView, activity: activityView, opening: openingView, courses: learnView };
   // 0.147.0: the presentation takes the whole card, also in full screen, where the menu is otherwise on the left.
   if (state.view === "deck" && !(state.deck && deckOf())) { state.view = "menu"; state.deck = null; }
   if (state.view === "deck") { app.classList.remove("is-split"); app.innerHTML = deckView(); wireDeck(app); return; }
+  // 0.187.0: a lesson takes the whole card too, in its course's colours.
+  if (state.view === "lesson" && (!lnPl || (state.error && !state.busy))) state.view = "courses";
+  if (state.view === "courses" && (!learnOf() || (lnOnly() && !lnCourse(state.lc)))) state.view = "menu";
+  document.documentElement.classList.toggle("lnon", state.view === "lesson");
+  document.documentElement.classList.toggle("lnph", state.view === "lesson" && window.innerWidth <= 480);
+  document.documentElement.classList.toggle("lnfs", state.view === "lesson" && curMode() === "fullscreen");
+  if (state.view !== "lesson") lnHush();
+  if (state.view === "lesson") { app.classList.remove("is-split"); app.innerHTML = learnView(); mountLearn(); state.shownView = "lesson"; return; }
   // 0.113.0 (eventsHome): the home screen is the events list.
   const homeNow = state.plugin && evHome() && (state.view === "menu" || state.view === "events");
   const body0 = state.view === "loading" || !state.plugin ? (state.nothing ? '<div class="empty">' + esc(nothingText()) + "</div>" : '<div class="empty">Loading…</div>') : homeNow ? (layHome() || state.ev ? "" : menuExtras()) + (p().layoutHome ? homeBody() : eventsScreen()) : (views[state.view] || menuView)();
@@ -4742,8 +4818,11 @@ function render() {
   state.shownKey = screenKey(); state.shownData = state.data[state.view];
   if (p() && p().homeFocus && state.view !== state.shownView) toTop();
   state.shownView = state.view;
+  placeSpot();
   placeSheet(app.querySelector(".fly .sheet"));
   if (state.view === "activity") mountActivity();
+  if (document.getElementById("ln-host")) mountLearn();
+  app.querySelectorAll(".lnh").forEach(lnCovers);
   enterFx(app);
   const pic = app.querySelector(".banner");
   if (pic) pic.addEventListener("error", () => pic.remove(), { once: true });
@@ -4765,6 +4844,8 @@ function render() {
   const lookup = opt("lookup"), request = opt("request"), status = opt("status");
   const guard = (fn) => { try { fn(); } catch (e) { state.error = (e && e.message) || "Check the form."; render(); } };
   on("[data-deck]", openDeck);
+  on("[data-lncourse]", (b) => lnOpenCourse(b.dataset.lncourse));
+  on("[data-lnfav]", (b) => lnSetFav(b.dataset.lnfav));
   // 0.159.0 (listIcons): an icon of a published list opens its entry, read with the list's own tool by its place in the list.
   on("[data-mwe]", (b) => { const w = p().icons, i = Number(b.dataset.mwe), x = w && w.list && (w.items || [])[i]; if (x) run(w.list.tool, { id: w.list.key + "-" + (i + 1) }, "Tell me about " + x.name + "."); });
   app.querySelectorAll("img[data-mwi]").forEach((img) => img.addEventListener("error", () => { const f = img.parentElement; f.classList.remove("img"); f.textContent = f.dataset.init; }, { once: true }));
@@ -5225,11 +5306,18 @@ function render() {
   on("[data-cfil]", (b) => { const [k, ...rest] = b.dataset.cfil.split(":"); findCollection({ [k]: rest.join(":") }); });
   on("[data-citem]", (b) => { state.sel = b.dataset.citem; state.view = "collitem"; state.error = ""; render(); });
   on("[data-member]", (b) => { state.sel = b.dataset.member; if (listPanel()) { state.fly = state.sel; render(); return; } state.fly = ""; state.view = "member"; state.error = ""; render(); });
+  on("[data-spot]", () => { const m = p().spotlight; if (!m) return; state.mem[m.id] = m; state.sel = m.id; state.fly = ""; state.view = "member"; state.error = ""; render(); });
+  on("[data-mlevel]", (b) => { state.mlevel = Number(b.dataset.mlevel); render(); });
   on('[data-act="collab"]', () => { state.view = "collab"; state.error = ""; render(); });
   on('[data-act="mwrite"]', () => { state.fly = ""; state.mpick = []; state.view = "mwrite"; state.error = ""; render(); });
   // 0.72.0: the ranked shortlist, and writing to several picked on it.
   on('[data-act="slform"]', () => { state.fly = ""; state.view = "slform"; state.error = ""; render(); });
   on('[data-act="slrank"]', () => guard(() => {
+    if (p().memberMatch) {
+      need(v("slneeds") || v("sloffer"), "Say what you need or what you can offer.");
+      run(p().memberShortlist, clean({ needs: v("slneeds"), offers: v("sloffer") }), [v("slneeds") && "I need: " + v("slneeds"), v("sloffer") && "I offer: " + v("sloffer")].filter(Boolean).join(". ") + ". Which members fit?");
+      return;
+    }
     need(v("slneeds") || v("slprio"), "Say what you look for, or what matters most.");
     const prio = v("slprio").split(/[,;]/).map((x) => x.trim()).filter(Boolean);
     run(p().memberShortlist, clean({ needs: v("slneeds"), priorities: prio.length ? prio : undefined }), "Rank them for: " + [v("slneeds"), prio.length ? "priorities " + prio.join(", ") : ""].filter(Boolean).join("; "));
@@ -5331,6 +5419,7 @@ window.addEventListener("resize", () => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
     if (!state.plugin) return;
+    fitRoom();
     if (window.innerWidth !== lastW) { lastW = window.innerWidth; render(); } else placeSheet(document.querySelector(".fly .sheet"));
   }, 120);
 }, { passive: true });
@@ -5418,13 +5507,13 @@ function buildCard(packages: LayoutPackage[], games3d = false): string {
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
   // 0.139.0: GamezPlug's game kit first (pure helpers, no page access), which the runtime hands to every game as ctx.kit.
   const acts = `${games3d ? `${GAME_KIT_3D_JS}\n${GAME_3D_JS}` : GAME_KIT_JS}\n${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game && (games3d || !b.files)).map((b) => `${b.files ? `ACT_FILES[${JSON.stringify(b.activity.id)}] = ${JSON.stringify(b.files)};\n` : ""}ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");
-  const script = SCRIPT_SRC.replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI)).replace("__BUILD__", () => JSON.stringify(BUILD));
+  const script = SCRIPT_SRC.replace("__LEARN__", () => LESSON_JS).replace("__LAYOUTS__", () => code).replace("__ACTIVITIES__", () => acts).replace("__ICONS__", JSON.stringify(ICONS)).replace("__MARK__", JSON.stringify(MARK)).replace("__MAIL__", JSON.stringify(`${siteConfig.url}/connect/email`)).replace("__UI_LANG__", () => JSON.stringify(CARD_UI)).replace("__BUILD__", () => JSON.stringify(BUILD));
   // 0.31.0: the layouts' own styles, each scoped under .lay-<id> (layout-check.ts), after the card's. A style
   // closing tag in a layout's CSS would end the style element, so it is taken out.
   const layoutCss = ".lay [hidden]{display:none!important}\n.lay svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n" + packages.map((l) => l.css.replace(/<\/style/gi, "")).join("\n");
   // 0.122.0: the activities' styles: the runtime's (.act…), then each activity's own, scoped under .act-<id> by the kit's checker.
   const activityCss = "\n.actwrap{display:grid;gap:10px}.actbox{padding:2px 0}\n" + [ACTIVITY_RUNTIME_CSS, ...BUILT_ACTIVITIES.map((b) => b.css)].join("\n").replace(/<\/style/gi, "");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}${layoutCss}${activityCss}</style></head><body><div id="app"></div><script type="module">${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}${LESSON_CSS}${layoutCss}${activityCss}</style></head><body><div id="app"></div><script type="module">${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 }
 const uriOf = (html: string) => `ui://bizplug/plugin-${createHash("sha256").update(html).digest("hex").slice(0, 12)}.html`;
 

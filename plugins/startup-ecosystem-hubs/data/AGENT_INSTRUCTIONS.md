@@ -92,6 +92,21 @@ How to collect it:
 1. List only partners that agreed to be listed in the plugin.
 2. Shared contact details only, such as a group mailbox. Never a named person's own email, phone number or address; leave the cell empty instead.
 
+### membership.csv (optional, up to 20 rows)
+Your membership levels, shown under Membership in the plugin (from version 0.186.0): a visitor taps who they are and sees the level that fits, its dues, what it includes and your page to join.
+
+Columns (first row of the file, exactly these names):
+- `name` (required): Level, text. The level as you name it. Example: Small Business
+- `who`: Who it is for, text. In words a visitor picks themselves by. Example: I run a business with 1 to 10 people
+- `price`: Dues, text. As you publish it, with the currency. Leave it empty when you do not publish it. Example: $100
+- `period`: Per, text.  Example: a year
+- `benefits`: What it includes, text. Separated by semicolons, up to 20, in your own words. Example: A listing in the member directory; Free entry to most networking events
+- `url`: Page to join, url. Your own page or application form. Nobody joins or pays in the chat. Example: https://example.org/membership
+
+How to collect it:
+1. Take the levels, the dues and the benefits from the chamber's own membership page, as it writes them. Leave out what it does not publish.
+2. Check them again when the chamber changes its dues.
+
 ### committees.csv (optional, up to 60 rows)
 The committees and working groups members can join, shown under Committees in the plugin.
 
@@ -115,6 +130,8 @@ Columns (first row of the file, exactly these names):
 - `location`: Where, text. For an event. Example: Four Seasons Hotel, Doha
 - `summary`: Summary, text. One or two sentences. Example: Members, sponsors and partners came together to give thanks.
 - `url`: Page, url. Where to read more or register. Example: https://example.org/events
+- `member_price`: Member ticket, number. For an event: what a ticket costs a member, as a number in your currency (from plugin version 0.186.0). Example: 50
+- `guest_price`: Guest ticket, number. For an event: what the same ticket costs someone who is not a member. With both, the Membership screen says what a member saves. Example: 75
 
 How to collect it:
 1. Take news and events from the chamber's own site, newest first. Keep upcoming events current: replace the file when the calendar changes.

@@ -380,6 +380,68 @@
       ]
     },
     {
+      "id": "membership",
+      "file": "membership.csv",
+      "title": "Membership levels",
+      "why": "Your membership levels, shown under Membership in the plugin (from version 0.186.0): a visitor taps who they are and sees the level that fits, its dues, what it includes and your page to join.",
+      "required": false,
+      "maxRows": 20,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Level",
+          "required": true,
+          "type": "text",
+          "example": "Small Business",
+          "help": "The level as you name it."
+        },
+        {
+          "key": "who",
+          "label": "Who it is for",
+          "required": false,
+          "type": "text",
+          "example": "I run a business with 1 to 10 people",
+          "help": "In words a visitor picks themselves by."
+        },
+        {
+          "key": "price",
+          "label": "Dues",
+          "required": false,
+          "type": "text",
+          "example": "$100",
+          "help": "As you publish it, with the currency. Leave it empty when you do not publish it."
+        },
+        {
+          "key": "period",
+          "label": "Per",
+          "required": false,
+          "type": "text",
+          "example": "a year",
+          "help": ""
+        },
+        {
+          "key": "benefits",
+          "label": "What it includes",
+          "required": false,
+          "type": "text",
+          "example": "A listing in the member directory; Free entry to most networking events",
+          "help": "Separated by semicolons, up to 20, in your own words."
+        },
+        {
+          "key": "url",
+          "label": "Page to join",
+          "required": false,
+          "type": "url",
+          "example": "https://example.org/membership",
+          "help": "Your own page or application form. Nobody joins or pays in the chat."
+        }
+      ],
+      "collect": [
+        "Take the levels, the dues and the benefits from the chamber's own membership page, as it writes them. Leave out what it does not publish.",
+        "Check them again when the chamber changes its dues."
+      ]
+    },
+    {
       "id": "committees",
       "file": "committees.csv",
       "title": "Committees",
@@ -480,6 +542,22 @@
           "type": "url",
           "example": "https://example.org/events",
           "help": "Where to read more or register."
+        },
+        {
+          "key": "member_price",
+          "label": "Member ticket",
+          "required": false,
+          "type": "number",
+          "example": "50",
+          "help": "For an event: what a ticket costs a member, as a number in your currency (from plugin version 0.186.0)."
+        },
+        {
+          "key": "guest_price",
+          "label": "Guest ticket",
+          "required": false,
+          "type": "number",
+          "example": "75",
+          "help": "For an event: what the same ticket costs someone who is not a member. With both, the Membership screen says what a member saves."
         }
       ],
       "collect": [

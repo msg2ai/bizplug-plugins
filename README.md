@@ -4,7 +4,7 @@
 
 Published by **Bart Cant - msg2ai**.
 
-The standard BizPlug plugin for each of 96 industries. A plugin is an MCP (Model Context Protocol) server, hosted by BizPlug, that lets a business's customers ask questions and send orders, bookings or requests from inside ChatGPT. The business confirms every request itself. Customers pay the business directly: a Pay online button after a request opens the business's own payment page (Stripe is the official payment provider; PayPal, Square and other payment pages work too), and the money never passes through BizPlug.
+The standard BizPlug plugin for each of 97 industries. A plugin is an MCP (Model Context Protocol) server, hosted by BizPlug, that lets a business's customers ask questions and send orders, bookings or requests from inside ChatGPT. The business confirms every request itself. Customers pay the business directly: a Pay online button after a request opens the business's own payment page (Stripe is the official payment provider; PayPal, Square and other payment pages work too), and the money never passes through BizPlug.
 
 This repository holds the plugin **packages**: what each plugin is called, what its tools do, where its server lives and what data a business provides to get its own copy. It is generated from the BizPlug website's data files on every release, so please do not edit it by hand. It also holds the source files those packages are generated from (see below). The server that answers the tools and all business data are not part of this repository.
 
@@ -14,7 +14,7 @@ Everyone who builds a plugin for BizPlug starts in this repository. First decide
 
 | Your idea | What you do here |
 | --- | --- |
-| **A business** that fits one of the 96 industries below (a yoga studio is Fitness & Gyms, a vegan restaurant is Restaurants & Food Service) | Nothing here: the business signs up at https://www.bizplug.ai/portal, picks its industry and gets its own plugin |
+| **A business** that fits one of the 97 industries below (a yoga studio is Fitness & Gyms, a vegan restaurant is Restaurants & Food Service) | Nothing here: the business signs up at https://www.bizplug.ai/portal, picks its industry and gets its own plugin |
 | **A new industry**: what its customers do, or the words its plugin needs, fit none of the industries | **One JSON file**, `community/industries/<slug>.json`. No code: the file defines the plugin, and BizPlug serves it. Steps below |
 | **Your own MCP server or tool** (open source, or one you host) | A package in `community/plugins/<name>/`: see [CONTRIBUTING.md](CONTRIBUTING.md) |
 
@@ -173,10 +173,15 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.184.0
+## Version 0.190.0
 
-All 96 plugins share one version. What changed in each:
+All 97 plugins share one version. What changed in each:
 
+- **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
+- **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
+- **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
+- **0.187.0** (23 December 2026): Schools, tutors and online academies: teach in the card with short interactive lessons, simulators and quizzes.
+- **0.186.0** (23 December 2026): Chambers: visitors find the membership level that fits them, get matched to members by what they need and offer, and meet a member of the week.
 - **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
 - **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
 - **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.
@@ -374,7 +379,7 @@ The plugins BizPlug serves besides the industry plugins, newest first, as on htt
 | [gener8tor Charlotte Startups for Investors](plugins/gener8tor-charlotte) | Startup directory | 2026-11-15 | Find the gBETA Charlotte startups that match your investment thesis. | `https://mcp.bizplug.ai/plugin/startups/gener8tor-charlotte` |
 | [Web Summit Qatar Startups for Investors](plugins/websummit-qatar) | Startup directory | 2026-11-14 | Find Web Summit Qatar 2026 startups that match your investment thesis. | `https://mcp.bizplug.ai/plugin/startups/websummit-qatar` |
 
-## The 96 industry plugins
+## The 97 industry plugins
 
 The standard plugin of each industry, as on https://www.bizplug.ai/plugins/industries. A business gets its own copy, built from its profile.
 
@@ -451,6 +456,7 @@ The standard plugin of each industry, as on https://www.bizplug.ai/plugins/indus
 | [Membership Associations](plugins/associations) | Membership applications and renewals | `https://mcp.bizplug.ai/plugin/associations` |
 | [Childcare & Daycare](plugins/childcare) | Schedule tours and enrollment calls | `https://mcp.bizplug.ai/plugin/childcare` |
 | [Tutoring & Test Prep](plugins/tutoring) | Book tutoring sessions and prep trials | `https://mcp.bizplug.ai/plugin/tutoring` |
+| [Online Courses & Academies](plugins/online-learning) | Interactive lessons and quizzes | `https://mcp.bizplug.ai/plugin/online-learning` |
 | [Universities & Colleges](plugins/universities) | Book campus tours and advising | `https://mcp.bizplug.ai/plugin/universities` |
 | [Political Campaigns & Advocacy](plugins/political-campaigns) | Volunteer and event sign-ups | `https://mcp.bizplug.ai/plugin/political-campaigns` |
 | [Public Transit & Mobility](plugins/public-transit) | Service alerts and issue reports | `https://mcp.bizplug.ai/plugin/public-transit` |

@@ -1,6 +1,6 @@
 # BizPlug Tutoring & Test Prep
 
-Version 0.184.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
+Version 0.190.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
 
 - Main function: Book tutoring sessions and prep trials
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tutoring` (streamable HTTP, no sign-in)
@@ -9,6 +9,7 @@ Version 0.184.0. Book tutoring sessions and prep trials for tutoring & test prep
 
 ## What a customer can do
 
+- **Start learning**: Short interactive lessons: see it, play with it, then test yourself.
 - **Session times**: See tutoring sessions and prep trials, with the open times on a day.
 - **Request a session**: Ask for a session time. The tutor confirms it.
 - **Ask a question**: Answers from the business's own information: subjects, rates, availability and booking.
@@ -28,11 +29,19 @@ Version 0.184.0. Book tutoring sessions and prep trials for tutoring & test prep
 | `get_business_info` | Answer a general question about this tutoring & test prep business using only its published profile: subjects, rates, availability and booking. Creates nothing. If the profile does not cover the question, say so and use get_contact. |
 | `get_contact` | Return the business's published contact details and opening hours for anything the other tools cannot do. |
 | `open_form` | Open one of this tutoring & test prep business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for. Nothing is submitted: the customer checks the form and submits it on the form tool's page. |
+| `browse_courses` | Show the courses this business published, each with its short interactive lessons, in the card. Use it when someone wants to learn something, asks what they can learn here, or wants to carry on with a course. Read-only. |
+| `open_lesson` | Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only. |
+| `show_practice` | Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Use it when a learner wants more practice, or asks to be quizzed on something. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only. |
 | `take_survey` | Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it. Use only once the customer asked for the survey and gave their own number. |
 | `my_registration` | Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only. |
 
 ## Changes
 
+- **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
+- **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
+- **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
+- **0.187.0** (23 December 2026): Schools, tutors and online academies: teach in the card with short interactive lessons, simulators and quizzes.
+- **0.186.0** (23 December 2026): Chambers: visitors find the membership level that fits them, get matched to members by what they need and offer, and meet a member of the week.
 - **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
 - **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
 - **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.

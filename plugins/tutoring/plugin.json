@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-tutoring",
-  "version": "0.184.0",
+  "version": "0.190.0",
   "description": "The tutoring & test prep plugin from BizPlug. Main function: book tutoring sessions and prep trials. It works from the business's own published profile, covering subjects, rates, availability and booking, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
@@ -176,6 +176,54 @@
           ]
         },
         {
+          "name": "browse_courses",
+          "title": "Browse courses",
+          "description": "Show the courses this business published, each with its short interactive lessons, in the card. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_lesson",
+          "title": "Open a lesson",
+          "description": "Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "lesson",
+            "quiz",
+            "review"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "show_practice",
+          "title": "Practice questions",
+          "description": "Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "title",
+            "cards",
+            "questions"
+          ],
+          "required": [
+            "business",
+            "title",
+            "questions"
+          ]
+        },
+        {
           "name": "take_survey",
           "title": "Take our survey",
           "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
@@ -222,7 +270,9 @@
       ],
       "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
       "settings": {
-        "options": {},
+        "options": {
+          "lessons": true
+        },
         "data": "./data/requirements.json"
       }
     }

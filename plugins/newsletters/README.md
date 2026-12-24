@@ -1,6 +1,6 @@
 # BizPlug Newsletters & Publications
 
-Version 0.184.0. Read, search and act on a newsletter for newsletters & publications businesses.
+Version 0.190.0. Read, search and act on a newsletter for newsletters & publications businesses.
 
 - Main function: Read, search and act on a newsletter
 - MCP server URL: `https://mcp.bizplug.ai/plugin/newsletters` (streamable HTTP, no sign-in)
@@ -10,6 +10,7 @@ Version 0.184.0. Read, search and act on a newsletter for newsletters & publicat
 ## What a customer can do
 
 - **Ask the newsletter**: Answers from the business's own information: the newsletter's issues and what each one covers, the events, jobs and news it features, how often it comes out, how to subscribe, and how to submit an event, a job or a story or to sponsor it.
+- **Membership**: Tap who you are: the level that fits, what it costs, what you get and where to join.
 - **Committees**: The committees and working groups, what each works on and who chairs it, when the business publishes them.
 - **Latest & subscribe**: The latest news, upcoming events and the newsletter, with links to read more and sign up.
 - **Submit or sponsor**: Send a new request to the business.
@@ -41,6 +42,11 @@ Version 0.184.0. Read, search and act on a newsletter for newsletters & publicat
 
 ## Changes
 
+- **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
+- **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
+- **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
+- **0.187.0** (23 December 2026): Schools, tutors and online academies: teach in the card with short interactive lessons, simulators and quizzes.
+- **0.186.0** (23 December 2026): Chambers: visitors find the membership level that fits them, get matched to members by what they need and offer, and meet a member of the week.
 - **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
 - **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
 - **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.

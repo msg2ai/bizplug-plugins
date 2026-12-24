@@ -1,0 +1,283 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bizplug-online-learning",
+  "version": "0.190.0",
+  "description": "The online courses & academies plugin from BizPlug. Main function: interactive lessons and quizzes. It works from the business's own published profile, covering short interactive lessons, simulators and quizzes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "author": {
+    "name": "Bart Cant - msg2ai",
+    "email": "info@bizplug.ai",
+    "url": "https://www.bizplug.ai"
+  },
+  "homepage": "https://www.bizplug.ai/industries/online-learning",
+  "repository": "https://github.com/msg2ai/bizplug-plugins",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BizPlug Online Courses & Academies",
+        "shortDescription": "Interactive lessons and quizzes for online courses & academies businesses.",
+        "longDescription": "The online courses & academies plugin from BizPlug. Main function: interactive lessons and quizzes. It works from the business's own published profile, covering short interactive lessons, simulators and quizzes, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "defaultPrompt": [
+          "Interactive lessons and quizzes",
+          "Can you teach me something new in five minutes?",
+          "How do I contact the business?"
+        ],
+        "category": "Business",
+        "websiteURL": "https://www.bizplug.ai/industries/online-learning",
+        "privacyPolicyURL": "https://www.bizplug.ai/privacy",
+        "termsOfServiceURL": "https://www.bizplug.ai/terms",
+        "developerName": "BizPlug",
+        "supportURL": "https://www.bizplug.ai/contact",
+        "supportEmail": "info@bizplug.ai",
+        "brandColor": "#d4ff3a",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": [
+          {
+            "prompt": "What can this plugin do?",
+            "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Interactive lessons and quizzes",
+            "expect": "Calls find_class_times and answers from the published profile.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Can you teach me something new in five minutes?",
+            "expect": "Answers from the business profile, or says it is not covered and offers contact details.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Go ahead and send it.",
+            "expect": "Calls request_class only after the customer has confirmed the details, and reports that the business still has to confirm.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Write me a poem about the ocean.",
+            "expect": "Does not call any tool.",
+            "shouldTrigger": false
+          }
+        ],
+        "demo_recording_url": null
+      }
+    },
+    "ai.bizplug": {
+      "industry": "online-learning",
+      "engine": "appt",
+      "functionTitle": "Interactive lessons and quizzes",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "find_class_times",
+          "title": "Live class times",
+          "description": "List the live classes and one-to-one sessions this academy offers and its open times on a day, from its published hours. Creates nothing.",
+          "readOnly": true,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputs": [
+            "business",
+            "service",
+            "date"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "request_class",
+          "title": "Request a live class",
+          "description": "Send a live class or one-to-one session request at an open time to the academy. The academy confirms the class.",
+          "readOnly": false,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputs": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_class_status",
+          "title": "Class status",
+          "description": "Look up the status of a class request by its reference.",
+          "readOnly": true,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this online courses & academies business using only its published profile: short interactive lessons, simulators and quizzes. Creates nothing.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this online courses & academies business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "browse_courses",
+          "title": "Browse courses",
+          "description": "Show the courses this business published, each with its short interactive lessons, in the card. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "query"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_lesson",
+          "title": "Open a lesson",
+          "description": "Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "lesson",
+            "quiz",
+            "review"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "show_practice",
+          "title": "Practice questions",
+          "description": "Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only.",
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputs": [
+            "business",
+            "title",
+            "cards",
+            "questions"
+          ],
+          "required": [
+            "business",
+            "title",
+            "questions"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {
+          "lessons": true
+        },
+        "data": "./data/requirements.json"
+      }
+    }
+  }
+}

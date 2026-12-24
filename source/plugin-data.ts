@@ -4,6 +4,7 @@
 // The client portal (/portal) and the plugin packages (plugins/<slug>/data/, written by build-plugins.ts)
 // both render from this file. Per-industry differences come from industry-functions.ts (engine, noun, note),
 // plugin-examples.ts (the example row in each template) and INDUSTRY_NOTES below.
+import { COURSE_COLORS, SCENES, STEP_KINDS } from "@/lib/lessons";
 import { capOf, type MemberWords } from "@/lib/member-words";
 import type { CollectionDef } from "@/lib/collections";
 import { industries, getIndustry } from "@/lib/industries";
@@ -365,6 +366,67 @@ const committeesDataset: Dataset = {
     "Name a chair only when the chamber publishes who it is.",
   ],
 };
+// Online learning, tutoring and schools (`lessons` in industry-functions.ts), plugin version 0.187.0: courses, their
+// lessons and each lesson's steps (lessons.ts). The three example rows belong together, so a demo built from them plays.
+const coursesDataset: Dataset = {
+  id: "courses",
+  file: "courses.csv",
+  title: "Courses",
+  why: "The courses people can learn in the plugin itself. With at least one course, one of its lessons and that lesson's steps, the plugin opens with Start learning.",
+  required: false,
+  maxRows: 40,
+  columns: [
+    col("id", "Course ID", true, "text", "moon", "Short, lowercase, no spaces. The lessons name it."),
+    col("name", "Course", true, "text", "The Moon and the sky", "As learners see it."),
+    col("summary", "What it teaches", false, "text", "See why the Moon changes shape, and what an eclipse is.", "One or two sentences."),
+    col("level", "Level", false, "text", "Beginner", "In your own words: Beginner, Grade 5, Ages 7 and up."),
+    col("color", "Colour", false, "text", "night", `One of: ${Object.keys(COURSE_COLORS).join(", ")}. Empty: each course gets its own.`),
+    col("cover", "Cover", false, "text", "moon", `One emoji, or a moving picture: ${Object.keys(SCENES).join(", ")}.`),
+  ],
+  collect: ["List the courses you teach that work as short lessons on a phone.", "Only your own material, or material you may publish. Everything in these files can be read by anyone who uses the plugin, the answers too."],
+};
+const lessonsDataset: Dataset = {
+  id: "lessons",
+  file: "lessons.csv",
+  title: "Lessons",
+  why: "The lessons of each course, in the order people should take them. Three to six minutes each works best.",
+  required: false,
+  maxRows: 400,
+  columns: [
+    col("id", "Lesson ID", true, "text", "moon-phases", "Short, lowercase, no spaces, and never used twice. Keep it when you change a lesson: a learner's stars are kept by it."),
+    col("course", "Course ID", true, "text", "moon", "The id of its course in courses.csv."),
+    col("name", "Lesson", true, "text", "Why the Moon changes shape", "As learners see it."),
+    col("summary", "What it teaches", false, "text", "The Moon never changes. Our view of it does.", "One sentence."),
+    col("minutes", "Minutes", false, "number", "5", "About how long it takes."),
+    col("questions", "Questions to go deeper", false, "text", "Why do we always see the same side of the Moon?; Can you see the Moon in the daytime?", "Up to four things a learner may want to ask next. The card offers them, and the assistant answers in the chat."),
+  ],
+  collect: ["Split each course into lessons with one idea each.", "Write a few questions a curious learner would ask after each lesson."],
+};
+const lessonStepsDataset: Dataset = {
+  id: "lesson_steps",
+  file: "lesson_steps.csv",
+  title: "Lesson steps",
+  why: "What happens in each lesson, one row per step, in order. The card shows one step at a time.",
+  required: false,
+  maxRows: 4000,
+  columns: [
+    col("lesson", "Lesson ID", true, "text", "moon-phases", "The id of its lesson in lessons.csv."),
+    col("kind", "Kind of step", true, "text", "choice", `${Object.entries(STEP_KINDS).map(([k, v]) => `${k}: ${v}`).join(". ")}.`),
+    col("title", "Title or question", true, "text", "What makes the Moon seem to change shape?", "The large line at the top of the step."),
+    col("text", "Text", false, "text", "", "Up to about 60 words. For fill, the sentence with ___ where the word goes."),
+    col("choices", "Choices", false, "text", "The shadow of the Earth falls on it; We see more or less of its sunlit half", "Separated by semicolons. For flip, stages and match, pairs written as `front = back`. For order, in the right order."),
+    col("answer", "Answer", false, "text", "We see more or less of its sunlit half", "For choice and fill, the right choice word for word. For number, the number."),
+    col("explain", "Explanation", false, "text", "Half of the Moon is always lit. As it goes round us we see that half from different sides.", "Why, shown after the answer. This is where most of the learning happens."),
+    col("scene", "Simulator", false, "text", "", `Optional: ${Object.entries(SCENES).map(([k, v]) => `${k} (${v.about})`).join(", ")}.`),
+    col("settings", "Settings", false, "text", "", "For a simulator, where its sliders start and, for a challenge, where they must end: `day=3; goal day=14..16`. For number: `min=0; max=100; step=1; unit=km; within=5`."),
+    col("image", "Picture", false, "url", "", "Optional: the web address of a picture you may use."),
+  ],
+  collect: [
+    `Simulators and their sliders: ${Object.entries(SCENES).map(([k, v]) => `${k}: ${v.params.map((x) => `${x.key} ${x.min} to ${x.max}`).join(", ")}`).join("; ")}.`,
+    "Start with something to see or to try, then explain it, then ask. Five to eight steps make a lesson.",
+    "Give every question an explanation, and check every fact and every answer yourself before you upload.",
+  ],
+};
 const newsDataset: Dataset = {
   id: "news",
   file: "news.csv",
@@ -379,8 +441,30 @@ const newsDataset: Dataset = {
     col("location", "Where", false, "text", "Four Seasons Hotel, Doha", "For an event."),
     col("summary", "Summary", false, "text", "Members, sponsors and partners came together to give thanks.", "One or two sentences."),
     col("url", "Page", false, "url", "https://example.org/events", "Where to read more or register."),
+    col("member_price", "Member ticket", false, "number", "50", "For an event: what a ticket costs a member, as a number in your currency (from plugin version 0.186.0)."),
+    col("guest_price", "Guest ticket", false, "number", "75", "For an event: what the same ticket costs someone who is not a member. With both, the Membership screen says what a member saves."),
   ],
   collect: ["Take news and events from the chamber's own site, newest first. Keep upcoming events current: replace the file when the calendar changes."],
+};
+const membershipDataset: Dataset = {
+  id: "membership",
+  file: "membership.csv",
+  title: "Membership levels",
+  why: "Your membership levels, shown under Membership in the plugin (from version 0.186.0): a visitor taps who they are and sees the level that fits, its dues, what it includes and your page to join.",
+  required: false,
+  maxRows: 20,
+  columns: [
+    col("name", "Level", true, "text", "Small Business", "The level as you name it."),
+    col("who", "Who it is for", false, "text", "I run a business with 1 to 10 people", "In words a visitor picks themselves by."),
+    col("price", "Dues", false, "text", "$100", "As you publish it, with the currency. Leave it empty when you do not publish it."),
+    col("period", "Per", false, "text", "a year", ""),
+    col("benefits", "What it includes", false, "text", "A listing in the member directory; Free entry to most networking events", "Separated by semicolons, up to 20, in your own words."),
+    col("url", "Page to join", false, "url", "https://example.org/membership", "Your own page or application form. Nobody joins or pays in the chat."),
+  ],
+  collect: [
+    "Take the levels, the dues and the benefits from the chamber's own membership page, as it writes them. Leave out what it does not publish.",
+    "Check them again when the chamber changes its dues.",
+  ],
 };
 const newsletterDataset: Dataset = {
   id: "newsletter",
@@ -951,6 +1035,14 @@ function asMemberCalendar(d: Dataset, noun: string, many: string): Dataset {
   };
 }
 
+/** 0.188.0 (`lessonsFirst`): an online academy's live classes are optional; its lessons are the plugin. */
+const asLiveClasses = (d: Dataset): Dataset => ({
+  ...d,
+  required: false,
+  ...(d.id === "bookable" ? { title: "Live classes (optional)", why: "Only if learners should be able to ask for a live class or a session with a teacher here. Without this file the plugin is only your lessons. With it, the class options, Ask a question and Contact also show, under your courses." } : { why: `Only with live classes. ${d.why}` }),
+});
+const lessonDatasets = [coursesDataset, lessonsDataset, lessonStepsDataset];
+
 export function dataSpec(industry: string): PluginDataSpec | null {
   const ind = getIndustry(industry);
   const fn = getFunction(industry);
@@ -966,7 +1058,8 @@ export function dataSpec(industry: string): PluginDataSpec | null {
       businessDataset(ind.name, ex, Boolean(fn.software), fn.engine === "order", Boolean(fn.itinerary), Boolean(fn.concierge), Boolean(fn.show), fn.concierge === true),
       // 0.18.0: a show or conference publishes its programme instead of a venue's spaces.
       // A member list on a calendar industry (a school's clubs) may have no calendar at all: its list is the optional calendar.csv.
-      ...engineDatasets(fn.engine, fn.noun, ex).map((d) => ({ ...(memberCalendar ? asMemberCalendar(d, fn.noun, fn.memberWords?.many ?? "members") : d), engine: true })),
+      ...(fn.lessonsFirst ? lessonDatasets.map((d) => ({ ...d, required: true })) : []),
+      ...engineDatasets(fn.engine, fn.noun, ex).map((d) => ({ ...(memberCalendar ? asMemberCalendar(d, fn.noun, fn.memberWords?.many ?? "members") : fn.lessonsFirst ? asLiveClasses(d) : d), engine: true })),
       servicesDataset(ex),
       faqDataset(ex),
       // A member list is spread over a city or region, except in one building of a coworking business (as membersSchemaFor in plugin-mcp.ts).
@@ -975,7 +1068,8 @@ export function dataSpec(industry: string): PluginDataSpec | null {
       ...(fn.concierge ? [placesDataset, areaDataset, eventsDataset, houseDataset, ...(fn.concierge === "guides" ? [] : [guestCodesDataset])] : []),
       ...(fn.menuCard ? [menuCardDataset(fn.menuCard, industry)] : []),
       ...(fn.itinerary ? [tripsDataset(fn.itinerary === "dmc"), tripDaysDataset(fn.itinerary === "dmc"), tripItemsDataset(fn.itinerary === "dmc"), ...(fn.itinerary === "dmc" ? [tripPricesDataset] : [])] : []),
-      ...(fn.infoFirst ? [committeesDataset, newsDataset, newsletterDataset] : []),
+      ...(fn.infoFirst ? [membershipDataset, committeesDataset, newsDataset, newsletterDataset] : []),
+      ...(fn.lessons && !fn.lessonsFirst ? lessonDatasets : []),
       ...(fn.software ? [featuresDataset, plansDataset, guidesDataset] : []),
       ...(fn.show ? [sessionsDataset, speakersDataset, exhibitorsDataset, sponsorsDataset] : []),
       // 0.62.0: the collections the industry defines in its file, one data file each.

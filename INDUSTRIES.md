@@ -1,6 +1,6 @@
 # Industry plugins
 
-BizPlug has a standard plugin for each of 96 industries. Each one is a package in [`plugins/<slug>/`](plugins), and every business in that industry can get its own copy, built from its own profile. This page explains what an industry plugin is made of, and how to propose a new industry.
+BizPlug has a standard plugin for each of 97 industries. Each one is a package in [`plugins/<slug>/`](plugins), and every business in that industry can get its own copy, built from its own profile. This page explains what an industry plugin is made of, and how to propose a new industry.
 
 This page is generated with the rest of the repository, so please do not edit it by hand. A new industry is added with a pull request here that adds one file, `community/industries/<slug>.json`: once it is merged, that file is the industry ([below](#add-a-new-industry)). Never add a package to `plugins/` yourself: those folders are generated from the BizPlug website, so one added by hand would be overwritten by the next update.
 
@@ -56,7 +56,7 @@ Find open times on a day, request an appointment, check its status.
 
 - Tools, as Healthcare & Clinics names them: `find_appointment_slots` (Appointment times), `request_appointment` (Request an appointment), `get_appointment_status` (Appointment status). The tool names differ from industry to industry.
 - Data the engine adds: `bookable.csv` (required), `open-hours.csv` (required).
-- 35 industries: Healthcare & Clinics, Dental Practices, Optometry & Eye Care, Dermatology & Skin, Chiropractic & PT, Mental Health & Therapy, Veterinary & Pet Care, Med Spas & Aesthetics, Beauty & Salons, Fitness & Gyms, Automotive & Dealerships, Home Health & Hospice, Senior Care & Communities, Real Estate, Legal Services, Tax & Accounting, Financial Services & Banking, Wealth & Investing, Lending & Mortgages, Tutoring & Test Prep, Childcare & Daycare, Photography & Creative, Education & Schools, Universities & Colleges, Consulting & Professional Services, Marketing Agencies, SaaS & Software, Developer Tools, Cybersecurity, Recruiting & Staffing, HR & Internal Comms, Religious Organizations, Bicycle Shops & Repair, Estate Planning, Restaurant Reservations.
+- 36 industries: Healthcare & Clinics, Dental Practices, Optometry & Eye Care, Dermatology & Skin, Chiropractic & PT, Mental Health & Therapy, Veterinary & Pet Care, Med Spas & Aesthetics, Beauty & Salons, Fitness & Gyms, Automotive & Dealerships, Home Health & Hospice, Senior Care & Communities, Real Estate, Legal Services, Tax & Accounting, Financial Services & Banking, Wealth & Investing, Lending & Mortgages, Tutoring & Test Prep, Childcare & Daycare, Photography & Creative, Online Courses & Academies, Education & Schools, Universities & Colleges, Consulting & Professional Services, Marketing Agencies, SaaS & Software, Developer Tools, Cybersecurity, Recruiting & Staffing, HR & Internal Comms, Religious Organizations, Bicycle Shops & Repair, Estate Planning, Restaurant Reservations.
 
 ### `quote`
 
@@ -80,8 +80,9 @@ A few industries switch on an option that adds tools, menu options and data file
 
 | Option | What it adds | Tools | Data files | Industries |
 | --- | --- | --- | --- | --- |
+| `lessons` | The business may publish courses of short interactive lessons, learned in the card: reading, simulators, five kinds of question, course quizzes and practice. The menu then starts with Start learning. | `browse_courses`, `open_lesson`, `show_practice` | `courses.csv`, `lessons.csv`, `lesson_steps.csv` | Tutoring & Test Prep, Online Courses & Academies, Education & Schools |
 | `members` | The business may publish its member businesses. People search them and contact a member directly; nobody introduces or forwards. | `find_members`, `write_to_member` | `members.csv` | Coworking & Offices, Chambers of Commerce & Business Associations, Startup Directories, School Clubs, Startup Ecosystem Hubs |
-| `infoFirst` | The menu starts with Ask a question, because the plugin mainly explains the business. Committees and News & events show when the business published them. | none | `committees.csv`, `news.csv`, `newsletter.csv` | Chambers of Commerce & Business Associations, Newsletters & Publications, Startup Ecosystem Hubs |
+| `infoFirst` | The menu starts with Ask a question, because the plugin mainly explains the business. Membership, Committees and News & events show when the business published them. | none | `committees.csv`, `news.csv`, `newsletter.csv`, `membership.csv` | Chambers of Commerce & Business Associations, Newsletters & Publications, Startup Ecosystem Hubs |
 | `software` | A software product: the menu is Features, Pricing, Help & guides, Support and Book a demo. | `get_features`, `get_pricing`, `search_help`, `request_support` | `features.csv`, `plans.csv`, `guides.csv` | SaaS & Software |
 | `visits` | The business may publish its locations, with tours and day passes. The business confirms each one. | `get_visit_options`, `book_tour`, `request_day_pass` | `locations.csv` | Coworking & Offices |
 | `show` | A show or conference that published its programme gets an event guide (agenda, speakers, exhibitors and sponsors, enquiries) instead of the venue's menu. | `get_agenda`, `find_speakers`, `find_exhibitors`, `send_event_enquiry` | `sessions.csv`, `speakers.csv`, `exhibitors.csv`, `sponsors.csv` | Events & Conferences |
@@ -98,12 +99,12 @@ The website groups the industries like this:
 | Retail & food | 18 | Retail & E-commerce, Restaurants & Food Service, Coffee Shops & Cafes, Bars & Nightlife, ... |
 | Property & auto | 3 | Real Estate, Local & Home Services, Automotive & Dealerships |
 | Health & wellness | 13 | Healthcare & Clinics, Fitness & Gyms, Beauty & Salons, Dental Practices, ... |
-| Community & public | 17 | Education & Schools, Logistics & Delivery, Government & Public Sector, Utilities & Energy, ... |
+| Community & public | 18 | Education & Schools, Logistics & Delivery, Government & Public Sector, Utilities & Energy, ... |
 | Travel & leisure | 16 | Travel & Tourism, Airlines, Cruise Lines, Vacation Rentals, ... |
 | Finance & B2B | 14 | Financial Services & Banking, Insurance, Legal Services, Lending & Mortgages, ... |
 | Home & trades | 9 | HVAC & Heating/Cooling, Plumbing, Electricians, Cleaning Services, ... |
 
-Added since the first 83: Awards & Ceremonies (`awards-ceremonies`, 2026-12-21), Estate Planning (`estate-planning`, 2026-12-01), Startup Ecosystem Hubs (`startup-ecosystem-hubs`, 2026-12-01), Startup Directories (`startup-directories`, 2026-11-30), School Clubs (`school-clubs`, 2026-11-29), Tour Operators (`tour-operators`, 2026-11-25), Destination Management Companies (`dmc`, 2026-11-25), Vacation Rentals (`vacation-rentals`, 2026-11-23), Activity Calendar (`activity-calendar`, 2026-11-23), Tourism Bureaus & Destinations (`tourism-bureaus`, 2026-11-23), Florists & Flower Delivery (`florists`, 2026-11-21), Restaurant Reservations (`restaurant-reservations`, 2026-11-21), Chambers of Commerce & Business Associations (`chambers`, 2026-11-18).
+Added since the first 83: Online Courses & Academies (`online-learning`, 2026-12-23), Awards & Ceremonies (`awards-ceremonies`, 2026-12-21), Estate Planning (`estate-planning`, 2026-12-01), Startup Ecosystem Hubs (`startup-ecosystem-hubs`, 2026-12-01), Startup Directories (`startup-directories`, 2026-11-30), School Clubs (`school-clubs`, 2026-11-29), Tour Operators (`tour-operators`, 2026-11-25), Destination Management Companies (`dmc`, 2026-11-25), Vacation Rentals (`vacation-rentals`, 2026-11-23), Activity Calendar (`activity-calendar`, 2026-11-23), Tourism Bureaus & Destinations (`tourism-bureaus`, 2026-11-23), Florists & Flower Delivery (`florists`, 2026-11-21), Restaurant Reservations (`restaurant-reservations`, 2026-11-21), Chambers of Commerce & Business Associations (`chambers`, 2026-11-18).
 
 ## Contributed industries
 
@@ -136,7 +137,7 @@ Most businesses already have their industry here, often under another name. An i
 
 A new industry is right only when the existing ones would be wrong for its customers: what they mainly do (order, book dates, book a time, ask for a quote, follow a request) or the words of the plugin (what is booked or ordered, its tools, its rules) do not fit any industry here. A different name, a niche, a city or a type of customer is not enough.
 
-1. Look through the tables in the [README](README.md#the-96-industry-plug-ins) and the groups above, and search this page for the words your customers use.
+1. Look through the tables in the [README](README.md#the-97-industry-plug-ins) and the groups above, and search this page for the words your customers use.
 2. Run the check below on your file: it lists the existing industries that look most like yours. Read each one's package in `plugins/<slug>/` and try it on its sample business.
 3. If one fits, there is nothing to add here: the business signs up at https://www.bizplug.ai/portal, picks that industry, and gets its own plugin. Close to fitting but missing something (a field, a tool, a menu option)? Ask for it with the [Propose a new industry](https://github.com/msg2ai/bizplug-plugins/issues/new?template=new-industry.yml) form, saying which industry it is for. The team then decides whether to add it to that industry, where every business in it would get it.
 4. If none fits, say in your pull request which one is closest and what a customer does in yours that it cannot. The team does not merge an industry that an existing one already covers.
@@ -297,11 +298,12 @@ Add `"options": [...]` to your file to switch on capabilities the plugin already
 | Option | What it adds | Engine | Built in on |
 | --- | --- | --- | --- |
 | `members` | The business may publish its member businesses (members.csv): people search them and write to one directly. Tools find_members, write_to_member. | stay or track | Coworking & Offices, Chambers of Commerce |
-| `infoFirst` | The menu starts with Ask a question; Committees and News & events when the business publishes them (committees.csv, news.csv, newsletter.csv). | track | Chambers of Commerce |
+| `infoFirst` | The menu starts with Ask a question; Membership, Committees and News & events when the business publishes them (membership.csv, committees.csv, news.csv, newsletter.csv). | track | Chambers of Commerce |
 | `software` | A software product: the menu is Features, Pricing, Help & guides, Support and Book a demo (features.csv, plans.csv, guides.csv). Tools get_features, get_pricing, search_help, request_support. | appt | SaaS & Software |
 | `visits` | Locations with tours and day passes (locations.csv). Tools get_visit_options, book_tour, request_day_pass. | stay (span `days`) | Coworking & Offices |
 | `show` | A show or conference that publishes its programme gets an event guide: agenda, speakers, exhibitors and sponsors, enquiries (sessions.csv, speakers.csv, exhibitors.csv, sponsors.csv). | stay (span `days`) | Events & Conferences |
 | `concierge` | A rental concierge: the host's local picks, area guide and events, house guide, which home fits, a day-by-day stay plan (places.csv, area.csv, events.csv, house.csv). | stay (span `nights`) | Vacation Rentals |
+| `lessons` | Courses of short interactive lessons learned in the card: reading, simulators, quizzes and practice (courses.csv, lessons.csv, lesson_steps.csv). Tools browse_courses, open_lesson, show_practice. | appt | Online Courses & Academies, Tutoring, Schools |
 | `tourItineraries` | Trips day by day: published itineraries, and a traveller's own trip by its code (trips.csv, trip_days.csv, trip_items.csv). | stay (span `single`) | Tour Operators |
 | `dmcItineraries` | Tailor-made programmes day by day with a price breakdown, and a client's proposal by its code (trips.csv, trip_days.csv, trip_items.csv, trip_prices.csv). | quote | Destination Management Companies |
 

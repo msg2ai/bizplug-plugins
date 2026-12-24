@@ -1,6 +1,6 @@
 # BizPlug Chiropractic & PT
 
-Version 0.184.0. Book adjustments and therapy sessions for chiropractic & pt businesses.
+Version 0.190.0. Book adjustments and therapy sessions for chiropractic & pt businesses.
 
 - Main function: Book adjustments and therapy sessions
 - MCP server URL: `https://mcp.bizplug.ai/plugin/chiropractic` (streamable HTTP, no sign-in)
@@ -33,6 +33,11 @@ Version 0.184.0. Book adjustments and therapy sessions for chiropractic & pt bus
 
 ## Changes
 
+- **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
+- **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
+- **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
+- **0.187.0** (23 December 2026): Schools, tutors and online academies: teach in the card with short interactive lessons, simulators and quizzes.
+- **0.186.0** (23 December 2026): Chambers: visitors find the membership level that fits them, get matched to members by what they need and offer, and meet a member of the week.
 - **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
 - **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
 - **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.

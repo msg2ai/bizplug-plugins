@@ -1,6 +1,6 @@
 # BizPlug Chambers of Commerce & Business Associations
 
-Version 0.184.0. Chamber information, membership enquiries and member businesses for chambers of commerce & business associations businesses.
+Version 0.190.0. Chamber information, membership enquiries and member businesses for chambers of commerce & business associations businesses.
 
 - Main function: Chamber information, membership enquiries and member businesses
 - MCP server URL: `https://mcp.bizplug.ai/plugin/chambers` (streamable HTTP, no sign-in)
@@ -10,12 +10,14 @@ Version 0.184.0. Chamber information, membership enquiries and member businesses
 ## What a customer can do
 
 - **Ask a question**: Answers from the business's own information: membership levels and benefits, events, programs, committees, advocacy and member businesses.
+- **Membership**: Tap who you are: the level that fits, what it costs, what you get and where to join.
 - **Committees**: The committees and working groups, what each works on and who chairs it, when the business publishes them.
 - **News & events**: The latest news, upcoming events and the newsletter, with links to read more and sign up.
 - **Send an enquiry**: Send a membership or event enquiry to the chamber.
 - **Membership reference**: Look up a membership or event reference you already have.
 - **Enquiry status**: Check an enquiry with its reference.
 - **Members**: The member businesses here, when the business has published its member list: find one by name, kind of business, or what you need or offer, and contact it directly.
+- **Find your match**: Say what you need and what you offer: the members that fit, with why, and a first message to the ones you pick.
 - **Forms**: The business's own forms, such as an application, a registration or a survey, opened with what you already said filled in.
 - **Social media**: The latest posts from the business's social media, with their pictures, and where to follow it.
 - **Contact the business**: Phone, email, website and opening hours.
@@ -33,11 +35,17 @@ Version 0.184.0. Chamber information, membership enquiries and member businesses
 | `open_form` | Open one of this chambers of commerce & business associations business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for. Nothing is submitted: the customer checks the form and submits it on the form tool's page. |
 | `find_members` | Find the member businesses of this chambers of commerce & business associations business, from the member list it published. Search by a name, a kind of business, or what the person needs or offers, optionally narrowed to an industry or a location; with no query it lists the members by industry. Returns each match with its description, what it is looking for, what it offers and its published contact details. Creates nothing and sends nothing. Contact is direct: the person writes or calls the member themselves, and neither the chamber or association nor BizPlug introduces, forwards or vouches. Share only what the business lists for a member. |
 | `write_to_member` | Draft a first message from the person to one member business, in their own words and signed with their own name, and return the member's own published ways to receive it: an email link with the draft filled in, WhatsApp on the member's number, its website. Nothing is sent: the person reads the draft and sends it themselves. Use it when the person wants to contact a member they found with find_members. Contact is direct: the person writes or calls the member themselves, and neither the chamber or association nor BizPlug introduces, forwards or vouches. |
+| `rank_members` | Match a person with the member businesses of this chambers of commerce & business associations business: what they need against what each member does and offers, and what they offer against what each member says it is looking for. Use it when someone says what they need, sell or want to work on; for a name or a plain list use find_members. Each match gets a 0-100 fit with the reasons and what its entry does not mention. The fit is keyword matching on what the business lists, not a judgement of quality or a recommendation. Creates nothing and sends nothing. Contact is direct: the person writes or calls the member themselves, and neither the chamber or association nor BizPlug introduces, forwards or vouches. |
 | `take_survey` | Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it. Use only once the customer asked for the survey and gave their own number. |
 | `my_registration` | Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only. |
 
 ## Changes
 
+- **0.190.0** (24 December 2026): Lessons: a Learners page shows the teacher how many learn and how the class gets on, in totals.
+- **0.189.0** (24 December 2026): Lessons fit a phone's full screen, with the buttons always in view, and learners can favorite a course.
+- **0.188.0** (24 December 2026): Online academies: the plugin is your lessons, and live classes show only when you upload them.
+- **0.187.0** (23 December 2026): Schools, tutors and online academies: teach in the card with short interactive lessons, simulators and quizzes.
+- **0.186.0** (23 December 2026): Chambers: visitors find the membership level that fits them, get matched to members by what they need and offer, and meet a member of the week.
 - **0.184.0** (22 December 2026): Choose which options your menu offers in ChatGPT and Claude: all of them are on, and you take out or put back any of them.
 - **0.183.0** (22 December 2026): A plugin with lists of its own can remember a returning reader's preferences, with their yes, and tell them what is new since their last visit.
 - **0.182.0** (22 December 2026): Readers add a dated event to their own calendar, and subscribe to a calendar feed of everything the business has coming up.

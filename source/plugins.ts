@@ -10,10 +10,11 @@ import { directoryPath, type DirectoryDef } from "@/lib/directory-store";
 import { REVIEW_FORM } from "@/lib/reviews";
 import { MENU_CARD_TOOL, menuCardWords } from "@/lib/menu-card";
 import { MEAL_PLAN_OPTION, MEAL_PLAN_TOOL, MEAL_PLAN_TOOL_DESCRIPTION, MEAL_PLAN_TOOL_TITLE } from "@/lib/meal-plan";
+import { LESSON_TOOL_DEFS, LESSON_TOOLS, LESSONS_OPTION } from "@/lib/lessons";
 import { RESERVATION_FORM, RESERVE_OPTION } from "@/lib/reservations";
 import { mcpHosts } from "@/lib/deploy-env";
 
-export const PLUGIN_VERSION = "0.184.0"; // versions and their notes: plugin-versions.ts
+export const PLUGIN_VERSION = "0.190.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
 /** Where plugins answer in production: mcp.bizplug.ai, or dev-mcp-prod / test-mcp-prod in those environments (deploy-env.ts). */
@@ -43,7 +44,7 @@ export type PluginTestCase = { prompt: string; expect: string; shouldTrigger: bo
 
 /** One option of a plugin's menu: what show_menu returns in ChatGPT and what the plugin pages list. */
 /** `kind` tells the ChatGPT card (widgets/plugin-widget.ts) which inputs the option asks for. */
-export type MenuKind = "activity" | "mealplan" | "reserve" | "dishes" | "lookup" | "request" | "question" | "status" | "contact" | "members" | "features" | "pricing" | "guides" | "support" | "agenda" | "speakers" | "exhibitors" | "enquiry" | "account" | "tour" | "daypass" | "committees" | "news" | "social" | "forms" | "customform" | "directoffer" | "explore" | "plan" | "area" | "house" | "match" | "homes" | "trips" | "mytrip" | "tickets" | "myreg" | "survey" | "collection" | "shortlist" | "meet" | "meeting" | "mycal";
+export type MenuKind = "activity" | "learn" | "mealplan" | "reserve" | "dishes" | "lookup" | "request" | "question" | "status" | "contact" | "members" | "features" | "pricing" | "guides" | "support" | "agenda" | "speakers" | "exhibitors" | "enquiry" | "account" | "tour" | "daypass" | "membership" | "committees" | "news" | "social" | "forms" | "customform" | "directoffer" | "explore" | "plan" | "area" | "house" | "match" | "homes" | "trips" | "mytrip" | "tickets" | "myreg" | "survey" | "collection" | "shortlist" | "meet" | "meeting" | "mycal";
 /**
  * `only`: on a software plugin (industry-functions.ts `software`), the option belongs to the menu from plugin
  * 0.15.0 ("software") or to the menu before it ("legacy"); plugin-mcp.ts shows the one a business's version has.
@@ -285,6 +286,8 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
   // 0.25.0, chambers: committees and news on their own screens, shown only for a business that published them.
   const showcase: MenuOption[] = fn.infoFirst
     ? [
+        // 0.186.0: the membership levels, when the business published them.
+        { tool: "get_business_info", kind: "membership", title: "Membership", description: "Tap who you are: the level that fits, what it costs, what you get and where to join.", example: "Which membership fits me, and what do I get?" },
         { tool: "get_business_info", kind: "committees", title: "Committees", description: "The committees and working groups, what each works on and who chairs it, when the business publishes them.", example: "Which committees can members join?" },
         { tool: "get_business_info", kind: "news", title: "News & events", description: "The latest news, upcoming events and the newsletter, with links to read more and sign up.", example: "What events are coming up?" },
       ]
@@ -333,13 +336,20 @@ function buildMenu(i: Industry, fn: IndustryFunction): MenuOption[] {
   const shortlist: MenuOption[] = fn.members && fn.shortlist
     ? [{ tool: MEMBER_SHORTLIST_TOOL, kind: "shortlist", title: "Ranked shortlist", description: "Say what you look for and what matters most: the entries that fit best, ranked, with why and what they do not mention.", example: "Rank the ones that fit B2B software for healthcare." }]
     : [];
+  // 0.186.0: beside a chamber's members, in place of the ranked shortlist's words.
+  const match: MenuOption[] = fn.members && fn.match && !fn.shortlist
+    ? [{ tool: MEMBER_SHORTLIST_TOOL, kind: "shortlist", title: "Find your match", description: "Say what you need and what you offer: the members that fit, with why, and a first message to the ones you pick.", example: "I need a caterer for an office lunch. Which members fit?" }]
+    : [];
+  // 0.187.0 (lessons.ts): the courses first, shown only for a business that published lessons (plugin-mcp.ts).
+  const learn: MenuOption[] = fn.lessons ? [{ tool: LESSON_TOOLS.courses, kind: "learn", ...LESSONS_OPTION }] : [];
   return [
+    ...learn,
     ...(fn.shortlist ? [...members, ...shortlist] : []),
     ...(fn.infoFirst ? [question, ...showcase, step(1), step(0), ...visits] : [...itinerary, step(0), ...dishes, ...mealplan, ...reserve, ...concierge, step(1), ...visits, question]),
     step(2),
     // 0.62.0: the industry's own collections, after the request, each only for a business that published rows (plugin-mcp.ts).
     ...(fn.collections ?? []).map((c) => ({ tool: c.tool, kind: "collection" as const, key: c.key, title: c.title, description: c.description, example: c.ask })),
-    ...(fn.shortlist ? [] : members),
+    ...(fn.shortlist ? [] : [...members, ...match]),
     // 0.32.0, every industry: the business's own forms (applications, registrations, surveys), when it saved some.
     { tool: FORM_TOOL, kind: "forms", title: "Forms", description: "The business's own forms, such as an application, a registration or a survey, opened with what you already said filled in.", example: "I would like to apply." },
     // 0.30.0, every industry: the business's social media, shown only for a business that published it.
@@ -446,6 +456,13 @@ export function buildPlugin(i: Industry): IndustryPlugin {
                 description: `Rank the member list of this ${noun} business against what the person looks for (their needs or thesis, in their words) and what matters most to them, in order. Each entry gets a 0-100 fit with the reasons (which of their words and priorities its published entry mentions) and what it does not mention. The fit is keyword matching on what the business lists, not a judgement of quality or a recommendation. Ask for what they look for and what matters most if they have not said. Creates nothing and sends nothing. ${membersDirect(i.slug)}`,
                 readOnly: true,
               }]
+            : fn.match
+            ? [{
+                name: MEMBER_SHORTLIST_TOOL,
+                title: "Find your match",
+                description: `Match a person with the member businesses of this ${noun} business: what they need against what each member does and offers, and what they offer against what each member says it is looking for. Use it when someone says what they need, sell or want to work on; for a name or a plain list use ${MEMBERS_TOOL}. Each match gets a 0-100 fit with the reasons and what its entry does not mention. The fit is keyword matching on what the business lists, not a judgement of quality or a recommendation. Creates nothing and sends nothing. ${membersDirect(i.slug)}`,
+                readOnly: true,
+              }]
             : []),
         ]
       : []),
@@ -479,6 +496,8 @@ export function buildPlugin(i: Industry): IndustryPlugin {
     ...(menuCardWords(fn.slug) ? [{ name: MENU_CARD_TOOL, title: menuCardWords(fn.slug)!.toolTitle, description: menuCardWords(fn.slug)!.toolDescription, readOnly: true }] : []),
     // 0.97.0: the meal planner (meal-plan.ts). Offered only where the published menu is enough to plan from (plugin-mcp.ts).
     ...(fn.mealPlan ? [{ name: MEAL_PLAN_TOOL, title: MEAL_PLAN_TOOL_TITLE, description: MEAL_PLAN_TOOL_DESCRIPTION, readOnly: true }] : []),
+    // 0.187.0: interactive lessons (lessons.ts). Offered only where the business published some (plugin-mcp.ts).
+    ...(fn.lessons ? LESSON_TOOL_DEFS : []),
     // 0.48.0, vacation rentals: the concierge (concierge.ts). Offered only to plugins on 0.48.0 or later (plugin-mcp.ts).
     // Hotels (`concierge: "guides"`, from 0.65.0): the hotel guide, and the hotel's picks and area guide.
     ...(fn.concierge === "guides"

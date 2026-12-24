@@ -509,6 +509,7 @@ const RULES: IndustryFileRules = {
     "associations",
     "childcare",
     "tutoring",
+    "online-learning",
     "universities",
     "political-campaigns",
     "public-transit",
@@ -1090,6 +1091,13 @@ const RULES: IndustryFileRules = {
       "about": "subjects, rates, availability and booking. Do you tutor for SAT prep, and what are your rates?"
     },
     {
+      "slug": "online-learning",
+      "name": "Online Courses & Academies",
+      "group": "Community & public",
+      "engine": "appt",
+      "about": "short interactive lessons, simulators and quizzes. Can you teach me something new in five minutes?"
+    },
+    {
       "slug": "universities",
       "name": "Universities & Colleges",
       "group": "Community & public",
@@ -1288,7 +1296,7 @@ const RULES: IndustryFileRules = {
     },
     {
       "id": "infoFirst",
-      "adds": "The menu starts with Ask a question; Committees and News & events when the business publishes them (committees.csv, news.csv, newsletter.csv).",
+      "adds": "The menu starts with Ask a question; Membership, Committees and News & events when the business publishes them (membership.csv, committees.csv, news.csv, newsletter.csv).",
       "engines": [
         "track"
       ]
@@ -1331,6 +1339,13 @@ const RULES: IndustryFileRules = {
       ]
     },
     {
+      "id": "lessons",
+      "adds": "Courses of short interactive lessons learned in the card: reading, simulators, quizzes and practice (courses.csv, lessons.csv, lesson_steps.csv). Tools browse_courses, open_lesson, show_practice.",
+      "engines": [
+        "appt"
+      ]
+    },
+    {
       "id": "tourItineraries",
       "adds": "Trips day by day: published itineraries, and a traveller's own trip by its code (trips.csv, trip_days.csv, trip_items.csv).",
       "engines": [
@@ -1353,6 +1368,7 @@ const RULES: IndustryFileRules = {
     "browse_bouquets",
     "browse_brand_menus",
     "browse_collection",
+    "browse_courses",
     "browse_menu",
     "check_date_availability",
     "check_direct_offer",
@@ -1373,6 +1389,7 @@ const RULES: IndustryFileRules = {
     "find_assessment_slots",
     "find_call_slots",
     "find_class_slots",
+    "find_class_times",
     "find_consult_slots",
     "find_demo_slots",
     "find_event_slots",
@@ -1402,6 +1419,7 @@ const RULES: IndustryFileRules = {
     "get_call_status",
     "get_callback_status",
     "get_catering_estimate",
+    "get_class_status",
     "get_cleaning_estimate",
     "get_consult_status",
     "get_contact",
@@ -1466,6 +1484,7 @@ const RULES: IndustryFileRules = {
     "my_calendar",
     "my_registration",
     "open_form",
+    "open_lesson",
     "open_my_trip",
     "order_flowers",
     "place_delivery_order",
@@ -1483,6 +1502,7 @@ const RULES: IndustryFileRules = {
     "request_cabin_hold",
     "request_callback",
     "request_catering_quote",
+    "request_class",
     "request_class_spot",
     "request_cleaning",
     "request_consultation",
@@ -1540,6 +1560,7 @@ const RULES: IndustryFileRules = {
     "send_event_enquiry",
     "send_programme_enquiry",
     "show_menu",
+    "show_practice",
     "submit_maintenance_request",
     "submit_membership_request",
     "submit_service_request",
@@ -1558,6 +1579,7 @@ const RULES: IndustryFileRules = {
     "business",
     "catalog",
     "committees",
+    "courses",
     "events",
     "exhibitors",
     "faqs",
@@ -1567,8 +1589,11 @@ const RULES: IndustryFileRules = {
     "hours",
     "house",
     "inventory",
+    "lesson_steps",
+    "lessons",
     "locations",
     "members",
+    "membership",
     "menu",
     "news",
     "newsletter",
@@ -1597,6 +1622,7 @@ const RULES: IndustryFileRules = {
     "image"
   ],
   "menuKinds": [
+    "learn",
     "lookup",
     "request",
     "status",
@@ -1622,6 +1648,7 @@ const RULES: IndustryFileRules = {
     "pricing",
     "guides",
     "support",
+    "membership",
     "committees",
     "news",
     "social",

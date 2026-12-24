@@ -82,6 +82,56 @@ How to collect it:
 1. Take the FAQ page of the website first, then policies (cancellation, delivery, payment, parking, accessibility).
 2. Keep each answer factual and current. Leave out anything the owner has not confirmed.
 
+### courses.csv (optional, up to 40 rows)
+The courses people can learn in the plugin itself. With at least one course, one of its lessons and that lesson's steps, the plugin opens with Start learning.
+
+Columns (first row of the file, exactly these names):
+- `id` (required): Course ID, text. Short, lowercase, no spaces. The lessons name it. Example: moon
+- `name` (required): Course, text. As learners see it. Example: The Moon and the sky
+- `summary`: What it teaches, text. One or two sentences. Example: See why the Moon changes shape, and what an eclipse is.
+- `level`: Level, text. In your own words: Beginner, Grade 5, Ages 7 and up. Example: Beginner
+- `color`: Colour, text. One of: night, violet, blue, teal, green, amber, coral, pink. Empty: each course gets its own. Example: night
+- `cover`: Cover, text. One emoji, or a moving picture: moon, orbit, wave, light, growth, fraction, pendulum. Example: moon
+
+How to collect it:
+1. List the courses you teach that work as short lessons on a phone.
+2. Only your own material, or material you may publish. Everything in these files can be read by anyone who uses the plugin, the answers too.
+
+### lessons.csv (optional, up to 400 rows)
+The lessons of each course, in the order people should take them. Three to six minutes each works best.
+
+Columns (first row of the file, exactly these names):
+- `id` (required): Lesson ID, text. Short, lowercase, no spaces, and never used twice. Keep it when you change a lesson: a learner's stars are kept by it. Example: moon-phases
+- `course` (required): Course ID, text. The id of its course in courses.csv. Example: moon
+- `name` (required): Lesson, text. As learners see it. Example: Why the Moon changes shape
+- `summary`: What it teaches, text. One sentence. Example: The Moon never changes. Our view of it does.
+- `minutes`: Minutes, number. About how long it takes. Example: 5
+- `questions`: Questions to go deeper, text. Up to four things a learner may want to ask next. The card offers them, and the assistant answers in the chat. Example: Why do we always see the same side of the Moon?; Can you see the Moon in the daytime?
+
+How to collect it:
+1. Split each course into lessons with one idea each.
+2. Write a few questions a curious learner would ask after each lesson.
+
+### lesson_steps.csv (optional, up to 4000 rows)
+What happens in each lesson, one row per step, in order. The card shows one step at a time.
+
+Columns (first row of the file, exactly these names):
+- `lesson` (required): Lesson ID, text. The id of its lesson in lessons.csv. Example: moon-phases
+- `kind` (required): Kind of step, text. read: something to read, with an optional picture or a simulator that runs by itself. flip: cards to turn over: choices as `front = back`. stages: a slider through stages: choices as `stage = what happens`. play: a simulator to play with; with a goal in settings it is a challenge. choice: a question with choices. fill: a sentence with ___ for the missing word, and choices. order: choices to put in order, written in the right order. match: pairs to match: choices as `left = right`. number: a number to estimate on a slider. Example: choice
+- `title` (required): Title or question, text. The large line at the top of the step. Example: What makes the Moon seem to change shape?
+- `text`: Text, text. Up to about 60 words. For fill, the sentence with ___ where the word goes. Example: 
+- `choices`: Choices, text. Separated by semicolons. For flip, stages and match, pairs written as `front = back`. For order, in the right order. Example: The shadow of the Earth falls on it; We see more or less of its sunlit half
+- `answer`: Answer, text. For choice and fill, the right choice word for word. For number, the number. Example: We see more or less of its sunlit half
+- `explain`: Explanation, text. Why, shown after the answer. This is where most of the learning happens. Example: Half of the Moon is always lit. As it goes round us we see that half from different sides.
+- `scene`: Simulator, text. Optional: moon (the Moon going round the Earth, and the phase seen from the Earth), orbit (a planet going round its star: its year and its speed by its distance), wave (a sound wave to see and to hear), light (red, green and blue light mixed), growth (100 growing by a percentage every year, on what it already grew), fraction (a circle cut in equal parts), pendulum (a pendulum swinging, by its length and the pull of gravity). Example: 
+- `settings`: Settings, text. For a simulator, where its sliders start and, for a challenge, where they must end: `day=3; goal day=14..16`. For number: `min=0; max=100; step=1; unit=km; within=5`. Example: 
+- `image`: Picture, url. Optional: the web address of a picture you may use. Example: 
+
+How to collect it:
+1. Simulators and their sliders: moon: day 0 to 29.5; orbit: distance 0.4 to 6; wave: pitch 110 to 880, loudness 5 to 100; light: red 0 to 100, green 0 to 100, blue 0 to 100; growth: rate 0 to 15, years 1 to 40; fraction: parts 1 to 12, taken 0 to 12; pendulum: length 0.2 to 4, gravity 1.6 to 24.8.
+2. Start with something to see or to try, then explain it, then ask. Five to eight steps make a lesson.
+3. Give every question an explanation, and check every fact and every answer yourself before you upload.
+
 ### social.csv (optional, up to 60 rows)
 Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.
 

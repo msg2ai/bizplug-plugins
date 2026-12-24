@@ -1,5 +1,5 @@
 {
-  "version": "0.184.0",
+  "version": "0.190.0",
   "note": "Inputs of the industry-wide plugin (https://mcp.bizplug.ai/plugin/<industry>). A business's own plugin (https://mcp.bizplug.ai/plugin/<industry>/<business>) takes the same inputs without \"business\". Generated from the BizPlug plugin server; see TOOLS.md.",
   "industries": {
     "events": {
@@ -4520,6 +4520,152 @@
             },
             "required": [
               "form"
+            ]
+          }
+        },
+        {
+          "name": "browse_courses",
+          "title": "Browse courses",
+          "description": "Show the courses this business published, each with its short interactive lessons, in the card. Read-only.",
+          "rules": [
+            "Use it when someone wants to learn something, asks what they can learn here, or wants to carry on with a course."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "query": {
+                "type": "string",
+                "description": "Optional: a subject or words to look for in the courses and lessons."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "open_lesson",
+          "title": "Open a lesson",
+          "description": "Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only.",
+          "rules": [],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "lesson": {
+                "type": "string",
+                "description": "The lesson to open: its id or name from browse_courses, or what the learner wants to learn about, in a few words."
+              },
+              "quiz": {
+                "type": "string",
+                "description": "Instead of a lesson: the id or name of a course, for a quiz of up to 10 questions from all its lessons."
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Instead of a lesson: ids of questions the learner missed, to try again."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "show_practice",
+          "title": "Practice questions",
+          "description": "Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only.",
+          "rules": [
+            "Use it when a learner wants more practice, or asks to be quizzed on something."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "title": {
+                "type": "string",
+                "description": "What the practice is about, in a few words."
+              },
+              "cards": {
+                "type": "array",
+                "maxItems": 4,
+                "description": "Optional: up to 4 short explanations shown before the questions, one idea each.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "At most 60 words."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text"
+                  ]
+                }
+              },
+              "questions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "The questions you wrote, easiest first, each with one right answer you are sure of.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 2,
+                      "maxItems": 5
+                    },
+                    "answer": {
+                      "type": "string",
+                      "description": "The right choice, word for word."
+                    },
+                    "explain": {
+                      "type": "string",
+                      "description": "One or two sentences on why, shown after answering."
+                    }
+                  },
+                  "required": [
+                    "question",
+                    "choices",
+                    "answer",
+                    "explain"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "business",
+              "title",
+              "questions"
             ]
           }
         },
@@ -20844,6 +20990,59 @@
           }
         },
         {
+          "name": "rank_members",
+          "title": "Find your match",
+          "description": "Match a person with the member businesses of this chambers of commerce & business associations business: what they need against what each member does and offers, and what they offer against what each member says it is looking for. Each match gets a 0-100 fit with the reasons and what its entry does not mention. The fit is keyword matching on what the business lists, not a judgement of quality or a recommendation. Creates nothing and sends nothing. Contact is direct: the person writes or calls the member themselves, and neither the chamber or association nor BizPlug introduces, forwards or vouches.",
+          "rules": [
+            "Use it when someone says what they need, sell or want to work on.",
+            "For a name or a plain list use find_members."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published its member businesses (members.csv).",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "needs": {
+                "type": "string",
+                "description": "What the person needs, in English and in their words (translated if they write in another language), e.g. 'catering for an office lunch'."
+              },
+              "offers": {
+                "type": "string",
+                "description": "Optional: what the person or their business offers, in English, e.g. 'web design for small businesses'. Matched against what members say they are looking for."
+              },
+              "priorities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "description": "Optional: what matters most to the person, most important first, in English."
+              },
+              "industry": {
+                "type": "string",
+                "description": "Optional must-have industry, as listed. Others are not considered."
+              },
+              "location": {
+                "type": "string",
+                "description": "Optional must-have city or area, as listed. Others are not considered."
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 25,
+                "description": "How many to return (default 10)."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
           "name": "take_survey",
           "title": "Take our survey",
           "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
@@ -29912,6 +30111,634 @@
             },
             "required": [
               "form"
+            ]
+          }
+        },
+        {
+          "name": "browse_courses",
+          "title": "Browse courses",
+          "description": "Show the courses this business published, each with its short interactive lessons, in the card. Read-only.",
+          "rules": [
+            "Use it when someone wants to learn something, asks what they can learn here, or wants to carry on with a course."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "query": {
+                "type": "string",
+                "description": "Optional: a subject or words to look for in the courses and lessons."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "open_lesson",
+          "title": "Open a lesson",
+          "description": "Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only.",
+          "rules": [],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "lesson": {
+                "type": "string",
+                "description": "The lesson to open: its id or name from browse_courses, or what the learner wants to learn about, in a few words."
+              },
+              "quiz": {
+                "type": "string",
+                "description": "Instead of a lesson: the id or name of a course, for a quiz of up to 10 questions from all its lessons."
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Instead of a lesson: ids of questions the learner missed, to try again."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "show_practice",
+          "title": "Practice questions",
+          "description": "Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only.",
+          "rules": [
+            "Use it when a learner wants more practice, or asks to be quizzed on something."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "title": {
+                "type": "string",
+                "description": "What the practice is about, in a few words."
+              },
+              "cards": {
+                "type": "array",
+                "maxItems": 4,
+                "description": "Optional: up to 4 short explanations shown before the questions, one idea each.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "At most 60 words."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text"
+                  ]
+                }
+              },
+              "questions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "The questions you wrote, easiest first, each with one right answer you are sure of.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 2,
+                      "maxItems": 5
+                    },
+                    "answer": {
+                      "type": "string",
+                      "description": "The right choice, word for word."
+                    },
+                    "explain": {
+                      "type": "string",
+                      "description": "One or two sentences on why, shown after answering."
+                    }
+                  },
+                  "required": [
+                    "question",
+                    "choices",
+                    "answer",
+                    "explain"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "business",
+              "title",
+              "questions"
+            ]
+          }
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "rules": [
+            "Use only once the customer asked for the survey and gave their own number."
+          ],
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "phone": {
+                "type": "string",
+                "description": "The customer's own WhatsApp number, with its country code, e.g. +97455551234."
+              },
+              "consent": {
+                "type": "boolean",
+                "description": "True only when the customer agreed to receive this survey on WhatsApp from the business."
+              },
+              "confirmed": {
+                "type": "boolean",
+                "description": "The customer's own confirmation: true only once the customer has seen what happens (the survey sent to their number on WhatsApp) and said yes. With false nothing is sent: the result is that summary, to show them."
+              }
+            },
+            "required": [
+              "business",
+              "phone",
+              "consent",
+              "confirmed"
+            ]
+          }
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "rules": [],
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "send_code",
+                  "open",
+                  "list",
+                  "change"
+                ],
+                "description": "send_code: email a code; open: check the code; list: the tickets again; change: change one ticket."
+              },
+              "email": {
+                "type": "string",
+                "description": "The email the customer registered with (send_code, open)."
+              },
+              "code": {
+                "type": "string",
+                "description": "The 6-digit code from the email (open)."
+              },
+              "session": {
+                "type": "string",
+                "description": "The session the open step returned (list, change)."
+              },
+              "ticket": {
+                "type": "string",
+                "description": "The ticket to change (change)."
+              },
+              "first_name": {
+                "type": "string"
+              },
+              "last_name": {
+                "type": "string"
+              },
+              "new_email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "linkedin": {
+                "type": "string",
+                "description": "0.59.0: the attendee's LinkedIn profile address (change)."
+              },
+              "consent": {
+                "type": "boolean",
+                "description": "0.59.0: the attendee ticked that their public LinkedIn profile may be looked up and shared with the business (change)."
+              }
+            },
+            "required": [
+              "business",
+              "action"
+            ]
+          }
+        }
+      ]
+    },
+    "online-learning": {
+      "name": "Online Courses & Academies",
+      "engine": "appt",
+      "url": "https://mcp.bizplug.ai/plugin/online-learning",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "rules": [
+            "Call it when the customer asks what this can do, asks for a menu or options, or opens without a question.",
+            "ChatGPT shows the menu as a card with a button and a short form for each option.",
+            "Where there is no card, show the options exactly as returned (same titles, same order)."
+          ],
+          "readOnly": true,
+          "when": null,
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          }
+        },
+        {
+          "name": "find_class_times",
+          "title": "Live class times",
+          "description": "List the live classes and one-to-one sessions this academy offers and its open times on a day, from its published hours. Creates nothing.",
+          "rules": [],
+          "readOnly": true,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "service": {
+                "type": "string",
+                "description": "Optional class id or name."
+              },
+              "date": {
+                "type": "string",
+                "description": "Day to look at (defaults to the next open day), as YYYY-MM-DD."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "request_class",
+          "title": "Request a live class",
+          "description": "Send a live class or one-to-one session request at an open time to the academy. The academy confirms the class.",
+          "rules": [
+            "Use only once the learner has picked a time."
+          ],
+          "readOnly": false,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "service": {
+                "type": "string",
+                "description": "The class id or name."
+              },
+              "date": {
+                "type": "string",
+                "description": "Requested day, as YYYY-MM-DD."
+              },
+              "time": {
+                "type": "string",
+                "description": "Requested start time as HH:MM (24h), from the slots result."
+              },
+              "name": {
+                "type": "string",
+                "description": "Customer's name."
+              },
+              "email": {
+                "type": "string",
+                "description": "Email the business can reply to."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Optional phone number."
+              },
+              "notes": {
+                "type": "string",
+                "description": "Anything else the business should know."
+              }
+            },
+            "required": [
+              "business",
+              "service",
+              "date",
+              "time",
+              "name",
+              "email"
+            ]
+          }
+        },
+        {
+          "name": "get_class_status",
+          "title": "Class status",
+          "description": "Look up the status of a class request by its reference.",
+          "rules": [],
+          "readOnly": true,
+          "when": "From version 0.188.0 only when the academy published what can be booked (bookable.csv), for one that teaches with lessons.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "reference": {
+                "type": "string",
+                "description": "The reference returned when the request was made, e.g. BP-7K2Q9D."
+              }
+            },
+            "required": [
+              "business",
+              "reference"
+            ]
+          }
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this online courses & academies business using only its published profile: short interactive lessons, simulators and quizzes. Creates nothing.",
+          "rules": [
+            "If the profile does not cover the question, say so and use get_contact."
+          ],
+          "readOnly": true,
+          "when": null,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "question": {
+                "type": "string",
+                "description": "The customer's question, in their words."
+              },
+              "section": {
+                "type": "string",
+                "enum": [
+                  "committees",
+                  "news",
+                  "social"
+                ],
+                "description": "Optional: \"committees\" for the business's committees, \"news\" for its news, events and newsletter, \"social\" for its latest social media posts and where to follow it. Leave out for everything else."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "rules": [],
+          "readOnly": true,
+          "when": null,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this online courses & academies business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "rules": [
+            "Use it when the customer wants to apply, register, sign up, give feedback or do what one of the forms is for."
+          ],
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's BizPlug slug. Ask the customer which business they mean if unknown."
+              },
+              "form": {
+                "type": "string",
+                "description": "The form's id or title, from the business's forms."
+              },
+              "name": {
+                "type": "string",
+                "description": "The customer's name, when they gave it."
+              },
+              "email": {
+                "type": "string",
+                "description": "The customer's email, when they gave it."
+              },
+              "phone": {
+                "type": "string",
+                "description": "The customer's phone, when they gave it."
+              },
+              "date": {
+                "type": "string",
+                "description": "A date the form asks for, as YYYY-MM-DD, when the customer gave it."
+              },
+              "details": {
+                "type": "string",
+                "description": "What the customer said the form is about, in their words."
+              }
+            },
+            "required": [
+              "form"
+            ]
+          }
+        },
+        {
+          "name": "browse_courses",
+          "title": "Browse courses",
+          "description": "Show the courses this business published, each with its short interactive lessons, in the card. Read-only.",
+          "rules": [
+            "Use it when someone wants to learn something, asks what they can learn here, or wants to carry on with a course."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "query": {
+                "type": "string",
+                "description": "Optional: a subject or words to look for in the courses and lessons."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "open_lesson",
+          "title": "Open a lesson",
+          "description": "Open one of this business's lessons in the card, where the learner reads, plays with simulators and answers questions; or a quiz on a whole course (quiz), or questions they missed (review). Also returns the lesson's text, so you can answer questions about it as a tutor. Give a lesson's id, its name, or what the learner wants to know about. Read-only.",
+          "rules": [],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "lesson": {
+                "type": "string",
+                "description": "The lesson to open: its id or name from browse_courses, or what the learner wants to learn about, in a few words."
+              },
+              "quiz": {
+                "type": "string",
+                "description": "Instead of a lesson: the id or name of a course, for a quiz of up to 10 questions from all its lessons."
+              },
+              "review": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Instead of a lesson: ids of questions the learner missed, to try again."
+              }
+            },
+            "required": [
+              "business"
+            ]
+          }
+        },
+        {
+          "name": "show_practice",
+          "title": "Practice questions",
+          "description": "Draw practice questions that you write in the card, as an interactive quiz with instant feedback, with up to 4 short explanation cards before them. Base them on this business's lessons where one covers the subject (open_lesson), and only ask what you are sure of. The card says that you wrote them, not the business. Nothing is stored. Read-only.",
+          "rules": [
+            "Use it when a learner wants more practice, or asks to be quizzed on something."
+          ],
+          "readOnly": true,
+          "when": "Only when the business published courses with lessons (courses.csv, lessons.csv, lesson_steps.csv), from version 0.187.0.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "business": {
+                "type": "string",
+                "description": "The business's slug."
+              },
+              "title": {
+                "type": "string",
+                "description": "What the practice is about, in a few words."
+              },
+              "cards": {
+                "type": "array",
+                "maxItems": 4,
+                "description": "Optional: up to 4 short explanations shown before the questions, one idea each.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "At most 60 words."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text"
+                  ]
+                }
+              },
+              "questions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "description": "The questions you wrote, easiest first, each with one right answer you are sure of.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 2,
+                      "maxItems": 5
+                    },
+                    "answer": {
+                      "type": "string",
+                      "description": "The right choice, word for word."
+                    },
+                    "explain": {
+                      "type": "string",
+                      "description": "One or two sentences on why, shown after answering."
+                    }
+                  },
+                  "required": [
+                    "question",
+                    "choices",
+                    "answer",
+                    "explain"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "business",
+              "title",
+              "questions"
             ]
           }
         },
