@@ -10,6 +10,7 @@ A plugin package has the same layout as the ones in [`plugins/`](../plugins): at
 
 ## Menu layouts: `community/layouts/<id>/`
 
+- [`atelier/`](layouts/atelier)
 - [`floor-plan/`](layouts/floor-plan)
 - [`sports/`](layouts/sports)
 - [`storefront/`](layouts/storefront)

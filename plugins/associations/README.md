@@ -1,6 +1,6 @@
 # BizPlug Membership Associations
 
-Version 0.194.0. Membership applications and renewals for membership associations businesses.
+Version 0.195.0. Membership applications and renewals for membership associations businesses.
 
 - Main function: Membership applications and renewals
 - MCP server URL: `https://mcp.bizplug.ai/plugin/associations` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.194.0. Membership applications and renewals for membership association
 
 ## Changes
 
+- **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.
 - **0.192.0** (24 December 2026): Vacation rentals: a shorter menu, without the Request a stay and Which home fits buttons.

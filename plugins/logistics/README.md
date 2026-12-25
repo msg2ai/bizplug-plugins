@@ -1,6 +1,6 @@
 # BizPlug Logistics & Delivery
 
-Version 0.194.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
+Version 0.195.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
 
 - Main function: Shipping rate estimate and pickup request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/logistics` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.194.0. Shipping rate estimate and pickup request for logistics & deliv
 
 ## Changes
 
+- **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.
 - **0.192.0** (24 December 2026): Vacation rentals: a shorter menu, without the Request a stay and Which home fits buttons.

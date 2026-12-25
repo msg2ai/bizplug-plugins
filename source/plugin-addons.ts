@@ -918,6 +918,14 @@ const ACTIVITY_ADDONS: Addon[] = [
     steps: activitySteps("your steps, their links and minutes", "What a customer ticks stays in their card; BizPlug keeps none of it."),
     link: ACTIVITIES_KIT,
   },
+  {
+    id: "activity-diamond-explorer", name: "Diamond explorer", group: "card", status: "included",
+    what: "A drawn diamond in your card that changes with its shape, carat, color, clarity, cut, fluorescence and origin, and your own stones to open and compare.",
+    needs: ["Your loose stones: shape, carat and origin, and the grades on their laboratory reports."],
+    value: "Customers understand the grades before they visit, and ask about the stone they have in mind.",
+    steps: activitySteps("your stones and their grades", "The pictures are drawings made from the grades, not photos, and the card says so. A question reaches you only if the customer presses Send. Needs plugin version 0.195.0."),
+    link: ACTIVITIES_KIT,
+  },
   // 0.143.0 (market-provider.ts): the business picks the markets in this tile; a market/1 adapter reads them.
   {
     id: "activity-market-outlook", name: "Market outlook", group: "card", status: "included",

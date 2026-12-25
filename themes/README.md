@@ -24,6 +24,7 @@ A card theme is five colours for a plugin's card in ChatGPT. A business picks on
 | [`nc-tech.json`](nc-tech.json) | NC Tech | 1.0.0 | Bart Cant - Rethink Labs |
 | [`neon-arcade.json`](neon-arcade.json) | Neon Arcade | 1.0.0 | Simran Duggal |
 | [`noir-gold.json`](noir-gold.json) | Noir Gold | 1.0.0 | Bart Cant |
+| [`porcelain-noir.json`](porcelain-noir.json) | Porcelain Noir | 1.0.0 | Bart Cant |
 | [`qatar-sports.json`](qatar-sports.json) | Qatar Sports | 1.0.0 | Bart Cant - Rethink Labs |
 | [`qatar.json`](qatar.json) | Qatar | 1.0.0 | Bart Cant - Rethink Labs |
 | [`south-carolina-beaches.json`](south-carolina-beaches.json) | South Carolina Beaches | 1.0.0 | Bart Cant - Rethink Labs |

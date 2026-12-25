@@ -1,0 +1,67 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "diamond-explorer",
+  "name": "Diamond explorer",
+  "summary": "See what carat, color, clarity, cut and fluorescence do to a diamond, step by step, then open and compare the store's own stones.",
+  "author": { "name": "Bart Cant", "github": "bartrtl" },
+  "needs": "0.195.0",
+  "uses": ["data", "handoff"],
+  "menu": { "title": "Diamond explorer", "description": "Change a diamond grade by grade, and compare our stones.", "ask": "What is the difference between a VS1 and an SI1 diamond?" },
+  "data": [
+    {
+      "file": "diamond-stones.csv",
+      "title": "Your diamonds",
+      "why": "The loose stones customers can open and compare, with the grades on their laboratory reports.",
+      "maxRows": 40,
+      "columns": [
+        { "key": "name", "label": "Stone", "type": "text", "required": true, "example": "Oval 1.51" },
+        { "key": "shape", "label": "Shape", "type": "choice", "required": true, "options": ["Round", "Oval", "Cushion", "Princess", "Emerald", "Pear", "Marquise"], "example": "Oval" },
+        { "key": "carat", "label": "Carat", "type": "number", "required": true, "example": "1.51" },
+        { "key": "color", "label": "Color (D to Z)", "type": "text", "example": "F" },
+        { "key": "clarity", "label": "Clarity", "type": "choice", "options": ["FL", "IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2", "I1", "I2", "I3"], "example": "VS1" },
+        { "key": "cut", "label": "Cut grade (round stones)", "type": "choice", "options": ["Excellent", "Very Good", "Good", "Fair", "Poor"], "example": "Excellent" },
+        { "key": "fluorescence", "label": "Fluorescence", "type": "choice", "options": ["None", "Faint", "Medium", "Strong", "Very Strong"], "example": "Faint" },
+        { "key": "origin", "label": "Origin", "type": "choice", "required": true, "options": ["Natural", "Laboratory-grown"], "example": "Natural" },
+        { "key": "price", "label": "Price, as you show it", "type": "text", "example": "$14,800" },
+        { "key": "report", "label": "Laboratory report", "type": "url", "example": "https://www.example.com/reports/oval-151" }
+      ]
+    }
+  ],
+  "tools": [
+    { "name": "explore_diamonds", "title": "Diamond explorer", "does": "Open the diamond explorer: the store's stones with their shape, carat, color, clarity, cut, fluorescence, origin and price.", "capability": "data", "op": "rows", "dataset": "diamond-stones", "reads": true },
+    {
+      "name": "ask_about_diamond",
+      "title": "Question about a diamond",
+      "does": "Send this person's question about a diamond and their contact details to the store, after they have seen what goes out and said yes.",
+      "capability": "handoff",
+      "op": "send",
+      "input": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true },
+        { "key": "about", "label": "Diamond", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext" }
+      ]
+    }
+  ],
+  "start": "explore",
+  "cover": "explore",
+  "screens": [
+    { "id": "explore", "kind": "custom", "load": "explore_diamonds" },
+    {
+      "id": "talk",
+      "kind": "form",
+      "title": "Ask a specialist",
+      "text": "Nothing is sent until you have checked it and pressed Send.",
+      "fields": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@example.com" },
+        { "key": "about", "label": "Diamond", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext" }
+      ],
+      "submit": "ask_about_diamond",
+      "submitLabel": "Review and send",
+      "then": "sent"
+    },
+    { "id": "sent", "kind": "note", "title": "Sent", "text": "Your question is with {ask_about_diamond.to}. Your reference is {ask_about_diamond.reference}.", "buttons": [{ "label": "Back to the diamonds", "go": "explore" }] }
+  ]
+}
