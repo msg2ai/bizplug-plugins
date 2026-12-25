@@ -1,0 +1,86 @@
+{
+  "business": {
+    "name": "Maison Verane",
+    "subtitle": "A made-up jeweler"
+  },
+  "data": {
+    "watch-values": [
+      {
+        "watch": "Rolex Daytona",
+        "reference": "116500LN",
+        "currency": "£",
+        "prices": "2020-11=20170, 2021-02=23680, 2021-05=25370, 2021-08=28400, 2021-11=28900, 2022-02=34430, 2022-05=37330, 2022-08=34130, 2022-11=33530, 2023-02=26510, 2023-05=28030, 2023-08=25390, 2023-11=24950, 2024-02=24460, 2024-05=24040, 2024-08=24290, 2024-11=23160, 2025-02=23620, 2025-05=23620, 2025-08=23620, 2025-11=23530, 2026-02=23450, 2026-05=23520, 2026-08=25000, 2026-11=25030",
+        "basis": "Market price from one UK dealer's completed sales, every three months",
+        "events": "2023-03=Replaced by the 126500LN",
+        "about": "A 40 mm steel chronograph with a black ceramic bezel.",
+        "later": "",
+        "source": "BQ Watches market index, CC BY 4.0, sampled every three months",
+        "link": "https://www.bqwatches.com/market-index/ref/rolex-cosmograph-daytona-116500ln"
+      },
+      {
+        "watch": "Rolex Submariner Date",
+        "reference": "116610LN",
+        "currency": "£",
+        "prices": "2020-02=9290, 2020-05=9250, 2020-08=8650, 2020-11=10060, 2021-02=9920, 2021-05=9740, 2021-08=10270, 2021-11=10320, 2022-02=11770, 2022-05=12390, 2022-08=12420, 2022-11=12430, 2023-02=11300, 2023-05=11460, 2023-08=11200, 2023-11=10830, 2024-02=10830, 2024-05=10060, 2024-08=10220, 2024-11=9910, 2025-02=10080, 2025-05=9600, 2025-08=9600, 2025-11=9230, 2026-02=9230, 2026-05=9220, 2026-08=9170, 2026-11=9300",
+        "basis": "Market price from one UK dealer's completed sales, every three months",
+        "events": "2020-09=Replaced by the 126610LN",
+        "about": "A 40 mm steel dive watch with a black ceramic bezel.",
+        "later": "",
+        "source": "BQ Watches market index, CC BY 4.0, sampled every three months",
+        "link": "https://www.bqwatches.com/market-index/ref/rolex-submariner-date-116610ln"
+      },
+      {
+        "watch": "Rolex GMT-Master II Pepsi",
+        "reference": "126710BLRO",
+        "currency": "£",
+        "prices": "2020-11=13130, 2021-02=15170, 2021-05=15450, 2021-08=16820, 2021-11=17130, 2022-02=18630, 2022-04=24100, 2022-05=23560, 2022-08=20420, 2022-11=19890, 2023-02=17220, 2023-05=17200, 2023-08=17190, 2023-11=17160, 2024-02=17160, 2024-05=17210, 2024-08=17850, 2024-11=17680, 2025-02=17010, 2025-05=17010, 2025-08=17330, 2025-11=17240, 2026-02=17630, 2026-05=17770, 2026-08=20890, 2026-11=19710",
+        "basis": "Market price from one UK dealer's completed sales, every three months",
+        "events": "2026-04=Rolex stops making it",
+        "about": "A 40 mm steel travel watch with a red and blue ceramic bezel.",
+        "later": "",
+        "source": "BQ Watches market index, CC BY 4.0, sampled every three months",
+        "link": "https://www.bqwatches.com/market-index/ref/rolex-gmt-master-ii-pepsi-126710blro"
+      },
+      {
+        "watch": "Patek Philippe Nautilus",
+        "reference": "5711/1A",
+        "currency": "$",
+        "prices": "2016=25920, 2017=33100, 2018=48313, 2019=72917, 2020=67778, 2021=152500, 2022=131667",
+        "basis": "Yearly average of one US dealer's own sales",
+        "events": "2021-01=Patek Philippe announces the end of the 5711/1A",
+        "about": "A steel sports watch with a bracelet that is part of the case.",
+        "later": "About $152,500 on the wider market in September 2026, by Wristcheck's guide, from asking prices.",
+        "source": "Luxury Bazaar, Grey Market Magazine, November 2022",
+        "link": "https://www.luxurybazaar.com/grey-market/patek-philippe-watches-prices-historical-and-current-from-actual-sales-numbers/"
+      },
+      {
+        "watch": "Audemars Piguet Royal Oak Jumbo",
+        "reference": "15202ST",
+        "currency": "$",
+        "prices": "2016=21833, 2017=21600, 2018=24500, 2019=43500, 2020=34500, 2021=69250, 2022=105750, 2023=66000",
+        "basis": "Yearly average of one US dealer's own sales",
+        "events": "2021-03=Audemars Piguet confirms it will be replaced|2022-01=Its successor, the 16202ST, arrives",
+        "about": "The extra-thin steel Royal Oak, 39 mm.",
+        "later": "$69,637 on 24 December 2026, WatchCharts' estimate of a private sale.",
+        "source": "Luxury Bazaar, Grey Market Magazine",
+        "link": "https://www.luxurybazaar.com/grey-market/audemars-piguet-watch-prices-historical-and-current-from-actual-sales-numbers/"
+      }
+    ]
+  },
+  "walk": [
+    [
+      "get_watch_values",
+      {}
+    ],
+    [
+      "ask_about_watch",
+      {
+        "name": "Sam Rivera",
+        "email": "sam@example.com",
+        "about": "Rolex Daytona 116500LN",
+        "message": "I have one from 2019 with box and papers. What would you offer?",
+        "confirmed": true
+      }
+    ]
+  ]
+}
