@@ -1,6 +1,6 @@
 # BizPlug Restaurants & Food Service
 
-Version 0.197.0. Order ahead and takeaway for restaurants & food service businesses.
+Version 0.199.0. Order ahead and takeaway for restaurants & food service businesses.
 
 - Main function: Order ahead and takeaway
 - MCP server URL: `https://mcp.bizplug.ai/plugin/restaurants` (streamable HTTP, no sign-in)
@@ -38,6 +38,8 @@ Version 0.197.0. Order ahead and takeaway for restaurants & food service busines
 
 ## Changes
 
+- **0.199.0** (25 December 2026): Prices in your lists show with your currency.
+- **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
 - **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.
 - **0.196.0** (25 December 2026): Lessons: the Academy menu layout opens on the next lesson, then the stars, the favorites and big course covers.
 - **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.

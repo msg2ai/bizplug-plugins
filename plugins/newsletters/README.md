@@ -1,6 +1,6 @@
 # BizPlug Newsletters & Publications
 
-Version 0.197.0. Read, search and act on a newsletter for newsletters & publications businesses.
+Version 0.199.0. Read, search and act on a newsletter for newsletters & publications businesses.
 
 - Main function: Read, search and act on a newsletter
 - MCP server URL: `https://mcp.bizplug.ai/plugin/newsletters` (streamable HTTP, no sign-in)
@@ -42,6 +42,8 @@ Version 0.197.0. Read, search and act on a newsletter for newsletters & publicat
 
 ## Changes
 
+- **0.199.0** (25 December 2026): Prices in your lists show with your currency.
+- **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
 - **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.
 - **0.196.0** (25 December 2026): Lessons: the Academy menu layout opens on the next lesson, then the stars, the favorites and big course covers.
 - **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.

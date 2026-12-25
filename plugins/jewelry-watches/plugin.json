@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-jewelry-watches",
-  "version": "0.197.0",
+  "version": "0.199.0",
   "description": "The jewelry & luxury watches plugin from BizPlug. Main function: private viewings for diamonds, jewelry and watches. It works from the business's own published profile, covering private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a watch, diamond or piece of jewelry will gain or hold its value, and never call it an investment; past prices are history, not a forecast. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",

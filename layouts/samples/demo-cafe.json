@@ -74,6 +74,7 @@
     "steadyStay": true,
     "ratesDetails": true,
     "monthsAhead": true,
+    "itemPicture": true,
     "phoneFix": true,
     "phoneFull": true,
     "serviceTaps": true,
