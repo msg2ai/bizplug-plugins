@@ -1,0 +1,167 @@
+{
+  "$schema": "https://raw.githubusercontent.com/msg2ai/bizplug-plugins/main/industries/industry.schema.json",
+  "slug": "jewelry-watches",
+  "name": "Jewelry & Luxury Watches",
+  "group": "Retail & food",
+  "engine": "appt",
+  "title": "Private viewings for diamonds, jewelry and watches",
+  "tools": {
+    "lookup": "find_viewing_times",
+    "request": "book_private_viewing",
+    "status": "get_viewing_status"
+  },
+  "noun": "viewing",
+  "ask": "Can I see 1.5 carat oval diamonds in person this Saturday?",
+  "covers": "private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours",
+  "rule": "Never say a watch, diamond or piece of jewelry will gain or hold its value, and never call it an investment; past prices are history, not a forecast.",
+  "example": {
+    "business": "Maison Verane",
+    "item": "Diamond viewing with a specialist",
+    "price": "0.00"
+  },
+  "who": "Independent jewelers, diamond specialists, and dealers in new and pre-owned luxury watches.",
+  "author": "Bart Cant",
+  "github": "bartrtl",
+  "icon": "Gem",
+  "accent": "amber",
+  "added": "2026-12-25",
+  "cardTheme": "noir-gold",
+  "menuTitles": {
+    "lookup": "Viewing times",
+    "request": "Book a private viewing",
+    "status": "My viewing"
+  },
+  "rules": [
+    "Always say whether a diamond is natural or laboratory-grown, as the store lists it, and never compare the two as if they were the same.",
+    "Give a diamond's grades only as the store lists them, and name the laboratory when it is listed. Never grade a stone from a photo or a description.",
+    "Stones, jewelry and watches are as the store lists them; the store confirms that a piece is still available and its price.",
+    "Never judge whether a watch or a piece is authentic, and never give a valuation in the chat; offer the valuation request instead."
+  ],
+  "page": {
+    "headline": "Answer the diamond and watch questions before the viewing",
+    "problem": "Buyers of diamonds and watches arrive with questions about grades, references, papers and condition, and most ask them after closing time. A plug-in answers from what your store publishes and sends the viewing request to you to confirm.",
+    "valueProps": [
+      "Stones with their grades::Your diamonds by shape, carat, color, clarity and origin.",
+      "Watches with their history::Reference, year, condition, and box and papers.",
+      "Requests ready to confirm::Viewings, valuations and custom designs arrive with the details."
+    ],
+    "moments": [
+      "The late-night search::Oval diamonds over 1.5 carats, found in your list.",
+      "The first visit::A private viewing requested for Saturday.",
+      "The watch in the drawer::A trade-in request with its year and papers.",
+      "The anniversary::A custom ring request with a date and a budget."
+    ],
+    "journeys": ["Compare diamonds", "Find a watch", "Book a viewing", "Ask for a valuation"],
+    "faqs": [
+      "Does it value my watch in the chat?::No. It sends your request; a specialist values the piece in person.",
+      "Is the viewing confirmed in the chat?::No. Your store confirms every viewing."
+    ]
+  },
+  "collections": [
+    {
+      "key": "diamonds",
+      "tool": "find_diamonds",
+      "title": "Diamonds",
+      "noun": "diamond",
+      "description": "The store's loose diamonds, with shape, carat, color, clarity, cut, fluorescence, origin and the laboratory report.",
+      "ask": "Which oval diamonds do you have over 1.5 carats?",
+      "layout": "grid",
+      "columns": [
+        { "key": "name", "label": "Diamond", "type": "text", "search": true, "example": "1.51 ct oval, F VS1" },
+        { "key": "shape", "label": "Shape", "type": "choice", "filter": true, "example": "Oval" },
+        { "key": "origin", "label": "Origin", "type": "choice", "filter": true, "example": "Natural" },
+        { "key": "carat", "label": "Carat", "type": "number", "example": "1.51" },
+        { "key": "color", "label": "Color", "type": "text", "example": "F" },
+        { "key": "clarity", "label": "Clarity", "type": "text", "example": "VS1" },
+        { "key": "cut", "label": "Cut or finish", "type": "text", "example": "Excellent polish and symmetry" },
+        { "key": "fluorescence", "label": "Fluorescence", "type": "text", "example": "Faint" },
+        { "key": "price", "label": "Price", "type": "number", "example": "14800" },
+        { "key": "about", "label": "About it", "type": "longtext", "search": true, "example": "A slender oval, 9.0 by 6.5 mm, with a laboratory report." },
+        { "key": "photo", "label": "Photo", "type": "image", "example": "https://www.example.com/diamonds/oval-151.jpg" },
+        { "key": "report", "label": "Laboratory report", "type": "link", "example": "https://www.example.com/reports/oval-151" }
+      ],
+      "sample": [
+        { "name": "1.51 ct oval, F VS1", "shape": "Oval", "origin": "Natural", "carat": "1.51", "color": "F", "clarity": "VS1", "cut": "Excellent polish and symmetry", "fluorescence": "Faint", "price": "14800", "about": "A slender oval, 9.0 by 6.5 mm." },
+        { "name": "1.02 ct round, G VS2", "shape": "Round", "origin": "Natural", "carat": "1.02", "color": "G", "clarity": "VS2", "cut": "Excellent", "fluorescence": "None", "price": "7900", "about": "A round brilliant, 6.4 mm across." },
+        { "name": "2.03 ct emerald, lab-grown", "shape": "Emerald", "origin": "Laboratory-grown", "carat": "2.03", "color": "E", "clarity": "VVS2", "cut": "Excellent polish", "fluorescence": "None", "price": "2400", "about": "A laboratory-grown step cut, 8.5 by 6.0 mm." }
+      ]
+    },
+    {
+      "key": "jewelry",
+      "tool": "find_jewelry",
+      "title": "Jewelry",
+      "noun": "piece",
+      "description": "Rings, necklaces, earrings and bracelets the store has, with metal, stones and price.",
+      "ask": "Do you have white gold engagement rings?",
+      "layout": "grid",
+      "columns": [
+        { "key": "name", "label": "Piece", "type": "text", "search": true, "example": "Aurelie solitaire ring" },
+        { "key": "kind", "label": "Kind", "type": "choice", "filter": true, "example": "Ring" },
+        { "key": "metal", "label": "Metal", "type": "choice", "filter": true, "example": "Platinum" },
+        { "key": "stones", "label": "Stones", "type": "text", "search": true, "example": "0.90 ct natural round diamond" },
+        { "key": "price", "label": "Price", "type": "number", "example": "8200" },
+        { "key": "about", "label": "About it", "type": "longtext", "search": true, "example": "A six-claw solitaire, resized free within 60 days." },
+        { "key": "photo", "label": "Photo", "type": "image", "example": "https://www.example.com/jewelry/aurelie.jpg" },
+        { "key": "page", "label": "Product page", "type": "link", "example": "https://www.example.com/jewelry/aurelie" }
+      ],
+      "sample": [
+        { "name": "Aurelie solitaire ring", "kind": "Ring", "metal": "Platinum", "stones": "0.90 ct natural round diamond", "price": "8200", "about": "A six-claw solitaire." },
+        { "name": "Riviere tennis bracelet", "kind": "Bracelet", "metal": "White gold", "stones": "5.00 ct total, laboratory-grown", "price": "4600", "about": "Fifty matched round stones." }
+      ]
+    },
+    {
+      "key": "watches",
+      "tool": "find_watches",
+      "title": "Watches",
+      "noun": "watch",
+      "description": "The store's new and pre-owned watches, with brand, reference, year, condition, and box and papers.",
+      "ask": "Which pre-owned dive watches do you have with box and papers?",
+      "layout": "grid",
+      "columns": [
+        { "key": "name", "label": "Watch", "type": "text", "search": true, "example": "Corvane Mariner 300" },
+        { "key": "brand", "label": "Brand", "type": "choice", "filter": true, "example": "Corvane" },
+        { "key": "condition", "label": "Condition", "type": "choice", "filter": true, "example": "Pre-owned, excellent" },
+        { "key": "reference", "label": "Reference", "type": "text", "search": true, "example": "CM-300" },
+        { "key": "year", "label": "Year", "type": "text", "example": "2019" },
+        { "key": "set", "label": "Box and papers", "type": "text", "example": "Box and papers" },
+        { "key": "price", "label": "Price", "type": "number", "example": "9400" },
+        { "key": "about", "label": "About it", "type": "longtext", "search": true, "example": "A 41 mm steel dive watch, serviced in 2025, with a 24-month store warranty." },
+        { "key": "photo", "label": "Photo", "type": "image", "example": "https://www.example.com/watches/mariner.jpg" },
+        { "key": "page", "label": "Product page", "type": "link", "example": "https://www.example.com/watches/mariner" }
+      ],
+      "sample": [
+        { "name": "Corvane Mariner 300", "brand": "Corvane", "condition": "Pre-owned, excellent", "reference": "CM-300", "year": "2019", "set": "Box and papers", "price": "9400", "about": "A 41 mm steel dive watch, serviced in 2025." },
+        { "name": "Halden Calendar 38", "brand": "Halden", "condition": "New", "reference": "HC-38", "year": "2026", "set": "Box and papers", "price": "12700", "about": "A 38 mm dress watch with a full calendar." }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "request_valuation",
+      "title": "Sell, trade in or value",
+      "when": "When someone wants to sell or trade in a watch, diamond or piece of jewelry, or needs a valuation for insurance.",
+      "fields": [
+        { "key": "piece", "label": "What is it?", "type": "text", "required": true },
+        { "key": "purpose", "label": "What for?", "type": "select", "required": true, "options": ["Sell", "Trade in", "Insurance valuation"] },
+        { "key": "year", "label": "Year, if you know it", "type": "text" },
+        { "key": "papers", "label": "Box, papers or laboratory report?", "type": "boolean" },
+        { "key": "condition", "label": "Condition and service history", "type": "textarea" }
+      ],
+      "done": "A specialist replies. Any value is given after seeing the piece in person."
+    },
+    {
+      "key": "design_custom_piece",
+      "title": "Design a custom piece",
+      "when": "When someone wants a ring or another piece made for them.",
+      "fields": [
+        { "key": "piece", "label": "What would you like made?", "type": "text", "required": true },
+        { "key": "stone", "label": "Stone, if you have one in mind", "type": "text" },
+        { "key": "metal", "label": "Metal", "type": "select", "options": ["Platinum", "White gold", "Yellow gold", "Rose gold", "Not sure"] },
+        { "key": "budget", "label": "Budget", "type": "text" },
+        { "key": "needed", "label": "Needed by", "type": "date" },
+        { "key": "ideas", "label": "Your ideas", "type": "textarea", "required": true }
+      ],
+      "done": "The designer replies to arrange a first conversation."
+    }
+  ]
+}
