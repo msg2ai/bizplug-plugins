@@ -1,0 +1,65 @@
+.act-diamond-explorer{display:grid;gap:14px;min-width:0}
+.act-diamond-explorer>*{min-width:0}
+.act-diamond-explorer h3{font-size:18px;line-height:1.25;font-weight:700}
+.act-diamond-explorer button{font-family:inherit}
+.act-diamond-explorer .dx-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.act-diamond-explorer .dx-tabs button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:grid;place-items:center;font-size:14.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.act-diamond-explorer .dx-tabs button.on{color:var(--fg);border-color:var(--a2)}
+.act-diamond-explorer .dx-steps{display:flex;flex-wrap:wrap;gap:0 16px}
+.act-diamond-explorer .dx-steps button{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;font-size:14px;color:var(--muted)}
+.act-diamond-explorer .dx-steps button.on{color:var(--atext);font-weight:700}
+.act-diamond-explorer button:focus-visible{outline:2px solid var(--a2);outline-offset:2px;border-radius:8px}
+.act-diamond-explorer .dx-stage{display:grid;justify-items:center;gap:10px;padding:18px 14px 12px;border-radius:16px;background:radial-gradient(circle at 50% 38%,#3a4454,#161b24 72%)}
+.act-diamond-explorer .dx-stage.uv{background:radial-gradient(circle at 50% 38%,#2a1c5e,#0c0820 72%)}
+.act-diamond-explorer .dx-stage small{font-size:12.5px;color:#c9d0db;text-align:center}
+.act-diamond-explorer .dx-gem{display:block;width:100%;max-width:232px;height:auto}
+.act-diamond-explorer .dx-finger{display:block;width:100%;max-width:260px;height:auto;border-radius:10px}
+.act-diamond-explorer .dx-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:14px;width:100%;max-width:480px}
+.act-diamond-explorer .dx-side{display:block;width:100%;max-width:240px;height:auto}
+.act-diamond-explorer .dx-side path{fill:none;stroke:#aeb9c8;stroke-width:1.4;stroke-linejoin:round}
+.act-diamond-explorer .dx-side .body{fill:rgba(210,228,248,.14)}
+.act-diamond-explorer .dx-side .line{opacity:.45}
+.act-diamond-explorer .dx-side .ray{stroke:#ffd76a;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:520;animation:act-diamond-explorer-ray 1.1s ease-out both}
+.act-diamond-explorer .dx-side .leak{stroke:#ff8f6b}
+@keyframes act-diamond-explorer-ray{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+.act-diamond-explorer .dx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.act-diamond-explorer .dx-chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--fg)}
+.act-diamond-explorer .dx-chip:hover{background:var(--card2)}
+.act-diamond-explorer .dx-chip.on{background:var(--a2);border-color:var(--a2);color:var(--ink);font-weight:700}
+.act-diamond-explorer .dx-scale{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.act-diamond-explorer .dx-scale button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:grid;place-items:center;border-radius:6px;background:var(--c);color:#1d222b;font-size:13px;font-weight:600;border:1px solid rgba(0,0,0,.12)}
+.act-diamond-explorer .dx-scale button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a2);font-weight:800}
+.act-diamond-explorer .dx-text{display:grid;gap:5px;min-height:92px;align-content:start}
+.act-diamond-explorer .dx-text p{font-size:14.5px;line-height:1.5;color:var(--fg);max-width:62ch}
+.act-diamond-explorer .dx-uv{justify-self:start}
+.act-diamond-explorer .dx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.act-diamond-explorer .dx-card{display:grid;grid-template-rows:1fr auto;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.act-diamond-explorer .dx-open{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:start;gap:3px;padding:12px}
+.act-diamond-explorer .dx-open:hover{background:var(--card)}
+.act-diamond-explorer .dx-open .dx-gem{max-width:118px;margin:0 auto 8px}
+.act-diamond-explorer .dx-open b{font-size:15px}
+.act-diamond-explorer .dx-open span{font-size:12.5px;color:var(--muted)}
+.act-diamond-explorer .dx-open em{font-style:normal;font-weight:700;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}
+.act-diamond-explorer .dx-cmp{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;display:grid;place-items:center;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.act-diamond-explorer .dx-cmp:hover{color:var(--fg)}
+.act-diamond-explorer .dx-cmp.on{color:var(--atext);font-weight:700;background:var(--card2)}
+.act-diamond-explorer .dx-table{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.act-diamond-explorer table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+.act-diamond-explorer thead .dx-gem{max-width:92px;margin:0 auto 6px}
+.act-diamond-explorer thead th{padding:12px 8px;font-size:14px}
+.act-diamond-explorer tbody th,.act-diamond-explorer tbody td{padding:9px 10px;border-top:1px solid var(--line);text-align:start;font-weight:400;overflow-wrap:anywhere}
+.act-diamond-explorer tbody th{color:var(--muted)}
+.act-diamond-explorer .diff td{font-weight:700}
+.act-diamond-explorer .dx-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.act-diamond-explorer .dx-title b{font-size:18px;font-variant-numeric:tabular-nums}
+.act-diamond-explorer dl{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.act-diamond-explorer .dx-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.act-diamond-explorer dt{color:var(--muted)}
+.act-diamond-explorer dd{text-align:end}
+.act-diamond-explorer dd span{display:block;font-size:12.5px;color:var(--muted)}
+@media (max-width:520px){
+.act-diamond-explorer .dx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.act-diamond-explorer .dx-scale{grid-template-columns:repeat(8,1fr)}
+.act-diamond-explorer dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.act-diamond-explorer .dx-side .ray{animation:none}}
