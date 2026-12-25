@@ -22,7 +22,7 @@
 .lay-atelier button:hover .lay-atelier-arr svg{transform:translateX(4px)}
 .lay-atelier .lay-atelier-main{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 22px;background:#fff;color:#1b1b1b;font-size:14.5px;font-weight:600}
 .lay-atelier .lay-atelier-main:hover{background:var(--a1)}
-.lay-atelier .lay-atelier-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:18px}
+.lay-atelier .lay-atelier-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;align-items:start;margin-top:18px}
 .lay-atelier .lay-atelier-plate{display:block;min-width:0}
 .lay-atelier .lay-atelier-full{grid-column:1/-1}
 .lay-atelier .lay-atelier-ph{display:block;overflow:hidden;aspect-ratio:1;background:var(--card2)}
@@ -60,7 +60,6 @@
 .lay-atelier .lay-atelier-full{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;align-items:end}
 .lay-atelier .lay-atelier-full .lay-atelier-cap{padding:0 0 4px}
 .lay-atelier .lay-atelier-full .lay-atelier-cap b{font-size:29px}
-.lay-atelier .lay-atelier-low{margin-top:56px}
 .lay-atelier .lay-atelier-cap b{font-size:23px}
 .lay-atelier .lay-atelier-cap small{max-width:36ch}
 }

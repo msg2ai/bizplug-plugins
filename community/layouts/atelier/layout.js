@@ -1,5 +1,5 @@
 // Atelier: the Start here picture opens the page with the business's name over it and its request button on it; the other
-// options with a picture follow as an uneven spread, those without one as quiet lines; the footer closes the page.
+// options with a picture follow in pairs that line up, those without one as quiet lines; the footer closes the page.
 function render(ctx) {
   const h = ctx.h;
   const b = ctx.business;
@@ -27,7 +27,7 @@ function render(ctx) {
   const plate = (o, i) => {
     const wide = i === 0 || (i === seen.length - 1 && i % 2 === 1);
     return (
-      '<button class="' + c + "plate" + (wide ? " " + c + "full" : i % 2 === 0 ? " " + c + "low" : "") + '" data-open="' + o.index + '">' +
+      '<button class="' + c + "plate" + (wide ? " " + c + "full" : "") + '" data-open="' + o.index + '">' +
       '<span class="' + c + 'ph"><img src="' + h(o.image) + '" alt="" loading="lazy"></span>' +
       '<span class="' + c + 'cap"><b>' + h(o.title) + "</b><small>" + h(o.description) + "</small></span></button>"
     );
