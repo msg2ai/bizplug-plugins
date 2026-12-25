@@ -89,6 +89,9 @@
 .lay-atelier-inner .ltile b{font-size:14px;font-weight:600;line-height:1.35}
 .lay-atelier-inner .ltile .lcat{font-size:13px}
 .lay-atelier-inner .cimg{border-radius:0}
+/* An item's own page: the whole picture, within the card and short enough to keep the details in sight. */
+.lay-atelier-inner .bar-top+.cimg{display:block;box-sizing:border-box;width:100%;height:auto;max-height:280px;object-fit:contain;margin:0 0 16px}
+@media (min-width:560px){.lay-atelier-inner .bar-top+.cimg{max-height:380px}}
 .lay-atelier-inner .about{font-size:15.5px;line-height:1.65}
 .lay-atelier-inner .tile{border-radius:0}
 @media (prefers-reduced-motion:reduce){.lay-atelier-inner .ltile .lg img{transition:none}}
