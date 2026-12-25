@@ -926,6 +926,14 @@ const ACTIVITY_ADDONS: Addon[] = [
     steps: activitySteps("your stones and their grades", "The pictures are drawings made from the grades, not photos, and the card says so. A question reaches you only if the customer presses Send. Needs plugin version 0.195.0."),
     link: ACTIVITIES_KIT,
   },
+  {
+    id: "activity-watch-value-history", name: "Watch value history", group: "card", status: "included",
+    what: "The past prices of the watches you follow, as a chart in your card: customers tap a date and see the change since then.",
+    needs: ["Past prices for up to twelve watches, from a source you may republish, with its address."],
+    value: "Customers see what a watch sold for over the years, with the source, and ask about the one they have in mind.",
+    steps: activitySteps("your watches, their past prices and the source", "Every price shows with its source, and there is never a forecast. A question reaches you only if the customer presses Send. Needs plugin version 0.197.0."),
+    link: ACTIVITIES_KIT,
+  },
   // 0.143.0 (market-provider.ts): the business picks the markets in this tile; a market/1 adapter reads them.
   {
     id: "activity-market-outlook", name: "Market outlook", group: "card", status: "included",

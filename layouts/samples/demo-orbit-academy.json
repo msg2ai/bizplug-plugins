@@ -1,0 +1,270 @@
+{
+  "view": "menu",
+  "title": "Orbit Academy",
+  "subtitle": "Interactive lessons and quizzes",
+  "options": [
+    {
+      "tool": "browse_courses",
+      "kind": "learn",
+      "title": "Start learning",
+      "description": "Short interactive lessons: see it, play with it, then test yourself.",
+      "example": "What can I learn here?"
+    }
+  ],
+  "plugin": {
+    "title": "Orbit Academy",
+    "subtitle": "Interactive lessons and quizzes",
+    "bound": true,
+    "inCard": true,
+    "nav": true,
+    "stayCal": false,
+    "countBase": "https://www.bizplug.ai/go/online-learning/demo-orbit-academy",
+    "crash": "https://www.bizplug.ai/go/online-learning",
+    "listing": "panel",
+    "listingGrid": true,
+    "eventPanels": true,
+    "askMore": true,
+    "askHint": true,
+    "homeFocus": true,
+    "phoneRoom": true,
+    "progressSolid": true,
+    "hostResend": true,
+    "tabLoading": true,
+    "newsAsk": true,
+    "footerOnce": true,
+    "hostOnce": true,
+    "steadyStay": true,
+    "ratesDetails": true,
+    "monthsAhead": true,
+    "phoneFix": true,
+    "phoneFull": true,
+    "serviceTaps": true,
+    "askMoreHint": true,
+    "askedNotes": true,
+    "askPanel": true,
+    "followCards": true,
+    "menuAsk": true,
+    "layoutAsk": true,
+    "slug": "demo-orbit-academy",
+    "quick": {
+      "services": []
+    },
+    "businessName": "Orbit Academy",
+    "sample": true,
+    "engine": "appt",
+    "span": null,
+    "noun": "class",
+    "needsContact": true,
+    "theme": null,
+    "learn": {
+      "only": true,
+      "fav": true,
+      "stats": true,
+      "tools": {
+        "courses": "browse_courses",
+        "open": "open_lesson",
+        "practice": "show_practice",
+        "get": "get_my_progress",
+        "save": "submit_my_progress"
+      },
+      "save": false,
+      "mail": true,
+      "courses": [
+        {
+          "id": "moon",
+          "name": "The Moon and the sky",
+          "summary": "Drag the Moon round the Earth and see why it changes shape, what an eclipse is and how long a year is on other planets.",
+          "level": "Beginner",
+          "colors": [
+            "#2a3172",
+            "#0b0e2a"
+          ],
+          "cover": "moon",
+          "questions": 8,
+          "lessons": [
+            {
+              "id": "moon-phases",
+              "name": "Why the Moon changes shape",
+              "summary": "The Moon never changes. Our view of its sunlit half does.",
+              "minutes": 5
+            },
+            {
+              "id": "eclipses",
+              "name": "Eclipses: when shadows line up",
+              "summary": "Sun, Earth and Moon in one straight line.",
+              "minutes": 4
+            },
+            {
+              "id": "orbits",
+              "name": "How long is a year?",
+              "summary": "Move a planet closer to the Sun, or further away.",
+              "minutes": 4
+            }
+          ]
+        },
+        {
+          "id": "sound-light",
+          "name": "Sound and light",
+          "summary": "See a sound, hear a wave, and mix colours out of light.",
+          "level": "Beginner",
+          "colors": [
+            "#6a46d9",
+            "#331a8f"
+          ],
+          "cover": "wave",
+          "questions": 7,
+          "lessons": [
+            {
+              "id": "sound-waves",
+              "name": "What a sound looks like",
+              "summary": "High, low, loud and soft, drawn as a wave.",
+              "minutes": 5
+            },
+            {
+              "id": "how-we-hear",
+              "name": "From the air to your brain",
+              "summary": "Follow a sound on its way through the ear.",
+              "minutes": 3
+            },
+            {
+              "id": "mixing-light",
+              "name": "Three lights make every colour",
+              "summary": "Your screen does this millions of times a second.",
+              "minutes": 4
+            }
+          ]
+        },
+        {
+          "id": "growth",
+          "name": "Numbers that grow",
+          "summary": "Percentages, growth on growth, and why the first years look so slow. This is maths, not advice about money.",
+          "level": "Everyday maths",
+          "colors": [
+            "#1d7a3e",
+            "#0d4526"
+          ],
+          "cover": "growth",
+          "questions": 7,
+          "lessons": [
+            {
+              "id": "percentages",
+              "name": "Percentages without fear",
+              "summary": "Two tricks that do most of the work.",
+              "minutes": 4
+            },
+            {
+              "id": "compound",
+              "name": "Growth on growth",
+              "summary": "Why the curve bends upwards.",
+              "minutes": 5
+            },
+            {
+              "id": "rule-of-72",
+              "name": "The rule of 72",
+              "summary": "Work out a doubling in your head.",
+              "minutes": 3
+            }
+          ]
+        },
+        {
+          "id": "fractions",
+          "name": "Fractions you can see",
+          "summary": "Cut it, share it, compare it. A gentle start for children, and for grown-ups who forgot.",
+          "level": "Ages 7 and up",
+          "colors": [
+            "#bf3b24",
+            "#7a1c1a"
+          ],
+          "cover": "fraction",
+          "questions": 4,
+          "lessons": [
+            {
+              "id": "equal-parts",
+              "name": "Equal parts",
+              "summary": "What the two numbers in a fraction say.",
+              "minutes": 3
+            },
+            {
+              "id": "same-amount",
+              "name": "Different names, same amount",
+              "summary": "Why 1/2 and 4/8 are the same.",
+              "minutes": 3
+            }
+          ]
+        },
+        {
+          "id": "gravity",
+          "name": "Things that swing and fall",
+          "summary": "A pendulum, a hammer and a feather, on the Earth and on the Moon.",
+          "level": "Curious minds",
+          "colors": [
+            "#96590a",
+            "#5e3300"
+          ],
+          "cover": "pendulum",
+          "questions": 5,
+          "lessons": [
+            {
+              "id": "pendulum",
+              "name": "The secret of the swing",
+              "summary": "What makes a pendulum faster or slower?",
+              "minutes": 4
+            },
+            {
+              "id": "falling",
+              "name": "The hammer and the feather",
+              "summary": "What falls first, and where?",
+              "minutes": 3
+            }
+          ]
+        },
+        {
+          "id": "spanish",
+          "name": "First words in Spanish",
+          "summary": "Say hello, order a coffee and tell people your name.",
+          "level": "Beginner",
+          "colors": [
+            "#b52b77",
+            "#651147"
+          ],
+          "cover": "💬",
+          "questions": 5,
+          "lessons": [
+            {
+              "id": "hello",
+              "name": "Hello and goodbye",
+              "summary": "Seven words that open doors.",
+              "minutes": 3
+            },
+            {
+              "id": "cafe",
+              "name": "At the café",
+              "summary": "Order politely, in one sentence.",
+              "minutes": 3
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "text": "Orbit Academy\nFictitious demo business. The lessons are real, the academy is not.",
+      "links": [
+        {
+          "label": "bizplug.ai",
+          "url": "https://www.bizplug.ai"
+        }
+      ],
+      "image": ""
+    },
+    "confirmSend": true,
+    "layoutInner": true,
+    "layoutShell": true,
+    "layoutLessons": true,
+    "contact": {
+      "title": "Contact BizPlug",
+      "description": "Questions about this plugin, or one like it for your business.",
+      "whatsapp": "https://wa.me/17047372724?text=Hi%20BizPlug%2C%20I'm%20using%20the%20Orbit%20Academy%20plugin%20in%20ChatGPT%20and%20would%20like%20to%20know%20more.",
+      "email": "mailto:info@bizplug.ai"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+.lay-academy .ac{margin:0 calc(-1*var(--lay-edge,18px));container-type:inline-size}
+.lay-academy:first-child .ac{margin-top:calc(-1*var(--lay-edge,18px))}
+.lay-academy .ac button[class^="ac-"]{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lay-academy .ac button[class^="ac-"]:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.lay-academy .ac canvas{display:block;width:100%;height:100%}
+.lay-academy .ac-art{display:grid;place-items:center}
+.lay-academy .ac-art .art{display:contents}
+.lay-academy .ac-art .emo{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.lay-academy .ac-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(175deg,var(--c0),var(--c1) 80%);border-radius:0 0 30px 30px}
+.lay-academy .ac-hero .ac-art{position:absolute;inset:46px 0 auto 0;height:226px;z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 66%,transparent)}
+.lay-academy .ac-hero .ac-art .emo{font-size:112px}
+.lay-academy .ac-hero header{display:flex;align-items:center;gap:10px;padding:14px 76px 0 16px;min-height:60px;font-size:16px}
+.lay-academy:dir(rtl) .ac-hero header{padding:14px 16px 0 76px}
+.lay-academy .ac-hero header b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lay-academy .ac-logo{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:#fff;color:#141a33;font-weight:850;font-size:13px;letter-spacing:-.02em}
+.lay-academy .ac-logo img{width:100%;height:100%;object-fit:contain}
+.lay-academy .ac-logo.ac-wide{width:auto;max-width:190px;padding:5px 9px}
+.lay-academy .ac-in{padding:200px 18px 20px;display:grid;gap:4px;justify-items:start}
+.lay-academy .ac-up{font-size:14px;font-weight:700;color:#ffd86b}
+.lay-academy .ac h1{margin:0;font-size:29px;line-height:1.08;letter-spacing:-.03em;font-weight:820;text-wrap:balance}
+.lay-academy:dir(rtl) .ac h1{text-align:right}
+.lay-academy .ac button.ac-course{padding:9px 0;margin:-6px 0;font-size:15.5px;font-weight:550;color:rgba(255,255,255,.9)}
+.lay-academy .ac button.ac-go{width:100%;margin-top:12px;min-height:56px;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:19px;background:#fff;color:#141a33;font-size:18px;font-weight:780;transition:transform .12s ease}
+.lay-academy .ac button.ac-go:active,.lay-academy .ac button.ac-cover:active,.lay-academy .ac button.ac-fav:active{transform:scale(.98)}
+.lay-academy .ac .ac-go svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.lay-academy:dir(rtl) .ac .ac-go svg{transform:scaleX(-1)}
+.lay-academy .ac-meta{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;font-weight:650;color:rgba(255,255,255,.92)}
+.lay-academy .ac-pips{display:flex;gap:5px;flex:1;max-width:150px}
+.lay-academy .ac-pips i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.3)}
+.lay-academy .ac-pips i.ac-on{background:#fff}
+.lay-academy .ac-pips i.ac-part{background:linear-gradient(90deg,#fff calc(var(--s)*100%),rgba(255,255,255,.3) 0)}
+.lay-academy .ac-body{padding:18px 18px 0}
+.lay-academy .ac-bars{margin:-6px 0 14px}
+.lay-academy .ac-stars{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
+.lay-academy .ac-n{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lay-academy .ac-n b{font-size:24px;font-weight:820;letter-spacing:-.03em;color:var(--fg)}
+.lay-academy .ac .ac-n svg{width:24px;height:24px;fill:#f7b71d;stroke:none}
+.lay-academy .ac-shelf{display:flex;gap:5px}
+.lay-academy .ac-shelf i{flex:1;height:10px;border-radius:9px;background:linear-gradient(90deg,#f7b71d calc(var(--s)*100%),var(--card2) 0)}
+.lay-academy:dir(rtl) .ac-shelf i{transform:scaleX(-1)}
+.lay-academy .ac h2{font-size:19px;letter-spacing:-.015em;font-weight:780;margin:24px 0 11px}
+.lay-academy .ac-body>h2:first-child,.lay-academy .ac-bars[hidden]+h2{margin-top:4px}
+.lay-academy .ac-tile{position:relative;display:grid}
+.lay-academy .ac-favs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lay-academy .ac button.ac-fav{position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:22px;min-height:148px;padding:88px 13px 13px;display:flex;align-items:flex-end;background:linear-gradient(165deg,var(--c0),var(--c1));transition:transform .15s ease}
+.lay-academy .ac-fav b{font-size:16.5px;line-height:1.16;letter-spacing:-.01em;font-weight:760;text-wrap:balance}
+.lay-academy .ac-fav .ac-art{position:absolute;inset:0 0 auto 0;height:104px;z-index:-1;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.lay-academy .ac-fav .ac-art .emo{margin-inline-end:36px}
+.lay-academy .ac button.ac-heart{position:absolute;top:5px;inset-inline-end:5px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.lay-academy .ac-heart i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.34)}
+.lay-academy .ac .ac-heart svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+.lay-academy .ac-heart[aria-pressed=true] i{background:#fff}
+.lay-academy .ac .ac-heart[aria-pressed=true] svg{fill:#d92f55;stroke:#d92f55}
+.lay-academy .ac-heart.pop i{animation:lay-academy-pop .35s ease}
+.lay-academy .ac-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.lay-academy .ac button.ac-cover{position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:26px;min-height:236px;padding-top:140px;display:flex;align-items:flex-end;background:linear-gradient(165deg,var(--c0),var(--c1));transition:transform .15s ease}
+.lay-academy .ac-cover .ac-art{position:absolute;inset:0 0 50px 0;z-index:-1;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
+.lay-academy .ac-cover .ac-art .emo{font-size:88px}
+.lay-academy .ac-list button.ac-heart{top:auto;bottom:10px;inset-inline-end:10px}
+.lay-academy .ac-tx{display:grid;gap:4px;padding:16px 18px;padding-inline-end:62px;width:100%}
+.lay-academy .ac-tx b{margin-inline-end:-44px;font-size:23px;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.lay-academy .ac-lv{font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.lay-academy .ac-tx .ac-pips{margin-top:6px;flex:none;width:100%}
+.lay-academy .ac button.ac-more{width:100%;min-height:50px;margin-top:14px;text-align:center;font-weight:700;border-radius:17px;border:1px solid var(--line);background:var(--card)}
+.lay-academy .ac-rows{display:grid;gap:9px;margin-top:22px}
+.lay-academy .ac button.ac-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:11px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.lay-academy .ac-row span{min-width:0}
+.lay-academy .ac-row b,.lay-academy .ac-row span span{display:block}
+.lay-academy .ac-row span span{font-size:13px;color:var(--muted)}
+.lay-academy .ac-row .ac-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2))}
+.lay-academy .ac-banner{display:block;width:100%;height:auto;border-radius:20px;margin-top:22px}
+.lay-academy .ac-hero.ac-plain{color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));padding-bottom:18px}
+.lay-academy .ac-plain p{padding:6px 18px 0;font-size:14.5px}
+.lay-academy .ac-plain+.ac-body .ac-rows,.lay-academy .ac-plain+.ac-body .ac-banner{margin-top:0}
+.lay-academy .ac-plain+.ac-body .ac-banner{margin-bottom:14px}
+@keyframes lay-academy-pop{40%{transform:scale(1.18)}}
+@container (max-width:549px){
+.lay-academy .ac button.ac-cover{min-height:max(236px,62cqi)}
+}
+@container (min-width:600px){
+.lay-academy .ac-hero:not(.ac-plain){display:grid;min-height:330px}
+.lay-academy .ac-hero .ac-art{top:0;height:100%;inset-inline-start:34%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.lay-academy:dir(rtl) .ac-hero .ac-art{-webkit-mask-image:linear-gradient(270deg,transparent,#000 40%);mask-image:linear-gradient(270deg,transparent,#000 40%)}
+.lay-academy .ac-in{padding:52px 24px 26px;width:min(400px,60%);align-self:end}
+.lay-academy .ac-hero header{padding-inline:24px}
+.lay-academy .ac-body{padding:22px 24px 0}
+.lay-academy .ac-favs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.lay-academy .ac-rows{grid-template-columns:1fr 1fr}
+}
+@container (min-width:1000px){
+.lay-academy .ac-hero:not(.ac-plain){min-height:400px}
+.lay-academy .ac h1{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+.lay-academy .ac button,.lay-academy .ac-heart i{animation:none!important;transition:none!important}
+}

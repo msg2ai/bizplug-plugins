@@ -173,10 +173,12 @@ By opening a pull request you agree that your contribution is published under th
 
 Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/msg2ai/bizplug-plugins/issues/new?template=card-theme.yml), [Propose a menu layout](https://github.com/msg2ai/bizplug-plugins/issues/new?template=menu-layout.yml), or https://www.bizplug.ai/marketplace#submit for a plugin. Questions: info@bizplug.ai.
 
-## Version 0.195.0
+## Version 0.197.0
 
 All 98 plugins share one version. What changed in each:
 
+- **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.
+- **0.196.0** (25 December 2026): Lessons: the Academy menu layout opens on the next lesson, then the stars, the favorites and big course covers.
 - **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.

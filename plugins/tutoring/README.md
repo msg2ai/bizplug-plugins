@@ -1,6 +1,6 @@
 # BizPlug Tutoring & Test Prep
 
-Version 0.195.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
+Version 0.197.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
 
 - Main function: Book tutoring sessions and prep trials
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tutoring` (streamable HTTP, no sign-in)
@@ -37,6 +37,8 @@ Version 0.195.0. Book tutoring sessions and prep trials for tutoring & test prep
 
 ## Changes
 
+- **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.
+- **0.196.0** (25 December 2026): Lessons: the Academy menu layout opens on the next lesson, then the stars, the favorites and big course covers.
 - **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.

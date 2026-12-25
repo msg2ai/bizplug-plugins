@@ -283,7 +283,7 @@ body:has(:is(.player iframe,.act-stage iframe,.act-stage video)) [class*="lay-"]
 .faq .bl[hidden]{display:none}
 button.btop{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;padding:0;border:0;background:none;cursor:pointer}button.btop:focus-visible{outline:3px solid var(--a1);outline-offset:-3px}.btop .banner{aspect-ratio:auto;height:auto;max-height:260px}button.btop .banner{width:100%;margin:0}#app.is-split .btop{flex:none;width:100%;margin:0 0 14px;text-align:center}#app.is-split .btop .banner{display:inline-block;vertical-align:top;width:auto;max-width:100%;max-height:min(180px,24vh);margin:0;border:0;border-radius:14px}
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.split .pane{min-height:0;overflow:auto;padding-bottom:18px}.split .pane.r{border-left:1px solid var(--line);padding-left:20px}
+.split .lay{--lay-edge:0px}.split .pane{min-height:0;overflow:auto;padding-bottom:18px}.split .pane.r{border-left:1px solid var(--line);padding-left:20px}
 .split .pane.l .grid{grid-template-columns:1fr 1fr}.split .banner{width:100%;margin:0 0 14px;border-radius:14px;max-height:160px;aspect-ratio:auto;object-fit:cover}
 .split .fly{left:50%}#app.is-split .stk{right:calc(50% + 14px)}.splithint{margin-top:40px;padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center}.splithint b{display:block;font-size:16px;margin-bottom:6px}.splithint span{color:var(--muted);font-size:13.5px}
 .langs{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 12px;justify-content:flex-end}.lang{font:inherit;font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;cursor:pointer;opacity:.8}.lang.on{background:var(--a1,#888);color:var(--ink,#111);border-color:transparent;opacity:1;font-weight:600}
@@ -1031,7 +1031,7 @@ function askOwn(prompt, b) {
   b.textContent = "Asked \u2713 " + AI() + "\u2019s answer is in the chat"; b.disabled = true;
 }
 // In full screen on a computer the card splits in two: the menu on the left, what was opened on the right.
-const splitOn = () => Boolean(p().askMore && state.plugin) && !shellOn() && curMode() === "fullscreen" && window.innerWidth >= 900;
+const splitOn = () => Boolean(p().askMore && state.plugin) && !shellOn() && !(lnLay() && lnOnly()) && curMode() === "fullscreen" && window.innerWidth >= 900;
 const fullBar = () => (p().askMore && canMode() && (state.view === "menu" || splitOn()) ? '<div class="fsbar"><button class="link" data-act="fullscreen">' + (curMode() === "fullscreen" ? "Exit full screen" : "\u2922 Full screen") + "</button></div>" : "");
 // ChatGPT opens web links from a card, not mailto: links, so an email goes through a page that starts it in the
 // customer's mail app. The address travels in the fragment and is not sent to the server.
@@ -1692,6 +1692,8 @@ function layoutCtx() {
     // 0.193.0 (layoutShell): one of the card's own texts in its language, with {names} filled in, and the screen to frame.
     t: (s, o) => fill(s, o || {}),
     shell: shellOn() ? shellCtx() : null,
+    // 0.196.0 (layoutLessons): the courses and how far this learner is, for a layout that draws them itself.
+    lessons: lnLay() ? lnCtx() : null,
   };
 }
 // What a layout returns is drawn without scripts, frames, forms or inline event handlers.
@@ -1705,8 +1707,8 @@ function cleanHtml(html) {
   return t.innerHTML;
 }
 function layoutMenu(id) {
-  try { return '<div class="lay lay-' + id + '">' + cleanHtml(LAYOUTS[id].render(layoutCtx())) + "</div>"; }
-  catch (e) { console.error("[layout] " + id, e); return ""; }
+  try { const html = cleanHtml(LAYOUTS[id].render(layoutCtx())); return '<div class="lay lay-' + id + '">' + (lnLay() ? lnFill(html) : html) + "</div>"; }
+  catch (e) { console.error("[layout] " + id, e); lnLaid = false; return ""; }
 }
 // ---- 0.193.0 (layoutShell): a layout that draws the frame of every screen (layout.json "shell") ----
 // Such a layout draws the name, the tabs, the dates and guests, the homes, one home's page, Explore and My trip itself, from
@@ -2028,7 +2030,7 @@ function menuView() {
   const lay = !pick && p().bound && !shellOn() ? activeLayout() : "";
   const drawn = lay ? layoutMenu(lay) : "";
   // 0.187.0: the courses to swipe through stand first, and take the place of the Start learning tile.
-  const hero = pick ? "" : learnHero();
+  const hero = pick || (drawn && lnLay()) ? "" : learnHero();
   if (hero) opts.splice(0, opts.length, ...opts.filter((o) => o.kind !== "learn"));
   if (drawn) return drawn + hero + menuExtras() + actionBar((a) => a.where === "contact", p().businessName || p().title ? tr("Reach") + " " + (p().businessName || p().title) : "");
   // 0.93.0 (menuAsk): a search box above the tiles. Typing narrows the buttons; Ask hands the words to the
@@ -4996,7 +4998,8 @@ function render() {
   } else if (splitOn() && state.view !== "loading") {
     // 0.49.0, full screen on a computer: the menu stays on the left, and what the customer opened shows on the right.
     const menuHead = p().layoutHome && evHome() ? layHome() && Boolean(LAYOUTS[activeLayout()].own) : p().bound && activeLayout() && LAYOUTS[activeLayout()].own && !picker();
-    const left = (menuHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + (nav() && state.busy && state.view === "menu" ? '<div class="note">Working…</div>' : "") + (state.view === "menu" ? errLine() : "") + (evHome() ? (layHome() ? "" : menuExtras()) + evHomeLeft() : menuView() + menuEvents()) + cardFooter() + contactBar();
+    const menuNow = evHome() ? "" : menuView();
+    const left = (menuHead ? "" : header() + decorMid()) + (lnBars() ? "" : menuBars()) + (evHome() ? (layHome() ? "" : menuExtras()) + evHomeLeft() : menuNow + menuEvents()) + cardFooter() + contactBar();
     // 0.113.0: beside the events list, the event that was opened, or the hint.
     const opened = evHome() && (state.view === "menu" || state.view === "events") ? evAll(state.data.events || state.menuEv).filter((e) => e.id === (state.efly || state.ev))[0] : null;
     const right = opened ? '<div class="epane">' + evSheet(opened) + "</div>" : evHome() && (state.view === "menu" || state.view === "events") ? '<div class="splithint"><b>Choose an event on the left</b><span>Its details open here. Questions you send to ' + esc(AI()) + " are answered in the chat beside the card.</span></div>" : state.view === "menu"
@@ -5006,7 +5009,7 @@ function render() {
     app.classList.add("is-split");
   } else {
     app.classList.remove("is-split");
-    app.innerHTML = topPicture() + decorTop(ownHead) + (ownHead ? "" : header() + decorMid()) + reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus + body + (state.view === "menu" || homeNow ? menuEvents() + cardFooter() + contactBar() : "") + decorBottom();
+    app.innerHTML = topPicture() + decorTop(ownHead) + (ownHead ? "" : header() + decorMid()) + (state.view === "menu" && lnBars() ? "" : reminderBar() + noticeBar() + fullBar() + langBar() + menuStatus) + body + (state.view === "menu" || homeNow ? menuEvents() + cardFooter() + contactBar() : "") + decorBottom();
   }
   // A side panel opens level with what was tapped when the card is taller than the screen (inline in ChatGPT the
   // card's frame is as tall as the card, so a panel pinned to its top could open far above what the customer sees).
@@ -5020,7 +5023,7 @@ function render() {
   placeSheet(app.querySelector(".fly .sheet"));
   if (state.view === "activity") mountActivity();
   if (document.getElementById("ln-host")) mountLearn();
-  app.querySelectorAll(".lnh").forEach(lnCovers);
+  app.querySelectorAll(".lnh,.lay").forEach(lnCovers);
   enterFx(app);
   const pic = app.querySelector(".banner");
   if (pic) pic.addEventListener("error", () => pic.remove(), { once: true });
@@ -5044,6 +5047,7 @@ function render() {
   on("[data-deck]", openDeck);
   on("[data-lncourse]", (b) => lnOpenCourse(b.dataset.lncourse));
   on("[data-lnfav]", (b) => lnSetFav(b.dataset.lnfav));
+  on("[data-learn]", (b) => lnTap(b.dataset.learn));
   // 0.159.0 (listIcons): an icon of a published list opens its entry, read with the list's own tool by its place in the list.
   on("[data-mwe]", (b) => { const w = p().icons, i = Number(b.dataset.mwe), x = w && w.list && (w.items || [])[i]; if (x) run(w.list.tool, { id: w.list.key + "-" + (i + 1) }, "Tell me about " + x.name + "."); });
   app.querySelectorAll("img[data-mwi]").forEach((img) => img.addEventListener("error", () => { const f = img.parentElement; f.classList.remove("img"); f.textContent = f.dataset.init; }, { once: true }));
@@ -5702,7 +5706,7 @@ if (!window.openai && window.parent !== window) {
  * 2.1, the painter for it, and the 3D games with their data and pictures. The card of every other plugin has none of it.
  */
 function buildCard(packages: LayoutPackage[], games3d = false): string {
-  const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"}, shell: ${l.meta.shell ? "true" : "false"} };\n})();`).join("\n");
+  const code = packages.map((l) => `LAYOUTS[${JSON.stringify(l.meta.id)}] = (function () {\n"use strict";\n${l.js}\nreturn { render: render, own: ${l.meta.ownHeader ? "true" : "false"}, foot: ${l.meta.ownFooter ? "true" : "false"}, inner: ${l.meta.inner ? "true" : "false"}, shell: ${l.meta.shell ? "true" : "false"}, lessons: ${l.meta.lessons ? "true" : "false"} };\n})();`).join("\n");
   // 0.122.0: the kit's runtime, then each activity's screen.js as a function of its own, strict, with nothing of the card in reach.
   // 0.139.0: GamezPlug's game kit first (pure helpers, no page access), which the runtime hands to every game as ctx.kit.
   const acts = `${games3d ? `${GAME_KIT_3D_JS}\n${GAME_3D_JS}` : GAME_KIT_JS}\n${ACTIVITY_RUNTIME_JS}\n` + BUILT_ACTIVITIES.filter((b) => b.js).map((b) => `ACT_SCREENS[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.js}\nreturn render;\n})();`).join("\n") + "\n" + BUILT_ACTIVITIES.filter((b) => b.game && (games3d || !b.files)).map((b) => `${b.files ? `ACT_FILES[${JSON.stringify(b.activity.id)}] = ${JSON.stringify(b.files)};\n` : ""}ACT_GAMES[${JSON.stringify(b.activity.id)}] = (function () {\n"use strict";\n${b.game}\nreturn game;\n})();`).join("\n");

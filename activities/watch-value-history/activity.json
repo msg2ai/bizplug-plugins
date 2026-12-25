@@ -1,0 +1,67 @@
+{
+  "$schema": "../activity.schema.json",
+  "id": "watch-value-history",
+  "name": "Watch value history",
+  "summary": "How the price of well-known watches has moved over the years, from sources you name. Customers tap a date and see the change since.",
+  "author": { "name": "Bart Cant", "github": "bartrtl" },
+  "needs": "0.197.0",
+  "uses": ["data", "handoff"],
+  "menu": { "title": "Watch value history", "description": "What well-known watches sold for, year by year.", "ask": "How has the price of a Rolex Daytona changed since 2020?" },
+  "data": [
+    {
+      "file": "watch-values.csv",
+      "title": "Watches and their past prices",
+      "why": "One row per watch, with past prices from a source you name and may republish. Never estimates of your own, and no forecasts.",
+      "maxRows": 12,
+      "columns": [
+        { "key": "watch", "label": "Watch", "type": "text", "required": true, "example": "Rolex Submariner Date" },
+        { "key": "reference", "label": "Reference", "type": "text", "required": true, "example": "116610LN" },
+        { "key": "currency", "label": "Currency sign", "type": "text", "required": true, "example": "£" },
+        { "key": "prices", "label": "Prices: date=price, separated by commas", "type": "longtext", "required": true, "example": "2020-02=9290, 2021-02=9920, 2022-02=11770" },
+        { "key": "basis", "label": "What the prices are", "type": "text", "required": true, "example": "Market price from a dealer's own sales, every three months" },
+        { "key": "events", "label": "What happened: date=text, separated by |", "type": "longtext", "example": "2020-09=Replaced by the 126610LN" },
+        { "key": "about", "label": "About the watch", "type": "longtext", "example": "A 40 mm steel dive watch with a black ceramic bezel." },
+        { "key": "later", "label": "A newer figure from another source", "type": "longtext", "example": "" },
+        { "key": "source", "label": "Source", "type": "text", "required": true, "example": "BQ Watches market index, CC BY 4.0" },
+        { "key": "link", "label": "Source address", "type": "url", "required": true, "example": "https://www.example.com/market-index" }
+      ]
+    }
+  ],
+  "tools": [
+    { "name": "get_watch_values", "title": "Watch value history", "does": "Return the past prices of the watches this store follows, each with its dates, what the prices are, and the source. Never a forecast.", "capability": "data", "op": "rows", "dataset": "watch-values", "reads": true },
+    {
+      "name": "ask_about_watch",
+      "title": "Question about a watch",
+      "does": "Send this person's question about buying, selling or valuing a watch to the store, after they have seen what goes out and said yes.",
+      "capability": "handoff",
+      "op": "send",
+      "input": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true },
+        { "key": "about", "label": "Watch", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext" }
+      ]
+    }
+  ],
+  "start": "values",
+  "cover": "values",
+  "screens": [
+    { "id": "values", "kind": "custom", "load": "get_watch_values" },
+    {
+      "id": "talk",
+      "kind": "form",
+      "title": "Ask a watch specialist",
+      "text": "Buying, selling or a valuation. Nothing is sent until you have checked it and pressed Send.",
+      "fields": [
+        { "key": "name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Your email", "type": "email", "required": true, "placeholder": "you@example.com" },
+        { "key": "about", "label": "Watch", "type": "text" },
+        { "key": "message", "label": "Your question", "type": "longtext", "placeholder": "Year, condition, box and papers" }
+      ],
+      "submit": "ask_about_watch",
+      "submitLabel": "Review and send",
+      "then": "sent"
+    },
+    { "id": "sent", "kind": "note", "title": "Sent", "text": "Your question is with {ask_about_watch.to}. Your reference is {ask_about_watch.reference}.", "buttons": [{ "label": "Back to the watches", "go": "values" }] }
+  ]
+}

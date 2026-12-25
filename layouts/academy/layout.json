@@ -1,0 +1,16 @@
+{
+  "id": "academy",
+  "name": "Academy",
+  "version": "1.0.0",
+  "author": {
+    "name": "BizPlug",
+    "url": "https://www.bizplug.ai"
+  },
+  "license": "MIT",
+  "summary": "Opens on Continue learning: the course's picture across the top and one button to the next lesson. Then the learner's stars, their favorites and a big cover for every course.",
+  "suits": "Schools, academies and tutors with lessons in their plugin. From plugin version 0.196.0; an older plugin, or one without lessons, shows its menu under the same header.",
+  "ownHeader": true,
+  "lessons": true,
+  "industries": ["online-learning", "tutoring", "education"],
+  "sample": "online-learning/demo-orbit-academy"
+}

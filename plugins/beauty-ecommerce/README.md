@@ -1,6 +1,6 @@
 # BizPlug Beauty E-commerce
 
-Version 0.195.0. Shop products and place an order for beauty e-commerce businesses.
+Version 0.197.0. Shop products and place an order for beauty e-commerce businesses.
 
 - Main function: Shop products and place an order
 - MCP server URL: `https://mcp.bizplug.ai/plugin/beauty-ecommerce` (streamable HTTP, no sign-in)
@@ -33,6 +33,8 @@ Version 0.195.0. Shop products and place an order for beauty e-commerce business
 
 ## Changes
 
+- **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.
+- **0.196.0** (25 December 2026): Lessons: the Academy menu layout opens on the next lesson, then the stars, the favorites and big course covers.
 - **0.195.0** (25 December 2026): Diamond explorer: customers see what each grade does to a diamond, then open and compare the store's own stones.
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.

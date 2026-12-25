@@ -16,9 +16,13 @@
  *   leaves `<div data-lay-slot="screen">` (or dates, guests, book, listing, note, error, langs, extras, actions) empty
  *   and the card fills it. Its own buttons use data-shell ("homes", "home:<id>", "trip", "more", "save:<id>",
  *   "panel:<name>", "search", "all", "exit"). A shell layout may be larger (SHELL_LIMITS).
+ *   `lessons` (plugin 0.196.0): the layout draws the courses of a plugin with lessons itself, from ctx.lessons (null when
+ *   the plugin has none or is older, where the layout draws a menu like any other). Its buttons use data-learn
+ *   ("lesson:<id>", "course:<id>", "quiz:<id>", "favorite:<id>"); the card puts a course's picture in an empty
+ *   `data-lay-cover="<course id>"` element and fills data-lay-slot "bars" and "progress".
  *   `industries`: the industries the portal offers the layout to; every one when it is left out.
  *   `sample` names the BizPlug sample business the layout is shown with first, as "<industry>/<slug>"
- *   (hospitality/demo-hotel, coffee-shops/demo-cafe, retail/demo-shop or vacation-rentals/demo-beach-rentals), so a shop layout is not shown on a hotel.
+ *   (hospitality/demo-hotel, coffee-shops/demo-cafe, retail/demo-shop, vacation-rentals/demo-beach-rentals or online-learning/demo-orbit-academy), so a shop layout is not shown on a hotel.
  * - layout.css: styles, every selector scoped under `.lay-<id>`, and every @keyframes named `lay-<id>-<name>`
  * - layout.js: `function render(ctx) { ... return html; }`: a pure function from the card's data to an HTML string
  *
@@ -33,9 +37,9 @@ const VERSION = /^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/;
  * `version` is the layout's own, "1.0.0" style: raised when the layout changes (the last number for a fix, the middle
  * one for an addition, the first for a redesign). A label only: every card gets the current layout.
  */
-export type LayoutMeta = { id: string; name: string; version?: string; author: { name: string; url?: string; github?: string }; license?: string; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; shell?: boolean; industries?: string[]; sample?: string };
+export type LayoutMeta = { id: string; name: string; version?: string; author: { name: string; url?: string; github?: string }; license?: string; summary: string; suits: string; ownHeader?: boolean; ownFooter?: boolean; inner?: boolean; shell?: boolean; lessons?: boolean; industries?: string[]; sample?: string };
 /** The sample businesses a layout can be shown with (card-layouts.ts PREVIEW_SAMPLES; no imports here). */
-const SAMPLES = ["hospitality/demo-hotel", "coffee-shops/demo-cafe", "retail/demo-shop", "vacation-rentals/demo-beach-rentals"];
+const SAMPLES = ["hospitality/demo-hotel", "coffee-shops/demo-cafe", "retail/demo-shop", "vacation-rentals/demo-beach-rentals", "online-learning/demo-orbit-academy"];
 
 const ID = /^[a-z][a-z0-9-]{1,30}$/;
 /** Checked on the whole file, strings included: what a layout must never write into its HTML. */
@@ -91,6 +95,7 @@ export function layoutProblems(dir: string, metaText: string, css: string, js: s
   if (meta.license !== undefined && !/^[A-Za-z0-9.+-]{2,40}$/.test(String(meta.license))) out.push("layout.json: license must be an SPDX identifier, such as MIT.");
   if (meta.sample !== undefined && !SAMPLES.includes(String(meta.sample))) out.push(`layout.json: sample must be one of ${SAMPLES.join(", ")}.`);
   if (meta.shell !== undefined && typeof meta.shell !== "boolean") out.push("layout.json: shell must be true or false.");
+  if (meta.lessons !== undefined && typeof meta.lessons !== "boolean") out.push("layout.json: lessons must be true or false.");
   if (meta.industries !== undefined && !(Array.isArray(meta.industries) && meta.industries.length && meta.industries.every((x) => typeof x === "string" && /^[a-z][a-z0-9-]*$/.test(x)))) out.push("layout.json: industries must be a list of industry ids, such as [\"vacation-rentals\"].");
   const limits = meta.shell === true ? SHELL_LIMITS : LIMITS;
   if (js.length > limits.js) out.push(`layout.js is ${js.length} characters; at most ${limits.js}.`);
