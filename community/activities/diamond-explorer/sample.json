@@ -1,0 +1,17 @@
+{
+  "business": { "name": "Maison Verane", "subtitle": "A made-up jeweler" },
+  "data": {
+    "diamond-stones": [
+      { "name": "Round 1.02", "shape": "Round", "carat": "1.02", "color": "G", "clarity": "VS2", "cut": "Excellent", "fluorescence": "None", "origin": "Natural", "price": "$7,900", "report": "https://www.example.com/reports/round-102" },
+      { "name": "Oval 1.51", "shape": "Oval", "carat": "1.51", "color": "F", "clarity": "VS1", "cut": "", "fluorescence": "Faint", "origin": "Natural", "price": "$14,800", "report": "https://www.example.com/reports/oval-151" },
+      { "name": "Emerald 2.03", "shape": "Emerald", "carat": "2.03", "color": "E", "clarity": "VVS2", "cut": "", "fluorescence": "None", "origin": "Laboratory-grown", "price": "$2,400", "report": "" },
+      { "name": "Cushion 1.20", "shape": "Cushion", "carat": "1.20", "color": "J", "clarity": "SI1", "cut": "", "fluorescence": "Medium", "origin": "Natural", "price": "$5,600", "report": "" },
+      { "name": "Pear 0.90", "shape": "Pear", "carat": "0.90", "color": "H", "clarity": "VS2", "cut": "", "fluorescence": "None", "origin": "Natural", "price": "$4,300", "report": "" },
+      { "name": "Round 0.71", "shape": "Round", "carat": "0.71", "color": "K", "clarity": "SI2", "cut": "Very Good", "fluorescence": "Strong", "origin": "Natural", "price": "$1,650", "report": "" }
+    ]
+  },
+  "walk": [
+    ["explore_diamonds", {}],
+    ["ask_about_diamond", { "name": "Sam Rivera", "email": "sam@example.com", "about": "Oval 1.51", "message": "Can I see it next to the round one?", "confirmed": true }]
+  ]
+}
