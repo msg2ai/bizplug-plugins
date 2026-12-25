@@ -1,0 +1,12 @@
+{
+  "id": "atelier",
+  "name": "Atelier",
+  "version": "1.0.0",
+  "author": { "name": "Bart Cant", "url": "https://www.bizplug.ai", "github": "bartrtl" },
+  "summary": "A jeweler's window in your card: the Start here picture opens the page with your name set large over it and the booking button on it, then your other pictures as an uneven editorial spread, quiet lines for questions, status and contact, and your footer picture to close. You add the pictures on the Look tab; a button without one joins the quiet lines. The screens behind the menu take the same look, with large product photos.",
+  "suits": "Jewelers, watch dealers, bridal and couture, galleries, florists and any business where one beautiful object sells the visit.",
+  "ownHeader": true,
+  "ownFooter": true,
+  "inner": true,
+  "sample": "hospitality/demo-hotel"
+}
