@@ -135,7 +135,7 @@ function render(ctx) {
 }
 ```
 
-`ctx` has `screen`, `results`, `ui` (small values your screen keeps), `business` (`name`, `subtitle`, `logo`), `mode` (dark or light), `h(text)` to escape, `fill(text)` for braces and `icon(name)`. Always pass text through `ctx.h`.
+`ctx` has `screen`, `results`, `ui` (small values your screen keeps), `business` (`name`, `subtitle`, `logo`), `mode` (dark or light), `assistant` (the name of the assistant the card runs in, or empty: from plugin 0.200.0), `h(text)` to escape, `fill(text)` for braces and `icon(name)`. Always pass text through `ctx.h`.
 
 Your HTML asks the card to act with attributes:
 
@@ -151,6 +151,7 @@ Your HTML asks the card to act with attributes:
 | `data-act-drag`              | A card to drag sideways. Let go far enough, it presses the button with `data-act-swipe="left"` or `"right"`, so the same choice always has a button too (0.162.0). |
 | `data-href="https://..."`   | Opens an address.                                                                                                                                                                                    |
 | `data-ask="<text>"`         | Sends the text to the chat as the customer's question.                                                                                                                                               |
+| `data-ask-own`              | With `data-ask`: the assistant answers from what it knows and the web, and the activity stays open. Draw it only when `ctx.assistant` has a name, and say beside it that the answer is not the business's (0.200.0). |
 
 In `screen.css` every selector starts with `.act-<id>`, and keyframes are named `act-<id>-...`. Use the card's colours, never your own: `--a1`, `--a2` (accents), `--atext` (text on an accent), `--bg`, `--fg`, `--muted`, `--card`, `--card2`, `--line`, `--ink`. Then it fits every business's theme, dark and light. Your HTML sits in `<div class="act-<id>">`, which has the attribute `data-act-fresh` only the first time a screen is drawn: hang an entrance animation on it (`.act-<id>[data-act-fresh] ...`), so it does not replay on every tap.
 

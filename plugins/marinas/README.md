@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.199.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.200.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)
@@ -46,6 +46,7 @@ Version 0.199.0. Visitor berths by the night and harbour services for marinas & 
 
 ## Changes
 
+- **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
 - **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.

@@ -1,6 +1,6 @@
 # BizPlug HVAC & Heating/Cooling
 
-Version 0.199.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
+Version 0.200.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
 
 - Main function: Instant estimate and service visit request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hvac` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.199.0. Instant estimate and service visit request for hvac & heating/c
 
 ## Changes
 
+- **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
 - **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.

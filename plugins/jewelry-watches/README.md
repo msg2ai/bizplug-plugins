@@ -1,6 +1,6 @@
 # BizPlug Jewelry & Luxury Watches
 
-Version 0.199.0. Private viewings for diamonds, jewelry and watches for jewelry & luxury watches businesses.
+Version 0.200.0. Private viewings for diamonds, jewelry and watches for jewelry & luxury watches businesses.
 
 - Main function: Private viewings for diamonds, jewelry and watches
 - MCP server URL: `https://mcp.bizplug.ai/plugin/jewelry-watches` (streamable HTTP, no sign-in)
@@ -39,6 +39,7 @@ Version 0.199.0. Private viewings for diamonds, jewelry and watches for jewelry 
 
 ## Changes
 
+- **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
 - **0.197.0** (25 December 2026): Watch value history: customers see how the price of a watch has moved, from sources the store names.

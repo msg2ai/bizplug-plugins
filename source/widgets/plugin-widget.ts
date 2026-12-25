@@ -1083,6 +1083,9 @@ function mountActivity() {
       },
       open: (href) => openLink(href),
       ask: (text) => ask(text),
+      // 0.200.0 (assistantAsk): a question for the assistant itself, answered in the chat while the activity stays open.
+      assistant: () => (p().assistantAsk ? AI() : ""),
+      askOwn: (text, b) => { logAsk(text); askOwn(text, b); },
     });
     actMount = { key: a.key, el, api };
     if (state.home && state.home.key === a.key) homeMount = actMount;
@@ -2682,6 +2685,19 @@ function collectionView() {
     (d.feed ? feedBtn(d.feed) : "") +
     '<div class="note">This is what ' + esc(d.business || "the business") + " lists.</div>";
 }
+// 0.200.0 (assistantAsk): on a watch's own page the question asks for the whole picture of that model. The same wishes as
+// Watch value history's button (its screen.js); past prices come from the store's own price history (watch-past.ts).
+function watchAsk(d, x) {
+  const y = x.values, shop = d.business || "the store";
+  const here = [y.price, y.year && "from " + y.year, y.condition, y.set].filter(Boolean).join(", ");
+  const q = "Give me a full overview of the " + y.name + (y.reference ? ", reference " + y.reference : "") + ": its history, its specifications, how reviewers and owners rate it, how its price has moved over the years, how it compares with similar models, and what to check when buying one. " +
+    "Search the web, name the source of every rating and price, and say so when you cannot find one. " +
+    (x.past ? "Past prices " + shop + " shows for this model: " + x.past + ". Use them, with their source. " : "") +
+    (here ? shop + " lists this watch: " + here + ". " : "") +
+    "Make clear which parts are not from " + shop + ". Do not forecast its price or give investment advice.";
+  return '<button class="tile wide morebtn" data-own="1" data-ask="' + esc(q) + '">' + esc(lnT("Ask {ai} more about this watch", { ai: AI() })) + "</button>" +
+    '<div class="note">' + esc(lnT("Its history, ratings, past prices and more. The answer comes in the chat, from what {ai} knows and finds on the web, not from {name}.", { ai: AI(), name: shop })) + "</div>";
+}
 function collectionItemView() {
   const d = state.data.collection || { items: [], columns: [] };
   const x = (d.items || []).find((i) => i.id === state.sel);
@@ -2695,7 +2711,7 @@ function collectionItemView() {
     (links ? '<div class="actions" style="margin-top:14px">' + links + "</div>" : "") +
     // 0.182.0 (calendarFeed): an upcoming entry of a list the industry marked as a calendar goes into the reader's own calendar.
     (calLink(x) ? calButtons(x, "margin-top:14px").replace(/data-href=/g, 'data-cal="' + esc(x.key || "") + '" data-href=') + (calFile(x.file) ? '<div class="note" style="margin-top:6px">' + (x.alert ? "The calendar file reminds you 15 minutes before." : "Added as the whole day: no time is published.") + "</div>" : "") : "") +
-    '<button class="tile wide morebtn" data-own="1" data-ask="' + esc("Tell me more about " + x.values.name + " from " + (d.business || "the business") + ". Tell me which parts are not from " + (d.business || "the business") + "'s list.") + '">Ask for more</button>';
+    (p().assistantAsk && d.noun === "watch" ? watchAsk(d, x) : '<button class="tile wide morebtn" data-own="1" data-ask="' + esc("Tell me more about " + x.values.name + " from " + (d.business || "the business") + ". Tell me which parts are not from " + (d.business || "the business") + "'s list.") + '">Ask for more</button>');
 }
 // ---- Members (version 0.12.0, coworking) ----
 // The business's published member businesses: a search box, its own industries and sites as filters, a member

@@ -23,6 +23,9 @@
 //   data-act-seek="<seconds>"    jump the clip that is playing to that time
 //   data-href="https://..."      open an address (with the host's permission)
 //   data-ask="<text>"            send the text to the chat as the customer's question
+//                                with data-ask-own the assistant is asked to answer from what it knows and the web, not
+//                                from the business, and the activity stays on its screen. Draw such a button only when
+//                                ctx.assistant holds the assistant's name, and say who answers beside it (0.200.0)
 //
 // A game screen (kind "game", plugin 0.127.0) runs the activity's game.js: `function game(ctx)` returns the game's
 // size, its controls and three pure functions, start(rand), step(state, input, rand) and draw(state). The runtime owns
@@ -356,7 +359,7 @@
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
-      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
+      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, assistant: String((typeof st.assistant === "function" ? st.assistant() : st.assistant) || ""), classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
     },
   };
   // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
@@ -436,7 +439,7 @@
     return at + (at.indexOf("?") < 0 ? "?" : "&") + key + "=" + sec;
   }
   function mount(el, opts) {
-    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", custom: opts.custom || null, game: opts.game || null, files: opts.files || {}, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
+    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", assistant: opts.assistant || "", custom: opts.custom || null, game: opts.game || null, files: opts.files || {}, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;
@@ -1027,6 +1030,7 @@
         keepUi(t.getAttribute("data-act-ui"));
       }
       if (t.hasAttribute("data-href")) { if (opts.open) opts.open(t.getAttribute("data-href")); return; }
+      if (t.hasAttribute("data-ask-own") && opts.askOwn) { opts.askOwn(t.getAttribute("data-ask"), t); return; }
       if (t.hasAttribute("data-ask")) { if (opts.ask) opts.ask(t.getAttribute("data-ask")); return; }
       if (t.hasAttribute("data-act-call")) {
         var tool = t.getAttribute("data-act-call");

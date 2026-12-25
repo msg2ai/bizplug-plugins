@@ -41,6 +41,7 @@
     "phoneFull": true,
     "serviceTaps": true,
     "askMoreHint": true,
+    "assistantAsk": true,
     "askedNotes": true,
     "askPanel": true,
     "followCards": true,
