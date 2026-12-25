@@ -555,6 +555,11 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6p
 .trail span{display:block;margin-top:4px;overflow-wrap:anywhere}.trail .link{display:inline-block;margin-top:8px}
 .askbox{margin-top:16px;padding:16px;border-radius:16px;border:1px solid var(--a2);background:color-mix(in srgb,var(--a2) 12%,var(--card));text-align:start}.askbox .askh{display:flex;align-items:center;gap:8px;color:var(--a2)}.askbox .askh svg{width:22px;height:22px;flex:none;fill:currentColor}.askbox .askh b{font-size:18px;line-height:1.25;color:var(--fg)}.askbox p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
 .askgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.askbox .askgrid .q{width:100%;box-sizing:border-box;padding:12px 14px;font-size:14.5px;font-weight:600;text-align:start;white-space:normal;border-color:var(--a2);border-radius:12px}.askbox .find{margin-top:10px}.askbox .note{text-align:start}
+.askgrid.one{grid-template-columns:1fr}.askbox .askgrid.one .q{color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));border-color:transparent;text-align:center}
+.askfb :is([data-ask],[data-ask-own],[data-sprompt],[data-mask],[data-act="askit"],[data-act="askq"],[data-act="task"]):active{scale:.97;filter:brightness(.88)}
+.askfb button{transition:scale .12s,filter .12s}.askfb button.asksent.asksent,.askfb .askbox .askgrid .q.asksent{color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));border-color:transparent;opacity:1;cursor:default;text-align:center;justify-content:center}.askfb .askdone::after{content:" \\2713";color:var(--a2);font-weight:700}.askfb .askgrid.one .askdone::after,.askfb .primary.askdone::after{color:inherit}
+.asknote{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;font-weight:600;text-align:start}.asknote .arrow{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;color:var(--ink);background:linear-gradient(110deg,var(--a1),var(--a2));animation:askdown 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.askfb button{transition:none}.asknote .arrow{animation:none}}
 button.tlink{all:unset;cursor:pointer;color:var(--a2);font-weight:600;text-decoration:underline;overflow-wrap:anywhere}
 .drow{display:flex;gap:14px;align-items:center}button.srow{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}button.srow.on{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2) inset}.drow img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:12px}.drow .dtx{flex:1;min-width:0}.drow .pr{color:var(--a2)}
 .gsec{position:relative;margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--line)}.gsec img{width:100%;height:110px;object-fit:cover;display:block}.gsec span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
@@ -930,8 +935,44 @@ function pickStructured(res) {
 }
 // Tool errors are written for the assistant; the first sentence is the part meant for the customer.
 const firstSentence = (t) => { const m = String(t || "").match(/^[\s\S]*?[.!?](\s|$)/); return (m ? m[0] : String(t || "")).trim().slice(0, 220); };
+// ---- 0.201.0 (askFeedback): a button that sends a question to the chat shows that it was sent ----
+// It looks pressed under the finger (.askfb in the styles), says "Sent to the chat" for a moment and then has its own
+// words back, with a tick, so it can be asked again; the note under it says where the answer comes. The same question
+// is not sent a second time while that lasts, whichever button sends it. A redraw (the card floating or going full
+// screen) finds the button again by its question (askAgain).
+const ASK_MS = 4000;
+let askNow = null;
+const askKey = (b) => b.getAttribute("data-ask") || b.getAttribute("data-sprompt") || (b.getAttribute("data-act") ? "act:" + b.getAttribute("data-act") : "");
+function askTwice(prompt) {
+  if (!p().askFeedback) return false;
+  if (askNow && askNow.prompt === prompt && Date.now() - askNow.at < ASK_MS) return true;
+  askNow = { prompt, key: "", at: Date.now() };
+  return false;
+}
+function askSent(b, again) {
+  if (!b || !askNow) return;
+  if (!again) askNow.key = askKey(b);
+  // The card was drawn again while the question was sent (it floats beside the chat): the button now on the screen.
+  if (!b.isConnected) { askAgain(document.getElementById("app")); return; }
+  const own = b.innerHTML, box = b.getBoundingClientRect(), left = Math.max(0, ASK_MS - (Date.now() - askNow.at));
+  b.style.minWidth = Math.ceil(box.width) + "px"; b.style.minHeight = Math.ceil(box.height) + "px";
+  b.classList.remove("askdone"); b.classList.add("asksent"); b.disabled = true;
+  b.innerHTML = '<span aria-hidden="true">\u2713</span> ' + esc(tr("Sent to the chat"));
+  document.querySelectorAll("[data-asknote]").forEach((n) => n.remove());
+  const n = document.createElement("div"), full = curMode() === "fullscreen";
+  n.className = "asknote"; n.setAttribute("data-asknote", ""); n.setAttribute("role", "status");
+  n.innerHTML = (full ? "" : '<span class="arrow" aria-hidden="true">\u2193</span> ') + "<span>" + esc(tr(full ? "The answer appears in the chat." : "The answer appears in the chat below this card.")) + "</span>";
+  (b.closest(".askgrid,.act-asks-grid,.find,.qs,.actions,.act-buttons") || b).after(n);
+  setTimeout(() => { b.innerHTML = own; b.disabled = false; b.style.minWidth = b.style.minHeight = ""; b.classList.remove("asksent"); b.classList.add("askdone"); }, left);
+}
+function askAgain(app) {
+  document.documentElement.classList.toggle("askfb", Boolean(p() && p().askFeedback));
+  if (!askNow || !askNow.key || Date.now() - askNow.at >= ASK_MS) return;
+  const b = Array.from(app.querySelectorAll("[data-ask],[data-sprompt],[data-act]")).find((x) => askKey(x) === askNow.key && !x.classList.contains("asksent") && !x.closest(".actbox"));
+  if (b) askSent(b, true);
+}
 function ask(prompt) {
-  if (!prompt) return;
+  if (!prompt || askTwice(prompt)) return;
   state.fly = "";
   save();
   // 0.66.0 (askHint): the chat scrolls to the question, so on a phone the answer is in view as it arrives.
@@ -1014,11 +1055,13 @@ document.addEventListener("click", (e) => {
   if (b && !b.matches('[data-href],[data-tour],[data-act="fullscreen"]')) phoneFull(true);
 }, { capture: true, passive: true });
 function askOwn(prompt, b) {
+  if (askTwice(prompt)) return;
   const text = prompt + " " + OWN_NOTE;
   save();
   if (oa() && oa().sendFollowUpMessage) oa().sendFollowUpMessage({ prompt: text, scrollToBottom: true });
   else window.parent.postMessage({ jsonrpc: "2.0", id: Date.now(), method: "ui/message", params: { role: "user", content: [{ type: "text", text }] } }, "*");
   if (window.innerWidth >= 640 && curMode() === "inline" && canMode()) displayMode("pip");
+  if (p().askFeedback) { askSent(b); return; }
   if (inFull() && window.innerWidth < 900) { b.textContent = askedFull(); b.disabled = true; return; }
   if (curMode() === "fullscreen") { b.textContent = "Asked \u2713 " + AI() + "\u2019s answer is in the chat on the left"; b.disabled = true; return; }
   // 0.114.0 (askMoreHint): in the chat the answer arrives below the card, so the button becomes the note that points down to it.
@@ -1086,6 +1129,8 @@ function mountActivity() {
       // 0.200.0 (assistantAsk): a question for the assistant itself, answered in the chat while the activity stays open.
       assistant: () => (p().assistantAsk ? AI() : ""),
       askOwn: (text, b) => { logAsk(text); askOwn(text, b); },
+      // 0.201.0 (itemAsks): the screens may offer their ready questions (the kit's ctx.asks).
+      questions: (kind) => (p().itemAsks || {})[kind] || [],
     });
     actMount = { key: a.key, el, api };
     if (state.home && state.home.key === a.key) homeMount = actMount;
@@ -2687,16 +2732,33 @@ function collectionView() {
 }
 // 0.200.0 (assistantAsk): on a watch's own page the question asks for the whole picture of that model. The same wishes as
 // Watch value history's button (its screen.js); past prices come from the store's own price history (watch-past.ts).
-function watchAsk(d, x) {
+function watchQuestion(d, x) {
   const y = x.values, shop = d.business || "the store";
   const here = [y.price, y.year && "from " + y.year, y.condition, y.set].filter(Boolean).join(", ");
-  const q = "Give me a full overview of the " + y.name + (y.reference ? ", reference " + y.reference : "") + ": its history, its specifications, how reviewers and owners rate it, how its price has moved over the years, how it compares with similar models, and what to check when buying one. " +
+  return "Give me a full overview of the " + y.name + (y.reference ? ", reference " + y.reference : "") + ": its history, its specifications, how reviewers and owners rate it, how its price has moved over the years, how it compares with similar models, and what to check when buying one. " +
     "Search the web, name the source of every rating and price, and say so when you cannot find one. " +
     (x.past ? "Past prices " + shop + " shows for this model: " + x.past + ". Use them, with their source. " : "") +
     (here ? shop + " lists this watch: " + here + ". " : "") +
     "Make clear which parts are not from " + shop + ". Do not forecast its price or give investment advice.";
-  return '<button class="tile wide morebtn" data-own="1" data-ask="' + esc(q) + '">' + esc(lnT("Ask {ai} more about this watch", { ai: AI() })) + "</button>" +
+}
+function watchAsk(d, x) {
+  const shop = d.business || "the store";
+  return '<button class="tile wide morebtn" data-own="1" data-ask="' + esc(watchQuestion(d, x)) + '">' + esc(lnT("Ask {ai} more about this watch", { ai: AI() })) + "</button>" +
     '<div class="note">' + esc(lnT("Its history, ratings, past prices and more. The answer comes in the chat, from what {ai} knows and finds on the web, not from {name}.", { ai: AI(), name: shop })) + "</div>";
+}
+// 0.201.0 (itemAsks, item-asks.ts): the questions about one watch, diamond or piece as a panel, the way a home's page has
+// them (askPanel). The item's name comes first, then the question, then what the store lists about it and the same rules
+// for every question. The labels and questions come with the list; only a label is counted.
+function itemAskBox(d, x) {
+  const shop = d.business || "the store", y = x.values;
+  const facts = (d.columns || []).filter((c) => c.key !== "name" && c.type !== "image" && c.type !== "link" && y[c.key]).map((c) => c.label + ": " + String(y[c.key]).slice(0, 200)).join("; ");
+  const end = (price) => (facts ? " " + shop + " lists it with: " + facts + (/[.!?]$/.test(facts) ? "" : ".") : "") + (price && x.past ? " Past prices " + shop + " shows for this model: " + x.past + "." : "") +
+    " Search the web, name your sources, and say so when you cannot find something. Make clear which parts are not from " + shop + ". Do not forecast prices or give investment advice.";
+  return '<div class="askbox"><div class="askh">' + icon("spark") + "<b>" + (AI() === "ChatGPT" ? "Ask ChatGPT about it" : AI() === "Claude" ? "Ask Claude about it" : "Ask the assistant about it") + "</b></div><p>Tap a question, or type your own. The answer appears in the chat.</p>" +
+    (d.noun === "watch" ? '<div class="askgrid one"><button class="q" data-own="1" data-ask="' + esc(watchQuestion(d, x)) + '">' + esc(lnT("Ask {ai} more about this watch", { ai: AI() })) + "</button></div>" : "") +
+    '<div class="askgrid">' + d.asks.map((a) => '<button class="q" data-own="1" data-asklabel="' + esc(a.label) + '" data-ask="' + esc("About " + y.name + ": " + a.question + end(a.price)) + '">' + esc(a.label) + "</button>").join("") + "</div>" +
+    '<div class="find"><input type="text" data-f="aq" data-enter="askit" maxlength="200" value="' + esc(state.f.aq || "") + '" placeholder="Your own question"><button class="btn" data-act="askit" data-about="' + esc(y.name) + '" data-end="' + esc(end(true)) + '">Ask</button></div>' +
+    '<div class="note">The assistant answers these in the chat from public sources, not from the business.</div>' + (p().askedNotes ? '<div class="note">Questions you ask here are sent to the business with your request, if you send one.</div>' : "") + "</div>";
 }
 function collectionItemView() {
   const d = state.data.collection || { items: [], columns: [] };
@@ -2711,7 +2773,7 @@ function collectionItemView() {
     (links ? '<div class="actions" style="margin-top:14px">' + links + "</div>" : "") +
     // 0.182.0 (calendarFeed): an upcoming entry of a list the industry marked as a calendar goes into the reader's own calendar.
     (calLink(x) ? calButtons(x, "margin-top:14px").replace(/data-href=/g, 'data-cal="' + esc(x.key || "") + '" data-href=') + (calFile(x.file) ? '<div class="note" style="margin-top:6px">' + (x.alert ? "The calendar file reminds you 15 minutes before." : "Added as the whole day: no time is published.") + "</div>" : "") : "") +
-    (p().assistantAsk && d.noun === "watch" ? watchAsk(d, x) : '<button class="tile wide morebtn" data-own="1" data-ask="' + esc("Tell me more about " + x.values.name + " from " + (d.business || "the business") + ". Tell me which parts are not from " + (d.business || "the business") + "'s list.") + '">Ask for more</button>');
+    (p().itemAsks && (d.asks || []).length ? itemAskBox(d, x) : p().assistantAsk && d.noun === "watch" ? watchAsk(d, x) : '<button class="tile wide morebtn" data-own="1" data-ask="' + esc("Tell me more about " + x.values.name + " from " + (d.business || "the business") + ". Tell me which parts are not from " + (d.business || "the business") + "'s list.") + '">Ask for more</button>');
 }
 // ---- Members (version 0.12.0, coworking) ----
 // The business's published member businesses: a search box, its own industries and sites as filters, a member
@@ -4090,10 +4152,12 @@ const eventBiz = () => (state.data.agenda || {}).business || (state.data.speaker
 // first so the answer comes from the event's programme. Nothing else is sent, and the card stays on the session.
 const sessionPrompt = (x, biz, prompt) => "About the session \"" + x.title + "\" at " + biz + (x.day ? " (" + [x.day, [x.start, x.end].filter(Boolean).join("–")].filter(Boolean).join(", ") + ")" : "") + ": " + prompt;
 function askHere(prompt, b) {
+  if (askTwice(prompt)) return;
   save();
   if (oa() && oa().sendFollowUpMessage) oa().sendFollowUpMessage({ prompt, scrollToBottom: true });
   else window.parent.postMessage({ jsonrpc: "2.0", id: Date.now(), method: "ui/message", params: { role: "user", content: [{ type: "text", text: prompt }] } }, "*");
   if (window.innerWidth >= 640 && curMode() === "inline" && canMode()) displayMode("pip");
+  if (p().askFeedback) { askSent(b); return; }
   b.textContent = tr("Asked \u2713") + " " + AI() + "\u2019s answer is in the chat";
   b.disabled = true;
 }
@@ -5039,6 +5103,7 @@ function render() {
   placeSpot();
   placeSheet(app.querySelector(".fly .sheet"));
   if (state.view === "activity") mountActivity();
+  askAgain(app);
   if (document.getElementById("ln-host")) mountLearn();
   app.querySelectorAll(".lnh,.lay").forEach(lnCovers);
   enterFx(app);
@@ -5161,6 +5226,7 @@ function render() {
     // 0.49.0: a question for the assistant itself stays on this screen, and on a computer the card floats.
     if (b.dataset.own && p().askMore) { askOwn(b.dataset.ask, b); return; }
     ask(b.dataset.ask);
+    if (p().askFeedback) return;
     // In a More about panel, Ask for more says where its answer goes: the chat, below the card.
     if (b.closest(".sheet") && b.classList.contains("primary")) { b.textContent = inFull() ? askedFull() : "Asked: scroll down in the chat for the answer \u2193"; b.disabled = true; }
   });
@@ -5399,7 +5465,7 @@ function render() {
   // 0.161.0 (serviceTaps): a service on the About screen asks about itself in the chat, in the card's language.
   on("[data-sask]", (b) => { const d = state.data.info || {}, x = (d.services || [])[Number(b.dataset.sask)]; if (!x) return; const q = fill("Tell me more about this at {business}: {service}", { business: d.name || p().businessName || p().title || "", service: x }); logAsk(q); ask(q); });
   on('[data-act="askq"]', () => guard(() => { need(v("question"), "Type your question."); logAsk(v("question")); ask(v("question")); }));
-  on('[data-act="askit"]', (b) => guard(() => { need(v("aq"), "Type your question."); const q = "About " + b.dataset.about + ": " + v("aq"); state.f.aq = ""; logAsk(q); askOwn(q, b); }));
+  on('[data-act="askit"]', (b) => guard(() => { need(v("aq"), "Type your question."); const t = v("aq"), q = "About " + b.dataset.about + ": " + t + (b.dataset.end ? (/[.?!]$/.test(t) ? "" : ".") + b.dataset.end : ""); if (!p().askFeedback) state.f.aq = ""; logAsk(q); askOwn(q, b); }));
   on('[data-act="notrail"]', () => { state.noTrail = true; save(); render(); });
   on("[data-biz]", (b) => chooseBiz(b.dataset.biz));
   on('[data-act="biz"]', () => chooseBiz(v("biz")));

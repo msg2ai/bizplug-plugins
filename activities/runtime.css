@@ -105,3 +105,7 @@ button.act-stage{cursor:pointer}
 .act-mic-level{height:14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
 .act-mic-level i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .08s linear}
 .act-mic.done.heard .act-mic-level i{width:100%}
+.act-asks{display:grid;gap:10px;padding:14px;border-radius:16px;border:1px solid var(--a2);background:color-mix(in srgb,var(--a2) 10%,var(--card))}
+.act-asks h3{margin:0;font-size:16px}
+.act-asks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.act-asks .act-btn{border-radius:12px;border-color:var(--a2);text-align:start}

@@ -135,7 +135,7 @@ function render(ctx) {
 }
 ```
 
-`ctx` has `screen`, `results`, `ui` (small values your screen keeps), `business` (`name`, `subtitle`, `logo`), `mode` (dark or light), `assistant` (the name of the assistant the card runs in, or empty: from plugin 0.200.0), `h(text)` to escape, `fill(text)` for braces and `icon(name)`. Always pass text through `ctx.h`.
+`ctx` has `screen`, `results`, `ui` (small values your screen keeps), `business` (`name`, `subtitle`, `logo`), `mode` (dark or light), `assistant` (the name of the assistant the card runs in, or empty: from plugin 0.200.0), `h(text)` to escape, `fill(text)` for braces, `icon(name)`, and `asks({ kind, name, facts, past })` for the card's ready questions about one item (`kind` is `watch`, `diamond` or `diamonds`; empty where the card has none, from plugin 0.201.0). Always pass text through `ctx.h`.
 
 Your HTML asks the card to act with attributes:
 

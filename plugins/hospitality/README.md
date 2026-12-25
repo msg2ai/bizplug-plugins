@@ -1,6 +1,6 @@
 # BizPlug Hospitality & Hotels
 
-Version 0.200.0. Room availability, rates and booking requests for hospitality & hotels businesses.
+Version 0.201.0. Room availability, rates and booking requests for hospitality & hotels businesses.
 
 - Main function: Room availability, rates and booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hospitality` (streamable HTTP, no sign-in)
@@ -42,6 +42,7 @@ Version 0.200.0. Room availability, rates and booking requests for hospitality &
 
 ## Changes
 
+- **0.201.0** (25 December 2026): Ready questions about a watch, a diamond or a piece of jewelry, and a button that shows its question was sent.
 - **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.

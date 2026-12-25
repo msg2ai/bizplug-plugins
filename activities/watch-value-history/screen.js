@@ -114,13 +114,19 @@ function render(ctx) {
     );
   }
 
+  function priced(x) { return w.r.currency + String(Math.round(x.v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " in " + said(x.d); }
+
+  /* ---- ready questions for the assistant (0.201.0), the ones on a watch's own page in the store's list ---- */
+  function questions() {
+    return ctx.asks({ kind: "watch", name: w.r.watch + ", reference " + w.r.reference, past: priced(p[0]) + ", highest " + priced(p[w.hi]) + ", latest " + priced(now) + " (" + w.r.basis + "; source: " + w.r.source + ")" });
+  }
+
   /* ---- the two people to ask: the store, and the assistant itself (0.200.0; only where the card can name it) ---- */
   function asks() {
     var name = w.r.watch + " " + w.r.reference, shop = ctx.business.name || "the store";
-    function at(x) { return w.r.currency + String(Math.round(x.v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " in " + said(x.d); }
     var chat = "Give me a full overview of the " + w.r.watch + ", reference " + w.r.reference + ": its history, its specifications, how reviewers and owners rate it, how its price has moved over the years, how it compares with similar models, and what to check when buying one. " +
       "Search the web, name the source of every rating and price, and say so when you cannot find one. " +
-      "Past prices " + shop + " shows for this model: " + at(p[0]) + ", highest " + at(p[w.hi]) + ", latest " + at(now) + " (" + w.r.basis + "; source: " + w.r.source + "). Use them, with their source. " +
+      "Past prices " + shop + " shows for this model: " + priced(p[0]) + ", highest " + priced(p[w.hi]) + ", latest " + priced(now) + " (" + w.r.basis + "; source: " + w.r.source + "). Use them, with their source. " +
       "Make clear which parts are not from " + shop + ". Do not forecast its price or give investment advice.";
     return (
       '<div class="act-buttons"><button class="act-btn primary" data-act-ui="f_about:' + h(name.replace(/;/g, ",")) + '" data-act-go="talk">' + (ctx.assistant ? "Ask the store" : "Ask about this watch") + "</button>" +
@@ -138,7 +144,7 @@ function render(ctx) {
     (spans.length > 1 ? '<div class="wv-spans" role="group" aria-label="Period">' + spans.map(function (s) { return '<button class="' + (s[0] === span ? "on" : "") + '" aria-pressed="' + (s[0] === span) + '" data-act-ui="y:' + s[0] + ';p:">' + s[1] + "</button>"; }).join("") + "</div>" : "") + "</div>" +
     since() + chart() + '<p class="act-note">Tap the chart to choose another date. ' + h(w.r.basis) + ".</p>" + events() +
     (w.r.later ? '<p class="wv-later"><b>Since then, from another source:</b> ' + h(w.r.later) + " Not drawn on the chart, because it is measured differently.</p>" : "") +
-    asks() +
+    asks() + questions() +
     '<p class="act-note">Source: ' + h(w.r.source) + ". Before inflation, servicing, insurance and selling costs. Past prices do not say what a watch will be worth, and this is not investment advice.</p>" +
     (list.length > 1 ? falls() : "")
   );

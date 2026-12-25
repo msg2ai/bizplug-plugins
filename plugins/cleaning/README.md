@@ -1,6 +1,6 @@
 # BizPlug Cleaning Services
 
-Version 0.200.0. Price a clean by home size and book for cleaning services businesses.
+Version 0.201.0. Price a clean by home size and book for cleaning services businesses.
 
 - Main function: Price a clean by home size and book
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cleaning` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.200.0. Price a clean by home size and book for cleaning services busin
 
 ## Changes
 
+- **0.201.0** (25 December 2026): Ready questions about a watch, a diamond or a piece of jewelry, and a button that shows its question was sent.
 - **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.

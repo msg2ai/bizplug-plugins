@@ -9,7 +9,7 @@ function render(ctx) {
 
   var SHAPES = ["Round", "Oval", "Cushion", "Princess", "Emerald", "Pear", "Marquise"];
   var CARATS = ["0.5", "1", "1.5", "2", "3"];
-  // Approximate face-up size in mm, length by width, at each of CARATS.
+  // Typical size in mm, length by width, at each of CARATS.
   var MM = {
     Round: [[5, 5], [6.3, 6.3], [7.3, 7.3], [8, 8], [9.3, 9.3]],
     Oval: [[6.5, 4.5], [8, 5.5], [9, 6.5], [10, 7], [11.5, 8]],
@@ -25,6 +25,8 @@ function render(ctx) {
   var FLUOR = ["None", "Faint", "Medium", "Strong", "Very Strong"];
   var STEPS = [["shape", "Shape"], ["carat", "Carat"], ["color", "Color"], ["clarity", "Clarity"], ["cut", "Cut"], ["fluor", "Fluorescence"], ["origin", "Origin"]];
 
+  var IDS = STEPS.map(function (s) { return s[0]; });
+
   function pick(list, v, d) { return list.indexOf(v) >= 0 ? v : d; }
   function specOf(r) {
     return { shape: pick(SHAPES, r.shape, "Round"), carat: Number(r.carat) || 1, color: String(r.color || "").toUpperCase(), clarity: r.clarity || "", cut: r.cut || "", fluor: r.fluorescence || "", origin: r.origin || "" };
@@ -34,7 +36,7 @@ function render(ctx) {
   /* ---- drawing ---- */
   function size(shape, ct) {
     var t = MM[shape], c = CARATS.map(Number), i = 0;
-      while (i < c.length - 1 && c[i + 1] <= ct) i++;
+    while (i < c.length - 1 && c[i + 1] <= ct) i++;
     var k = Math.pow(ct / c[i], 1 / 3);
     if (i < c.length - 1 && ct > c[i]) {
       var f = (ct - c[i]) / (c[i + 1] - c[i]);
@@ -68,7 +70,7 @@ function render(ctx) {
     var white = mix([250, 253, 255], [244, 214, 120], Math.pow(tone, 1.15) * 0.95);
     var dark = mix([44, 66, 98], [104, 76, 24], tone);
     var q = Math.max(0, CUTS.indexOf(s.cut));
-    // A better cut returns light in crisp contrast; a poorer one goes flat and grey.
+    // A better cut has crisp contrast; a poorer one goes flat and grey.
     var spread = [1, 0.84, 0.62, 0.42, 0.28][q], flat = [0.2, 0.26, 0.36, 0.48, 0.6][q];
     var glow = Math.max(0, FLUOR.indexOf(s.fluor));
     function shade(v) {
@@ -105,7 +107,7 @@ function render(ctx) {
         poly([B, M, at(e, 1)], [0.08, 0.5][i % 2]);
         poly([A, B, M], [0.55, 0.22, 0.75, 0.1][i % 4]);
       }
-      // What shows through the table: the pavilion's arrows.
+      // The pavilion's arrows, through the table.
       var table = [];
       for (i = 0; i < N; i++) table.push(at(off + (i * TAU) / N, 0.56));
       poly(table, 0.14);
@@ -118,7 +120,7 @@ function render(ctx) {
     if (!uv) out += marks(s, at);
     return out;
   }
-  // Inclusions, drawn large. The same grade always has the same marks.
+  // Inclusions, drawn large, the same for a grade every time.
   function marks(s, at) {
     var g = CLARITY.indexOf(s.clarity);
     if (g < 2) return "";
@@ -135,7 +137,7 @@ function render(ctx) {
     var say = [s.carat + " carat", s.shape, s.color && "color " + s.color, s.clarity && "clarity " + s.clarity].filter(Boolean).join(", ");
     return '<svg class="dx-gem ' + (cls || "") + '" viewBox="-112 -112 224 224" role="img" aria-label="' + h("Drawing: " + say) + '">' + gem(s, uv) + "</svg>";
   }
-  // The stone on a finger 17 mm wide, to scale.
+  // The stone to scale on a finger 17 mm wide.
   function finger(s) {
     var mm = size(s.shape, s.carat), k = 9, hgt = mm[0] * k, base = 200;
     return (
@@ -150,7 +152,7 @@ function render(ctx) {
     var mm = size(s.shape, s.carat);
     return Math.abs(mm[0] - mm[1]) < 0.05 ? mm[0].toFixed(1) + " mm across" : mm[0].toFixed(1) + " by " + mm[1].toFixed(1) + " mm";
   }
-  // A round stone from the side, with what a ray of light does in it.
+  // A round stone from the side, with a ray of light in it.
   function profile(cut) {
     var q = CUTS.indexOf(cut), depth = [74, 78, 88, 98, 52][q], leak = q >= 2;
     var ray = !leak ? "M-34 -92L-34 -30L-58 " + (depth * 0.42).toFixed(0) + "L50 " + (depth * 0.5).toFixed(0) + "L30 -30L38 -92" : q === 4 ? "M-30 -92L-30 -30L-44 20L-64 96" : "M-34 -92L-34 -30L-46 " + (depth * 0.52).toFixed(0) + "L44 " + (depth * 0.6).toFixed(0) + "L84 96";
@@ -220,12 +222,16 @@ function render(ctx) {
   function ask(r) {
     return '<button class="act-btn primary" data-act-ui="f_about:' + h(String(r.name + (r.price ? ", " + r.price : "")).replace(/;/g, ",")) + '" data-act-go="talk">Ask about this stone</button>';
   }
+  var LISTED = "Price Shape Carat Color Clarity Cut Fluorescence Origin".split(" ");
+  function facts(r) {
+    return LISTED.map(function (k) { return k + " " + (r[k.toLowerCase()] || "not given"); }).join(", ");
+  }
   function row(k, v, note) { return v ? '<div class="dx-row"><dt>' + h(k) + "</dt><dd><b>" + h(v) + "</b>" + (note ? "<span>" + h(note) + "</span>" : "") + "</dd></div>" : ""; }
   function line(r) { return [r.carat && r.carat + " ct", r.shape, r.color, r.clarity].filter(Boolean).join(" · "); }
 
   /* ---- learn ---- */
   function learn() {
-    var step = pick(STEPS.map(function (s) { return s[0]; }), ui.step, "shape"), body = "", stage = "", uv = false, cap = "";
+    var step = pick(IDS, ui.step, "shape"), body = "", stage = "", uv = false, cap = "";
     if (step === "shape") {
       stage = picture(now);
       body = chips("shape", SHAPES.map(same), now.shape, "Shape") + text(now.shape, SHTEXT[now.shape]);
@@ -237,12 +243,12 @@ function render(ctx) {
       stage = picture(now);
       var g = colorGroup(now.color);
       cap = "The tint is drawn stronger than you would see it.";
-      body = '<div class="dx-scale" role="group" aria-label="Color, D to Z">' + COLORS.map(function (c, i) { return '<button class="' + (c === now.color ? "on" : "") + '" aria-pressed="' + (c === now.color) + '" aria-label="Color ' + c + '" style="--c:' + rgb(mix([250, 253, 255], [244, 214, 120], Math.pow(i / 22, 1.15) * 0.95)) + '" data-act-ui="color:' + c + '">' + c + "</button>"; }).join("") + "</div>" + text(now.color + ": " + g[0].toLowerCase(), g[1]);
+      body = '<div class="dx-scale" role="group" aria-label="Color, D to Z">' + COLORS.map(function (c, i) { var on = c === now.color; return '<button class="' + (on ? "on" : "") + '" aria-pressed="' + on + '" aria-label="Color ' + c + '" style="--c:' + rgb(mix([250, 253, 255], [244, 214, 120], Math.pow(i / 22, 1.15) * 0.95)) + '" data-act-ui="color:' + c + '">' + c + "</button>"; }).join("") + "</div>" + text(now.color + ": " + g[0].toLowerCase(), g[1]);
     } else if (step === "clarity") {
       stage = picture(now);
       var c = clear(now.clarity);
       cap = "Marks are drawn large, as an example. Every stone's are different.";
-      body = chips("clarity", CLARITY.map(same), now.clarity, "Clarity") + text(now.clarity + ": " + c[0].toLowerCase(), c[1] + "");
+      body = chips("clarity", CLARITY.map(same), now.clarity, "Clarity") + text(now.clarity + ": " + c[0].toLowerCase(), c[1]);
     } else if (step === "cut") {
       var rd = { shape: "Round", carat: now.carat, color: now.color, clarity: now.clarity, cut: now.cut, fluor: now.fluor };
       stage = '<div class="dx-pair">' + picture(rd) + profile(now.cut) + "</div>";
@@ -258,7 +264,7 @@ function render(ctx) {
       cap = "To the eye, the two look the same.";
       body = chips("origin", [["natural", "Natural"], ["lab", "Laboratory-grown"]], ui.origin === "lab" ? "lab" : "natural", "Origin") + (ui.origin === "lab" ? text("Laboratory-grown", "Real diamond, grown in weeks. Since October 2025, GIA describes these stones as Premium or Standard instead of using its color and clarity scales for natural diamonds. Other laboratories may differ. Telling one from a natural stone takes laboratory equipment.") : text("Natural", "Formed deep in the earth, over a billion years ago for most stones. A laboratory report states the origin and the grades. If the stone is inscribed, its number should match the report."));
     }
-    var i = STEPS.map(function (s) { return s[0]; }).indexOf(step);
+    var i = IDS.indexOf(step);
     var next = STEPS[i + 1];
     var like = stones.filter(function (r) { return r.shape === now.shape; }).length;
     return (
@@ -288,12 +294,11 @@ function render(ctx) {
     return (has.length > 1 ? chips("only", [["", "All"]].concat(has.map(same)), kind, "Shape") : "") + two + '<div class="dx-grid">' + cards + "</div>";
   }
   function compare(a, b) {
-    var rows = [["Price", "price"], ["Shape", "shape"], ["Carat", "carat"], ["Color", "color"], ["Clarity", "clarity"], ["Cut", "cut"], ["Fluorescence", "fluorescence"], ["Origin", "origin"]];
     return (
       '<div class="dx-table"><table><thead><tr><td></td><th scope="col">' + picture(specOf(a)) + h(a.name) + '</th><th scope="col">' + picture(specOf(b)) + h(b.name) + "</th></tr></thead><tbody>" +
       '<tr><th scope="row">Size</th><td>' + h(dims(specOf(a))) + "</td><td>" + h(dims(specOf(b))) + "</td></tr>" +
-      rows.map(function (r) { return a[r[1]] || b[r[1]] ? '<tr class="' + (a[r[1]] !== b[r[1]] ? "diff" : "") + '"><th scope="row">' + r[0] + "</th><td>" + h(a[r[1]] || "Not listed") + "</td><td>" + h(b[r[1]] || "Not listed") + "</td></tr>" : ""; }).join("") +
-      '</tbody></table></div><p class="act-note">Sizes are typical for the shape and weight. The laboratory report has the exact measurements.</p><button class="act-link" data-act-ui="cmp:">Clear the comparison</button>'
+      LISTED.map(function (k) { var x = a[k.toLowerCase()], y = b[k.toLowerCase()]; return x || y ? '<tr class="' + (x !== y ? "diff" : "") + '"><th scope="row">' + k + "</th><td>" + h(x || "Not listed") + "</td><td>" + h(y || "Not listed") + "</td></tr>" : ""; }).join("") +
+      '</tbody></table></div><p class="act-note">Sizes are typical for the shape and weight. The laboratory report has the exact measurements.</p><button class="act-link" data-act-ui="cmp:">Clear the comparison</button>' + ctx.asks({ kind: "diamonds", name: a.name + " and " + b.name, facts: "first, " + facts(a) + "; second, " + facts(b) })
     );
   }
   function one(r) {
@@ -305,7 +310,7 @@ function render(ctx) {
       row("Shape", r.shape, "About " + dims(s)) + row("Carat", r.carat && r.carat + " ct") + row("Color", r.color, colorGroup(s.color)[0]) + row("Clarity", r.clarity, clear(s.clarity)[0]) + row("Cut", r.cut) +
       row("Fluorescence", r.fluorescence) + row("Origin", r.origin) + "</dl>" +
       (lab ? '<p class="act-note">Compare its price with other laboratory-grown stones: natural ones are priced very differently.</p>' : "") +
-      '<div class="act-buttons">' + ask(r) + (glows ? '<button class="act-btn" data-act-ui="uv:' + (uv ? "" : "1") + '">' + (uv ? "Daylight" : "Ultraviolet light") + "</button>" : "") + (/^https:/.test(r.report || "") ? '<button class="act-btn" data-href="' + h(r.report) + '">Laboratory report</button>' : "") + "</div>"
+      '<div class="act-buttons">' + ask(r) + (glows ? '<button class="act-btn" data-act-ui="uv:' + (uv ? "" : "1") + '">' + (uv ? "Daylight" : "Ultraviolet light") + "</button>" : "") + (/^https:/.test(r.report || "") ? '<button class="act-btn" data-href="' + h(r.report) + '">Laboratory report</button>' : "") + "</div>" + ctx.asks({ kind: "diamond", name: r.name, facts: facts(r) })
     );
   }
 

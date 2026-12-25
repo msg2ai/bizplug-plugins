@@ -80,6 +80,8 @@
     "serviceTaps": true,
     "askMoreHint": true,
     "assistantAsk": true,
+    "itemAsks": {},
+    "askFeedback": true,
     "askedNotes": true,
     "askPanel": true,
     "followCards": true,

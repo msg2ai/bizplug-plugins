@@ -14,7 +14,7 @@ import { LESSON_TOOL_DEFS, LESSON_TOOLS, LESSONS_OPTION } from "@/lib/lessons";
 import { RESERVATION_FORM, RESERVE_OPTION } from "@/lib/reservations";
 import { mcpHosts } from "@/lib/deploy-env";
 
-export const PLUGIN_VERSION = "0.200.0"; // versions and their notes: plugin-versions.ts
+export const PLUGIN_VERSION = "0.201.0"; // versions and their notes: plugin-versions.ts
 /** 0.91.0 (`organiserContact`): the Contact option of an event guide. */
 export const ORGANISER_CONTACT = { title: "Contact the organiser", example: "How do I contact the organiser?" };
 /** Where plugins answer in production: mcp.bizplug.ai, or dev-mcp-prod / test-mcp-prod in those environments (deploy-env.ts). */

@@ -1,6 +1,6 @@
 # BizPlug Beauty E-commerce
 
-Version 0.200.0. Shop products and place an order for beauty e-commerce businesses.
+Version 0.201.0. Shop products and place an order for beauty e-commerce businesses.
 
 - Main function: Shop products and place an order
 - MCP server URL: `https://mcp.bizplug.ai/plugin/beauty-ecommerce` (streamable HTTP, no sign-in)
@@ -33,6 +33,7 @@ Version 0.200.0. Shop products and place an order for beauty e-commerce business
 
 ## Changes
 
+- **0.201.0** (25 December 2026): Ready questions about a watch, a diamond or a piece of jewelry, and a button that shows its question was sent.
 - **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.

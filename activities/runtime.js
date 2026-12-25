@@ -359,7 +359,7 @@
     custom: function (sc, st) {
       if (!st.custom) return '<p class="act-note">This screen needs the activity\'s screen.js.</p>';
       // data-act-fresh is there only the first time a screen is drawn, so an entrance animation does not replay on every tap.
-      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, assistant: String((typeof st.assistant === "function" ? st.assistant() : st.assistant) || ""), classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; } })) + "</div>";
+      return '<div class="act-' + h(st.activity.id) + '"' + (st.fresh ? " data-act-fresh" : "") + ">" + clean(st.custom({ screen: sc.id, results: st.results, ui: st.ui, business: st.business, mode: st.mode, assistant: String((typeof st.assistant === "function" ? st.assistant() : st.assistant) || ""), classic: Boolean(st.activity.classic), h: h, fill: function (t) { return fill(t, st.results); }, icon: function (n) { return ICON[n] || ""; }, asks: function (o) { return asks(st, o); } })) + "</div>";
     },
   };
   // A form's fixed values sent with what the person typed, e.g. {"seconds": "{_card.exact}"}, filled from the results.
@@ -438,8 +438,25 @@
     var key = /youtube-nocookie\.com\//.test(at) ? "start" : /^https:\/\/player\.mux\.com\//.test(at) ? "start-time" : "t";
     return at + (at.indexOf("?") < 0 ? "?" : "&") + key + "=" + sec;
   }
+  // ctx.asks({ kind, name, facts, past }): the card's ready questions for the assistant itself about one item. The
+  // card gives them (opts.questions, by kind) with its plugin's version, and the kit adds the item, what the store lists
+  // about it and the same rules to every question. Empty where the card has none, or no name for the assistant (0.201.0).
+  function asks(st, o) {
+    var who = String((typeof st.assistant === "function" ? st.assistant() : st.assistant) || ""), list = (st.questions && st.questions(o.kind)) || [];
+    if (!who || !list.length) return "";
+    var shop = st.business.name || "the store";
+    return (
+      '<section class="act-asks"><h3>Ask ' + h(who) + " about " + ({ diamond: "this stone", diamonds: "these two" }[o.kind] || "this " + h(o.kind)) + '</h3><div class="act-asks-grid">' +
+      list.map(function (q) {
+        var text = "About " + o.name + ": " + q.question + (o.facts ? " " + shop + " lists: " + o.facts + "." : "") + (o.past && q.price ? " Past prices " + shop + " shows: " + o.past + "." : "") +
+          " Search the web, name your sources, and say so when you cannot find something. Make clear which parts are not from " + shop + ". Do not forecast prices or give investment advice.";
+        return '<button class="act-btn" data-ask-own data-ask="' + h(text) + '">' + h(q.label) + "</button>";
+      }).join("") +
+      '</div><p class="act-note">The answer comes in the chat, from what ' + h(who) + " knows and finds on the web, not from " + h(shop) + ".</p></section>"
+    );
+  }
   function mount(el, opts) {
-    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", assistant: opts.assistant || "", custom: opts.custom || null, game: opts.game || null, files: opts.files || {}, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
+    var st = { activity: opts.activity, business: opts.business || { name: "" }, mode: opts.mode || "dark", assistant: opts.assistant || "", questions: opts.questions || null, custom: opts.custom || null, game: opts.game || null, files: opts.files || {}, screen: opts.activity.start, results: {}, ui: {}, error: "", confirm: null, busy: false, seconds: "0.0" };
     var startedAt = 0;
     var pollTimer = null;
     var tick = null;

@@ -1,6 +1,6 @@
 # BizPlug Newsletters & Publications
 
-Version 0.200.0. Read, search and act on a newsletter for newsletters & publications businesses.
+Version 0.201.0. Read, search and act on a newsletter for newsletters & publications businesses.
 
 - Main function: Read, search and act on a newsletter
 - MCP server URL: `https://mcp.bizplug.ai/plugin/newsletters` (streamable HTTP, no sign-in)
@@ -42,6 +42,7 @@ Version 0.200.0. Read, search and act on a newsletter for newsletters & publicat
 
 ## Changes
 
+- **0.201.0** (25 December 2026): Ready questions about a watch, a diamond or a piece of jewelry, and a button that shows its question was sent.
 - **0.200.0** (25 December 2026): Customers can ask ChatGPT or Claude for a full overview of a watch.
 - **0.199.0** (25 December 2026): Prices in your lists show with your currency.
 - **0.198.0** (25 December 2026): The picture on an item's own page shows whole and fits the card.
