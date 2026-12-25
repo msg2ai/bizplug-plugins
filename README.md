@@ -4,7 +4,7 @@
 
 Published by **Bart Cant - msg2ai**.
 
-The standard BizPlug plugin for each of 97 industries. A plugin is an MCP (Model Context Protocol) server, hosted by BizPlug, that lets a business's customers ask questions and send orders, bookings or requests from inside ChatGPT. The business confirms every request itself. Customers pay the business directly: a Pay online button after a request opens the business's own payment page (Stripe is the official payment provider; PayPal, Square and other payment pages work too), and the money never passes through BizPlug.
+The standard BizPlug plugin for each of 98 industries. A plugin is an MCP (Model Context Protocol) server, hosted by BizPlug, that lets a business's customers ask questions and send orders, bookings or requests from inside ChatGPT. The business confirms every request itself. Customers pay the business directly: a Pay online button after a request opens the business's own payment page (Stripe is the official payment provider; PayPal, Square and other payment pages work too), and the money never passes through BizPlug.
 
 This repository holds the plugin **packages**: what each plugin is called, what its tools do, where its server lives and what data a business provides to get its own copy. It is generated from the BizPlug website's data files on every release, so please do not edit it by hand. It also holds the source files those packages are generated from (see below). The server that answers the tools and all business data are not part of this repository.
 
@@ -14,7 +14,7 @@ Everyone who builds a plugin for BizPlug starts in this repository. First decide
 
 | Your idea | What you do here |
 | --- | --- |
-| **A business** that fits one of the 97 industries below (a yoga studio is Fitness & Gyms, a vegan restaurant is Restaurants & Food Service) | Nothing here: the business signs up at https://www.bizplug.ai/portal, picks its industry and gets its own plugin |
+| **A business** that fits one of the 98 industries below (a yoga studio is Fitness & Gyms, a vegan restaurant is Restaurants & Food Service) | Nothing here: the business signs up at https://www.bizplug.ai/portal, picks its industry and gets its own plugin |
 | **A new industry**: what its customers do, or the words its plugin needs, fit none of the industries | **One JSON file**, `community/industries/<slug>.json`. No code: the file defines the plugin, and BizPlug serves it. Steps below |
 | **Your own MCP server or tool** (open source, or one you host) | A package in `community/plugins/<name>/`: see [CONTRIBUTING.md](CONTRIBUTING.md) |
 
@@ -175,7 +175,7 @@ Not on GitHub? Use the forms instead: [Propose a card theme](https://github.com/
 
 ## Version 0.194.0
 
-All 97 plugins share one version. What changed in each:
+All 98 plugins share one version. What changed in each:
 
 - **0.194.0** (24 December 2026): Lessons: learners keep their progress with their email instead of a code to write down.
 - **0.193.0** (24 December 2026): Vacation rentals: a new menu layout, Coastal Elegance, with your homes on the first screen, a page for each home and My trip.
@@ -383,7 +383,7 @@ The plugins BizPlug serves besides the industry plugins, newest first, as on htt
 | [gener8tor Charlotte Startups for Investors](plugins/gener8tor-charlotte) | Startup directory | 2026-11-15 | Find the gBETA Charlotte startups that match your investment thesis. | `https://mcp.bizplug.ai/plugin/startups/gener8tor-charlotte` |
 | [Web Summit Qatar Startups for Investors](plugins/websummit-qatar) | Startup directory | 2026-11-14 | Find Web Summit Qatar 2026 startups that match your investment thesis. | `https://mcp.bizplug.ai/plugin/startups/websummit-qatar` |
 
-## The 97 industry plugins
+## The 98 industry plugins
 
 The standard plugin of each industry, as on https://www.bizplug.ai/plugins/industries. A business gets its own copy, built from its profile.
 
@@ -419,6 +419,7 @@ The standard plugin of each industry, as on https://www.bizplug.ai/plugins/indus
 | [Florists & Flower Delivery](plugins/florists) | Bouquets for pickup or delivery | `https://mcp.bizplug.ai/plugin/florists` |
 | [Convenience & C-Stores](plugins/convenience-stores) | Reserve items for quick pickup | `https://mcp.bizplug.ai/plugin/convenience-stores` |
 | [Bicycle Shops & Repair](plugins/bicycle-shops) | Repair bookings | `https://mcp.bizplug.ai/plugin/bicycle-shops` |
+| [Jewelry & Luxury Watches](plugins/jewelry-watches) | Private viewings for diamonds, jewelry and watches | `https://mcp.bizplug.ai/plugin/jewelry-watches` |
 | [Restaurant Reservations](plugins/restaurant-reservations) | Table reservations | `https://mcp.bizplug.ai/plugin/restaurant-reservations` |
 
 ### Property & auto

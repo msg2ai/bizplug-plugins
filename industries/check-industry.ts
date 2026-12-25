@@ -1154,6 +1154,13 @@ const RULES: IndustryFileRules = {
       "about": "planning packages and flat fees, wills, trusts, powers of attorney and healthcare directives, plan reviews, probate and trust administration help, workshops and consultation requests. What does a revocable living trust package cost, and can I meet someone next week?"
     },
     {
+      "slug": "jewelry-watches",
+      "name": "Jewelry & Luxury Watches",
+      "group": "Retail & food",
+      "engine": "appt",
+      "about": "private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours. Can I see 1.5 carat oval diamonds in person this Saturday?"
+    },
+    {
       "slug": "marinas",
       "name": "Marinas & Boat Slips",
       "group": "Travel & leisure",

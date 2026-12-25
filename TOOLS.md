@@ -16,7 +16,7 @@ You can call one yourself. The **sample businesses** below answer like a real bu
 | --- | --- |
 | `order` | `beauty-ecommerce/demo-beauty-shop`, `coffee-shops/demo-cafe`, `coffee-shops/demo-coffee-house`, `convenience-stores/demo-corner-store`, `electronics/demo-electronics`, `fashion/demo-fashion`, `florists/demo-florist`, `florists/demo-flower-studio`, `food-delivery/demo-food-delivery`, `furniture/demo-furniture`, `ghost-kitchens/demo-cloud-kitchen`, `grocery/demo-grocery`, `meal-kits/demo-meal-kits`, `restaurants/demo-bistro`, `restaurants/taverna-del-lume-storto`, `retail/demo-general-store`, `retail/demo-shop`, `subscriptions/demo-box-club` |
 | `stay` | `activity-calendar/demo-sample`, `awards-ceremonies/demo-sample`, `bars-nightlife/demo-cocktail-bar`, `car-rental/demo-car-rental`, `casinos/demo-casino-resort`, `coworking/demo-coworking`, `cruise-lines/demo-cruises`, `events/demo-conference`, `events/demo-venue`, `hospitality/demo-hotel`, `hospitality/vrp-test-villaakerlyckan`, `marinas/demo-sample`, `museums/demo-museum`, `school-clubs/demo-sample`, `sports-teams/demo-sports-club`, `theme-parks/demo-theme-park`, `tour-operators/demo-nile-river-cruises`, `tour-operators/demo-riverbend-journeys`, `tour-operators/demo-tours`, `tourism-bureaus/demo-sample`, `travel/demo-travel`, `vacation-rentals/demo-beach-rentals`, `wedding-services/demo-wedding-venue` |
-| `appt` | `accounting/demo-accounting`, `agencies/demo-agency`, `automotive/demo-auto-service`, `beauty/demo-beauty-salon`, `beauty/demo-salon`, `bicycle-shops/demo-sample`, `childcare/demo-daycare`, `chiropractic/demo-chiropractic`, `consulting/demo-consulting`, `consulting/demo-media`, `cybersecurity/demo-security`, `dental/demo-dental`, `dermatology/demo-dermatology`, `dev-tools/demo-dev-tools`, `education/demo-school`, `estate-planning/demo-sample`, `financial-services/demo-financial`, `fitness/demo-gym`, `healthcare/demo-clinic`, `home-health/demo-home-health`, `hr-comms/demo-hr`, `legal/demo-law-office`, `lending/demo-mortgage`, `med-spa/demo-med-spa`, `mental-health/demo-therapy`, `online-learning/demo-orbit-academy`, `optometry/demo-optometry`, `photography/demo-photography`, `real-estate/demo-realty`, `recruiting/demo-recruiting`, `religious-orgs/demo-congregation`, `restaurant-reservations/demo-sample`, `saas/demo-software`, `senior-care/demo-senior-living`, `tutoring/demo-tutoring`, `universities/demo-university`, `veterinary/demo-vet`, `wealth/demo-wealth` |
+| `appt` | `accounting/demo-accounting`, `agencies/demo-agency`, `automotive/demo-auto-service`, `beauty/demo-beauty-salon`, `beauty/demo-salon`, `bicycle-shops/demo-sample`, `childcare/demo-daycare`, `chiropractic/demo-chiropractic`, `consulting/demo-consulting`, `consulting/demo-media`, `cybersecurity/demo-security`, `dental/demo-dental`, `dermatology/demo-dermatology`, `dev-tools/demo-dev-tools`, `education/demo-school`, `estate-planning/demo-sample`, `financial-services/demo-financial`, `fitness/demo-gym`, `healthcare/demo-clinic`, `home-health/demo-home-health`, `hr-comms/demo-hr`, `jewelry-watches/demo-sample`, `legal/demo-law-office`, `lending/demo-mortgage`, `med-spa/demo-med-spa`, `mental-health/demo-therapy`, `online-learning/demo-orbit-academy`, `optometry/demo-optometry`, `photography/demo-photography`, `real-estate/demo-realty`, `recruiting/demo-recruiting`, `religious-orgs/demo-congregation`, `restaurant-reservations/demo-sample`, `saas/demo-software`, `senior-care/demo-senior-living`, `tutoring/demo-tutoring`, `universities/demo-university`, `veterinary/demo-vet`, `wealth/demo-wealth` |
 | `quote` | `catering/demo-catering`, `cleaning/demo-cleaning`, `crypto/demo-crypto`, `dmc/demo-andes-path`, `dmc/demo-dmc`, `electricians/demo-electric`, `home-services/demo-handyman`, `hvac/demo-climate-care`, `hvac/demo-hvac`, `insurance/demo-insurance`, `landscaping/demo-landscaping`, `logistics/demo-freight`, `moving-storage/demo-movers`, `pest-control/demo-pest-control`, `plumbing/demo-plumbing`, `solar/demo-solar`, `telecom/demo-telecom` |
 | `track` | `airlines/demo-air`, `associations/demo-association`, `chambers/demo-chamber`, `government/demo-town-hall`, `newsletters/demo-sample`, `nonprofits/demo-charity`, `pharmacy/demo-pharmacy`, `political-campaigns/demo-campaign`, `property-management/demo-pm`, `property-management/demo-property-managers`, `public-transit/demo-transit`, `startup-directories/demo-startup-directory`, `startup-ecosystem-hubs/demo-sample`, `utilities/demo-utility` |
 
@@ -246,7 +246,7 @@ Read-only.
 
 ### `appt`: Find open times on a day, request an appointment, check its status.
 
-The inputs below are Healthcare & Clinics's. Every appt industry takes the same inputs under its own tool names (table at the end of this section); only the words in the descriptions change. Try it on a sample business: `https://mcp.bizplug.ai/plugin/accounting/demo-accounting`, `https://mcp.bizplug.ai/plugin/agencies/demo-agency`, `https://mcp.bizplug.ai/plugin/automotive/demo-auto-service`, `https://mcp.bizplug.ai/plugin/beauty/demo-beauty-salon`, `https://mcp.bizplug.ai/plugin/beauty/demo-salon`, `https://mcp.bizplug.ai/plugin/bicycle-shops/demo-sample`, `https://mcp.bizplug.ai/plugin/childcare/demo-daycare`, `https://mcp.bizplug.ai/plugin/chiropractic/demo-chiropractic`, `https://mcp.bizplug.ai/plugin/consulting/demo-consulting`, `https://mcp.bizplug.ai/plugin/consulting/demo-media`, `https://mcp.bizplug.ai/plugin/cybersecurity/demo-security`, `https://mcp.bizplug.ai/plugin/dental/demo-dental`, `https://mcp.bizplug.ai/plugin/dermatology/demo-dermatology`, `https://mcp.bizplug.ai/plugin/dev-tools/demo-dev-tools`, `https://mcp.bizplug.ai/plugin/education/demo-school`, `https://mcp.bizplug.ai/plugin/estate-planning/demo-sample`, `https://mcp.bizplug.ai/plugin/financial-services/demo-financial`, `https://mcp.bizplug.ai/plugin/fitness/demo-gym`, `https://mcp.bizplug.ai/plugin/healthcare/demo-clinic`, `https://mcp.bizplug.ai/plugin/home-health/demo-home-health`, `https://mcp.bizplug.ai/plugin/hr-comms/demo-hr`, `https://mcp.bizplug.ai/plugin/legal/demo-law-office`, `https://mcp.bizplug.ai/plugin/lending/demo-mortgage`, `https://mcp.bizplug.ai/plugin/med-spa/demo-med-spa`, `https://mcp.bizplug.ai/plugin/mental-health/demo-therapy`, `https://mcp.bizplug.ai/plugin/online-learning/demo-orbit-academy`, `https://mcp.bizplug.ai/plugin/optometry/demo-optometry`, `https://mcp.bizplug.ai/plugin/photography/demo-photography`, `https://mcp.bizplug.ai/plugin/real-estate/demo-realty`, `https://mcp.bizplug.ai/plugin/recruiting/demo-recruiting`, `https://mcp.bizplug.ai/plugin/religious-orgs/demo-congregation`, `https://mcp.bizplug.ai/plugin/restaurant-reservations/demo-sample`, `https://mcp.bizplug.ai/plugin/saas/demo-software`, `https://mcp.bizplug.ai/plugin/senior-care/demo-senior-living`, `https://mcp.bizplug.ai/plugin/tutoring/demo-tutoring`, `https://mcp.bizplug.ai/plugin/universities/demo-university`, `https://mcp.bizplug.ai/plugin/veterinary/demo-vet`, `https://mcp.bizplug.ai/plugin/wealth/demo-wealth`.
+The inputs below are Healthcare & Clinics's. Every appt industry takes the same inputs under its own tool names (table at the end of this section); only the words in the descriptions change. Try it on a sample business: `https://mcp.bizplug.ai/plugin/accounting/demo-accounting`, `https://mcp.bizplug.ai/plugin/agencies/demo-agency`, `https://mcp.bizplug.ai/plugin/automotive/demo-auto-service`, `https://mcp.bizplug.ai/plugin/beauty/demo-beauty-salon`, `https://mcp.bizplug.ai/plugin/beauty/demo-salon`, `https://mcp.bizplug.ai/plugin/bicycle-shops/demo-sample`, `https://mcp.bizplug.ai/plugin/childcare/demo-daycare`, `https://mcp.bizplug.ai/plugin/chiropractic/demo-chiropractic`, `https://mcp.bizplug.ai/plugin/consulting/demo-consulting`, `https://mcp.bizplug.ai/plugin/consulting/demo-media`, `https://mcp.bizplug.ai/plugin/cybersecurity/demo-security`, `https://mcp.bizplug.ai/plugin/dental/demo-dental`, `https://mcp.bizplug.ai/plugin/dermatology/demo-dermatology`, `https://mcp.bizplug.ai/plugin/dev-tools/demo-dev-tools`, `https://mcp.bizplug.ai/plugin/education/demo-school`, `https://mcp.bizplug.ai/plugin/estate-planning/demo-sample`, `https://mcp.bizplug.ai/plugin/financial-services/demo-financial`, `https://mcp.bizplug.ai/plugin/fitness/demo-gym`, `https://mcp.bizplug.ai/plugin/healthcare/demo-clinic`, `https://mcp.bizplug.ai/plugin/home-health/demo-home-health`, `https://mcp.bizplug.ai/plugin/hr-comms/demo-hr`, `https://mcp.bizplug.ai/plugin/jewelry-watches/demo-sample`, `https://mcp.bizplug.ai/plugin/legal/demo-law-office`, `https://mcp.bizplug.ai/plugin/lending/demo-mortgage`, `https://mcp.bizplug.ai/plugin/med-spa/demo-med-spa`, `https://mcp.bizplug.ai/plugin/mental-health/demo-therapy`, `https://mcp.bizplug.ai/plugin/online-learning/demo-orbit-academy`, `https://mcp.bizplug.ai/plugin/optometry/demo-optometry`, `https://mcp.bizplug.ai/plugin/photography/demo-photography`, `https://mcp.bizplug.ai/plugin/real-estate/demo-realty`, `https://mcp.bizplug.ai/plugin/recruiting/demo-recruiting`, `https://mcp.bizplug.ai/plugin/religious-orgs/demo-congregation`, `https://mcp.bizplug.ai/plugin/restaurant-reservations/demo-sample`, `https://mcp.bizplug.ai/plugin/saas/demo-software`, `https://mcp.bizplug.ai/plugin/senior-care/demo-senior-living`, `https://mcp.bizplug.ai/plugin/tutoring/demo-tutoring`, `https://mcp.bizplug.ai/plugin/universities/demo-university`, `https://mcp.bizplug.ai/plugin/veterinary/demo-vet`, `https://mcp.bizplug.ai/plugin/wealth/demo-wealth`.
 
 #### `find_appointment_slots` (look-up: Appointment times)
 
@@ -283,7 +283,7 @@ Read-only.
 | --- | --- | --- | --- |
 | `reference` | string | yes | The reference returned when the request was made, e.g. BP-7K2Q9D. |
 
-<details><summary>Tool names of the 36 appt industries</summary>
+<details><summary>Tool names of the 37 appt industries</summary>
 
 | Industry | Look-up | Request | Status |
 | --- | --- | --- | --- |
@@ -322,6 +322,7 @@ Read-only.
 | Religious Organizations | `find_event_slots` | `request_rsvp` | `get_rsvp_status` |
 | Bicycle Shops & Repair | `find_repair_slots` | `book_repair` | `get_repair_status` |
 | Estate Planning | `find_planning_consult_times` | `request_planning_consultation` | `get_planning_consult_status` |
+| Jewelry & Luxury Watches | `find_viewing_times` | `book_private_viewing` | `get_viewing_status` |
 | Restaurant Reservations | `find_table_times` | `request_table_booking` | `get_reservation_status` |
 
 </details>
@@ -923,6 +924,39 @@ Read-only. Only when the business published its workshops (workshops.csv). Indus
 | --- | --- | --- | --- |
 | `query` | string |  | Optional words to look for in the workshop names and in workshop, about. |
 | `id` | string |  | Optional: one workshop's id or exact name, to open only that one. |
+
+### `find_diamonds` (Diamonds)
+
+Read-only. Only when the business published its diamonds (diamonds.csv). Industries: Jewelry & Luxury Watches.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the diamond names and in diamond, about it. |
+| `shape` | string |  | Optional: one of the business's own shape values, to show only those. |
+| `origin` | string |  | Optional: one of the business's own origin values, to show only those. |
+| `id` | string |  | Optional: one diamond's id or exact name, to open only that one. |
+
+### `find_jewelry` (Jewelry)
+
+Read-only. Only when the business published its jewelry (jewelry.csv). Industries: Jewelry & Luxury Watches.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the piece names and in piece, stones, about it. |
+| `kind` | string |  | Optional: one of the business's own kind values, to show only those. |
+| `metal` | string |  | Optional: one of the business's own metal values, to show only those. |
+| `id` | string |  | Optional: one piece's id or exact name, to open only that one. |
+
+### `find_watches` (Watches)
+
+Read-only. Only when the business published its watches (watches.csv). Industries: Jewelry & Luxury Watches.
+
+| Input | Type | Required | What it is |
+| --- | --- | --- | --- |
+| `query` | string |  | Optional words to look for in the watch names and in watch, reference, about it. |
+| `brand` | string |  | Optional: one of the business's own brand values, to show only those. |
+| `condition` | string |  | Optional: one of the business's own condition values, to show only those. |
+| `id` | string |  | Optional: one watch's id or exact name, to open only that one. |
 
 ### `find_harbour_services` (Harbour services)
 

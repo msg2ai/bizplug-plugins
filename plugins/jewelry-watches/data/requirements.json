@@ -1,0 +1,671 @@
+{
+  "industry": "jewelry-watches",
+  "name": "Jewelry & Luxury Watches",
+  "engine": "appt",
+  "functionTitle": "Private viewings for diamonds, jewelry and watches",
+  "datasets": [
+    {
+      "id": "business",
+      "file": "business.csv",
+      "title": "Business details",
+      "why": "What the plugin says about the business and where customers can reach it.",
+      "required": true,
+      "single": true,
+      "maxRows": 1,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Business name",
+          "required": true,
+          "type": "text",
+          "example": "Maison Verane",
+          "help": "As customers know it."
+        },
+        {
+          "key": "summary",
+          "label": "Summary",
+          "required": true,
+          "type": "text",
+          "example": "Maison Verane serves customers in and around Charlotte, NC.",
+          "help": "One or two sentences, in the business's own words."
+        },
+        {
+          "key": "email",
+          "label": "Public email",
+          "required": true,
+          "type": "email",
+          "example": "hello@example.com",
+          "help": "The address customers may write to."
+        },
+        {
+          "key": "phone",
+          "label": "Public phone",
+          "required": false,
+          "type": "text",
+          "example": "+1 704 555 0100",
+          "help": "With country code."
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com",
+          "help": "Full URL."
+        },
+        {
+          "key": "tagline",
+          "label": "What you are",
+          "required": false,
+          "type": "text",
+          "example": "Jewelry & Luxury Watches in Charlotte",
+          "help": "A few words shown after your name in ChatGPT, e.g. \"Harbor Street Studio – Yoga in Charlotte\". Without it, the plugin's industry is shown."
+        },
+        {
+          "key": "logo",
+          "label": "Logo URL",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/logo.png",
+          "help": "Your own logo as an https image, square if you have one. Shown next to your plugin in the BizPlug portal, and as its icon in ChatGPT."
+        },
+        {
+          "key": "wordmark",
+          "label": "Wide logo URL",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/logo-wide.png",
+          "help": "Optional: your logo with your name, wider than it is tall, as an https PNG, JPEG or WebP image. From plugin version 0.25.0 it heads your card in ChatGPT and Claude; without it the card shows the logo above."
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "required": false,
+          "type": "text",
+          "example": "123 Main St, Charlotte, NC 28202",
+          "help": "Street address, if customers visit."
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "required": false,
+          "type": "text",
+          "example": "Charlotte",
+          "help": ""
+        },
+        {
+          "key": "region",
+          "label": "State or country",
+          "required": false,
+          "type": "text",
+          "example": "NC",
+          "help": ""
+        },
+        {
+          "key": "hours",
+          "label": "Opening hours",
+          "required": false,
+          "type": "text",
+          "example": "Mon-Fri 09:00-17:00; Sat 10:00-14:00",
+          "help": "As shown to customers."
+        },
+        {
+          "key": "currency",
+          "label": "Currency",
+          "required": false,
+          "type": "text",
+          "example": "USD",
+          "help": "ISO code for the prices in the other files."
+        },
+        {
+          "key": "notify_email",
+          "label": "Requests go to",
+          "required": false,
+          "type": "email",
+          "example": "orders@example.com",
+          "help": "The team inbox that should receive requests from ChatGPT (not shown to customers)."
+        }
+      ],
+      "collect": [
+        "Copy the name, summary, phone, email, website and address exactly as they appear on the business's website or Google Business Profile.",
+        "Write the summary in the business's own words (one or two sentences). Do not add claims the business does not make.",
+        "Ask the owner which inbox should receive requests from ChatGPT and put it in notify_email."
+      ]
+    },
+    {
+      "id": "bookable",
+      "file": "bookable.csv",
+      "title": "What can be booked (viewings)",
+      "why": "The appointment types customers can request.",
+      "required": true,
+      "maxRows": 200,
+      "columns": [
+        {
+          "key": "id",
+          "label": "Id",
+          "required": true,
+          "type": "text",
+          "example": "diamond-viewing-with-a-specialist",
+          "help": "Short, unique, lowercase with hyphens."
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "required": true,
+          "type": "text",
+          "example": "Diamond viewing with a specialist",
+          "help": ""
+        },
+        {
+          "key": "duration_min",
+          "label": "Duration (minutes)",
+          "required": false,
+          "type": "number",
+          "example": "60",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Price",
+          "required": false,
+          "type": "number",
+          "example": "",
+          "help": "Leave empty if not published."
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": ""
+        },
+        {
+          "key": "image",
+          "label": "Photo",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional: the https address of a PNG, JPEG or WebP picture of it. From plugin version 0.89.0 your card shows what can be booked as a list with these photos."
+        },
+        {
+          "key": "facts",
+          "label": "Facts",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.130.0: short facts shown as a table on its own page, as Label: value with | between them, e.g. Price: $450,000 | Bedrooms: 3 | Bathrooms: 2. The first three also show on its card in the list."
+        },
+        {
+          "key": "photos",
+          "label": "More photos",
+          "required": false,
+          "type": "text",
+          "example": "",
+          "help": "Optional, from plugin version 0.130.0: the https addresses of more photos of it, with a space between them (up to 24). They show as a gallery on its own page."
+        },
+        {
+          "key": "tour",
+          "label": "Video or virtual tour",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional, from plugin version 0.130.0: the https address of a video or virtual tour of it. From 0.134.0 it opens in a popup inside the card, where the tour’s site allows that."
+        },
+        {
+          "key": "link",
+          "label": "Its own page",
+          "required": false,
+          "type": "url",
+          "example": "",
+          "help": "Optional, from plugin version 0.130.0: the https address of its page on your website."
+        }
+      ],
+      "collect": [
+        "List each appointment, class, tour or call type from the booking page or price list, with its length and published price."
+      ],
+      "engine": true
+    },
+    {
+      "id": "hours",
+      "file": "open-hours.csv",
+      "title": "Bookable hours",
+      "why": "When appointments can be requested, per weekday.",
+      "required": true,
+      "maxRows": 7,
+      "columns": [
+        {
+          "key": "day",
+          "label": "Day",
+          "required": true,
+          "type": "day",
+          "example": "mon",
+          "help": "sun, mon, tue, wed, thu, fri or sat. Leave a day out if closed."
+        },
+        {
+          "key": "open",
+          "label": "From",
+          "required": true,
+          "type": "time",
+          "example": "09:00",
+          "help": "24-hour HH:MM."
+        },
+        {
+          "key": "close",
+          "label": "To",
+          "required": true,
+          "type": "time",
+          "example": "17:00",
+          "help": "24-hour HH:MM."
+        }
+      ],
+      "collect": [
+        "Use the hours appointments are taken, which can differ from opening hours. One row per open day."
+      ],
+      "engine": true
+    },
+    {
+      "id": "services",
+      "file": "services.csv",
+      "title": "Services list",
+      "why": "A short list of what the business offers, used in answers.",
+      "required": false,
+      "maxRows": 100,
+      "columns": [
+        {
+          "key": "service",
+          "label": "Service",
+          "required": true,
+          "type": "text",
+          "example": "Private viewings for diamonds, jewelry and watches",
+          "help": "One per row."
+        }
+      ],
+      "collect": [
+        "List the services from the website's services or about page, one per row, short names only."
+      ]
+    },
+    {
+      "id": "faqs",
+      "file": "faqs.csv",
+      "title": "Questions and answers",
+      "why": "The plugin answers customer questions only from these, so it never guesses.",
+      "required": false,
+      "maxRows": 100,
+      "columns": [
+        {
+          "key": "question",
+          "label": "Question",
+          "required": true,
+          "type": "text",
+          "example": "What are your opening hours?",
+          "help": "How a customer would ask it."
+        },
+        {
+          "key": "answer",
+          "label": "Answer",
+          "required": true,
+          "type": "text",
+          "example": "Monday to Saturday, 9am to 6pm.",
+          "help": "The business's answer, in full sentences."
+        }
+      ],
+      "collect": [
+        "Take the FAQ page of the website first, then policies (cancellation, delivery, payment, parking, accessibility).",
+        "Keep each answer factual and current. Leave out anything the owner has not confirmed."
+      ]
+    },
+    {
+      "id": "diamonds",
+      "file": "diamonds.csv",
+      "title": "Diamonds",
+      "why": "The store's loose diamonds, with shape, carat, color, clarity, cut, fluorescence, origin and the laboratory report. One row per diamond; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Diamond",
+          "required": true,
+          "type": "text",
+          "example": "1.51 ct oval, F VS1",
+          "help": ""
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "required": false,
+          "type": "text",
+          "example": "Oval",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "origin",
+          "label": "Origin",
+          "required": false,
+          "type": "text",
+          "example": "Natural",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "carat",
+          "label": "Carat",
+          "required": false,
+          "type": "number",
+          "example": "1.51",
+          "help": ""
+        },
+        {
+          "key": "color",
+          "label": "Color",
+          "required": false,
+          "type": "text",
+          "example": "F",
+          "help": ""
+        },
+        {
+          "key": "clarity",
+          "label": "Clarity",
+          "required": false,
+          "type": "text",
+          "example": "VS1",
+          "help": ""
+        },
+        {
+          "key": "cut",
+          "label": "Cut or finish",
+          "required": false,
+          "type": "text",
+          "example": "Excellent polish and symmetry",
+          "help": ""
+        },
+        {
+          "key": "fluorescence",
+          "label": "Fluorescence",
+          "required": false,
+          "type": "text",
+          "example": "Faint",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Price",
+          "required": false,
+          "type": "number",
+          "example": "14800",
+          "help": ""
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "required": false,
+          "type": "text",
+          "example": "A slender oval, 9.0 by 6.5 mm, with a laboratory report.",
+          "help": "A few sentences."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/diamonds/oval-151.jpg",
+          "help": "An https image address (PNG, JPEG or WebP)."
+        },
+        {
+          "key": "report",
+          "label": "Laboratory report",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/reports/oval-151",
+          "help": "A full https address."
+        }
+      ],
+      "collect": [
+        "List each diamond you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "jewelry",
+      "file": "jewelry.csv",
+      "title": "Jewelry",
+      "why": "Rings, necklaces, earrings and bracelets the store has, with metal, stones and price. One row per piece; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Piece",
+          "required": true,
+          "type": "text",
+          "example": "Aurelie solitaire ring",
+          "help": ""
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "required": false,
+          "type": "text",
+          "example": "Ring",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "metal",
+          "label": "Metal",
+          "required": false,
+          "type": "text",
+          "example": "Platinum",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "stones",
+          "label": "Stones",
+          "required": false,
+          "type": "text",
+          "example": "0.90 ct natural round diamond",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Price",
+          "required": false,
+          "type": "number",
+          "example": "8200",
+          "help": ""
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "required": false,
+          "type": "text",
+          "example": "A six-claw solitaire, resized free within 60 days.",
+          "help": "A few sentences."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/jewelry/aurelie.jpg",
+          "help": "An https image address (PNG, JPEG or WebP)."
+        },
+        {
+          "key": "page",
+          "label": "Product page",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/jewelry/aurelie",
+          "help": "A full https address."
+        }
+      ],
+      "collect": [
+        "List each piece you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "watches",
+      "file": "watches.csv",
+      "title": "Watches",
+      "why": "The store's new and pre-owned watches, with brand, reference, year, condition, and box and papers. One row per watch; people search them in the plugin.",
+      "required": false,
+      "maxRows": 500,
+      "columns": [
+        {
+          "key": "name",
+          "label": "Watch",
+          "required": true,
+          "type": "text",
+          "example": "Corvane Mariner 300",
+          "help": ""
+        },
+        {
+          "key": "brand",
+          "label": "Brand",
+          "required": false,
+          "type": "text",
+          "example": "Corvane",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "required": false,
+          "type": "text",
+          "example": "Pre-owned, excellent",
+          "help": "Use the same words for the same value: people filter by it."
+        },
+        {
+          "key": "reference",
+          "label": "Reference",
+          "required": false,
+          "type": "text",
+          "example": "CM-300",
+          "help": ""
+        },
+        {
+          "key": "year",
+          "label": "Year",
+          "required": false,
+          "type": "text",
+          "example": "2019",
+          "help": ""
+        },
+        {
+          "key": "set",
+          "label": "Box and papers",
+          "required": false,
+          "type": "text",
+          "example": "Box and papers",
+          "help": ""
+        },
+        {
+          "key": "price",
+          "label": "Price",
+          "required": false,
+          "type": "number",
+          "example": "9400",
+          "help": ""
+        },
+        {
+          "key": "about",
+          "label": "About it",
+          "required": false,
+          "type": "text",
+          "example": "A 41 mm steel dive watch, serviced in 2025, with a 24-month store warranty.",
+          "help": "A few sentences."
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/watches/mariner.jpg",
+          "help": "An https image address (PNG, JPEG or WebP)."
+        },
+        {
+          "key": "page",
+          "label": "Product page",
+          "required": false,
+          "type": "url",
+          "example": "https://www.example.com/watches/mariner",
+          "help": "A full https address."
+        }
+      ],
+      "collect": [
+        "List each watch you publish, one per row, with the columns above.",
+        "Only what you would publish on your own website: nothing about a person that they did not agree to share."
+      ]
+    },
+    {
+      "id": "social",
+      "file": "social.csv",
+      "title": "Social media",
+      "why": "Where to follow you, and your latest posts with their pictures, shown under Social media in the plugin. Feeds (YouTube, podcast, blog, Substack, Medium, Bluesky, Mastodon) are read automatically; for LinkedIn, Instagram, X, Facebook and TikTok you pin the posts you want shown. From plugin version 0.35.0 a YouTube video plays inside the card.",
+      "required": false,
+      "maxRows": 60,
+      "columns": [
+        {
+          "key": "kind",
+          "label": "Kind",
+          "required": true,
+          "type": "text",
+          "example": "follow",
+          "help": "\"follow\" for a profile to follow, \"feed\" for a public feed BizPlug reads (YouTube channel, podcast or blog RSS, Substack, Medium, Bluesky or Mastodon profile), \"post\" for one post you pin."
+        },
+        {
+          "key": "network",
+          "label": "Network",
+          "required": false,
+          "type": "text",
+          "example": "instagram",
+          "help": "instagram, linkedin, facebook, x, tiktok, youtube, threads, bluesky, mastodon, podcast, blog, substack, medium, pinterest or whatsapp. Left empty, it is read from the address."
+        },
+        {
+          "key": "url",
+          "label": "Address",
+          "required": true,
+          "type": "url",
+          "example": "https://www.instagram.com/yourbusiness/",
+          "help": "The profile, the feed or the post, as an https address."
+        },
+        {
+          "key": "image",
+          "label": "Picture",
+          "required": false,
+          "type": "url",
+          "example": "https://example.com/post.jpg",
+          "help": "For a pinned post: its picture, an https PNG, JPEG or WebP image."
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "required": false,
+          "type": "text",
+          "example": "What's new at Maison Verane this month.",
+          "help": "For a pinned post: its caption, or the first lines of it."
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "required": false,
+          "type": "text",
+          "example": "2026-11-20",
+          "help": "For a pinned post: YYYY-MM-DD."
+        }
+      ],
+      "collect": [
+        "Take the profiles from the links on the business's own website (header or footer).",
+        "Add a feed row for a YouTube channel, a podcast or blog RSS, a Substack, Medium, Bluesky or Mastodon profile; its latest posts appear by themselves.",
+        "Pin a few recent posts from LinkedIn, Instagram, X, Facebook or TikTok with their own picture and text: only posts the business published.",
+        "A pinned post may also be one of the business's own YouTube videos (a watch, youtu.be or Shorts address): it plays inside the card, and needs no picture."
+      ]
+    }
+  ],
+  "never": [
+    "Passwords, API keys or other secrets.",
+    "Card numbers, bank details or government ID numbers.",
+    "Customers' personal data (names, phone numbers, addresses, health or financial details).",
+    "The plugin's own rule: Never say a watch, diamond or piece of jewelry will gain or hold its value, and never call it an investment; past prices are history, not a forecast."
+  ]
+}

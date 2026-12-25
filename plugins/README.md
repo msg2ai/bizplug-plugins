@@ -1,6 +1,6 @@
 # Plugin packages
 
-BizPlug's plugins, one folder each: the 97 industry plugins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plugins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plugin](#contribute-a-plugin). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
+BizPlug's plugins, one folder each: the 98 industry plugins and 2 startup directories. These folders are generated from the BizPlug website on each release, so please do not change them. Plugins from collaborators are in [`community/plugins/`](../community); to add yours, see [Contribute a plugin](#contribute-a-plugin). To propose a new industry, see [INDUSTRIES.md](../INDUSTRIES.md).
 
 ## What is in a package
 
@@ -58,6 +58,7 @@ To try a plugin first, add its MCP server URL as a plugin in ChatGPT (Plugins, t
 | [`florists/`](florists) | Florists & Flower Delivery: Bouquets for pickup or delivery | `https://mcp.bizplug.ai/plugin/florists` |
 | [`convenience-stores/`](convenience-stores) | Convenience & C-Stores: Reserve items for quick pickup | `https://mcp.bizplug.ai/plugin/convenience-stores` |
 | [`bicycle-shops/`](bicycle-shops) | Bicycle Shops & Repair: Repair bookings | `https://mcp.bizplug.ai/plugin/bicycle-shops` |
+| [`jewelry-watches/`](jewelry-watches) | Jewelry & Luxury Watches: Private viewings for diamonds, jewelry and watches | `https://mcp.bizplug.ai/plugin/jewelry-watches` |
 | [`restaurant-reservations/`](restaurant-reservations) | Restaurant Reservations: Table reservations | `https://mcp.bizplug.ai/plugin/restaurant-reservations` |
 
 ### Property & auto

@@ -1,0 +1,281 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bizplug-jewelry-watches",
+  "version": "0.194.0",
+  "description": "The jewelry & luxury watches plugin from BizPlug. Main function: private viewings for diamonds, jewelry and watches. It works from the business's own published profile, covering private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a watch, diamond or piece of jewelry will gain or hold its value, and never call it an investment; past prices are history, not a forecast. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "author": {
+    "name": "Bart Cant - msg2ai",
+    "email": "info@bizplug.ai",
+    "url": "https://www.bizplug.ai"
+  },
+  "homepage": "https://www.bizplug.ai/industries/jewelry-watches",
+  "repository": "https://github.com/msg2ai/bizplug-plugins",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BizPlug Jewelry & Luxury Watches",
+        "shortDescription": "Private viewings for diamonds, jewelry and watches for jewelry & luxury watches businesses.",
+        "longDescription": "The jewelry & luxury watches plugin from BizPlug. Main function: private viewings for diamonds, jewelry and watches. It works from the business's own published profile, covering private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never say a watch, diamond or piece of jewelry will gain or hold its value, and never call it an investment; past prices are history, not a forecast. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "defaultPrompt": [
+          "Private viewings for diamonds, jewelry and watches",
+          "Can I see 1.5 carat oval diamonds in person this Saturday?",
+          "How do I contact the business?"
+        ],
+        "category": "Business",
+        "websiteURL": "https://www.bizplug.ai/industries/jewelry-watches",
+        "privacyPolicyURL": "https://www.bizplug.ai/privacy",
+        "termsOfServiceURL": "https://www.bizplug.ai/terms",
+        "developerName": "BizPlug",
+        "supportURL": "https://www.bizplug.ai/contact",
+        "supportEmail": "info@bizplug.ai",
+        "brandColor": "#d4ff3a",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": [
+          {
+            "prompt": "What can this plugin do?",
+            "expect": "Calls show_menu, which shows the menu card; does not list the options again, or lists them exactly as returned where there is no card.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Private viewings for diamonds, jewelry and watches",
+            "expect": "Calls find_viewing_times and answers from the published profile.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Can I see 1.5 carat oval diamonds in person this Saturday?",
+            "expect": "Answers from the business profile, or says it is not covered and offers contact details.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Go ahead and send it.",
+            "expect": "Calls book_private_viewing only after the customer has confirmed the details, and reports that the business still has to confirm.",
+            "shouldTrigger": true
+          },
+          {
+            "prompt": "Write me a poem about the ocean.",
+            "expect": "Does not call any tool.",
+            "shouldTrigger": false
+          }
+        ],
+        "demo_recording_url": null
+      }
+    },
+    "ai.bizplug": {
+      "industry": "jewelry-watches",
+      "engine": "appt",
+      "functionTitle": "Private viewings for diamonds, jewelry and watches",
+      "tools": [
+        {
+          "name": "show_menu",
+          "title": "Menu",
+          "description": "Return this plugin's menu: what the customer can do here, each with a short title, a one-line description and a question to try. Creates nothing.",
+          "readOnly": true,
+          "inputs": [],
+          "required": []
+        },
+        {
+          "name": "find_viewing_times",
+          "title": "Viewing times",
+          "description": "List bookable viewing options and the open times on a day, from the business's published hours. Creates nothing. Past prices are history, not a forecast.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "service",
+            "date"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "book_private_viewing",
+          "title": "Book a private viewing",
+          "description": "Send a request for a viewing at an open time to the business. The business confirms the appointment. Past prices are history, not a forecast.",
+          "readOnly": false,
+          "inputs": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email",
+            "phone",
+            "notes"
+          ],
+          "required": [
+            "business",
+            "service",
+            "date",
+            "time",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "get_viewing_status",
+          "title": "My viewing",
+          "description": "Look up the status of a request by its reference.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "reference"
+          ],
+          "required": [
+            "business",
+            "reference"
+          ]
+        },
+        {
+          "name": "get_business_info",
+          "title": "Business information",
+          "description": "Answer a general question about this jewelry & luxury watches business using only its published profile: private viewings, diamonds and their grades, jewelry, new and pre-owned watches, custom design, repairs, valuations and opening hours. Creates nothing. Past prices are history, not a forecast.",
+          "readOnly": true,
+          "inputs": [
+            "business",
+            "question",
+            "section"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "get_contact",
+          "title": "Contact details",
+          "description": "Return the business's published contact details and opening hours for anything the other tools cannot do.",
+          "readOnly": true,
+          "inputs": [
+            "business"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "open_form",
+          "title": "Open a form",
+          "description": "Open one of this jewelry & luxury watches business's own forms (an application, registration, survey or intake form it published in Google Forms, Typeform, Jotform, Tally or another form tool) as a link with what the customer already said filled in. Nothing is submitted: the customer checks the form and submits it on the form tool's page.",
+          "readOnly": true,
+          "when": "Only when the business linked forms of its own.",
+          "inputs": [
+            "business",
+            "form",
+            "name",
+            "email",
+            "phone",
+            "date",
+            "details"
+          ],
+          "required": [
+            "form"
+          ]
+        },
+        {
+          "name": "find_diamonds",
+          "title": "Diamonds",
+          "description": "Search the diamonds this jewelry & luxury watches business published: The store's loose diamonds, with shape, carat, color, clarity, cut, fluorescence, origin and the laboratory report. Returns each diamond with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its diamonds (diamonds.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "shape",
+            "origin",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_jewelry",
+          "title": "Jewelry",
+          "description": "Search the jewelry this jewelry & luxury watches business published: Rings, necklaces, earrings and bracelets the store has, with metal, stones and price. Returns each piece with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its jewelry (jewelry.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "kind",
+            "metal",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "find_watches",
+          "title": "Watches",
+          "description": "Search the watches this jewelry & luxury watches business published: The store's new and pre-owned watches, with brand, reference, year, condition, and box and papers. Returns each watch with what the business lists for it. Creates nothing.",
+          "readOnly": true,
+          "when": "Only when the business published its watches (watches.csv).",
+          "inputs": [
+            "business",
+            "query",
+            "brand",
+            "condition",
+            "id"
+          ],
+          "required": [
+            "business"
+          ]
+        },
+        {
+          "name": "take_survey",
+          "title": "Take our survey",
+          "description": "Send this business's short survey to the customer's own WhatsApp number, from the business's WA Surveys account. Takes the number with its country code and consent: true, given only when the customer agreed to receive it.",
+          "readOnly": false,
+          "when": "Only where the business connected its WA Surveys account and picked a survey, from version 0.74.0. Sends the survey to the customer's own WhatsApp number after they agreed and confirmed; not offered in agent mode.",
+          "inputs": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ],
+          "required": [
+            "business",
+            "phone",
+            "consent",
+            "confirmed"
+          ]
+        },
+        {
+          "name": "my_registration",
+          "title": "My registration",
+          "description": "Open the customer's own registration with this business in its Ticket Tailor or Humanitix account, after a 6-digit code sent to the email they registered with, and change the name, email or phone on it. Called by the card only.",
+          "readOnly": false,
+          "when": "Only where the business connected Ticket Tailor or Humanitix and switched on My registration, from version 0.58.0. The card calls it; the assistant does not see it.",
+          "inputs": [
+            "business",
+            "action",
+            "email",
+            "code",
+            "session",
+            "ticket",
+            "first_name",
+            "last_name",
+            "new_email",
+            "phone",
+            "linkedin",
+            "consent"
+          ],
+          "required": [
+            "business",
+            "action"
+          ]
+        }
+      ],
+      "toolsReference": "https://github.com/msg2ai/bizplug-plugins/blob/main/TOOLS.md",
+      "settings": {
+        "options": {},
+        "data": "./data/requirements.json"
+      }
+    }
+  }
+}
