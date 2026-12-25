@@ -1,0 +1,14 @@
+{
+  "id": "porcelain-noir",
+  "name": "Porcelain Noir",
+  "version": "1.0.0",
+  "description": "Porcelain and rose gold on soft black. For jewelers, bridal, couture and galleries.",
+  "author": "Bart Cant",
+  "colors": {
+    "a1": "#f3ddcc",
+    "a2": "#d6a384",
+    "ink": "#1b1b1b",
+    "bg": "#1b1b1b",
+    "glow": "rgba(243,221,204,.07)"
+  }
+}
