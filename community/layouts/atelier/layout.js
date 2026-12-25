@@ -9,7 +9,9 @@ function render(ctx) {
   const first = opts.filter((o) => o.start)[0] || opts[0];
   const book = opts.filter((o) => o.kind === "request" && o !== first)[0] || null;
   const rest = opts.filter((o) => o !== first && o !== book);
-  const seen = rest.filter((o) => o.image);
+  // What a customer can try in the card (the business's activities) comes first, right under the opening picture.
+  const shown = rest.filter((o) => o.image);
+  const seen = shown.filter((o) => o.kind === "activity").concat(shown.filter((o) => o.kind !== "activity"));
   const lines = rest.filter((o) => !o.image);
   const arrow = '<span class="' + c + 'arr" aria-hidden="true">' + ctx.icon("arrow") + "</span>";
 
