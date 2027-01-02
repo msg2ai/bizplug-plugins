@@ -34,6 +34,7 @@ export type KalshiMarket = {
   yes_ask_dollars?: string;
   last_price_dollars?: string;
   volume_fp?: string;
+  volume_24h_fp?: string;
   close_time?: string;
   settlement_ts?: string;
   status?: string;

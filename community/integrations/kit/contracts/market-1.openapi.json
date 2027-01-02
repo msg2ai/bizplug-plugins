@@ -217,12 +217,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "BizPlug-Signature",
-        "description": "Compact JWS by BizPlug (stay/1 \u00a72.2), required on every call"
+        "description": "Compact JWS by BizPlug (stay/1 §2.2), required on every call"
       }
     },
     "responses": {
       "Error": {
-        "description": "An error (stay/1 \u00a73)",
+        "description": "An error (stay/1 §3)",
         "content": {
           "application/json": {
             "schema": {
@@ -332,6 +332,11 @@
             ],
             "minimum": 0,
             "maximum": 1
+          },
+          "volume_24h": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Contracts of this answer traded in the last 24 hours. Left out when the source does not say"
           },
           "result": {
             "type": "string",

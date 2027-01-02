@@ -36,6 +36,10 @@ npm run dev                           # the adapter on 127.0.0.1:8787, for BizPl
 | Every category not in `CATEGORIES` (`src/app.ts`) | Kalshi's Social and Mentions among them, and any it adds later. |
 | Markets that close within three days | From a search only: a card would lose them at once. Their address still finds them. |
 
+"Nominee" is an election's word too, so it leaves a market out, except in an Entertainment series whose title or tags name
+an award ("Oscar nominees: Best Picture"). The other words still count there: an award category with a name among its
+answers that reads like politics or sports is left out.
+
 Politics goes with elections because Kalshi files election questions under both. The words catch some markets that are
 harmless (a question that only mentions a president): that is the side to be wrong on.
 
@@ -46,6 +50,7 @@ harmless (a question that only mentions a president): that is the side to be wro
 | A market | An event with its nested markets (`GET /events/{ticker}`); its category from its series |
 | An outcome | One of the event's markets: `yes_sub_title` the name, `title` the question |
 | `chance` | The middle of the best yes bid and ask while they are at most 10 cents apart, else the last trade, else none |
+| `volume_24h` | `volume_24h_fp` of the answer's market |
 | `shape` | One market: `yes_no`. Mutually exclusive: `range` when they are number bands, else `one_of`. Not exclusive: `levels` when they are all "above" or all "below", else `several` |
 | `url` | `https://kalshi.com/events/{ticker}`, which Kalshi sends on to the market's page |
 | `history` | Daily candlesticks, the same rule for each day's closing prices |

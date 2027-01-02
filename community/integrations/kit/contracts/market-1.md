@@ -47,8 +47,8 @@ signature, the error format, the deadlines and the limits. There are no signed o
   "status": "open",
   "closes_at": "2027-03-17T17:59:00.000Z",
   "outcomes": [
-    { "id": "EX-27MAR-HOLD", "name": "No change", "question": "Will the rate stay the same in March 2027?", "chance": 0.375 },
-    { "id": "EX-27MAR-UP", "name": "Raise by 0.25%", "question": "Will the rate go up by 0.25% in March 2027?", "chance": 0.565 }
+    { "id": "EX-27MAR-HOLD", "name": "No change", "question": "Will the rate stay the same in March 2027?", "chance": 0.375, "volume_24h": 4120 },
+    { "id": "EX-27MAR-UP", "name": "Raise by 0.25%", "question": "Will the rate go up by 0.25% in March 2027?", "chance": 0.565, "volume_24h": 9875 }
   ],
   "volume": 252880,
   "source": "Kalshi",
@@ -63,6 +63,7 @@ signature, the error format, the deadlines and the limits. There are no signed o
 | `status` | `open`, `closed` (trading ended, no result yet) or `settled`. |
 | `outcomes` | At most 30, the likeliest when the source has more; `outcomes_total` then says how many it has. Ids and market ids are 1 to 80 letters, digits, `.`, `_` or `-`. |
 | `chance` | 0 to 1, or `null`. Only `one_of` and `range` add up to about 1; market prices rarely do so exactly, and an adapter does not correct them. |
+| `volume_24h` | Optional, on an outcome: how many of its contracts were traded in the last 24 hours, in the source's own contracts. Left out when the source does not say; never worked out from something else. |
 | `result` | `yes` or `no` on an outcome, once settled; `chance` is then 1 or 0. `settled_at` is on the market. |
 | `volume` | How much was traded so far, in the source's own contracts: a thin market says less. |
 | `url` | Optional: the market's own page at the source, `https`. The listing names its host in `source_hosts`; BizPlug drops an address on any other, and links to none without that list. |

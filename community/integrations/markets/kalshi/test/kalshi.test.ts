@@ -63,6 +63,22 @@ test("a market: its shape, its answers and their chances, never a guessed figure
   assert.equal(none?.outcomes[0].chance, null);
 });
 
+test("an award's nominees are served; a party's nominee and an award market that reads like politics are not", () => {
+  const of = (s: Record<string, unknown>, title: string, names: string[]) => marketOf({ ...event("KXA-1", title, names.map((n, i) => market(`KXA-1-${i}`, n))), readAt: NOW }, series("KXA", "A", "Entertainment", s) as never);
+  const nominees = of({ title: "Oscar nominations for Best Picture", tags: ["Oscars"] }, "Oscar nominees: Best Picture", ["Tides of Change", "The Last Lighthouse"]);
+  assert.deepEqual([nominees?.category, nominees?.shape, nominees?.outcomes.length], ["entertainment", "several", 2]);
+  assert.ok(of({ title: "will nominee win golden globe", tags: ["Golden Globes"] }, "Golden Globe Winner: Best Animated Film", ["Tides of Change"]), "the series' own title says nominee");
+  assert.equal(of({ title: "Who will be the nominee", tags: [] }, "Democratic nominee?", ["A person"]), null, "no award named");
+  assert.equal(of({ title: "Film awards", tags: ["Awards"] }, "Best guest?", ["A senator"]), null, "the other words still count");
+  assert.equal(of({ title: "Oscar nominations", category: "World", categories: ["World"], tags: ["Oscars"] }, "Nominees?", ["A"]), null, "Entertainment only");
+});
+
+test("an answer says how much of it was traded in a day, only when Kalshi does", () => {
+  const m = marketOf({ ...event("KXA-1", "A?", [market("KXA-1-A", "A", { volume_24h_fp: "19999.07" }), market("KXA-1-B", "B", { volume_24h_fp: "0.00" }), market("KXA-1-C", "C")]), readAt: NOW }, series("KXA", "A", "Economics") as never)!;
+  assert.deepEqual(m.outcomes.map((o) => o.volume_24h), [19999, 0, undefined]);
+  assert.ok(!("volume_24h" in m.outcomes[2]));
+});
+
 test("a settled market says what happened and when", async () => {
   const { get } = makeApp();
   const m = (await get("/v1/markets/KXFEDDECISION-26DEC")).json.market;

@@ -10,6 +10,15 @@ what an adapter built on an older copy has to do. The version is also `KIT_VERSI
   changes in a way an existing adapter would fail; a DRAFT one may, and its entry here says so.
 - Every change to the kit adds to the newest entry, or starts a new one, in the same pull request.
 
+## 0.4.0 (2027-01-01)
+
+**Added**
+
+- `volume_24h` on an outcome of the DRAFT [`market/1`](contracts/market-1.md) (`MarketOutcome`, `src/market.ts`): how
+  much of that one answer was traded in the last 24 hours. Optional, so an adapter without it stays valid.
+
+**For your adapter:** nothing to do. A `market/1` adapter whose source gives the figure may send it.
+
 ## 0.3.1 (2026-12-18)
 
 **Fixed**

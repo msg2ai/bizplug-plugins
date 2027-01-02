@@ -30,12 +30,18 @@ export const CATEGORIES: Record<string, MarketCategory> = {
 };
 const LEFT_OUT = /\b(sports?|elections?|politics|crypto(currency|currencies)?)\b/i;
 const LEFT_OUT_WORDS =
-  /\b(super bowl|pro football|nfl|nba|wnba|mlb|nhl|ncaa\w*|fifa|uefa|ufc|pga|atp|wta|nascar|formula (1|one)|world cup|world series|stanley cup|olympics?|olympic games|grand slam|wimbledon|playoffs?|touchdowns?|heisman|elections?|elected|electoral|midterms?|primary winner|ballots?|senate|senators?|congress\w*|parliament\w*|president(ial)?|prime minister|governors?|mayors?|nominees?|impeach\w*|republicans?|democrats?|trump|bitcoin|btc|ethereum|solana|dogecoin|xrp|crypto\w*)\b/i;
+  /\b(super bowl|pro football|nfl|nba|wnba|mlb|nhl|ncaa\w*|fifa|uefa|ufc|pga|atp|wta|nascar|formula (1|one)|world cup|world series|stanley cup|olympics?|olympic games|grand slam|wimbledon|playoffs?|touchdowns?|heisman|elections?|elected|electoral|midterms?|primary winner|ballots?|senate|senators?|congress\w*|parliament\w*|president(ial)?|prime minister|governors?|mayors?|impeach\w*|republicans?|democrats?|trump|bitcoin|btc|ethereum|solana|dogecoin|xrp|crypto\w*)\b/i;
+
+/** "Nominee" is an election's word, except in the series of an award ("Oscar nominees: Best Picture"), which says so itself. */
+const NOMINEE = /\bnominees?\b/i;
+const AWARD = /\b(awards?|oscars?|emmys?|grammys?|tonys?|golden globes?|baftas?|critics choice)\b/i;
+const isAward = (s: Pick<Series, "title" | "category" | "tags">) => s.category === "Entertainment" && [s.title, ...s.tags].some((t) => AWARD.test(t));
 
 /** Why a series or an event is not served, or its category. */
 export function categoryOf(s: Pick<Series, "title" | "category" | "categories" | "tags">, ...alsoRead: string[]): MarketCategory | null {
   if ([s.category, ...s.categories, ...s.tags].some((c) => LEFT_OUT.test(c))) return null;
-  if ([s.title, ...s.tags, ...alsoRead].some((t) => LEFT_OUT_WORDS.test(t))) return null;
+  const said = [s.title, ...s.tags, ...alsoRead];
+  if (said.some((t) => LEFT_OUT_WORDS.test(t)) || (!isAward(s) && said.some((t) => NOMINEE.test(t)))) return null;
   return CATEGORIES[s.category] ?? null;
 }
 
@@ -111,7 +117,8 @@ export function marketOf(e: KalshiEvent, s: Series): Market | null {
     ...(settledAt ? { settled_at: settledAt } : {}),
     outcomes: markets.map((m): MarketOutcome => {
       const result = resultOf(m);
-      return { id: m.ticker, name: shape === "yes_no" ? "Yes" : plain(m.yes_sub_title, 80) || m.ticker, question: plain(m.title, 240) || plain(e.title, 200), chance: chanceOf(m), ...(result ? { result } : {}) };
+      const today = num(m.volume_24h_fp);
+      return { id: m.ticker, name: shape === "yes_no" ? "Yes" : plain(m.yes_sub_title, 80) || m.ticker, question: plain(m.title, 240) || plain(e.title, 200), chance: chanceOf(m), ...(today >= 0 ? { volume_24h: Math.round(today) } : {}), ...(result ? { result } : {}) };
     }),
     ...(markets.length < e.markets.length ? { outcomes_total: e.markets.length } : {}),
     volume: Math.round(e.markets.reduce((n, m) => n + (num(m.volume_fp) || 0), 0)),
