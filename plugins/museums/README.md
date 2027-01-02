@@ -1,6 +1,6 @@
 # BizPlug Museums & Galleries
 
-Version 0.211.0. Timed tickets and exhibitions for museums & galleries businesses.
+Version 0.212.0. Timed tickets and exhibitions for museums & galleries businesses.
 
 - Main function: Timed tickets and exhibitions
 - MCP server URL: `https://mcp.bizplug.ai/plugin/museums` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Landscaping & Lawn
 
-Version 0.211.0. Estimate lawn and landscape work for landscaping & lawn businesses.
+Version 0.212.0. Estimate lawn and landscape work for landscaping & lawn businesses.
 
 - Main function: Estimate lawn and landscape work
 - MCP server URL: `https://mcp.bizplug.ai/plugin/landscaping` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Ghost & Cloud Kitchens
 
-Version 0.211.0. Order from a cloud-kitchen brand for ghost & cloud kitchens businesses.
+Version 0.212.0. Order from a cloud-kitchen brand for ghost & cloud kitchens businesses.
 
 - Main function: Order from a cloud-kitchen brand
 - MCP server URL: `https://mcp.bizplug.ai/plugin/ghost-kitchens` (streamable HTTP, no sign-in)

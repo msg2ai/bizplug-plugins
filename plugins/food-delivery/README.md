@@ -1,6 +1,6 @@
 # BizPlug Food Delivery
 
-Version 0.211.0. Delivery orders for food delivery businesses.
+Version 0.212.0. Delivery orders for food delivery businesses.
 
 - Main function: Delivery orders
 - MCP server URL: `https://mcp.bizplug.ai/plugin/food-delivery` (streamable HTTP, no sign-in)

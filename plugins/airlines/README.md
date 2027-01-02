@@ -1,6 +1,6 @@
 # BizPlug Airlines
 
-Version 0.211.0. Flight status and support requests for airlines businesses.
+Version 0.212.0. Flight status and support requests for airlines businesses.
 
 - Main function: Flight status and support requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/airlines` (streamable HTTP, no sign-in)

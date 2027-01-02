@@ -1,6 +1,6 @@
 # BizPlug School Clubs
 
-Version 0.211.0. Find a club and see what is on for school clubs businesses.
+Version 0.212.0. Find a club and see what is on for school clubs businesses.
 
 - Main function: Find a club and see what is on
 - MCP server URL: `https://mcp.bizplug.ai/plugin/school-clubs` (streamable HTTP, no sign-in)

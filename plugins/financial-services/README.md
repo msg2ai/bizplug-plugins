@@ -1,6 +1,6 @@
 # BizPlug Financial Services & Banking
 
-Version 0.211.0. Book a banker or advisor meeting for financial services & banking businesses.
+Version 0.212.0. Book a banker or advisor meeting for financial services & banking businesses.
 
 - Main function: Book a banker or advisor meeting
 - MCP server URL: `https://mcp.bizplug.ai/plugin/financial-services` (streamable HTTP, no sign-in)

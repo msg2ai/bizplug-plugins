@@ -1,6 +1,6 @@
 # BizPlug Automotive & Dealerships
 
-Version 0.211.0. Book service and test drives for automotive & dealerships businesses.
+Version 0.212.0. Book service and test drives for automotive & dealerships businesses.
 
 - Main function: Book service and test drives
 - MCP server URL: `https://mcp.bizplug.ai/plugin/automotive` (streamable HTTP, no sign-in)

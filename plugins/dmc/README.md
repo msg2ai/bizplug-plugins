@@ -1,6 +1,6 @@
 # BizPlug Destination Management Companies
 
-Version 0.211.0. Tailor-made packages with a price breakdown, and proposals day by day for destination management companies businesses.
+Version 0.212.0. Tailor-made packages with a price breakdown, and proposals day by day for destination management companies businesses.
 
 - Main function: Tailor-made packages with a price breakdown, and proposals day by day
 - MCP server URL: `https://mcp.bizplug.ai/plugin/dmc` (streamable HTTP, no sign-in)

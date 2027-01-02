@@ -1,6 +1,6 @@
 # BizPlug Telecom & ISPs
 
-Version 0.211.0. Compare plans and request service for telecom & isps businesses.
+Version 0.212.0. Compare plans and request service for telecom & isps businesses.
 
 - Main function: Compare plans and request service
 - MCP server URL: `https://mcp.bizplug.ai/plugin/telecom` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Florists & Flower Delivery
 
-Version 0.211.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
+Version 0.212.0. Bouquets for pickup or delivery for florists & flower delivery businesses.
 
 - Main function: Bouquets for pickup or delivery
 - MCP server URL: `https://mcp.bizplug.ai/plugin/florists` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Public Transit & Mobility
 
-Version 0.211.0. Service alerts and issue reports for public transit & mobility businesses.
+Version 0.212.0. Service alerts and issue reports for public transit & mobility businesses.
 
 - Main function: Service alerts and issue reports
 - MCP server URL: `https://mcp.bizplug.ai/plugin/public-transit` (streamable HTTP, no sign-in)

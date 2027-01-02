@@ -1,6 +1,6 @@
 # BizPlug Electronics & Gadgets
 
-Version 0.211.0. Check stock and reserve a gadget for electronics & gadgets businesses.
+Version 0.212.0. Check stock and reserve a gadget for electronics & gadgets businesses.
 
 - Main function: Check stock and reserve a gadget
 - MCP server URL: `https://mcp.bizplug.ai/plugin/electronics` (streamable HTTP, no sign-in)

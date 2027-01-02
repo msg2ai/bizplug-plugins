@@ -1,6 +1,6 @@
 # BizPlug Marketing Agencies
 
-Version 0.211.0. Book a strategy call for marketing agencies businesses.
+Version 0.212.0. Book a strategy call for marketing agencies businesses.
 
 - Main function: Book a strategy call
 - MCP server URL: `https://mcp.bizplug.ai/plugin/agencies` (streamable HTTP, no sign-in)

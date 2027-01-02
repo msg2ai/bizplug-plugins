@@ -1,6 +1,6 @@
 # BizPlug Marinas & Boat Slips
 
-Version 0.211.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
+Version 0.212.0. Visitor berths by the night and harbour services for marinas & boat slips businesses.
 
 - Main function: Visitor berths by the night and harbour services
 - MCP server URL: `https://mcp.bizplug.ai/plugin/marinas` (streamable HTTP, no sign-in)

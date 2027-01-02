@@ -1,6 +1,6 @@
 # BizPlug Lending & Mortgages
 
-Version 0.211.0. Book a loan or mortgage consultation for lending & mortgages businesses.
+Version 0.212.0. Book a loan or mortgage consultation for lending & mortgages businesses.
 
 - Main function: Book a loan or mortgage consultation
 - MCP server URL: `https://mcp.bizplug.ai/plugin/lending` (streamable HTTP, no sign-in)

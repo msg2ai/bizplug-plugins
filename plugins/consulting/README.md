@@ -1,6 +1,6 @@
 # BizPlug Consulting & Professional Services
 
-Version 0.211.0. Book a discovery call for consulting & professional services businesses.
+Version 0.212.0. Book a discovery call for consulting & professional services businesses.
 
 - Main function: Book a discovery call
 - MCP server URL: `https://mcp.bizplug.ai/plugin/consulting` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Activity Calendar
 
-Version 0.211.0. Activities by date, with places per person for activity calendar businesses.
+Version 0.212.0. Activities by date, with places per person for activity calendar businesses.
 
 - Main function: Activities by date, with places per person
 - MCP server URL: `https://mcp.bizplug.ai/plugin/activity-calendar` (streamable HTTP, no sign-in)

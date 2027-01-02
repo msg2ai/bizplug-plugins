@@ -1,6 +1,6 @@
 # BizPlug Hospitality & Hotels
 
-Version 0.211.0. Room availability, rates and booking requests for hospitality & hotels businesses.
+Version 0.212.0. Room availability, rates and booking requests for hospitality & hotels businesses.
 
 - Main function: Room availability, rates and booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hospitality` (streamable HTTP, no sign-in)

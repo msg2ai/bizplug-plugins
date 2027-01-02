@@ -1,6 +1,6 @@
 # BizPlug Electricians
 
-Version 0.211.0. Estimate and book an electrician for electricians businesses.
+Version 0.212.0. Estimate and book an electrician for electricians businesses.
 
 - Main function: Estimate and book an electrician
 - MCP server URL: `https://mcp.bizplug.ai/plugin/electricians` (streamable HTTP, no sign-in)

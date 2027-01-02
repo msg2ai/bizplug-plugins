@@ -1,6 +1,6 @@
 # BizPlug Home Health & Hospice
 
-Version 0.211.0. Request a care assessment for home health & hospice businesses.
+Version 0.212.0. Request a care assessment for home health & hospice businesses.
 
 - Main function: Request a care assessment
 - MCP server URL: `https://mcp.bizplug.ai/plugin/home-health` (streamable HTTP, no sign-in)

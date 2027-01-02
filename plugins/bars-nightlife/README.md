@@ -1,6 +1,6 @@
 # BizPlug Bars & Nightlife
 
-Version 0.211.0. Table and guest-list requests for bars & nightlife businesses.
+Version 0.212.0. Table and guest-list requests for bars & nightlife businesses.
 
 - Main function: Table and guest-list requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/bars-nightlife` (streamable HTTP, no sign-in)

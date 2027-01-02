@@ -1,6 +1,6 @@
 # BizPlug Tourism Bureaus & Destinations
 
-Version 0.211.0. Places to stay and things to do, with booking requests for tourism bureaus & destinations businesses.
+Version 0.212.0. Places to stay and things to do, with booking requests for tourism bureaus & destinations businesses.
 
 - Main function: Places to stay and things to do, with booking requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tourism-bureaus` (streamable HTTP, no sign-in)

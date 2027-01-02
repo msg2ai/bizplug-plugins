@@ -1,6 +1,6 @@
 # BizPlug Subscription Boxes
 
-Version 0.211.0. Choose a box and start a subscription request for subscription boxes businesses.
+Version 0.212.0. Choose a box and start a subscription request for subscription boxes businesses.
 
 - Main function: Choose a box and start a subscription request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/subscriptions` (streamable HTTP, no sign-in)

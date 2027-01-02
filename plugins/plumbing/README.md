@@ -1,6 +1,6 @@
 # BizPlug Plumbing
 
-Version 0.211.0. Estimate and book a plumber for plumbing businesses.
+Version 0.212.0. Estimate and book a plumber for plumbing businesses.
 
 - Main function: Estimate and book a plumber
 - MCP server URL: `https://mcp.bizplug.ai/plugin/plumbing` (streamable HTTP, no sign-in)

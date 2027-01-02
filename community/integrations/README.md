@@ -20,7 +20,7 @@ The demo runs the adapter with a stand-in for its booking system and plays BizPl
 | [kit/GUIDE.md](kit/GUIDE.md) | How to build an adapter for another booking system, from one command to its listing. |
 | [kit/CHANGELOG.md](kit/CHANGELOG.md), [kit/COMPATIBILITY.md](kit/COMPATIBILITY.md) | The kit's version and what changed in it; which plugin version calls which contract. |
 | [mcp-servers/](mcp-servers/README.md) | For a business system that is reached by an MCP server instead of a REST API (a support desk, a CRM, a parcel tracker), whatever the industry: the rules for such an adapter and the MCP servers worth one. One adapter is in it, not listed: [mcp-servers/shopify-storefront/](mcp-servers/shopify-storefront/README.md), over a Shopify store's own MCP endpoint (`order/1`, a checkout link), which ran against Shopify's demo store. |
-| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [vacation-rentals/direct-api/](vacation-rentals/direct-api/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [restaurants/square/](restaurants/square/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [associations/google-sheets-members/](associations/google-sheets-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
+| [vacation-rentals/guesty/](vacation-rentals/guesty/README.md), [vacation-rentals/hospitable/](vacation-rentals/hospitable/README.md), [vacation-rentals/lodgify/](vacation-rentals/lodgify/README.md), [vacation-rentals/smoobu/](vacation-rentals/smoobu/README.md), [vacation-rentals/beds24/](vacation-rentals/beds24/README.md), [vacation-rentals/hostaway/](vacation-rentals/hostaway/README.md), [hospitality/cloudbeds/](hospitality/cloudbeds/README.md), [hospitality/channex/](hospitality/channex/README.md), [vacation-rentals/ownerrez/](vacation-rentals/ownerrez/README.md), [vacation-rentals/direct-api/](vacation-rentals/direct-api/README.md), [restaurants/tilby/](restaurants/tilby/README.md), [restaurants/resos/](restaurants/resos/README.md), [restaurants/foodics/](restaurants/foodics/README.md), [restaurants/loyverse/](restaurants/loyverse/README.md), [restaurants/clover/](restaurants/clover/README.md), [restaurants/lightspeed-restaurant/](restaurants/lightspeed-restaurant/README.md), [retail/shopify/](retail/shopify/README.md), [retail/woocommerce/](retail/woocommerce/README.md), [retail/bigcommerce/](retail/bigcommerce/README.md), [retail/odoo/](retail/odoo/README.md), [appointments/calcom/](appointments/calcom/README.md), [appointments/acuity/](appointments/acuity/README.md), [appointments/calendly/](appointments/calendly/README.md), [appointments/simplybook/](appointments/simplybook/README.md), [appointments/zoho-bookings/](appointments/zoho-bookings/README.md), [wellness/mindbody/](wellness/mindbody/README.md), [appointments/hubspot-meetings/](appointments/hubspot-meetings/README.md), [wellness/zenoti/](wellness/zenoti/README.md), [wellness/boulevard/](wellness/boulevard/README.md), [wellness/vagaro/](wellness/vagaro/README.md), [dental/nexhealth/](dental/nexhealth/README.md), [dental/opendental/](dental/opendental/README.md), [dental/dentally/](dental/dentally/README.md), [home-services/jobber/](home-services/jobber/README.md), [home-services/servicem8/](home-services/servicem8/README.md), [tours-activities/bokun/](tours-activities/bokun/README.md), [tours-activities/rezdy/](tours-activities/rezdy/README.md), [rentals/booqable/](rentals/booqable/README.md), [rentals/checkfront/](rentals/checkfront/README.md), [associations/wildapricot/](associations/wildapricot/README.md), [associations/airtable-members/](associations/airtable-members/README.md), [startup-ecosystem/luma/](startup-ecosystem/luma/README.md), [associations/glueup/](associations/glueup/README.md) | One adapter each. `npm run dev` runs it against the real booking system on your machine, `npm run play` plays BizPlug's part, and `npm test` needs no network. |
 | [server.mts](server.mts), [Dockerfile](Dockerfile) | All of them in one process, or one container image: one port, one pair of keys, one store between them. |
 
 **No database per adapter.** A connection is not stored: it travels, sealed, inside the connection token BizPlug holds, and only the adapter can open it. A quote travels in its signed offer and a booking in its id. The little that must be remembered (a signature already used, a booking system's renewed access token) goes to one key-value store that serves every adapter: memory, a file, Redis or MongoDB ([the store](kit/README.md#the-store)).
@@ -63,7 +63,7 @@ Where a plugin connects the contract, the first steps are the same for every ada
 
 1. In the BizPlug portal, add a plugin of the kind the contract is for and publish it to test.
 2. Open the plugin under **My plugins**, open **Integrations**, and under the heading named above open **Partner integrations**.
-3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plugin server stores that token and cannot open it. Where you sign in at your own system instead (Hospitable, Jobber, Lightspeed Restaurant, Square), the adapter keeps the access it was given there, sealed, until you disconnect (Hospitable's no longer than 100 days after it was last renewed).
+3. Pick the integration and connect it, as described for each adapter below. BizPlug sends what you enter once, signed, to the adapter. A key you enter is kept readable by neither side: the adapter seals it inside the connection token it answers and keeps no copy, and BizPlug's plugin server stores that token and cannot open it. Where you sign in at your own system instead (Hospitable, Jobber, Lightspeed Restaurant), the adapter keeps the access it was given there, sealed, until you disconnect (Hospitable's no longer than 100 days after it was last renewed).
 4. Press **Check the connection**. Then choose how customers book or order, where the integration offers more than one way.
 5. Ask the plugin on test what a customer would ask (below, per contract), and check the answer against your own system before you request production.
 
@@ -524,37 +524,6 @@ Not listed yet: it cannot be connected in the portal. Code and details: [restaur
 - Pickup only: no delivery, combos, table orders, discounts or tips, and no payment in BizPlug. At most 10 locations and 500 items per menu.
 - No price is quoted while the location is not ready for online orders, or where tax is added at the till (North American menus, usually).
 - An order cannot be withdrawn through the plugin: the customer calls the restaurant. Its state comes only from Lightspeed's notifications; if none comes, it stays requested.
-
-#### Square
-
-Not listed yet: it cannot be connected in the portal. Code and details: [restaurants/square/](restaurants/square/README.md).
-
-**You need**
-
-- A Square account in the United States, Canada, the United Kingdom, Ireland, France, Spain, Australia or Japan that can take card payments.
-- Your menu in Square: items with a fixed price that customers pick up.
-- Opening hours for the location, in your Square Dashboard. Without them you type your pickup hours when you connect.
-
-**In Square**
-
-1. Nothing beforehand: you sign in at Square when you connect. The adapter's operator needs an application of its own at Square, which is one reason it is not listed yet.
-
-**In the BizPlug portal**
-
-1. Press **Connect**, sign in at Square and press **Allow**. The adapter asks to read your locations, menu and stock, and to make and read orders and their payments.
-2. With several locations, choose the one this plugin is for.
-3. The page you come to shows your menu and prices as customers will see them. Take the tick off what does not belong there, check the pickup hours and give the minutes an order takes (15, unless you change it). Two boxes are yours to tick: things marked as alcoholic, and tips.
-4. Press **Connect** at the end of that page. If you typed pickup hours of your own, it shows them once more the way they were read: press **Connect** again when they are right. You are back in BizPlug.
-
-**How customers order:** The customer gets the exact total Square itself works out, with your taxes and automatic discounts, pays it on Square's own payment page, and follows the order on a page with a four-character code. The order reaches you in Square once it is paid, for pickup, under the customer's name; its note begins with the same code.
-
-**Good to know**
-
-- Not listed yet: nothing is deployed. The adapter has been run from start to finish on Square's own sandbox, with play money, but not with a real shop.
-- Customers pay when they order. Square does not support an order that comes in unpaid by its API and is paid at your till.
-- Pickup only, during your hours: no delivery, no eating in, no coupons and no loyalty points. Gift cards are not sold.
-- An order nobody pays for never reaches you. Its payment page is closed within 25 minutes of the price; for a chosen time, when you would have to start on it, and after a day at the latest.
-- Once an order is paid, only you can cancel it and give the money back, in Square.
 
 #### Shopify
 
@@ -1418,36 +1387,6 @@ Listed: it can be connected in the portal. Code and details: [associations/airta
 - Without a Levels table there are no membership applications (enquiries still); without a Requests table no requests are taken.
 - No events and no payment of dues. Renaming a field in Airtable breaks the connection until you connect again or name it in your field names.
 - The adapter is a DRAFT and has not been run against a real Airtable base yet: every test runs against a stand-in built from Airtable's Web API documentation. Whether a missing select option is added for an editor's token is to verify.
-
-#### Google Sheets
-
-Not listed yet: it cannot be connected in the portal. Code and details: [associations/google-sheets-members/](associations/google-sheets-members/README.md).
-
-**You need**
-
-- A Google account that can edit the spreadsheet your members are in, with a member number, an email, and a status or a renewal date for each member. Or no spreadsheet at all: you can have a ready-made one.
-- For a directory: a column with the name to show, and a checkbox for the members who agreed to be listed. The checkbox can be added for you.
-
-**In Google**
-
-1. Nothing to copy: you sign in to Google when you connect, and pick the spreadsheet there. BizPlug can open that one file and nothing else in your Drive.
-
-**In the BizPlug portal**
-
-1. Open the plugin, **Integrations**, the Google Sheets integration, and press **Connect**. There are no fields to fill in the portal.
-2. On the adapter's own page, press **Pick my spreadsheet**, or have a ready-made one made. Sign in to Google and choose the file.
-3. The page shows your columns and who will see what: anyone, only a member who asks, or nobody. It names what to put right, with row numbers, and adds what is missing if you like: a directory checkbox, a Levels, an Events or a Requests tab.
-4. Say what your own status words mean, if it asks. Name, website and the currency of your dues are optional.
-5. Press **Connect**.
-
-**How requests arrive:** An application, an enquiry or a request for a seat becomes a new row in your Requests tab. You change its Status as you work, and the person can ask where it stands or withdraw it.
-
-**Good to know**
-
-- Go on working in the spreadsheet as you do now: sort it, move columns, rename a tab. Changes show within five minutes.
-- A look-up needs the member number and the email on record, and answers only status, level and renewal date. Columns that are not used are never read.
-- A spreadsheet in the trash is not used: take it out again and it goes on as before.
-- The adapter is a DRAFT. It has run against a real Google account with made-up members; BizPlug does not run it yet.
 
 #### Luma
 

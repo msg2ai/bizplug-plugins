@@ -1,6 +1,6 @@
 # BizPlug Car Rental
 
-Version 0.211.0. Vehicle availability and rental price for car rental businesses.
+Version 0.212.0. Vehicle availability and rental price for car rental businesses.
 
 - Main function: Vehicle availability and rental price
 - MCP server URL: `https://mcp.bizplug.ai/plugin/car-rental` (streamable HTTP, no sign-in)

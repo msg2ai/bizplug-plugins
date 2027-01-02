@@ -1,6 +1,6 @@
 # BizPlug Fitness & Gyms
 
-Version 0.211.0. Book classes, trials and tours for fitness & gyms businesses.
+Version 0.212.0. Book classes, trials and tours for fitness & gyms businesses.
 
 - Main function: Book classes, trials and tours
 - MCP server URL: `https://mcp.bizplug.ai/plugin/fitness` (streamable HTTP, no sign-in)

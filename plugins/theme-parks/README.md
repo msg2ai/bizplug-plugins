@@ -1,6 +1,6 @@
 # BizPlug Theme Parks & Attractions
 
-Version 0.211.0. Ticket availability for a visit date for theme parks & attractions businesses.
+Version 0.212.0. Ticket availability for a visit date for theme parks & attractions businesses.
 
 - Main function: Ticket availability for a visit date
 - MCP server URL: `https://mcp.bizplug.ai/plugin/theme-parks` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Startup Directories
 
-Version 0.211.0. Startup lists for investors, ranked against a thesis for startup directories businesses.
+Version 0.212.0. Startup lists for investors, ranked against a thesis for startup directories businesses.
 
 - Main function: Startup lists for investors, ranked against a thesis
 - MCP server URL: `https://mcp.bizplug.ai/plugin/startup-directories` (streamable HTTP, no sign-in)

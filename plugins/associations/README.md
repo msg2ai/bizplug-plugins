@@ -1,6 +1,6 @@
 # BizPlug Membership Associations
 
-Version 0.211.0. Membership applications and renewals for membership associations businesses.
+Version 0.212.0. Membership applications and renewals for membership associations businesses.
 
 - Main function: Membership applications and renewals
 - MCP server URL: `https://mcp.bizplug.ai/plugin/associations` (streamable HTTP, no sign-in)

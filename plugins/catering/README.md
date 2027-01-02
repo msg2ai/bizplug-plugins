@@ -1,6 +1,6 @@
 # BizPlug Catering & Events
 
-Version 0.211.0. Catering price by headcount for catering & events businesses.
+Version 0.212.0. Catering price by headcount for catering & events businesses.
 
 - Main function: Catering price by headcount
 - MCP server URL: `https://mcp.bizplug.ai/plugin/catering` (streamable HTTP, no sign-in)

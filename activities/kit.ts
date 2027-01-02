@@ -21,7 +21,7 @@
  * address does the work) or, here, a replay of sample.json's `job`.
  */
 import { randomBytes } from "node:crypto";
-import { marketsAnswer, shownMarket, standingMoves, trendOutcome, type SourceMarket } from "./market";
+import { marketsAnswer, shownMarket, standingMoves, trendOutcome, type OwnEntry, type SourceMarket } from "./market";
 import { readHomePage } from "./page-reader";
 
 export type Column = { key: string; label: string; type?: "text" | "longtext" | "number" | "date" | "url" | "choice"; required?: boolean; example?: string; options?: string[] };
@@ -108,8 +108,8 @@ export type Sample = {
   tallies?: Record<string, number[]>;
   /** What a job returns here, and how long it pretends to take. */
   job?: { ms?: number; result: unknown; fail?: string };
-  /** What the market capability's source answers here: the markets by their id, and one answer's chances, a day apart up to today. */
-  markets?: { list: SourceMarket[]; history?: Record<string, number[]> };
+  /** What the market capability's source answers here: the markets by their id, one answer's chances, a day apart up to today, and the entries of the list a row names. */
+  markets?: { list: SourceMarket[]; history?: Record<string, number[]>; own?: OwnEntry[] };
   /** The tool calls, in order, a customer would make: the checker runs them and the pictures are drawn from them. */
   walk: [tool: string, args: Record<string, unknown>][];
 };
@@ -329,7 +329,7 @@ export class Kit {
             const days = (id && this.sample.markets?.history?.[id]) || [];
             return days.map((chance, i) => ({ at: new Date(Date.now() - (days.length - 1 - i) * 86_400_000).toISOString(), chance }));
           };
-          return shownMarket(row, m, points(of), Date.now(), m ? Object.fromEntries(standingMoves(row, m).map((id) => [id, points(id)])) : {});
+          return shownMarket(row, m, points(of), Date.now(), m ? Object.fromEntries(standingMoves(row, m).map((id) => [id, points(id)])) : {}, this.sample.markets?.own ?? []);
         });
         return marketsAnswer(shown, this.sample.business.name);
       }

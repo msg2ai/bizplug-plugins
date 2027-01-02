@@ -1,6 +1,6 @@
 # BizPlug HR & Internal Comms
 
-Version 0.211.0. Book a platform demo for hr & internal comms businesses.
+Version 0.212.0. Book a platform demo for hr & internal comms businesses.
 
 - Main function: Book a platform demo
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hr-comms` (streamable HTTP, no sign-in)

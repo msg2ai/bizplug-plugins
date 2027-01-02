@@ -1,6 +1,6 @@
 # BizPlug Cruise Lines
 
-Version 0.211.0. Sailing availability and cabin pricing for cruise lines businesses.
+Version 0.212.0. Sailing availability and cabin pricing for cruise lines businesses.
 
 - Main function: Sailing availability and cabin pricing
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cruise-lines` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Beauty & Salons
 
-Version 0.211.0. Book salon services with a stylist for beauty & salons businesses.
+Version 0.212.0. Book salon services with a stylist for beauty & salons businesses.
 
 - Main function: Book salon services with a stylist
 - MCP server URL: `https://mcp.bizplug.ai/plugin/beauty` (streamable HTTP, no sign-in)

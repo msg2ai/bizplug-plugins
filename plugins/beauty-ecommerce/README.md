@@ -1,6 +1,6 @@
 # BizPlug Beauty E-commerce
 
-Version 0.211.0. Shop products and place an order for beauty e-commerce businesses.
+Version 0.212.0. Shop products and place an order for beauty e-commerce businesses.
 
 - Main function: Shop products and place an order
 - MCP server URL: `https://mcp.bizplug.ai/plugin/beauty-ecommerce` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Tutoring & Test Prep
 
-Version 0.211.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
+Version 0.212.0. Book tutoring sessions and prep trials for tutoring & test prep businesses.
 
 - Main function: Book tutoring sessions and prep trials
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tutoring` (streamable HTTP, no sign-in)

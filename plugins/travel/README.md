@@ -1,6 +1,6 @@
 # BizPlug Travel & Tourism
 
-Version 0.211.0. Tour and trip availability with price per traveller for travel & tourism businesses.
+Version 0.212.0. Tour and trip availability with price per traveller for travel & tourism businesses.
 
 - Main function: Tour and trip availability with price per traveller
 - MCP server URL: `https://mcp.bizplug.ai/plugin/travel` (streamable HTTP, no sign-in)

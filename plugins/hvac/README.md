@@ -1,6 +1,6 @@
 # BizPlug HVAC & Heating/Cooling
 
-Version 0.211.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
+Version 0.212.0. Instant estimate and service visit request for hvac & heating/cooling businesses.
 
 - Main function: Instant estimate and service visit request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/hvac` (streamable HTTP, no sign-in)

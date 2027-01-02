@@ -1,6 +1,6 @@
 # BizPlug Newsletters & Publications
 
-Version 0.211.0. Read, search and act on a newsletter for newsletters & publications businesses.
+Version 0.212.0. Read, search and act on a newsletter for newsletters & publications businesses.
 
 - Main function: Read, search and act on a newsletter
 - MCP server URL: `https://mcp.bizplug.ai/plugin/newsletters` (streamable HTTP, no sign-in)

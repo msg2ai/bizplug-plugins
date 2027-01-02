@@ -5,7 +5,7 @@
       { "source": "example", "market": "RATE-27MAR", "title": "Central bank decision in March 2027?", "display": "bars", "why": "Variable mortgage rates follow the central bank's within weeks.", "button": "Talk to a loan officer" },
       { "source": "example", "market": "RECESSION-27", "title": "Recession in 2027?", "display": "trend" },
       { "source": "example", "market": "PRICES-27JAN", "title": "Inflation in January 2027?", "display": "spread" },
-      { "source": "example", "market": "GONE-1", "title": "New homes started in January?" }
+      { "source": "example", "market": "AWARD-27", "title": "Best Documentary at the Harbor Film Awards?", "display": "standings", "why": "We sponsor the Harbor Film Awards.", "list": "nominees:Best Documentary" }
     ]
   },
   "markets": {
@@ -26,9 +26,22 @@
           { "id": "D", "name": "3.1%", "question": "Will inflation be 3.1%?", "chance": 0.34 },
           { "id": "E", "name": "3.2%", "question": "Will inflation be 3.2%?", "chance": 0.15 },
           { "id": "F", "name": "3.3% or above", "question": "Will inflation be 3.3% or above?", "chance": 0.05 }
+        ] },
+      { "id": "AWARD-27", "title": "Best Documentary at the Harbor Film Awards?", "category": "entertainment", "shape": "one_of", "status": "open", "closes_at": "2027-03-28T23:00:00Z", "volume": 91240, "source": "Example Exchange", "url": "https://example.com/markets", "read_at": "2026-12-16T14:05:00Z",
+        "outcomes": [
+          {"id": "TIDE", "name": "Tidewater", "question": "Will Tidewater win Best Documentary?", "chance": 0.41, "volume_24h": 5210},
+          {"id": "LAMP", "name": "The Lamplighters", "question": "Will The Lamplighters win Best Documentary?", "chance": 0.27, "volume_24h": 8450},
+          {"id": "SALT", "name": "Salt Road", "question": "Will Salt Road win Best Documentary?", "chance": 0.14, "volume_24h": 930},
+          {"id": "ORCH", "name": "Orchard Hours", "question": "Will Orchard Hours win Best Documentary?", "chance": 0.09, "volume_24h": 120},
+          {"id": "FERRY", "name": "Last Ferry Home", "question": "Will Last Ferry Home win Best Documentary?", "chance": 0.05, "volume_24h": 0}
         ] }
     ],
-    "history": { "RECESSION-27": [0.21, 0.22, 0.22, 0.2, 0.19, 0.2, 0.22, 0.24, 0.25, 0.24, 0.26, 0.29, 0.31, 0.3, 0.3, 0.28, 0.27, 0.28, 0.275] }
+    "own": [
+      {"name": "Tidewater", "group": "Best Documentary", "about": "Two winters with the last families living on a drowning coast.", "page": "https://example.com/nominees"},
+      {"name": "The Lamplighters", "group": "Best Documentary", "about": "The night shift that keeps an old city lit, told by the people who work it.", "page": "https://example.com/nominees"},
+      {"name": "Salt Road", "group": "Best Documentary", "about": "A driver, a desert and the longest delivery of his life.", "page": "https://example.com/nominees"}
+    ],
+    "history": { "TIDE": [0.28, 0.28, 0.3, 0.31, 0.31, 0.33, 0.34, 0.36, 0.36, 0.38, 0.37, 0.41], "LAMP": [0.35, 0.34, 0.34, 0.33, 0.33, 0.31, 0.32, 0.3, 0.3, 0.29, 0.3, 0.27], "SALT": [0.12, 0.12, 0.13, 0.13, 0.12, 0.13, 0.14, 0.14, 0.13, 0.14, 0.14, 0.14], "ORCH": [0.1, 0.1, 0.1, 0.09, 0.09, 0.1, 0.09, 0.09, 0.09, 0.09, 0.1, 0.09], "FERRY": [0.07, 0.07, 0.06, 0.06, 0.06, 0.06, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], "RECESSION-27": [0.21, 0.22, 0.22, 0.2, 0.19, 0.2, 0.22, 0.24, 0.25, 0.24, 0.26, 0.29, 0.31, 0.3, 0.3, 0.28, 0.27, 0.28, 0.275] }
   },
   "walk": [
     ["get_markets", {}],

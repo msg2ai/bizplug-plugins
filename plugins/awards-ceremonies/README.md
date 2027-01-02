@@ -1,6 +1,6 @@
 # BizPlug Awards & Ceremonies
 
-Version 0.211.0. Nominees and ceremony seats for awards & ceremonies businesses.
+Version 0.212.0. Nominees and ceremony seats for awards & ceremonies businesses.
 
 - Main function: Nominees and ceremony seats
 - MCP server URL: `https://mcp.bizplug.ai/plugin/awards-ceremonies` (streamable HTTP, no sign-in)

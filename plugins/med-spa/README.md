@@ -1,6 +1,6 @@
 # BizPlug Med Spas & Aesthetics
 
-Version 0.211.0. Book aesthetic treatments and consults for med spas & aesthetics businesses.
+Version 0.212.0. Book aesthetic treatments and consults for med spas & aesthetics businesses.
 
 - Main function: Book aesthetic treatments and consults
 - MCP server URL: `https://mcp.bizplug.ai/plugin/med-spa` (streamable HTTP, no sign-in)

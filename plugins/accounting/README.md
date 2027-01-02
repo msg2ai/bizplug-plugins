@@ -1,6 +1,6 @@
 # BizPlug Tax & Accounting
 
-Version 0.211.0. Book a tax or bookkeeping consult for tax & accounting businesses.
+Version 0.212.0. Book a tax or bookkeeping consult for tax & accounting businesses.
 
 - Main function: Book a tax or bookkeeping consult
 - MCP server URL: `https://mcp.bizplug.ai/plugin/accounting` (streamable HTTP, no sign-in)

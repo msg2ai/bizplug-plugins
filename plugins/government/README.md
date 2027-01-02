@@ -1,6 +1,6 @@
 # BizPlug Government & Public Sector
 
-Version 0.211.0. Service requests and case status for government & public sector businesses.
+Version 0.212.0. Service requests and case status for government & public sector businesses.
 
 - Main function: Service requests and case status
 - MCP server URL: `https://mcp.bizplug.ai/plugin/government` (streamable HTTP, no sign-in)

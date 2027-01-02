@@ -522,7 +522,10 @@
       if (auto) clearInterval(auto);
       auto = null;
       var b = el.querySelector("[data-act-auto]");
-      if (!b || calm.matches) return;
+      // 0.212.0: data-act-auto-read says the press only reads again. Nothing moves by itself then, so it runs with reduced
+      // motion too; and it waits while a <details> is open or the keyboard is on something, which a new drawing would undo.
+      var reads = b && b.hasAttribute("data-act-auto-read");
+      if (!b || (calm.matches && !reads)) return;
       var wait = Math.max(2000, Number(b.getAttribute("data-act-auto")) || 6000);
       var bar = el.querySelector("[data-act-auto-bar]");
       var hold = el.querySelector("[data-act-hold]");
@@ -535,7 +538,7 @@
         var now = Date.now(), step = now - last;
         last = now;
         if (auto !== mine || !el.isConnected || !b.isConnected) return clearInterval(mine);
-        if (held || document.hidden || st.busy) return;
+        if (held || document.hidden || st.busy || (reads && el.querySelector("details[open], :focus-visible"))) return;
         // A card that was asleep (another tab, a locked phone) goes on from where it was.
         gone += Math.min(step, 400);
         if (bar) bar.style.width = Math.min(100, (gone / wait) * 100) + "%";

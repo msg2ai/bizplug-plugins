@@ -1,6 +1,6 @@
 # BizPlug Legal Services
 
-Version 0.211.0. Book an initial consultation for legal services businesses.
+Version 0.212.0. Book an initial consultation for legal services businesses.
 
 - Main function: Book an initial consultation
 - MCP server URL: `https://mcp.bizplug.ai/plugin/legal` (streamable HTTP, no sign-in)

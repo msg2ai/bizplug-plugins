@@ -1,6 +1,6 @@
 # BizPlug Veterinary & Pet Care
 
-Version 0.211.0. Book pet appointments for veterinary & pet care businesses.
+Version 0.212.0. Book pet appointments for veterinary & pet care businesses.
 
 - Main function: Book pet appointments
 - MCP server URL: `https://mcp.bizplug.ai/plugin/veterinary` (streamable HTTP, no sign-in)

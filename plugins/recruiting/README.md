@@ -1,6 +1,6 @@
 # BizPlug Recruiting & Staffing
 
-Version 0.211.0. Book an intro call for employers or candidates for recruiting & staffing businesses.
+Version 0.212.0. Book an intro call for employers or candidates for recruiting & staffing businesses.
 
 - Main function: Book an intro call for employers or candidates
 - MCP server URL: `https://mcp.bizplug.ai/plugin/recruiting` (streamable HTTP, no sign-in)

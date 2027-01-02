@@ -1,6 +1,6 @@
 # BizPlug Coworking & Offices
 
-Version 0.211.0. Desk and office availability and rates for coworking & offices businesses.
+Version 0.212.0. Desk and office availability and rates for coworking & offices businesses.
 
 - Main function: Desk and office availability and rates
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coworking` (streamable HTTP, no sign-in)

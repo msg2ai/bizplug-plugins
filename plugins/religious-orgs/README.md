@@ -1,6 +1,6 @@
 # BizPlug Religious Organizations
 
-Version 0.211.0. RSVP to services and events, book pastoral time for religious organizations businesses.
+Version 0.212.0. RSVP to services and events, book pastoral time for religious organizations businesses.
 
 - Main function: RSVP to services and events, book pastoral time
 - MCP server URL: `https://mcp.bizplug.ai/plugin/religious-orgs` (streamable HTTP, no sign-in)

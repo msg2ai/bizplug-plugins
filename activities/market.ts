@@ -18,7 +18,7 @@ export type SourceMarket = {
   status: "open" | "closed" | "settled";
   closes_at: string;
   settled_at?: string;
-  outcomes: { id: string; name: string; question: string; chance: number | null; result?: "yes" | "no" }[];
+  outcomes: { id: string; name: string; question: string; chance: number | null; volume_24h?: number; result?: "yes" | "no" }[];
   outcomes_total?: number;
   volume: number;
   source: string;
@@ -31,7 +31,16 @@ export type SourceMarket = {
 export type MarketPoint = { at: string; chance: number };
 
 /** One row of markets.csv. */
-export type MarketRow = { source?: string; market?: string; title?: string; answer?: string; display?: string; why?: string; button?: string; after?: string; guess?: string };
+export type MarketRow = { source?: string; market?: string; title?: string; answer?: string; display?: string; why?: string; button?: string; after?: string; guess?: string; list?: string };
+
+/** One entry of a list the business published itself (its nominees), to draw beside the answer of the same name. */
+export type OwnEntry = { name: string; group?: string; about?: string; image?: string; page?: string };
+
+/**
+ * `change`: the points its chance moved in a day. From 0.212.0, in standings: `volume` the contracts traded in 24 hours,
+ * `trend` its chance as [days ago, chance] for the answers that lead, and what the business published about it itself.
+ */
+export type ShownOutcome = { name: string; chance: number | null; result?: "yes" | "no"; change?: number; volume?: number; trend?: [number, number][]; about?: string; image?: string; page?: string };
 
 /** What the card draws for one market. */
 export type ShownMarket = {
@@ -54,7 +63,9 @@ export type ShownMarket = {
   /** The name of the one answer the business chose of several: what the figure is about. */
   answer?: string;
   /** `change` (standings): the points the answer's chance moved in a day, for the answers that lead. */
-  outcomes?: { name: string; chance: number | null; result?: "yes" | "no"; change?: number }[];
+  outcomes?: ShownOutcome[];
+  /** 0.212.0, standings of an open market: the reader may follow the prices while the card is open. */
+  live?: true;
   /** How many answers the source has beside `outcomes`. */
   more?: number;
   /** spread: every band, in order. */
@@ -111,13 +122,32 @@ function dayChange(points: MarketPoint[], chance: number | null, now: number): n
   return before ? Math.round(chance * 100) - Math.round(before.chance * 100) : undefined;
 }
 
+/** A row's `list`: the key of one of the business's own lists, and after a colon the one category its entries are of. */
+export function ownList(list: string | undefined): { key: string; group: string } {
+  const at = (list ?? "").indexOf(":");
+  return at < 0 ? { key: (list ?? "").trim(), group: "" } : { key: list!.slice(0, at).trim(), group: list!.slice(at + 1).trim() };
+}
+const plainName = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** The business's own entry of that name, or none: never a near match, and never one of two with the same name. */
+export function ownEntry(own: OwnEntry[], name: string, group = ""): OwnEntry | undefined {
+  const want = plainName(name);
+  const fits = want ? own.filter((e) => plainName(e.name) === want && (!group || plainName(e.group ?? "") === plainName(group))) : [];
+  return fits.length === 1 ? fits[0] : undefined;
+}
+const ABOUT = 300;
+
 function displayOf(row: MarketRow, m: SourceMarket): MarketDisplay {
   const fits = marketDisplays(m.shape, Boolean(row.answer && m.outcomes.some((o) => o.id === row.answer)));
   return fits.includes(row.display as MarketDisplay) ? (row.display as MarketDisplay) : fits[0];
 }
 
-/** One row as the card draws it; null once a settled market's time is over. `m` null: the source did not answer. */
-export function shownMarket(row: MarketRow, m: SourceMarket | null, points: MarketPoint[] = [], now = Date.now(), days: Record<string, MarketPoint[]> = {}): ShownMarket | null {
+const sinceDays = (points: MarketPoint[], now: number) => points.map((p): [number, number] => [Math.round((now - Date.parse(p.at)) / DAY), round(p.chance)]);
+
+/**
+ * One row as the card draws it; null once a settled market's time is over. `m` null: the source did not answer.
+ * `own` (0.212.0): the entries of the list the row names; without it standings are drawn as before that version.
+ */
+export function shownMarket(row: MarketRow, m: SourceMarket | null, points: MarketPoint[] = [], now = Date.now(), days: Record<string, MarketPoint[]> = {}, own?: OwnEntry[]): ShownMarket | null {
   const words = { why: row.why ?? "", button: row.button ?? "" };
   if (!m) return { title: row.title || "Market", ...words, unavailable: true };
   if (m.status === "settled" && (/^remove/i.test(row.after ?? "") || now - Date.parse(m.settled_at ?? m.closes_at) > MARKET_KEEP_DAYS * DAY)) return null;
@@ -127,7 +157,19 @@ export function shownMarket(row: MarketRow, m: SourceMarket | null, points: Mark
   const display = displayOf(row, m);
   const short = (o: SourceMarket["outcomes"][number]) => {
     const change = display === "standings" && days[o.id] ? dayChange(days[o.id], o.chance, now) : undefined;
-    return { name: o.name, chance: o.chance === null ? null : round(o.chance), ...(o.result ? { result: o.result } : {}), ...(change === undefined ? {} : { change }) };
+    return { name: o.name, chance: o.chance === null ? null : round(o.chance), ...(o.result ? { result: o.result } : {}), ...(change === undefined ? {} : { change }), ...more(o) };
+  };
+  const more = (o: SourceMarket["outcomes"][number]): Partial<ShownOutcome> => {
+    if (!own || display !== "standings") return {};
+    const mine = ownEntry(own, o.name, ownList(row.list).group);
+    const trend = sinceDays(days[o.id] ?? [], now);
+    return {
+      ...(o.volume_24h === undefined ? {} : { volume: o.volume_24h }),
+      ...(trend.length > 1 ? { trend } : {}),
+      ...(mine?.about ? { about: mine.about.length > ABOUT ? `${mine.about.slice(0, ABOUT - 1).trimEnd()}…` : mine.about } : {}),
+      ...(mine?.image ? { image: mine.image } : {}),
+      ...(mine?.page ? { page: mine.page } : {}),
+    };
   };
   const most = display === "standings" ? MARKET_STANDINGS : SHOWN;
 
@@ -155,7 +197,8 @@ export function shownMarket(row: MarketRow, m: SourceMarket | null, points: Mark
     ...(one && m.outcomes.length > 1 ? { answer: one.name } : {}),
     ...(single ? { single: true } : { outcomes: some.map(short), more: Math.max(0, (m.outcomes_total ?? m.outcomes.length) - some.length) }),
     ...(display === "spread" ? { bands: m.outcomes.map((o) => ({ name: o.name, chance: round(o.chance ?? 0) })) } : {}),
-    ...(display === "trend" ? { trend: points.map((p): [number, number] => [Math.round((now - Date.parse(p.at)) / DAY), round(p.chance)]) } : {}),
+    ...(display === "trend" ? { trend: sinceDays(points, now) } : {}),
+    ...(own && display === "standings" && m.status === "open" ? { live: true as const } : {}),
     ...(guess ? { guess } : {}),
     ...(guess === "pick" ? { order: some.map((_, i) => i).sort((a, b) => (m.shape === "range" ? a - b : some[a].name.localeCompare(some[b].name))) } : {}),
     source: m.source,
@@ -190,6 +233,7 @@ export function marketRowProblems(rows: MarketRow[]): string[] {
     if (r.answer && !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(r.answer)) say("the answer's id is not one a source gives.");
     if (r.display && !(MARKET_DISPLAYS as readonly string[]).includes(r.display)) say(`the display must be one of ${MARKET_DISPLAYS.join(", ")}.`);
     if ((r.why ?? "").length > 160) say("why it matters is at most 160 characters.");
+    if (r.list && !/^[a-z][a-z0-9_-]{0,39}(:.{1,120})?$/.test(r.list)) say("your own list is the name of its file, and after a colon one category.");
     if ((r.button ?? "").length > 40) say("the button is at most 40 characters.");
     if (rows.findIndex((x) => x.source === r.source && x.market === r.market && (x.answer ?? "") === (r.answer ?? "")) < i) say("is there twice.");
   });

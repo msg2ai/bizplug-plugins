@@ -1,6 +1,6 @@
 # BizPlug Real Estate
 
-Version 0.211.0. Request property showings for real estate businesses.
+Version 0.212.0. Request property showings for real estate businesses.
 
 - Main function: Request property showings
 - MCP server URL: `https://mcp.bizplug.ai/plugin/real-estate` (streamable HTTP, no sign-in)

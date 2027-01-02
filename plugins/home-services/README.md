@@ -1,6 +1,6 @@
 # BizPlug Local & Home Services
 
-Version 0.211.0. Estimate a local home service for local & home services businesses.
+Version 0.212.0. Estimate a local home service for local & home services businesses.
 
 - Main function: Estimate a local home service
 - MCP server URL: `https://mcp.bizplug.ai/plugin/home-services` (streamable HTTP, no sign-in)

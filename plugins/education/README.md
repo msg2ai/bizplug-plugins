@@ -1,6 +1,6 @@
 # BizPlug Education & Schools
 
-Version 0.211.0. Book campus visits and info sessions for education & schools businesses.
+Version 0.212.0. Book campus visits and info sessions for education & schools businesses.
 
 - Main function: Book campus visits and info sessions
 - MCP server URL: `https://mcp.bizplug.ai/plugin/education` (streamable HTTP, no sign-in)

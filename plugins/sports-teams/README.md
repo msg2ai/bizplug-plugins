@@ -1,6 +1,6 @@
 # BizPlug Sports Teams & Venues
 
-Version 0.211.0. Seat availability and ticket requests for sports teams & venues businesses.
+Version 0.212.0. Seat availability and ticket requests for sports teams & venues businesses.
 
 - Main function: Seat availability and ticket requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/sports-teams` (streamable HTTP, no sign-in)

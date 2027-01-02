@@ -1,6 +1,6 @@
 # BizPlug Grocery & Supermarkets
 
-Version 0.211.0. Build a pickup or delivery list for grocery & supermarkets businesses.
+Version 0.212.0. Build a pickup or delivery list for grocery & supermarkets businesses.
 
 - Main function: Build a pickup or delivery list
 - MCP server URL: `https://mcp.bizplug.ai/plugin/grocery` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Vacation Rentals
 
-Version 0.211.0. Home availability, nightly rates and booking for vacation rentals businesses.
+Version 0.212.0. Home availability, nightly rates and booking for vacation rentals businesses.
 
 - Main function: Home availability, nightly rates and booking
 - MCP server URL: `https://mcp.bizplug.ai/plugin/vacation-rentals` (streamable HTTP, no sign-in)

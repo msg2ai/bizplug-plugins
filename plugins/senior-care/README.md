@@ -1,6 +1,6 @@
 # BizPlug Senior Care & Communities
 
-Version 0.211.0. Schedule community tours for senior care & communities businesses.
+Version 0.212.0. Schedule community tours for senior care & communities businesses.
 
 - Main function: Schedule community tours
 - MCP server URL: `https://mcp.bizplug.ai/plugin/senior-care` (streamable HTTP, no sign-in)

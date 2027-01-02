@@ -1,6 +1,6 @@
 # BizPlug Photography & Creative
 
-Version 0.211.0. Book a shoot or consultation for photography & creative businesses.
+Version 0.212.0. Book a shoot or consultation for photography & creative businesses.
 
 - Main function: Book a shoot or consultation
 - MCP server URL: `https://mcp.bizplug.ai/plugin/photography` (streamable HTTP, no sign-in)

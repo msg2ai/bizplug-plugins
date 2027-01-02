@@ -1,6 +1,6 @@
 # BizPlug Cleaning Services
 
-Version 0.211.0. Price a clean by home size and book for cleaning services businesses.
+Version 0.212.0. Price a clean by home size and book for cleaning services businesses.
 
 - Main function: Price a clean by home size and book
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cleaning` (streamable HTTP, no sign-in)

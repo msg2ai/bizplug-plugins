@@ -1,6 +1,6 @@
 # BizPlug Jewelry & Luxury Watches
 
-Version 0.211.0. Private viewings for diamonds, jewelry and watches for jewelry & luxury watches businesses.
+Version 0.212.0. Private viewings for diamonds, jewelry and watches for jewelry & luxury watches businesses.
 
 - Main function: Private viewings for diamonds, jewelry and watches
 - MCP server URL: `https://mcp.bizplug.ai/plugin/jewelry-watches` (streamable HTTP, no sign-in)

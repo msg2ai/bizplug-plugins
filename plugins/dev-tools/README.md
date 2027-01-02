@@ -1,6 +1,6 @@
 # BizPlug Developer Tools
 
-Version 0.211.0. Book a technical demo or onboarding for developer tools businesses.
+Version 0.212.0. Book a technical demo or onboarding for developer tools businesses.
 
 - Main function: Book a technical demo or onboarding
 - MCP server URL: `https://mcp.bizplug.ai/plugin/dev-tools` (streamable HTTP, no sign-in)

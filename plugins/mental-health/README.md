@@ -1,6 +1,6 @@
 # BizPlug Mental Health & Therapy
 
-Version 0.211.0. Request an intake or session for mental health & therapy businesses.
+Version 0.212.0. Request an intake or session for mental health & therapy businesses.
 
 - Main function: Request an intake or session
 - MCP server URL: `https://mcp.bizplug.ai/plugin/mental-health` (streamable HTTP, no sign-in)

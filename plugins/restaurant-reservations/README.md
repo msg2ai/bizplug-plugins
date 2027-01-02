@@ -1,6 +1,6 @@
 # BizPlug Restaurant Reservations
 
-Version 0.211.0. Table reservations for restaurant reservations businesses.
+Version 0.212.0. Table reservations for restaurant reservations businesses.
 
 - Main function: Table reservations
 - MCP server URL: `https://mcp.bizplug.ai/plugin/restaurant-reservations` (streamable HTTP, no sign-in)

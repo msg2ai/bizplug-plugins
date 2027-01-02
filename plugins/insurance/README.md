@@ -1,6 +1,6 @@
 # BizPlug Insurance
 
-Version 0.211.0. Quote request intake for insurance businesses.
+Version 0.212.0. Quote request intake for insurance businesses.
 
 - Main function: Quote request intake
 - MCP server URL: `https://mcp.bizplug.ai/plugin/insurance` (streamable HTTP, no sign-in)

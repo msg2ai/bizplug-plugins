@@ -1,6 +1,6 @@
 # BizPlug Solar & Clean Energy
 
-Version 0.211.0. Rough system estimate and site survey request for solar & clean energy businesses.
+Version 0.212.0. Rough system estimate and site survey request for solar & clean energy businesses.
 
 - Main function: Rough system estimate and site survey request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/solar` (streamable HTTP, no sign-in)

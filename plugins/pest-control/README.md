@@ -1,6 +1,6 @@
 # BizPlug Pest Control
 
-Version 0.211.0. Estimate treatment and request a visit for pest control businesses.
+Version 0.212.0. Estimate treatment and request a visit for pest control businesses.
 
 - Main function: Estimate treatment and request a visit
 - MCP server URL: `https://mcp.bizplug.ai/plugin/pest-control` (streamable HTTP, no sign-in)

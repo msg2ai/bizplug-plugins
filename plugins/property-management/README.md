@@ -1,6 +1,6 @@
 # BizPlug Property Management
 
-Version 0.211.0. Maintenance requests and status for property management businesses.
+Version 0.212.0. Maintenance requests and status for property management businesses.
 
 - Main function: Maintenance requests and status
 - MCP server URL: `https://mcp.bizplug.ai/plugin/property-management` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Wedding & Events Pros
 
-Version 0.211.0. Check your date and request a consultation for wedding & events pros businesses.
+Version 0.212.0. Check your date and request a consultation for wedding & events pros businesses.
 
 - Main function: Check your date and request a consultation
 - MCP server URL: `https://mcp.bizplug.ai/plugin/wedding-services` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Wealth & Investing
 
-Version 0.211.0. Book an intro meeting with an advisor for wealth & investing businesses.
+Version 0.212.0. Book an intro meeting with an advisor for wealth & investing businesses.
 
 - Main function: Book an intro meeting with an advisor
 - MCP server URL: `https://mcp.bizplug.ai/plugin/wealth` (streamable HTTP, no sign-in)

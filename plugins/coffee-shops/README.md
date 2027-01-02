@@ -1,6 +1,6 @@
 # BizPlug Coffee Shops & Cafes
 
-Version 0.211.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
+Version 0.212.0. Mobile order-ahead for pickup for coffee shops & cafes businesses.
 
 - Main function: Mobile order-ahead for pickup
 - MCP server URL: `https://mcp.bizplug.ai/plugin/coffee-shops` (streamable HTTP, no sign-in)

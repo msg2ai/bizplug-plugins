@@ -1,6 +1,6 @@
 # BizPlug Retail & E-commerce
 
-Version 0.211.0. Product search and reserve in store for retail & e-commerce businesses.
+Version 0.212.0. Product search and reserve in store for retail & e-commerce businesses.
 
 - Main function: Product search and reserve in store
 - MCP server URL: `https://mcp.bizplug.ai/plugin/retail` (streamable HTTP, no sign-in)

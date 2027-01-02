@@ -1,6 +1,6 @@
 # BizPlug Tour Operators
 
-Version 0.211.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
+Version 0.212.0. Tour departures, price per traveller and trips day by day for tour operators businesses.
 
 - Main function: Tour departures, price per traveller and trips day by day
 - MCP server URL: `https://mcp.bizplug.ai/plugin/tour-operators` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Fashion & Apparel
 
-Version 0.211.0. Find sizes and reserve for try-on for fashion & apparel businesses.
+Version 0.212.0. Find sizes and reserve for try-on for fashion & apparel businesses.
 
 - Main function: Find sizes and reserve for try-on
 - MCP server URL: `https://mcp.bizplug.ai/plugin/fashion` (streamable HTTP, no sign-in)

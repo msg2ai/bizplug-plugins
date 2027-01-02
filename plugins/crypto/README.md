@@ -1,6 +1,6 @@
 # BizPlug Crypto & Fintech
 
-Version 0.211.0. Fee estimate and onboarding request for crypto & fintech businesses.
+Version 0.212.0. Fee estimate and onboarding request for crypto & fintech businesses.
 
 - Main function: Fee estimate and onboarding request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/crypto` (streamable HTTP, no sign-in)

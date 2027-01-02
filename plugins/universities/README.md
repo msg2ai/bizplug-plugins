@@ -1,6 +1,6 @@
 # BizPlug Universities & Colleges
 
-Version 0.211.0. Book campus tours and advising for universities & colleges businesses.
+Version 0.212.0. Book campus tours and advising for universities & colleges businesses.
 
 - Main function: Book campus tours and advising
 - MCP server URL: `https://mcp.bizplug.ai/plugin/universities` (streamable HTTP, no sign-in)

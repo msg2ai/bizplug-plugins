@@ -1,6 +1,6 @@
 # BizPlug Casinos & Gaming
 
-Version 0.211.0. Hotel rooms and show tickets (no wagering) for casinos & gaming businesses.
+Version 0.212.0. Hotel rooms and show tickets (no wagering) for casinos & gaming businesses.
 
 - Main function: Hotel rooms and show tickets (no wagering)
 - MCP server URL: `https://mcp.bizplug.ai/plugin/casinos` (streamable HTTP, no sign-in)

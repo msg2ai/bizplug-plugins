@@ -1,6 +1,6 @@
 # BizPlug Cybersecurity
 
-Version 0.211.0. Book a security assessment call for cybersecurity businesses.
+Version 0.212.0. Book a security assessment call for cybersecurity businesses.
 
 - Main function: Book a security assessment call
 - MCP server URL: `https://mcp.bizplug.ai/plugin/cybersecurity` (streamable HTTP, no sign-in)

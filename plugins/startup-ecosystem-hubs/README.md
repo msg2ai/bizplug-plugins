@@ -1,6 +1,6 @@
 # BizPlug Startup Ecosystem Hubs
 
-Version 0.211.0. Programs, events and resources for founders for startup ecosystem hubs businesses.
+Version 0.212.0. Programs, events and resources for founders for startup ecosystem hubs businesses.
 
 - Main function: Programs, events and resources for founders
 - MCP server URL: `https://mcp.bizplug.ai/plugin/startup-ecosystem-hubs` (streamable HTTP, no sign-in)

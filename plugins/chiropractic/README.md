@@ -1,6 +1,6 @@
 # BizPlug Chiropractic & PT
 
-Version 0.211.0. Book adjustments and therapy sessions for chiropractic & pt businesses.
+Version 0.212.0. Book adjustments and therapy sessions for chiropractic & pt businesses.
 
 - Main function: Book adjustments and therapy sessions
 - MCP server URL: `https://mcp.bizplug.ai/plugin/chiropractic` (streamable HTTP, no sign-in)

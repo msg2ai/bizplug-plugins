@@ -1,6 +1,6 @@
 # BizPlug Moving & Storage
 
-Version 0.211.0. Moving estimate and storage rates for moving & storage businesses.
+Version 0.212.0. Moving estimate and storage rates for moving & storage businesses.
 
 - Main function: Moving estimate and storage rates
 - MCP server URL: `https://mcp.bizplug.ai/plugin/moving-storage` (streamable HTTP, no sign-in)

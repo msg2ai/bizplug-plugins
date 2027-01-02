@@ -1,6 +1,6 @@
 # BizPlug SaaS & Software
 
-Version 0.211.0. Book a product demo for saas & software businesses.
+Version 0.212.0. Book a product demo for saas & software businesses.
 
 - Main function: Book a product demo
 - MCP server URL: `https://mcp.bizplug.ai/plugin/saas` (streamable HTTP, no sign-in)

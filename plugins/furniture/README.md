@@ -1,6 +1,6 @@
 # BizPlug Furniture & Home Goods
 
-Version 0.211.0. Browse pieces and request an order for furniture & home goods businesses.
+Version 0.212.0. Browse pieces and request an order for furniture & home goods businesses.
 
 - Main function: Browse pieces and request an order
 - MCP server URL: `https://mcp.bizplug.ai/plugin/furniture` (streamable HTTP, no sign-in)

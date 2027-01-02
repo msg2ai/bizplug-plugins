@@ -1,6 +1,6 @@
 # BizPlug Political Campaigns & Advocacy
 
-Version 0.211.0. Volunteer and event sign-ups for political campaigns & advocacy businesses.
+Version 0.212.0. Volunteer and event sign-ups for political campaigns & advocacy businesses.
 
 - Main function: Volunteer and event sign-ups
 - MCP server URL: `https://mcp.bizplug.ai/plugin/political-campaigns` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Healthcare & Clinics
 
-Version 0.211.0. Find and request appointments for healthcare & clinics businesses.
+Version 0.212.0. Find and request appointments for healthcare & clinics businesses.
 
 - Main function: Find and request appointments
 - MCP server URL: `https://mcp.bizplug.ai/plugin/healthcare` (streamable HTTP, no sign-in)

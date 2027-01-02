@@ -22,7 +22,8 @@
         { "key": "why", "label": "Why it matters to your customers", "type": "longtext", "example": "Variable mortgage rates follow the Fed's." },
         { "key": "button", "label": "Button under the market", "type": "text", "example": "Talk to a loan officer" },
         { "key": "after", "label": "When the market settles", "type": "choice", "options": ["show 7 days", "remove"] },
-        { "key": "guess", "label": "Ask for a guess first", "type": "choice", "options": ["no", "yes"] }
+        { "key": "guess", "label": "Ask for a guess first", "type": "choice", "options": ["no", "yes"] },
+        { "key": "list", "label": "Your own list beside it", "type": "text", "example": "nominees:Best Documentary" }
       ]
     }
   ],

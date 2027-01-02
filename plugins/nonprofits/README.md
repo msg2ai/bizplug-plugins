@@ -1,6 +1,6 @@
 # BizPlug Nonprofits & Charities
 
-Version 0.211.0. Volunteer and donation requests for nonprofits & charities businesses.
+Version 0.212.0. Volunteer and donation requests for nonprofits & charities businesses.
 
 - Main function: Volunteer and donation requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/nonprofits` (streamable HTTP, no sign-in)

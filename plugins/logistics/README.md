@@ -1,6 +1,6 @@
 # BizPlug Logistics & Delivery
 
-Version 0.211.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
+Version 0.212.0. Shipping rate estimate and pickup request for logistics & delivery businesses.
 
 - Main function: Shipping rate estimate and pickup request
 - MCP server URL: `https://mcp.bizplug.ai/plugin/logistics` (streamable HTTP, no sign-in)

@@ -1,6 +1,6 @@
 # BizPlug Bicycle Shops & Repair
 
-Version 0.211.0. Repair bookings for bicycle shops & repair businesses.
+Version 0.212.0. Repair bookings for bicycle shops & repair businesses.
 
 - Main function: Repair bookings
 - MCP server URL: `https://mcp.bizplug.ai/plugin/bicycle-shops` (streamable HTTP, no sign-in)

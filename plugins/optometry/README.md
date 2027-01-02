@@ -1,6 +1,6 @@
 # BizPlug Optometry & Eye Care
 
-Version 0.211.0. Book eye exams and fittings for optometry & eye care businesses.
+Version 0.212.0. Book eye exams and fittings for optometry & eye care businesses.
 
 - Main function: Book eye exams and fittings
 - MCP server URL: `https://mcp.bizplug.ai/plugin/optometry` (streamable HTTP, no sign-in)

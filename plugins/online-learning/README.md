@@ -1,6 +1,6 @@
 # BizPlug Online Courses & Academies
 
-Version 0.211.0. Interactive lessons and quizzes for online courses & academies businesses.
+Version 0.212.0. Interactive lessons and quizzes for online courses & academies businesses.
 
 - Main function: Interactive lessons and quizzes
 - MCP server URL: `https://mcp.bizplug.ai/plugin/online-learning` (streamable HTTP, no sign-in)

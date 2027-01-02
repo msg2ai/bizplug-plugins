@@ -1,6 +1,6 @@
 # BizPlug Dental Practices
 
-Version 0.211.0. Book cleanings, exams and consults for dental practices businesses.
+Version 0.212.0. Book cleanings, exams and consults for dental practices businesses.
 
 - Main function: Book cleanings, exams and consults
 - MCP server URL: `https://mcp.bizplug.ai/plugin/dental` (streamable HTTP, no sign-in)

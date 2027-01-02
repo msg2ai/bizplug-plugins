@@ -1,6 +1,6 @@
 # BizPlug Restaurants & Food Service
 
-Version 0.211.0. Order ahead and takeaway for restaurants & food service businesses.
+Version 0.212.0. Order ahead and takeaway for restaurants & food service businesses.
 
 - Main function: Order ahead and takeaway
 - MCP server URL: `https://mcp.bizplug.ai/plugin/restaurants` (streamable HTTP, no sign-in)

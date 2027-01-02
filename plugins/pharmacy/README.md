@@ -1,6 +1,6 @@
 # BizPlug Pharmacies
 
-Version 0.211.0. Store services and callback requests for pharmacies businesses.
+Version 0.212.0. Store services and callback requests for pharmacies businesses.
 
 - Main function: Store services and callback requests
 - MCP server URL: `https://mcp.bizplug.ai/plugin/pharmacy` (streamable HTTP, no sign-in)
