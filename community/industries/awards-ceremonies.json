@@ -15,7 +15,7 @@
   "noun": "ceremony seats",
   "ask": "Who is nominated for Best Documentary, and are there seats for the gala?",
   "covers": "the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats",
-  "rule": "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat.",
+  "rule": "Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced. Give a prediction market's prices only where the organization shows them here, as the market's, with the source. Never take payment for seats in the chat.",
   "example": {
     "business": "The Harbor Film Awards",
     "item": "Gala night seat",
@@ -48,7 +48,7 @@
       "Ask about the night"
     ],
     "faqs": [
-      "Does it say who will win?::No. It presents nominees as you list them, shares only results you have announced, and never ranks, calls a favorite or quotes odds.",
+      "Does it say who will win?::No. It presents nominees as you list them, shares only results you have announced, and never ranks or calls a favorite. A prediction market's prices appear only if you switch on Market outlook, as the market's own, with the source.",
       "Are seats booked and paid in the chat?::No. Requests go to your box office, which confirms each one and takes payment on its own page."
     ]
   },
@@ -284,7 +284,7 @@
     "status": "Seat status"
   },
   "rules": [
-    "Never rank nominees or call one a favorite; present them as the organization lists them.",
+    "Never rank nominees or call one a favorite; present them as the organization lists them. A market's order, where the organization shows it, is the market's.",
     "Seats are requested, not booked or paid: the box office confirms each one and takes payment itself."
   ],
   "forms": [
