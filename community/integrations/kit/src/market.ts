@@ -42,6 +42,8 @@ export type MarketOutcome = {
   question: string;
   /** From 0 to 1; null when nobody has priced it. */
   chance: number | null;
+  /** Contracts of this answer traded in the last 24 hours, when the source says so. */
+  volume_24h?: number;
   /** Once settled. */
   result?: "yes" | "no";
 };
