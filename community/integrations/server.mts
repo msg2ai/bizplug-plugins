@@ -10,7 +10,7 @@
  *   quote/1     /jobber, /servicem8
  *   activity/1  /bokun, /rezdy
  *   rental/1    /booqable, /checkfront
- *   track/1     /wildapricot, /airtable-members, /pitchbook
+ *   track/1     /wildapricot, /airtable-members, /google-sheets-members, /pitchbook
  *   market/1    /kalshi
  *
  * Every contract but stay/1 is a DRAFT (kit/contracts/README.md). BizPlug calls stay/1, order/1 and appt/1 when a
@@ -20,10 +20,10 @@
  *   node server.mts            with the variables in kit/README.md (Deploy); ADAPTERS=lodgify,guesty runs fewer
  *
  * An adapter that needs settings of its own to start (Jobber: JOBBER_CLIENT_ID, JOBBER_CLIENT_SECRET and a durable
- * STORE_URL; Square: SQUARE_APPLICATION_ID, SQUARE_APPLICATION_SECRET and a durable STORE_URL; Open Dental:
- * OPENDENTAL_DEVELOPER_KEY; Mindbody: MINDBODY_API_KEY; each README names its own) is skipped with a log line when they
- * are missing, so it never stops the others; named in ADAPTERS, a missing setting stops the start instead
- * (kit/src/server.ts: `needs`).
+ * STORE_URL; Square: SQUARE_APPLICATION_ID, SQUARE_APPLICATION_SECRET and a durable STORE_URL; Google Sheets:
+ * GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET; Open Dental: OPENDENTAL_DEVELOPER_KEY; Mindbody: MINDBODY_API_KEY; each README
+ * names its own) is skipped with a log line when they are missing, so it never stops the others; named in ADAPTERS, a
+ * missing setting stops the start instead (kit/src/server.ts: `needs`).
  *
  * An adapter alone, at the root of its own address, is `node <industry>/<id>/src/server.ts`.
  */
@@ -75,6 +75,7 @@ import { adapter as servicem8 } from "./home-services/servicem8/src/app.ts";
 import { adapter as rezdy } from "./tours-activities/rezdy/src/app.ts";
 import { checkfront } from "./rentals/checkfront/src/app.ts";
 import { airtable as airtableMembers } from "./associations/airtable-members/src/app.ts";
+import { googleSheets as googleSheetsMembers } from "./associations/google-sheets-members/src/app.ts";
 import { adapter as pitchbook } from "./startup-ecosystem/pitchbook/src/app.ts";
 
 await main([
@@ -125,5 +126,6 @@ await main([
   checkfront,
   wildapricot,
   airtableMembers,
+  googleSheetsMembers,
   pitchbook,
 ]);

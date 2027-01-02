@@ -1,0 +1,24 @@
+{
+  "name": "bizplug-google-sheets-members",
+  "version": "0.1.0",
+  "description": "DRAFT adapter: an association's, chamber's or club's members, levels, events and applications kept in its own Google Sheets spreadsheet, served to BizPlug plug-ins by the track/1 DRAFT contract: a member directory (opted-in members, published columns only), public events, membership look-ups with a verifier, applications, enquiries and seat requests. Signs in with Google and sees the one spreadsheet that is picked.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node src/server.ts --dev",
+    "start": "node src/server.ts",
+    "demo": "node scripts/demo.ts",
+    "try": "node scripts/try.ts",
+    "keys": "node ../../kit/bin/keys.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

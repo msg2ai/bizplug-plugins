@@ -1,0 +1,21 @@
+{
+  "schema": "bizplug-integration/1",
+  "id": "google-sheets-members",
+  "kind": "open",
+  "name": "Google Sheets members and requests (DRAFT)",
+  "summary": "DRAFT, not connectable yet: an opted-in directory, membership look-ups, events, and requests as new rows in your own Google Sheets spreadsheet.",
+  "partner": { "name": "Rethink AI", "url": "https://www.bizplug.ai", "support_email": "info@bizplug.ai", "github": ["msg2ai"] },
+  "contract": "track/1",
+  "systems": ["Google Sheets"],
+  "spans": ["records"],
+  "capabilities": ["directory", "events", "lookup", "submit"],
+  "base_url": "https://adapters.bizplug.ai/google-sheets-members",
+  "jwks_url": "https://adapters.bizplug.ai/google-sheets-members/.well-known/jwks.json",
+  "checkout": ["host_confirms"],
+  "connect": { "kind": "redirect", "url": "https://adapters.bizplug.ai/google-sheets-members/connect" },
+  "pricing": { "model": "free" },
+  "source": "https://github.com/msg2ai/bizplug-plugins/tree/main/community/integrations/associations/google-sheets-members",
+  "license": "MIT",
+  "docs_url": "https://github.com/msg2ai/bizplug-plugins/blob/main/community/integrations/associations/google-sheets-members/README.md",
+  "added": "2026-12-27"
+}

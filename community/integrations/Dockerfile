@@ -102,6 +102,8 @@ COPY rentals/checkfront/package.json rentals/checkfront/
 COPY rentals/checkfront/src rentals/checkfront/src
 COPY associations/airtable-members/package.json associations/airtable-members/
 COPY associations/airtable-members/src associations/airtable-members/src
+COPY associations/google-sheets-members/package.json associations/google-sheets-members/
+COPY associations/google-sheets-members/src associations/google-sheets-members/src
 COPY markets/kalshi/package.json markets/kalshi/
 COPY markets/kalshi/src markets/kalshi/src
 COPY vacation-rentals/hostfully/package.json vacation-rentals/hostfully/
