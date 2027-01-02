@@ -32831,9 +32831,10 @@
         {
           "name": "check_ceremony_seats",
           "title": "Ceremony seats",
-          "description": "Check which ceremony seats options are free for the customer's dates and party size, with the published rate and total price. Creates nothing.",
+          "description": "Check which ceremony seats options are free for the customer's dates and party size, with the published rate and total price. Creates nothing. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "rules": [
-            "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat."
+            "Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced.",
+            "Never take payment for seats in the chat."
           ],
           "readOnly": true,
           "when": null,
@@ -32878,10 +32879,11 @@
         {
           "name": "request_ceremony_seats",
           "title": "Request seats",
-          "description": "Send a booking request for the chosen ceremony seats and dates to the business. The business confirms; nothing is held or charged in chat.",
+          "description": "Send a booking request for the chosen ceremony seats and dates to the business. The business confirms; nothing is held or charged in chat. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "rules": [
             "Use only once the customer has chosen an option.",
-            "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat."
+            "Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced.",
+            "Never take payment for seats in the chat."
           ],
           "readOnly": false,
           "when": null,
@@ -32971,10 +32973,11 @@
         {
           "name": "get_business_info",
           "title": "Business information",
-          "description": "Answer a general question about this awards & ceremonies business using only its published profile: the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Creates nothing.",
+          "description": "Answer a general question about this awards & ceremonies business using only its published profile: the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Creates nothing. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "rules": [
             "If the profile does not cover the question, say so and use get_contact.",
-            "Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat."
+            "Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced.",
+            "Never take payment for seats in the chat."
           ],
           "readOnly": true,
           "when": null,

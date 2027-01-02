@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bizplug-awards-ceremonies",
   "version": "0.212.0",
-  "description": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+  "description": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced. Give a prediction market's prices only where the organization shows them here, as the market's, with the source. Never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
   "author": {
     "name": "Bart Cant - msg2ai",
     "email": "info@bizplug.ai",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "BizPlug Awards & Ceremonies",
         "shortDescription": "Nominees and ceremony seats for awards & ceremonies businesses.",
-        "longDescription": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
+        "longDescription": "The awards & ceremonies plugin from BizPlug. Main function: nominees and ceremony seats. It works from the business's own published profile, covering the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats, and sends requests to the business to confirm. It never takes payment and only shares what the business has published. Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced. Give a prediction market's prices only where the organization shows them here, as the market's, with the source. Never take payment for seats in the chat. Provided by BizPlug: https://www.bizplug.ai, info@bizplug.ai.",
         "defaultPrompt": [
           "Nominees and ceremony seats",
           "Who is nominated for Best Documentary, and are there seats for the gala?",
@@ -81,7 +81,7 @@
         {
           "name": "check_ceremony_seats",
           "title": "Ceremony seats",
-          "description": "Check which ceremony seats options are free for the customer's dates and party size, with the published rate and total price. Creates nothing.",
+          "description": "Check which ceremony seats options are free for the customer's dates and party size, with the published rate and total price. Creates nothing. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "readOnly": true,
           "inputs": [
             "business",
@@ -98,7 +98,7 @@
         {
           "name": "request_ceremony_seats",
           "title": "Request seats",
-          "description": "Send a booking request for the chosen ceremony seats and dates to the business. The business confirms; nothing is held or charged in chat.",
+          "description": "Send a booking request for the chosen ceremony seats and dates to the business. The business confirms; nothing is held or charged in chat. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "readOnly": false,
           "inputs": [
             "business",
@@ -137,7 +137,7 @@
         {
           "name": "get_business_info",
           "title": "Business information",
-          "description": "Answer a general question about this awards & ceremonies business using only its published profile: the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Creates nothing.",
+          "description": "Answer a general question about this awards & ceremonies business using only its published profile: the nominees in each category, what each is nominated for, past winners, and the ceremony and its seats. Creates nothing. Give a prediction market's prices only where the organization shows them here, as the market's, with the source.",
           "readOnly": true,
           "inputs": [
             "business",

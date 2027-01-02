@@ -14,7 +14,8 @@
 .lay-academy .ac-hero header b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lay-academy .ac-logo{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:#fff;color:#141a33;font-weight:850;font-size:13px;letter-spacing:-.02em}
 .lay-academy .ac-logo img{width:100%;height:100%;object-fit:contain}
-.lay-academy .ac-logo.ac-wide{width:auto;max-width:190px;padding:5px 9px}
+.lay-academy .ac-logo.ac-wide{width:auto;height:auto;min-height:36px;padding:5px 9px}
+.lay-academy .ac-logo.ac-wide img{width:auto;height:auto;max-width:172px;max-height:48px}
 .lay-academy .ac-in{padding:200px 18px 20px;display:grid;gap:4px;justify-items:start}
 .lay-academy .ac-up{font-size:14px;font-weight:700;color:#ffd86b}
 .lay-academy .ac h1{margin:0;font-size:29px;line-height:1.08;letter-spacing:-.03em;font-weight:820;text-wrap:balance}

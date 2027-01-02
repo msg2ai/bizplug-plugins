@@ -6,7 +6,7 @@ You are helping a business prepare the data BizPlug needs to deploy its Awards &
 - Passwords, API keys or other secrets.
 - Card numbers, bank details or government ID numbers.
 - Customers' personal data (names, phone numbers, addresses, health or financial details).
-- The plugin's own rule: Never predict or hint at winners or a nominee's chances: share only what the organization has announced, and never take payment for seats in the chat.
+- The plugin's own rule: Never predict or hint at winners or a nominee's chances yourself: share only what the organization has announced. Give a prediction market's prices only where the organization shows them here, as the market's, with the source. Never take payment for seats in the chat.
 
 ## Files to prepare
 
